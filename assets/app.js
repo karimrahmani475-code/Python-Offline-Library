@@ -86,17 +86,26 @@ $("#profilePhotoInput").onchange=e=>{
  if(!allowed.includes(file.type)){toast("لطفاً یک عکس JPG، PNG، WebP یا GIF انتخاب کن.");e.target.value="";return}
  if(file.size>1024*1024){toast("حجم عکس باید کمتر از ۱ مگابایت باشد.");e.target.value="";return}
  const reader=new FileReader();
- reader.onload=()=>{
+ reader.onload=async()=>{
   let p=loadStudentProfile();if(!p){let id=Number(localStorage.getItem("pythonLibraryNextStudentId")||101);if(!Number.isSafeInteger(id)||id<101)id=101;p={id};localStorage.setItem("pythonLibraryNextStudentId",String(id+1))}
   p.photo=reader.result;
-  try{localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();toast("عکس پروفایل ذخیره شد.")}
-  catch{toast("فضای ذخیره‌سازی مرورگر کافی نیست؛ عکس کوچک‌تری انتخاب کن.")}
+  try{
+   localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();
+   if(backendOnline&&backendStudentId&&p.fullName){
+    const payload={full_name:p.fullName,display_name:p.displayName||p.fullName,education:p.education||"مبتدی",goal:p.goal||"",photo:p.photo};
+    await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify(payload)});
+    toast("عکس در پایگاه داده محلی ذخیره شد.");
+   }else toast("عکس در این مرورگر ذخیره شد؛ پس از ثبت پروفایل به پایگاه داده منتقل می‌شود.");
+  }catch(err){toast("ذخیره عکس کامل نشد: "+err.message)}
  };
  reader.onerror=()=>toast("خواندن عکس انجام نشد؛ دوباره تلاش کن.");
  reader.readAsDataURL(file);
 };
-$("#removeProfilePhoto").onclick=()=>{
- const p=loadStudentProfile();if(p){delete p.photo;localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();toast("عکس پروفایل حذف شد.")}
+$("#removeProfilePhoto").onclick=async()=>{
+ const p=loadStudentProfile();if(p){delete p.photo;localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();
+  if(backendOnline&&backendStudentId&&p.fullName){try{await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify({full_name:p.fullName,display_name:p.displayName||p.fullName,education:p.education||"مبتدی",goal:p.goal||"",photo:""})});toast("عکس از پایگاه داده حذف شد.")}catch(err){toast("عکس محلی حذف شد؛ همگام‌سازی انجام نشد: "+err.message)}}
+  else toast("عکس پروفایل حذف شد.");
+ }
  $("#profilePhotoInput").value="";
 };
 $("#profileForm").onsubmit=async e=>{
