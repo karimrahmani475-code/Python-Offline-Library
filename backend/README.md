@@ -4,12 +4,12 @@ This folder contains the local backend built with **Python, FastAPI and SQLite**
 
 ## What it stores
 
-- Student profiles and automatically assigned student IDs (starting at 101).
+- Student profiles, locally stored profile photos, and automatically assigned student IDs (starting at 101).
 - Lesson quiz attempts and best scores.
 - Lesson completion status (a quiz score of at least 70/100 is required).
 - Student reading and appearance settings.
 
-The database is created automatically at `backend/data/library.db` the first time the server starts. It is local to this computer and is not uploaded to GitHub.
+The database is created automatically at `backend/data/library.db` the first time the server starts. It is local to this computer and is not uploaded to GitHub. Profile photos are stored in this local SQLite database when saved through the local server.
 
 ## Run on Windows
 
