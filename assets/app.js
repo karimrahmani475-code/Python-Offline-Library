@@ -71,7 +71,7 @@ $("#profilePhotoInput").onchange=e=>{
  if(file.size>1024*1024){toast("حجم عکس باید کمتر از ۱ مگابایت باشد.");e.target.value="";return}
  const reader=new FileReader();
  reader.onload=()=>{
-  const p=loadStudentProfile()||{id:101};
+  let p=loadStudentProfile();if(!p){let id=Number(localStorage.getItem("pythonLibraryNextStudentId")||101);if(!Number.isSafeInteger(id)||id<101)id=101;p={id};localStorage.setItem("pythonLibraryNextStudentId",String(id+1))}
   p.photo=reader.result;
   try{localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();toast("عکس پروفایل ذخیره شد.")}
   catch{toast("فضای ذخیره‌سازی مرورگر کافی نیست؛ عکس کوچک‌تری انتخاب کن.")}
