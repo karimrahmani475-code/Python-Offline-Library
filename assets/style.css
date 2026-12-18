@@ -13,3 +13,73 @@
 .book-cover{position:relative;overflow:hidden}.book-cover:after{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:linear-gradient(180deg,#b5aaff,#6456c7);opacity:.8}
 .page-intro{border-bottom:1px solid var(--line);margin-bottom:18px}.lesson-document{box-shadow:0 14px 40px rgba(24,35,60,.05)}.lesson-document h2{padding-bottom:7px;border-bottom:1px solid #edf0f5}
 @media(max-width:760px){.welcome-panel{background-position:58% center;min-height:300px}.welcome-panel:before{content:"";position:absolute;inset:0;background:rgba(6,20,36,.28)}.welcome-copy{z-index:2}}
+
+
+/* Typography and photographic library refresh — December 2026 */
+:root{
+  --reading-size:16px;
+  --reading-line:2.15;
+}
+body{
+  font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;
+  line-height:2;
+}
+.brand strong{font-size:17px}
+.brand small,.side-label,.sidebar-bottom,.muted,.meta,.stat-card small{font-size:12px}
+.nav-link{font-size:15px;padding:12px 14px}
+.breadcrumb{font-size:14px}
+.welcome-copy h1{font-size:clamp(29px,3.3vw,39px);line-height:1.8}
+.welcome-copy p{font-size:16px;line-height:2.15}
+.eyebrow{font-size:13px}
+.primary-button,.secondary-button{font-size:14px;padding:11px 19px}
+.section-heading h2,.panel h3{font-size:21px}
+.panel-heading h3{font-size:19px}
+.stat-card strong{font-size:24px}
+.stat-card small{font-size:12px}
+.lesson-preview h4{font-size:16px}
+.lesson-preview p,.progress-ring-wrap p,.module-card strong{font-size:14px;line-height:2}
+.module-card small{font-size:12px}
+.page-intro h1{font-size:31px}
+.page-intro p{font-size:16px;line-height:2.15}
+.lesson-row h3{font-size:17px}
+.lesson-row p{font-size:14px;line-height:2}
+.lesson-document{font-size:16px;line-height:2.2}
+.lesson-document h1{font-size:31px;line-height:1.8}
+.lesson-document h2{font-size:23px;line-height:1.9}
+.lesson-document h3{font-size:19px}
+.lesson-document p,.lesson-document li{font-size:16px;line-height:2.25}
+.lesson-document pre{font-size:15px;line-height:1.9}
+.info-box{font-size:15px;line-height:2.15}
+.quiz-box label{font-size:15px}
+.editor-hint,.book-info p,.book-info li{font-size:14px;line-height:2.2}
+.project-body p{font-size:15px;line-height:2.1}
+.footer{font-size:12px}
+
+/* Real photography for the live site; the original illustration remains as fallback. */
+.welcome-panel{
+  background-image:
+    linear-gradient(90deg,rgba(5,19,34,.94) 0%,rgba(7,27,46,.79) 48%,rgba(7,27,46,.24) 100%),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85"),
+    url("library-interior.svg");
+  background-position:center;
+  background-size:cover;
+}
+.project-art{
+  background-size:cover;
+  background-position:center;
+  text-shadow:0 2px 12px rgba(0,0,0,.55);
+}
+.purple-art{
+  background-image:linear-gradient(135deg,rgba(54,39,119,.48),rgba(27,24,65,.48)),url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80");
+}
+.blue-art{
+  background-image:linear-gradient(135deg,rgba(20,64,103,.48),rgba(16,40,73,.48)),url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80");
+}
+@media(max-width:760px){
+  body{font-size:15px}
+  .welcome-copy h1{font-size:27px}
+  .welcome-copy p,.page-intro p,.lesson-document p,.lesson-document li{font-size:15px}
+  .lesson-document h1{font-size:27px}
+  .lesson-document h2{font-size:21px}
+}
