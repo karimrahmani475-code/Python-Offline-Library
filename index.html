@@ -29,6 +29,7 @@
         <a class="nav-link" href="#book" data-page="book"><span>▥</span> کتاب قابل چاپ</a>
         <a class="nav-link" href="#progress" data-page="progress"><span>◷</span> پیشرفت من</a>
         <a class="nav-link" href="#profile" data-page="profile"><span>◎</span> پروفایل دانشجو</a>
+        <a class="nav-link" href="#settings" data-page="settings"><span>⚙</span> تنظیمات</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="offline-pill"><i></i> حالت آفلاین فعال</div>
@@ -259,6 +260,37 @@ print("Hello", name)
       <div class="profile-actions"><button class="primary-button" type="submit">ذخیره پروفایل</button><button class="secondary-button" type="button" id="newProfileButton">ساخت پروفایل تازه</button></div>
       <p class="profile-privacy-note">حریم خصوصی: شماره تلفن، نشانی خانه، رمز عبور یا اطلاعات حساس وارد نکن. اطلاعات این فرم فقط در مرورگر همین دستگاه ذخیره می‌شود؛ این نسخه حساب آنلاین یا شناسه سراسری ندارد.</p>
     </form>
+  </div>
+</section>
+
+
+<section class="page" id="page-settings">
+  <div class="page-intro">
+    <span class="eyebrow">شخصی‌سازی کتابخانه</span>
+    <h1>تنظیمات</h1>
+    <p>ظاهر و شیوه نمایش کتابخانه را مطابق سلیقه‌ات تنظیم کن. انتخاب‌ها در همین مرورگر ذخیره می‌شوند.</p>
+  </div>
+  <div class="settings-grid">
+    <section class="panel settings-card">
+      <div class="settings-heading"><span class="settings-icon">◐</span><div><h2>ظاهر و پوسته</h2><p>روشن یا تاریک بودن محیط کتابخانه</p></div></div>
+      <label for="settingTheme">حالت نمایش</label>
+      <select id="settingTheme"><option value="light">روشن</option><option value="dark">تاریک</option><option value="system">مطابق دستگاه</option></select>
+      <label for="settingAccent">رنگ‌بندی اصلی</label>
+      <select id="settingAccent"><option value="purple">بنفش</option><option value="blue">آبی</option><option value="teal">فیروزه‌ای</option><option value="green">سبز</option></select>
+      <label for="settingFontSize">اندازه نوشته‌ها</label>
+      <select id="settingFontSize"><option value="normal">معمولی</option><option value="large">بزرگ</option><option value="larger">خیلی بزرگ</option></select>
+    </section>
+    <section class="panel settings-card">
+      <div class="settings-heading"><span class="settings-icon">▤</span><div><h2>مطالعه و دسترسی</h2><p>تنظیمات ساده برای خواندن راحت‌تر</p></div></div>
+      <label class="setting-check" for="settingComfort"><input type="checkbox" id="settingComfort"> فاصله بیشتر میان خط‌ها</label>
+      <label class="setting-check" for="settingMotion"><input type="checkbox" id="settingMotion"> کاهش حرکت و انیمیشن‌ها</label>
+      <div class="settings-note">این تنظیمات روی صفحه درس‌ها، تمرین‌ها و بخش‌های کتابخانه اعمال می‌شوند.</div>
+    </section>
+    <section class="panel settings-card settings-reset-card">
+      <div class="settings-heading"><span class="settings-icon">↺</span><div><h2>تنظیمات پیش‌فرض</h2><p>بازگرداندن ظاهر اولیه کتابخانه</p></div></div>
+      <p>بازنشانی تنظیمات فقط ظاهر و شیوه نمایش را تغییر می‌دهد؛ پروفایل، شناسه دانشجو و پیشرفت درس‌ها حذف نمی‌شوند.</p>
+      <button class="secondary-button" id="resetSettings" type="button">بازنشانی تنظیمات</button>
+    </section>
   </div>
 </section>
 
