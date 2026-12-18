@@ -28,6 +28,7 @@
         <a class="nav-link" href="#projects" data-page="projects"><span>▣</span> پروژه‌ها</a>
         <a class="nav-link" href="#book" data-page="book"><span>▥</span> کتاب قابل چاپ</a>
         <a class="nav-link" href="#progress" data-page="progress"><span>◷</span> پیشرفت من</a>
+        <a class="nav-link" href="#profile" data-page="profile"><span>◎</span> پروفایل دانشجو</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="offline-pill"><i></i> حالت آفلاین فعال</div>
@@ -228,7 +229,21 @@ print("Hello", name)
         <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا آمادگی برای هوش مصنوعی</p><small>کتاب آموزشی · نسخه اول</small></div><div class="book-info"><span class="tag">نسخه چاپی در حال توسعه</span><h2>کتاب آموزشی مستقل</h2><p>درس‌ها با تعریف‌های دقیق، مثال‌های مرحله‌ای، خروجی برنامه، توضیح خط‌به‌خط، الگوریتم و تمرین طراحی می‌شوند. نسخه چاپی با فونت خوانا، حاشیه استاندارد و شماره صفحه آماده خواهد شد.</p><ul><li>صفحه عنوان و مشخصات کتاب</li><li>فهرست مطالب و فصل‌بندی</li><li>کادرهای مثال، نکته و تمرین</li><li>صفحه‌آرایی مخصوص کاغذ A4</li></ul><button class="primary-button" id="printBook">چاپ / ذخیره PDF</button></div></div>
       </section>
 
-      <section class="page" id="page-progress">
+      <section class="page" id="page-profile">
+<div class="page-intro"><span class="eyebrow">حساب محلی دانشجو</span><h1>پروفایل من</h1><p>مشخصات آموزشی خود را ثبت کن تا کتابخانه با نام و شناسه دانشجویی تو نمایش داده شود.</p></div>
+<div class="profile-layout">
+<article class="panel profile-card"><div class="profile-id-label">شناسه خودکار دانشجو</div><div class="profile-id" id="profileStudentId">۱۰۱</div><p class="muted">شناسه در همین مرورگر ذخیره می‌شود و پس از ثبت اولیه تغییر نمی‌کند.</p><div class="profile-summary" id="profileSummary"><p>هنوز پروفایلی ثبت نشده است.</p></div></article>
+<form class="panel profile-form" id="profileForm">
+<div class="panel-heading"><div><span class="eyebrow">ثبت مشخصات</span><h3>اطلاعات دانشجو</h3></div><span class="tag">آفلاین</span></div>
+<label for="profileFullName">نام و تخلص</label><input id="profileFullName" name="fullName" type="text" maxlength="70" required placeholder="مثلاً علی احمدی">
+<label for="profileDisplayName">نام نمایشی (اختیاری)</label><input id="profileDisplayName" name="displayName" type="text" maxlength="35" placeholder="نامی که در کتابخانه دیده شود">
+<label for="profileEducation">سطح فعلی آموزش</label><select id="profileEducation" name="education"><option value="مبتدی">مبتدی</option><option value="آشنایی ابتدایی با پایتون">آشنایی ابتدایی با پایتون</option><option value="متوسط">متوسط</option></select>
+<label for="profileGoal">هدف یادگیری</label><textarea id="profileGoal" name="goal" rows="3" maxlength="240" placeholder="مثلاً یادگیری پایتون برای ساخت برنامه"></textarea>
+<div class="profile-actions"><button class="primary-button" type="submit">ذخیره مشخصات</button><button class="secondary-button" type="button" id="newProfileButton">ثبت پروفایل تازه</button></div>
+<p class="editor-hint">برای حفظ حریم خصوصی، شماره تلفن، نشانی خانه، رمز عبور یا اطلاعات حساس وارد نکن. اطلاعات این فرم فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود؛ حساب آنلاین یا ثبت مرکزی نیست.</p>
+</form></div></section>
+
+<section class="page" id="page-progress">
         <div class="page-intro"><span class="eyebrow">گزارش یادگیری</span><h1>پیشرفت من</h1><p>اطلاعات این بخش فقط در مرورگر همین دستگاه نگهداری می‌شود.</p></div>
         <div class="panel progress-detail"><div class="progress-line"><span>درس‌های تکمیل‌شده</span><b id="progressText">۰ از ۱۰۰</b></div><div class="bar"><i id="progressBar"></i></div><p class="muted">برای بازشدن درس بعدی، تمرین و آزمون درس فعلی را با موفقیت تکمیل کن.</p><button class="secondary-button" id="resetProgress">بازنشانی پیشرفت</button></div>
       </section>
