@@ -92,7 +92,7 @@ def on_startup() -> None:
 class StudentCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=100)
     display_name: str = Field(default="", max_length=60)
-    education: Literal["مبتدی", "آشنایی با پایتون", "متوسط"] = "مبتدی"
+    education: Literal["مبتدی", "آشنایی ابتدایی با پایتون", "متوسط"] = "مبتدی"
     goal: str = Field(default="", max_length=500)
 
 
