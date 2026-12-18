@@ -83,6 +83,10 @@ def initialize_database() -> None:
             );
             """
         )
+        # Add the photo column when opening a database made by an older release.
+        columns = {row["name"] for row in db.execute("PRAGMA table_info(students)").fetchall()}
+        if "photo_data" not in columns:
+            db.execute("ALTER TABLE students ADD COLUMN photo_data TEXT NOT NULL DEFAULT ''")
 
 
 @app.on_event("startup")
