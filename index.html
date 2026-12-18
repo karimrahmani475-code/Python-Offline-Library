@@ -234,7 +234,7 @@ print("Hello", name)
   <div class="page-intro">
     <span class="eyebrow">حساب آموزشی شخصی</span>
     <h1>پروفایل دانشجو</h1>
-    <p>پروفایل خودت را بساز تا نام نمایشی و شناسه دانشجویی در کتابخانه ثبت شود. هر زمان خواستی می‌توانی مشخصات آموزشی را ویرایش کنی.</p>
+    <p>پروفایل خودت را بساز تا نام نمایشی و شناسه دانشجویی در پایگاه داده محلی ثبت شود. هر زمان خواستی می‌توانی مشخصات آموزشی را ویرایش کنی.</p>
   </div>
   <div class="profile-layout">
     <article class="panel profile-card">
@@ -246,7 +246,7 @@ print("Hello", name)
       <div class="profile-id-block">
         <div class="profile-id-label">شناسه خودکار دانشجو</div>
         <div class="profile-id" id="profileStudentId">۱۰۱</div>
-        <p class="profile-id-help">این شناسه در مرورگر همین دستگاه نگهداری می‌شود.</p>
+        <p class="profile-id-help">در اجرای سرور محلی، شناسه در پایگاه داده SQLite همین کمپیوتر ذخیره می‌شود.</p>
       </div>
       <div class="profile-summary" id="profileSummary"><p>هنوز پروفایلی ثبت نشده است. فرم را تکمیل کن.</p></div>
       <div class="profile-card-footer"><span class="profile-status-dot"></span> پروفایل آموزشی روی این دستگاه</div>
@@ -263,7 +263,7 @@ print("Hello", name)
       <label for="profileEducation">سطح فعلی آموزش</label><select id="profileEducation" name="education"><option value="مبتدی">مبتدی</option><option value="آشنایی ابتدایی با پایتون">آشنایی ابتدایی با پایتون</option><option value="متوسط">متوسط</option></select>
       <label for="profileGoal">هدف یادگیری</label><textarea id="profileGoal" name="goal" rows="4" maxlength="240" placeholder="مثلاً یادگیری پایتون برای ساخت برنامه"></textarea>
       <div class="profile-actions"><button class="primary-button" type="submit">ذخیره پروفایل</button><button class="secondary-button" type="button" id="newProfileButton">ساخت پروفایل تازه</button></div>
-      <p class="profile-privacy-note">حریم خصوصی: شماره تلفن، نشانی خانه، رمز عبور یا اطلاعات حساس وارد نکن. اطلاعات این فرم فقط در مرورگر همین دستگاه ذخیره می‌شود؛ این نسخه حساب آنلاین یا شناسه سراسری ندارد.</p>
+      <p class="profile-privacy-note">حریم خصوصی: شماره تلفن، نشانی خانه، رمز عبور یا اطلاعات حساس وارد نکن. با اجرای سرور محلی، مشخصات و عکس در پایگاه داده SQLite همین کمپیوتر ذخیره می‌شوند؛ در حالت بازکردن مستقیم فایل، ذخیره‌سازی مرورگر استفاده می‌شود. این نسخه حساب آنلاین یا همگام‌سازی اینترنتی ندارد.</p>
     </form>
   </div>
 </section>
@@ -273,7 +273,7 @@ print("Hello", name)
   <div class="page-intro">
     <span class="eyebrow">شخصی‌سازی کتابخانه</span>
     <h1>تنظیمات</h1>
-    <p>ظاهر و شیوه نمایش کتابخانه را مطابق سلیقه‌ات تنظیم کن. انتخاب‌ها در همین مرورگر ذخیره می‌شوند.</p>
+    <p>ظاهر و شیوه نمایش کتابخانه را مطابق سلیقه‌ات تنظیم کن. هنگام اجرای سرور محلی، تنظیمات در SQLite ذخیره می‌شوند.</p>
   </div>
   <div class="settings-grid">
     <section class="panel settings-card">
@@ -300,7 +300,7 @@ print("Hello", name)
 </section>
 
 <section class="page" id="page-progress">
-        <div class="page-intro"><span class="eyebrow">گزارش یادگیری</span><h1>پیشرفت من</h1><p>اطلاعات این بخش فقط در مرورگر همین دستگاه نگهداری می‌شود.</p></div>
+        <div class="page-intro"><span class="eyebrow">گزارش یادگیری</span><h1>پیشرفت من</h1><p>با اجرای سرور محلی، پیشرفت و نمره‌ها در پایگاه داده SQLite همین کمپیوتر نگهداری می‌شوند.</p></div>
         <div class="panel progress-detail"><div class="progress-line"><span>درس‌های تکمیل‌شده</span><b id="progressText">۰ از ۱۰۰</b></div><div class="bar"><i id="progressBar"></i></div><p class="muted">برای بازشدن درس بعدی، تمرین و آزمون درس فعلی را با موفقیت تکمیل کن.</p><button class="secondary-button" id="resetProgress">بازنشانی پیشرفت</button></div>
       </section>
 
