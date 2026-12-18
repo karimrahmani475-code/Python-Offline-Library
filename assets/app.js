@@ -152,13 +152,425 @@ const detailedLessonTwelve = "<section class=\"lesson-reading\">\n<h1>درس د�
 
 const detailedLessonThirteen = "<section class=\"lesson-reading\">\n<h1>درس سیزدهم: Tuple و Set در Python</h1>\n<p class=\"lesson-lead\">تا این‌جا با List آشنا شدی. اکنون دو ساختار داده دیگر را یاد می‌گیری: Tuple برای نگه‌داری مجموعه‌ای مرتب از مقادیر که پس از ساخته‌شدن قابل تغییر نیست، و Set برای نگه‌داری اعضای یکتا بدون تکرار.</p>\n<div class=\"info-box\"><b>هدف‌های یادگیری:</b> ساخت Tuple و Set، تفاوت mutable و immutable، اندیس‌گذاری Tuple، unpacking، متدهای Tuple، افزودن و حذف اعضای Set، عملیات اجتماع و اشتراک و تفاضل، عضویت، تبدیل نوع و کاربرد این ساختارها در پروژه‌های واقعی.</div>\n<h2>۱. یادآوری ساختار داده</h2>\n<p>ساختار داده (Data Structure) راهی برای سازمان‌دهی چند مقدار است. List، Tuple، Set و Dictionary هر کدام ویژگی و کاربرد متفاوت دارند. انتخاب درست آن‌ها کمک می‌کند برنامه ساده‌تر و قابل‌فهم‌تر باشد.</p>\n<table><thead><tr><th>ساختار</th><th>ترتیب</th><th>تکرار</th><th>قابل تغییر؟</th></tr></thead><tbody><tr><td>List</td><td>دارد</td><td>مجاز</td><td>بلی</td></tr><tr><td>Tuple</td><td>دارد</td><td>مجاز</td><td>نخیر</td></tr><tr><td>Set</td><td>اندیس ندارد</td><td>عضو یکتا</td><td>بلی</td></tr></tbody></table>\n<h2>۲. Tuple چیست؟</h2>\n<p>Tuple مجموعه‌ای مرتب از مقادیر است که پس از ساخته‌شدن نمی‌توان اعضای آن را جایگزین، اضافه یا حذف کرد. به این ویژگی Immutable (غیرقابل تغییر) گفته می‌شود. برای ساخت Tuple معمولاً از پرانتز استفاده می‌کنیم.</p>\n<pre><code>point = (10, 20)\nstudent = (\"Sara\", 18, \"Software\")\ncolors = (\"red\", \"blue\", \"green\")\n\nprint(point)\nprint(student)\nprint(colors)</code></pre>\n<p><b>خروجی:</b></p><pre><code>(10, 20)\n('Sara', 18, 'Software')\n('red', 'blue', 'green')</code></pre>\n<p>Tuple می‌تواند انواع داده را نگه دارد، اما بهتر است مقادیر آن با یک مفهوم مشخص ارتباط داشته باشند؛ مانند مختصات یک نقطه یا مشخصات ثابت یک رکورد.</p>\n<h2>۳. Tuple تک‌عضوی؛ نکته بسیار مهم</h2>\n<p>برای ساخت Tuple دارای یک عضو، کاما ضروری است. پرانتز به‌تنهایی کافی نیست.</p>\n<pre><code>one_value = (5)\none_tuple = (5,)\n\nprint(type(one_value))\nprint(type(one_tuple))</code></pre>\n<p><b>خروجی:</b></p><pre><code>&lt;class 'int'&gt;\n&lt;class 'tuple'&gt;</code></pre>\n<p>در خط اول فقط یک عدد داخل پرانتز قرار گرفته است؛ پس نوع آن int است. در خط دوم کاما باعث می‌شود مقدار Tuple تک‌عضوی ساخته شود.</p>\n<h2>۴. ساخت Tuple بدون پرانتز</h2>\n<p>Python می‌تواند از چند مقدار جداشده با کاما نیز Tuple بسازد:</p>\n<pre><code>language = \"Python\", \"C++\", \"Java\"\nprint(language)\nprint(type(language))</code></pre>\n<p>خروجی یک Tuple سه‌عضوی و نوع آن tuple است. با این حال، استفاده از پرانتز معمولاً خوانایی بیشتری دارد.</p>\n<h2>۵. دسترسی به اعضای Tuple</h2>\n<p>Tuple مرتب است و با اندیس به اعضای آن دسترسی پیدا می‌کنیم. اندیس از صفر آغاز می‌شود.</p>\n<pre><code>languages = (\"Python\", \"C++\", \"Java\")\n\nprint(languages[0])\nprint(languages[1])\nprint(languages[-1])</code></pre>\n<p>خروجی: Python، C++ و Java. اندیس منفی از انتهای Tuple شمارش می‌کند.</p>\n<h2>۶. طول و برش Tuple</h2>\n<p>تابع len تعداد اعضا را می‌دهد و Slicing بخشی از Tuple را به شکل Tuple جدید برمی‌گرداند.</p>\n<pre><code>numbers = (10, 20, 30, 40, 50)\n\nprint(len(numbers))\nprint(numbers[1:4])\nprint(numbers[:3])\nprint(numbers[::-1])</code></pre>\n<p>خروجی:</p><pre><code>5\n(20, 30, 40)\n(10, 20, 30)\n(50, 40, 30, 20, 10)</code></pre>\n<p>مانند List، مقدار stop در برش شامل نمی‌شود. نتیجه برش Tuple نیز Tuple است.</p>\n<h2>۷. چرا Tuple قابل تغییر نیست؟</h2>\n<p>پس از ساخت Tuple نمی‌توانی عضو آن را با اندیس عوض کنی.</p>\n<pre><code>coordinates = (10, 20)\n\n# این خط خطا ایجاد می‌کند:\n# coordinates[0] = 99</code></pre>\n<p>این محدودیت بخشی از طراحی Tuple است. اگر قرار است داده‌ها مرتباً تغییر کنند، List انتخاب مناسب‌تری است. Tuple برای گروهی از مقادیر که قرار است ثابت بمانند مفید است.</p>\n<h2>۸. آیا Tuple همیشه کاملاً ثابت است؟</h2>\n<p>خود Tuple اجازه تغییر اعضای خود را نمی‌دهد؛ اما اگر یکی از اعضای آن یک شیء قابل تغییر مانند List باشد، ممکن است محتوای همان شیء داخلی تغییر کند. این نکته کمی پیشرفته است.</p>\n<pre><code>record = (\"Karim\", [70, 80])\nrecord[1].append(90)\n\nprint(record)</code></pre>\n<p>خروجی: <code>('Karim', [70, 80, 90])</code>. عضو دوم خود Tuple عوض نشده است؛ List داخل آن تغییر کرده است. بنابراین Immutable بودن Tuple به معنی ثابت‌بودن عمیق همه اشیای داخل آن نیست.</p>\n<h2>۹. پیمایش Tuple</h2>\n<p>برای خواندن همه اعضا می‌توانی از حلقه for استفاده کنی:</p>\n<pre><code>subjects = (\"Python\", \"Math\", \"Algorithms\")\n\nfor subject in subjects:\n    print(subject)</code></pre>\n<p>حلقه هر عضو را به ترتیب دریافت و چاپ می‌کند.</p>\n<h2>۱۰. عملگرهای عضویت در Tuple</h2>\n<pre><code>roles = (\"student\", \"teacher\", \"admin\")\n\nprint(\"teacher\" in roles)\nprint(\"guest\" not in roles)</code></pre>\n<p>خروجی هر دو True است. in وجود مقدار را بررسی می‌کند و not in نبود آن را.</p>\n<h2>۱۱. متدهای count و index در Tuple</h2>\n<p>Tuple متدهای تغییر اعضا ندارد، اما برای شمارش و پیدا کردن موقعیت، دو متد مفید دارد.</p>\n<pre><code>values = (10, 20, 10, 30, 10)\n\nprint(values.count(10))\nprint(values.index(20))</code></pre>\n<p>خروجی: ۳ و ۱. count تعداد تکرار مقدار و index موقعیت نخستین رخداد را می‌دهد. اگر مقدار در Tuple نباشد، index خطای ValueError می‌دهد.</p>\n<h2>۱۲. اتصال و تکرار Tuple</h2>\n<pre><code>a = (1, 2)\nb = (3, 4)\n\ncombined = a + b\nrepeated = a * 3\n\nprint(combined)\nprint(repeated)</code></pre>\n<p>خروجی:</p><pre><code>(1, 2, 3, 4)\n(1, 2, 1, 2, 1, 2)</code></pre>\n<p>این عملیات Tuple جدید می‌سازند؛ Tupleهای اصلی را تغییر نمی‌دهند.</p>\n<h2>۱۳. Unpacking در Tuple</h2>\n<p>Unpacking یعنی مقادیر Tuple را به چند متغیر جداگانه نسبت بدهیم. تعداد متغیرها باید با تعداد مقادیر هماهنگ باشد.</p>\n<pre><code>student = (\"Sara\", 19, \"Software\")\n\nname, age, department = student\n\nprint(name)\nprint(age)\nprint(department)</code></pre>\n<p>خروجی: Sara، ۱۹ و Software. مقدار اول به name، دوم به age و سوم به department می‌رسد.</p>\n<h3>استفاده از ستاره در Unpacking</h3>\n<pre><code>numbers = (10, 20, 30, 40, 50)\n\nfirst, *middle, last = numbers\n\nprint(first)\nprint(middle)\nprint(last)</code></pre>\n<p>خروجی: ۱۰، فهرست [۲۰، ۳۰، ۴۰] و ۵۰. متغیر دارای ستاره، مقادیر باقی‌مانده را در یک List دریافت می‌کند.</p>\n<h2>۱۴. تبدیل Tuple به List و برعکس</h2>\n<p>اگر لازم شد Tuple را تغییر بدهی، می‌توانی آن را به List تبدیل کنی و پس از تغییر دوباره Tuple بسازی.</p>\n<pre><code>original = (10, 20, 30)\n\ntemporary = list(original)\ntemporary.append(40)\n\nupdated = tuple(temporary)\n\nprint(original)\nprint(updated)</code></pre>\n<p>خروجی: Tuple اصلی بدون تغییر می‌ماند و updated برابر (10, 20, 30, 40) می‌شود.</p>\n<h2>۱۵. Set چیست؟</h2>\n<p>Set مجموعه‌ای از اعضای یکتا است. اگر یک مقدار را چند بار وارد کنی، در Set فقط یک نسخه از آن نگه‌داری می‌شود. Set برای بررسی عضویت و عملیات مجموعه‌ای مفید است.</p>\n<pre><code>numbers = {1, 2, 2, 3, 3, 3}\nprint(numbers)</code></pre>\n<p>خروجی مجموعه‌ای شامل ۱، ۲ و ۳ است. ترتیب نمایش اعضای Set تضمین‌شده نیست؛ به همین دلیل نباید روی ترتیب ظاهری خروجی حساب کنی.</p>\n<h2>۱۶. ساخت Set خالی</h2>\n<p>برای ساخت Set خالی باید از <code>set()</code> استفاده کنی. آکولاد خالی یعنی دیکشنری خالی، نه Set خالی.</p>\n<pre><code>empty_set = set()\nempty_dictionary = {}\n\nprint(type(empty_set))\nprint(type(empty_dictionary))</code></pre>\n<p>خروجی نوع set و سپس dict است. این تفاوت را به خاطر بسپار.</p>\n<h2>۱۷. اعضای Set باید چه ویژگی داشته باشند؟</h2>\n<p>اعضای Set باید قابل Hash شدن (Hashable) باشند. عددها، رشته‌ها و Tupleهایی که اعضای قابل Hash دارند معمولاً می‌توانند عضو Set شوند؛ اما List و Dictionary را نمی‌توان مستقیماً عضو Set کرد.</p>\n<pre><code>valid_set = {10, \"Python\", (1, 2)}\nprint(valid_set)\n\n# نمونه‌های زیر خطا می‌دهند:\n# invalid_set = {[1, 2]}\n# invalid_set = {{\"name\": \"Sara\"}}</code></pre>\n<p>Set خودش قابل تغییر است، اما عضوهای آن باید شرایط Hashable بودن را داشته باشند. ترتیب نیز اندیس‌پذیر نیست؛ یعنی set[0] روش دسترسی معتبر نیست.</p>\n<h2>۱۸. افزودن عضو با add()</h2>\n<p>متد <code>add()</code> یک عضو را به Set اضافه می‌کند. اگر آن عضو از قبل وجود داشته باشد، نسخه تکراری ساخته نمی‌شود.</p>\n<pre><code>skills = {\"Python\", \"SQL\"}\nskills.add(\"Git\")\nskills.add(\"Python\")\n\nprint(skills)\nprint(len(skills))</code></pre>\n<p>Set شامل Python، SQL و Git خواهد بود و طول آن ۳ است. ترتیب نمایش ممکن است متفاوت باشد.</p>\n<h2>۱۹. افزودن چند عضو با update()</h2>\n<p><code>update()</code> اعضای یک یا چند iterable را به Set اضافه می‌کند.</p>\n<pre><code>skills = {\"Python\", \"SQL\"}\nskills.update([\"Git\", \"Linux\", \"SQL\"])\n\nprint(skills)</code></pre>\n<p>اعضای Git و Linux افزوده می‌شوند و SQL تکراری نمی‌شود. برخلاف add که یک عضو می‌گیرد، update می‌تواند چند عضو را از یک iterable دریافت کند.</p>\n<h2>۲۰. حذف عضو با remove()</h2>\n<p><code>remove(value)</code> عضو را حذف می‌کند؛ اگر مقدار وجود نداشته باشد، KeyError رخ می‌دهد.</p>\n<pre><code>tools = {\"Python\", \"VS Code\", \"Git\"}\ntools.remove(\"Git\")\nprint(tools)</code></pre>\n<p>Set باقی‌مانده شامل Python و VS Code است. برای جلوگیری از خطا می‌توانی پیش از حذف وجود عضو را با in بررسی کنی.</p>\n<h2>۲۱. حذف امن‌تر با discard()</h2>\n<p><code>discard(value)</code> عضو را حذف می‌کند؛ اگر وجود نداشته باشد، خطا نمی‌دهد.</p>\n<pre><code>tools = {\"Python\", \"Git\"}\n\ntools.discard(\"Java\")\ntools.discard(\"Git\")\n\nprint(tools)</code></pre>\n<p>Java وجود نداشت، اما برنامه خطا نداد. Git حذف شد و فقط Python باقی ماند.</p>\n<h2>۲۲. متد pop و clear در Set</h2>\n<p><code>pop()</code> یک عضو را حذف و برمی‌گرداند؛ چون Set اندیس و ترتیب مشخصی ندارد، نباید انتظار داشته باشی عضو خاصی انتخاب شود. اگر Set خالی باشد، خطا رخ می‌دهد.</p>\n<pre><code>items = {\"A\", \"B\", \"C\"}\nremoved = items.pop()\n\nprint(\"عضو حذف‌شده:\", removed)\nprint(\"اعضای باقی:\", items)</code></pre>\n<p>عضوی که حذف می‌شود به ترتیب ثابت وابسته نیست. متد <code>clear()</code> همه اعضا را حذف می‌کند و Set را خالی می‌سازد.</p>\n<h2>۲۳. اجتماع (Union)</h2>\n<p>اجتماع دو مجموعه شامل همه اعضایی است که در مجموعه اول یا دوم یا هر دو وجود دارند. از عملگر <code>|</code> یا متد <code>union()</code> استفاده می‌کنیم.</p>\n<pre><code>python_group = {\"Ali\", \"Sara\", \"Omid\"}\nai_group = {\"Sara\", \"Mina\", \"Reza\"}\n\nall_students = python_group | ai_group\n\nprint(all_students)</code></pre>\n<p>نتیجه شامل پنج نام یکتا است. Sara که در هر دو مجموعه وجود داشت، فقط یک بار در نتیجه دیده می‌شود.</p>\n<h2>۲۴. اشتراک (Intersection)</h2>\n<p>اشتراک فقط اعضایی را نگه می‌دارد که در هر دو مجموعه حضور دارند. عملگر آن <code>&amp;</code> است.</p>\n<pre><code>python_group = {\"Ali\", \"Sara\", \"Omid\"}\nai_group = {\"Sara\", \"Mina\", \"Omid\"}\n\ncommon = python_group & ai_group\nprint(common)</code></pre>\n<p>نتیجه شامل Sara و Omid است؛ زیرا هر دو در هر دو مجموعه حضور دارند.</p>\n<h2>۲۵. تفاضل (Difference)</h2>\n<p>تفاضل A - B اعضایی را برمی‌گرداند که در A هستند اما در B نیستند.</p>\n<pre><code>A = {\"Python\", \"SQL\", \"Git\"}\nB = {\"SQL\", \"Linux\"}\n\nprint(A - B)\nprint(B - A)</code></pre>\n<p>نتیجه نخست شامل Python و Git است؛ نتیجه دوم شامل Linux. ترتیب نمایش تضمین‌شده نیست.</p>\n<h2>۲۶. تفاضل متقارن (Symmetric Difference)</h2>\n<p>تفاضل متقارن اعضایی را نگه می‌دارد که فقط در یکی از دو مجموعه باشند، نه در هر دو. عملگر آن <code>^</code> است.</p>\n<pre><code>A = {1, 2, 3}\nB = {3, 4, 5}\n\nprint(A ^ B)</code></pre>\n<p>نتیجه شامل ۱، ۲، ۴ و ۵ است. عدد ۳ در هر دو مجموعه بود؛ بنابراین در نتیجه قرار نمی‌گیرد.</p>\n<h2>۲۷. بررسی زیرمجموعه و ابرمجموعه</h2>\n<p>اگر همه اعضای A در B باشند، A زیرمجموعه B است. از <code>&lt;=</code> یا <code>issubset()</code> استفاده می‌شود. برای ابرمجموعه می‌توان از <code>&gt;=</code> یا <code>issuperset()</code> استفاده کرد.</p>\n<pre><code>basic = {\"Python\", \"Variables\"}\ncomplete = {\"Python\", \"Variables\", \"Functions\"}\n\nprint(basic.issubset(complete))\nprint(complete.issuperset(basic))</code></pre>\n<p>خروجی هر دو True است. همه اعضای basic در complete وجود دارند.</p>\n<h2>۲۸. مجموعه‌های جدا از هم (Disjoint)</h2>\n<p>اگر دو Set هیچ عضو مشترکی نداشته باشند، Disjoint هستند.</p>\n<pre><code>A = {\"red\", \"blue\"}\nB = {\"green\", \"yellow\"}\n\nprint(A.isdisjoint(B))</code></pre>\n<p>خروجی True است؛ چون عضو مشترکی ندارند.</p>\n<h2>۲۹. پیمایش Set</h2>\n<p>می‌توانی با for اعضای Set را پیمایش کنی، اما ترتیب خروجی تضمین‌شده نیست.</p>\n<pre><code>languages = {\"Python\", \"C++\", \"Java\"}\n\nfor language in languages:\n    print(language)</code></pre>\n<p>هر سه عضو چاپ می‌شوند؛ اما برای نمایش مرتب و قابل پیش‌بینی می‌توانی از <code>sorted(languages)</code> استفاده کنی.</p>\n<h2>۳۰. تبدیل List به Set و حذف تکرار</h2>\n<p>گاهی داده‌های تکراری در List داریم و می‌خواهیم مقادیر یکتا را استخراج کنیم.</p>\n<pre><code>visits = [\"Herat\", \"Kabul\", \"Herat\", \"Bamyan\"]\nunique_cities = set(visits)\n\nprint(unique_cities)\nprint(len(unique_cities))</code></pre>\n<p>سه شهر یکتا باقی می‌ماند. توجه کن که تبدیل به Set ترتیب اصلی را حفظ نمی‌کند. اگر ترتیب مهم است، روش دیگری لازم خواهد بود.</p>\n<h2>۳۱. Frozenset؛ مجموعه غیرقابل تغییر</h2>\n<p><code>frozenset</code> نسخه غیرقابل تغییر Set است. می‌توانی آن را پیمایش و عملیات مجموعه‌ای روی آن انجام بدهی، اما add یا remove ندارد.</p>\n<pre><code>fixed_permissions = frozenset([\"read\", \"view\"])\n\nprint(fixed_permissions)\nprint(\"read\" in fixed_permissions)\n\n# این دستور مجاز نیست:\n# fixed_permissions.add(\"write\")</code></pre>\n<p>Frozenset برای نمایش مجموعه‌ای از مقادیر یکتا که قرار نیست تغییر کنند مفید است.</p>\n<h2>۳۲. Tuple و Set در هوش مصنوعی و تحلیل داده</h2>\n<p>Tuple می‌تواند برای نگه‌داری مختصات، اندازه ورودی، یا مشخصات ثابتی که با هم معنا دارند استفاده شود. Set برای استخراج برچسب‌های یکتا، مقایسه دسته‌ها و یافتن اشتراک ویژگی‌ها مفید است. در پروژه‌های بزرگ داده، ابزارهای تخصصی مانند NumPy و Pandas امکانات بیشتری دارند؛ اما درک این ساختارهای پایه به فهم آن‌ها کمک می‌کند.</p>\n<h2>۳۳. کاربرد دفاعی در امنیت سایبری</h2>\n<p>در تمرین‌های دفاعی می‌توان از Set برای مقایسه فهرست‌های نمونه استفاده کرد؛ مثلاً مقایسه مجوزهای مورد انتظار با مجوزهای ثبت‌شده در یک داده ساختگی. این مثال فقط مفهومی است و هیچ حساب یا سامانه واقعی را بررسی نمی‌کند.</p>\n<h2>۳۴. الگوریتم، شبه‌کد و فلوچارت</h2>\n<p><b>مسئله:</b> دو فهرست ساختگی از مهارت‌های آموزشی داریم. مهارت‌های مشترک را پیدا کن.</p>\n<p><b>الگوریتم:</b></p><ol><li>شروع.</li><li>Set اول را با مهارت‌های گروه نخست بساز.</li><li>Set دوم را با مهارت‌های گروه دوم بساز.</li><li>اشتراک دو مجموعه را محاسبه کن.</li><li>نتیجه را چاپ کن.</li><li>پایان.</li></ol>\n<p><b>English Pseudocode:</b></p><pre><code>START\nSET group_a = {\"Python\", \"SQL\", \"Git\"}\nSET group_b = {\"Python\", \"Linux\", \"Git\"}\nSET common_skills = INTERSECTION(group_a, group_b)\nOUTPUT common_skills\nEND</code></pre>\n<p><b>Flowchart:</b></p><div class=\"flowchart\"><div class=\"flow-node\">شروع (START)</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">ساخت دو Set نمونه</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">محاسبه اشتراک (INTERSECTION)</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">چاپ مهارت‌های مشترک</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">پایان (END)</div></div>\n<h2>۳۵. پروژه اول: ثبت مشخصات ثابت دانشجوها با Tuple</h2>\n<p><b>هدف:</b> مشخصات ساده و فرضی چند دانشجو را در Tuple نگه‌داری کن، اعضا را بخوان و میانگین نمره‌ها را با List جداگانه حساب کن. Tupleهای هر دانشجو در این تمرین تغییر نمی‌کنند.</p>\n<p><b>کد کامل:</b></p><pre><code>students = (\n    (\"Sara\", \"Software\", 88),\n    (\"Ali\", \"Software\", 76),\n    (\"Mina\", \"AI\", 94)\n)\n\nscores = []\n\nprint(\"گزارش دانشجویان\")\nfor student in students:\n    name, department, score = student\n    scores.append(score)\n    print(\"نام:\", name)\n    print(\"رشته:\", department)\n    print(\"نمره:\", score)\n    print(\"---\")\n\naverage = sum(scores) / len(scores)\n\nprint(\"میانگین نمره‌ها:\", average)</code></pre>\n<p><b>تشریح خط‌به‌خط:</b></p><ol><li>students یک Tuple اصلی است که سه رکورد داخل آن قرار دارد.</li><li>هر رکورد خودش یک Tuple سه‌عضوی است.</li><li>scores یک List خالی است تا نمره‌ها را جمع کند.</li><li>حلقه هر رکورد را به student می‌دهد.</li><li>Unpacking سه مقدار را به name و department و score تقسیم می‌کند.</li><li>append نمره را به List اضافه می‌کند.</li><li>پس از پایان حلقه، sum مجموع نمره‌ها و len تعداد آن‌ها را می‌دهد.</li><li>تقسیم مجموع بر تعداد، میانگین را محاسبه می‌کند.</li></ol>\n<p><b>خروجی نمونه:</b></p><pre><code>گزارش دانشجویان\nنام: Sara\nرشته: Software\nنمره: 88\n---\nنام: Ali\nرشته: Software\nنمره: 76\n---\nنام: Mina\nرشته: AI\nنمره: 94\n---\nمیانگین نمره‌ها: 86.0</code></pre>\n<p><b>آزمایش:</b> رکورد چهارم اضافه کن و میانگین را دوباره محاسبه کن. سپس توضیح بده چرا رکوردها در Tuple قرار گرفته‌اند ولی scores یک List است.</p>\n<h2>۳۶. پروژه دوم: مقایسه برچسب‌های رویدادهای ساختگی</h2>\n<p><b>هدف:</b> دو مجموعه ساختگی از برچسب‌های آموزشی را مقایسه کن و اعضای مشترک و اعضای یکتای هر مجموعه را گزارش بده. این پروژه فقط روی داده‌های نوشته‌شده در کد اجرا می‌شود و هیچ فعالیتی روی سامانه واقعی ندارد.</p>\n<p><b>کد کامل:</b></p><pre><code>expected_labels = {\n    \"INFO\",\n    \"WARNING\",\n    \"ERROR\",\n    \"BACKUP\"\n}\n\nsample_labels = {\n    \"INFO\",\n    \"WARNING\",\n    \"LOGIN_NOTICE\"\n}\n\ncommon = expected_labels & sample_labels\nmissing_from_sample = expected_labels - sample_labels\nextra_in_sample = sample_labels - expected_labels\n\nprint(\"برچسب‌های مشترک:\", sorted(common))\nprint(\"برچسب‌های مورد انتظار که در نمونه نیستند:\",\n      sorted(missing_from_sample))\nprint(\"برچسب‌های اضافی نمونه:\", sorted(extra_in_sample))\n\nprint(\"این نتیجه فقط از داده‌های تمرینی ساخته شده است.\")</code></pre>\n<p><b>تشریح:</b></p><ol><li>expected_labels مجموعه برچسب‌های مورد انتظار است.</li><li>sample_labels مجموعه برچسب‌های موجود در داده تمرینی است.</li><li>عملگر &amp; برچسب‌های مشترک را می‌سازد.</li><li>تفاضل expected_labels - sample_labels موارد مورد انتظار ولی غایب را نشان می‌دهد.</li><li>تفاضل برعکس، موارد اضافی نمونه را پیدا می‌کند.</li><li>sorted برای نمایش مرتب و قابل پیش‌بینی نتیجه استفاده شده است.</li></ol>\n<p><b>خروجی:</b></p><pre><code>برچسب‌های مشترک: ['INFO', 'WARNING']\nبرچسب‌های مورد انتظار که در نمونه نیستند: ['BACKUP', 'ERROR']\nبرچسب‌های اضافی نمونه: ['LOGIN_NOTICE']\nاین نتیجه فقط از داده‌های تمرینی ساخته شده است.</code></pre>\n<p><b>آزمایش:</b> یک برچسب جدید به هر دو مجموعه اضافه کن و نتیجه اشتراک و تفاضل را مقایسه کن.</p>\n<h2>۳۷. اشتباه‌های رایج</h2>\n<ul><li><b>Tuple تک‌عضوی بدون کاما:</b> (5) عدد است؛ (5,) Tuple است.</li><li><b>تلاش برای تغییر Tuple:</b> Tuple از نظر اعضای خودش immutable است.</li><li><b>Set خالی با آکولاد:</b> {} دیکشنری خالی می‌سازد؛ set() برای Set خالی است.</li><li><b>استفاده از اندیس در Set:</b> Set اندیس ندارد.</li><li><b>انتظار ترتیب ثابت از Set:</b> برای نمایش مرتب از sorted استفاده کن.</li><li><b>افزودن List به Set:</b> List قابل Hash نیست و نمی‌تواند عضو Set باشد.</li><li><b>تفاوت remove و discard:</b> remove برای عضو ناموجود خطا می‌دهد؛ discard نمی‌دهد.</li><li><b>اشتباه گرفتن union و intersection:</b> اجتماع همه اعضای دو مجموعه را می‌آورد؛ اشتراک فقط عضوهای مشترک را.</li><li><b>Unpacking با تعداد نامساوی:</b> تعداد متغیرها باید با مقادیر سازگار باشد؛ در غیر این صورت خطا رخ می‌دهد.</li></ul>\n<h2>۳۸. تمرین‌های درس</h2>\n<ol>\n<li>یک Tuple از پنج زبان برنامه‌نویسی بساز و چاپ کن.</li>\n<li>یک Tuple تک‌عضوی بساز و نوع آن را با type بررسی کن.</li>\n<li>عضو دوم و آخر Tuple را با اندیس نمایش بده.</li>\n<li>با Slicing سه عضو نخست Tuple را جدا کن.</li>\n<li>تعداد تکرار یک مقدار را با count پیدا کن.</li>\n<li>سه مقدار Tuple را با Unpacking به سه متغیر منتقل کن.</li>\n<li>یک Tuple از نمره‌ها بساز و مجموع و میانگین را حساب کن.</li>\n<li>Tuple را به List تبدیل کن، یک عضو اضافه کن و دوباره به Tuple تبدیل کن.</li>\n<li>یک Set با مقدارهای تکراری بساز و تعداد اعضای یکتا را نمایش بده.</li>\n<li>یک Set خالی با set() بساز و یک عضو به آن اضافه کن.</li>\n<li>تفاوت add و update را با مثال توضیح بده.</li>\n<li>تفاوت remove و discard را با مثال نشان بده.</li>\n<li>دو Set بساز و اجتماع آن‌ها را محاسبه کن.</li>\n<li>اشتراک دو Set را با عملگر &amp; به دست بیاور.</li>\n<li>تفاضل A-B و B-A را مقایسه کن.</li>\n<li>تفاضل متقارن دو مجموعه را محاسبه کن.</li>\n<li>با issubset بررسی کن آیا یک مجموعه زیرمجموعه مجموعه دیگر است.</li>\n<li>یک List دارای تکرار را به Set تبدیل کن و توضیح بده چه چیزی تغییر کرد.</li>\n<li>پروژه Tuple دانشجوها را با یک رکورد جدید توسعه بده.</li>\n<li>برای پروژه مقایسه برچسب‌ها، الگوریتم و شبه‌کد انگلیسی و فلوچارت تهیه کن.</li>\n</ol>\n<div class=\"quiz-box\"><h2>۳۹. آزمون پایان درس</h2><p>هر پرسش ۲۰ امتیاز دارد؛ حد نصاب قبولی ۷۰ از ۱۰۰ است.</p>\n<form id=\"lessonQuiz\">\n<div class=\"quiz-question\"><b>۱. کدام گزینه یک Tuple تک‌عضوی می‌سازد؟</b><label><input type=\"radio\" name=\"q1\" value=\"a\"> (5)</label><label><input type=\"radio\" name=\"q1\" value=\"b\"> [5]</label><label><input type=\"radio\" name=\"q1\" value=\"c\"> (5,)</label></div>\n<div class=\"quiz-question\"><b>۲. برای ساخت Set خالی کدام گزینه درست است؟</b><label><input type=\"radio\" name=\"q2\" value=\"a\"> {}</label><label><input type=\"radio\" name=\"q2\" value=\"b\"> set()</label><label><input type=\"radio\" name=\"q2\" value=\"c\"> []</label></div>\n<div class=\"quiz-question\"><b>۳. کدام ویژگی Set درست است؟</b><label><input type=\"radio\" name=\"q3\" value=\"a\"> عضوهای تکراری را به‌عنوان مقادیر جدا نگه می‌دارد</label><label><input type=\"radio\" name=\"q3\" value=\"b\"> همیشه اندیس‌پذیر است</label><label><input type=\"radio\" name=\"q3\" value=\"c\"> اعضای یکتا نگه می‌دارد و اندیس ندارد</label></div>\n<div class=\"quiz-question\"><b>۴. عملگر اشتراک دو Set کدام است؟</b><label><input type=\"radio\" name=\"q4\" value=\"a\"> &amp;</label><label><input type=\"radio\" name=\"q4\" value=\"b\"> +</label><label><input type=\"radio\" name=\"q4\" value=\"c\"> *</label></div>\n<div class=\"quiz-question\"><b>۵. کدام روش در صورت نبودن عضو، هنگام حذف خطا نمی‌دهد؟</b><label><input type=\"radio\" name=\"q5\" value=\"a\"> remove()</label><label><input type=\"radio\" name=\"q5\" value=\"b\"> discard()</label><label><input type=\"radio\" name=\"q5\" value=\"c\"> index()</label></div>\n<button type=\"button\" class=\"primary-button\" id=\"submitDetailedQuiz\">ثبت پاسخ‌ها و دیدن نمره</button><div id=\"detailedQuizResult\" class=\"quiz-result\" aria-live=\"polite\"></div>\n</form></div>\n<div class=\"lesson-completion\"><h2>۴۰. شرایط تکمیل درس</h2><p>هر دو پروژه را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۷۰ امتیاز بگیر. آزمون خودکار بررسی می‌شود؛ پروژه‌ها و تمرین‌های تشریحی را نیز برای ارزیابی معلم آماده کن.</p><button class=\"primary-button\" id=\"completeDetailedLesson\" disabled>تکمیل درس و بازکردن درس بعدی</button><p id=\"completionHint\" class=\"muted\">ابتدا آزمون را با نمرهٔ قبولی تکمیل کن.</p></div>\n</section>";
 
+const detailedLessonFifteen = "<section class=\"lesson-reading\">
+<h1>درس پانزدهم: رشته‌ها در Python (Strings)</h1>
+<p class=\"lesson-lead\">رشته یا String برای نگهداری متن استفاده می‌شود. نام اشخاص، عنوان کتاب‌ها، پیام‌ها، جمله‌ها و متن فایل‌ها همگی می‌توانند رشته باشند. در این درس از شناخت ابتدایی رشته تا پاک‌سازی و تحلیل متن را قدم‌به‌قدم می‌آموزی.</p>
+<div class=\"info-box\"><b>هدف‌های یادگیری:</b> تعریف String، نوشتن متن با کوتیشن، کار با کاراکترها و اندیس‌ها، برش متن، شناخت تغییرناپذیری، اتصال و تکرار، جست‌وجوی متن، متدهای مهم، پیمایش رشته، f-string، قالب‌بندی و ساخت دو پروژه کامل متنی.</div>
+
+<h2>۱. String چیست؟</h2>
+<p>String یک نوع داده (Data Type) برای نگهداری دنباله‌ای از نویسه‌ها (Characters) است. نویسه می‌تواند حرف، عدد، فاصله، نشانه یا حتی ایموجی باشد. اگر عدد را داخل کوتیشن قرار بدهیم، پایتون آن را متن می‌شناسد، نه عدد قابل محاسبه.</p>
+<pre><code>student_name = "Ahmad"
+message = 'Welcome to Python'
+age_text = "18"
+age_number = 18
+
+print(type(student_name))
+print(type(age_text))
+print(type(age_number))</code></pre>
+<p><b>خروجی:</b></p><pre><code>&lt;class 'str'&gt;
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;</code></pre>
+<p>متغیر age_text یک رشته است؛ بنابراین برای جمع ریاضی باید آن را به عدد تبدیل کنی. کوتیشن‌ها بخشی از مقدار ذخیره‌شده نیستند؛ فقط مرز آغاز و پایان متن را مشخص می‌کنند.</p>
+
+<h2>۲. کوتیشن‌های رشته</h2>
+<p>برای ساخت رشته می‌توانی از کوتیشن تکی یا دوتایی استفاده کنی. بهتر است در یک پروژه یک شیوه منظم انتخاب کنی. اگر متن خودش دارای کوتیشن باشد، می‌توانی از نوع دیگر استفاده کنی یا نویسه را با Backslash فرار بدهی.</p>
+<pre><code>first = "Python"
+second = 'Programming'
+sentence = "I'm learning Python"
+quote = 'He said "Hello"'
+
+print(first)
+print(second)
+print(sentence)
+print(quote)</code></pre>
+<p><b>خروجی:</b></p><pre><code>Python
+Programming
+I'm learning Python
+He said "Hello"</code></pre>
+<p>نویسه بک‌اسلش (Backslash) برای نوشتن بعضی نشانه‌های ویژه استفاده می‌شود. این روش Escape Sequence نام دارد.</p>
+<pre><code>text = "First line\nSecond line"
+tabbed = "Name:\tKarim"
+folder = "C:\\Users\\Student"
+
+print(text)
+print(tabbed)
+print(folder)</code></pre>
+<p><b>خروجی:</b></p><pre><code>First line
+Second line
+Name:   Karim
+C:\\Users\\Student</code></pre>
+<ul><li><code>\\n</code> خط تازه (New Line) ایجاد می‌کند.</li><li><code>\\t</code> فاصله تب (Tab) می‌سازد.</li><li><code>\\\\</code> یک بک‌اسلش واقعی در متن نشان می‌دهد.</li><li><code>\\'</code> و <code>\\"</code> برای نمایش کوتیشن در رشته به کار می‌روند.</li></ul>
+
+<h2>۳. رشته چندخطی (Multiline String)</h2>
+<p>اگر بخواهی چند خط متن را بدون نوشتن چندین \\n ذخیره کنی، از سه کوتیشن استفاده کن. این قابلیت برای متن‌های طولانی، توضیحات و پیام‌های چندخطی مفید است.</p>
+<pre><code>notice = """Welcome to the library.
+Study Python every day.
+Practice with small projects."""
+
+print(notice)</code></pre>
+<p><b>خروجی:</b></p><pre><code>Welcome to the library.
+Study Python every day.
+Practice with small projects.</code></pre>
+<p>سه کوتیشن هم با علامت تکی و هم دوتایی ممکن است. متن چندخطی فاصله‌ها و خط‌های نوشته‌شده را حفظ می‌کند؛ پس تورفتگی ناخواسته را در نظر بگیر.</p>
+
+<h2>۴. طول رشته با len()</h2>
+<p>تابع داخلی <code>len()</code> تعداد نویسه‌های رشته را برمی‌گرداند. فاصله‌ها و نشانه‌ها نیز شمرده می‌شوند.</p>
+<pre><code>word = "Python"
+sentence = "Learn Python"
+
+print(len(word))
+print(len(sentence))</code></pre>
+<p><b>خروجی:</b></p><pre><code>6
+12</code></pre>
+<p>در متن دوم، فاصله میان Learn و Python هم یک نویسه است. در متن‌های زبانی پیچیده و بعضی ایموجی‌ها، چیزی که انسان یک نماد می‌بیند ممکن است از چند کدپوینت تشکیل شده باشد؛ برای تمرین‌های ابتدایی، len تعداد واحدهای رشته پایتون را برمی‌گرداند.</p>
+
+<h2>۵. اندیس‌گذاری (Indexing)</h2>
+<p>هر نویسه در رشته جایگاه دارد. شماره جایگاه را Index می‌گوییم. اندیس در پایتون از صفر شروع می‌شود؛ یعنی اولین نویسه اندیس 0 دارد، نه 1. برای خواندن یک نویسه از کروشه استفاده می‌کنیم.</p>
+<pre><code>language = "Python"
+
+print(language[0])
+print(language[1])
+print(language[5])</code></pre>
+<p><b>خروجی:</b></p><pre><code>P
+y
+n</code></pre>
+<p>اندیس منفی از آخر رشته شمارش می‌کند. اندیس -1 آخرین نویسه، -2 نویسه پیش از آن و به همین ترتیب است.</p>
+<pre><code>language = "Python"
+
+print(language[-1])
+print(language[-2])
+print(language[-6])</code></pre>
+<p><b>خروجی:</b></p><pre><code>n
+o
+P</code></pre>
+<div class=\"info-box\"><b>خطای رایج:</b> اگر اندیسی بزرگ‌تر یا مساوی طول رشته یا خارج از محدوده منفی باشد، خطای <code>IndexError</code> رخ می‌دهد. قبل از دسترسی، طول رشته و محدوده اندیس را بررسی کن.</div>
+
+<h2>۶. برش رشته (Slicing)</h2>
+<p>با Slicing بخشی از رشته را جدا می‌کنی. شکل عمومی آن <code>text[start:stop:step]</code> است. start جای شروع، stop مرز پایان غیرشامل و step اندازه گام است. اگر یکی از بخش‌ها نوشته نشود، مقدار پیش‌فرض استفاده می‌شود.</p>
+<pre><code>word = "Programming"
+
+print(word[0:4])
+print(word[4:8])
+print(word[:6])
+print(word[6:])
+print(word[::2])
+print(word[::-1])</code></pre>
+<p><b>خروجی:</b></p><pre><code>Prog
+ramm
+Progra
+mming
+Pormig
+gnimmargorP</code></pre>
+<p>در <code>word[0:4]</code> نویسه‌های اندیس صفر تا سه انتخاب می‌شوند؛ اندیس چهار شامل نیست. گام منفی رشته را از جهت مخالف پیمایش می‌کند. Slicing معمولاً در صورت بیرون‌بودن مرزها خطای IndexError نمی‌دهد و تا محدوده موجود نتیجه می‌سازد.</p>
+
+<h2>۷. رشته‌ها تغییرناپذیرند (Immutable)</h2>
+<p>رشته پس از ساخته‌شدن از راه اندیس‌گذاری قابل تغییر مستقیم نیست. به این ویژگی Immutable می‌گوییم. اگر بخواهی متن جدیدی داشته باشی، باید رشته تازه بسازی یا از متدهایی استفاده کنی که نتیجه جدید برمی‌گردانند.</p>
+<pre><code>name = "Karim"
+# name[0] = "S"  # این خط خطا ایجاد می‌کند
+
+name = "S" + name[1:]
+print(name)</code></pre>
+<p><b>خروجی:</b></p><pre><code>Sarim</code></pre>
+<p>در این مثال رشته قبلی دست‌کاری نشده؛ یک رشته جدید ساخته و سپس متغیر name به آن اشاره کرده است. این تفاوت در زمان کار با متن‌های بزرگ و طراحی برنامه اهمیت دارد.</p>
+
+<h2>۸. اتصال و تکرار رشته‌ها</h2>
+<p>عملگر <code>+</code> دو رشته را به هم وصل می‌کند و <code>*</code> یک رشته را چند بار تکرار می‌کند. این عملگرها متن را خودکار به عدد تبدیل نمی‌کنند.</p>
+<pre><code>first = "Hello"
+second = "Python"
+
+greeting = first + " " + second
+line = "-" * 12
+
+print(greeting)
+print(line)</code></pre>
+<p><b>خروجی:</b></p><pre><code>Hello Python
+------------</code></pre>
+<p>برای ترکیب عدد و متن بهتر است از f-string استفاده کنی. تبدیل دستی با str() نیز ممکن است، اما f-string خواناتر است.</p>
+
+<h2>۹. بررسی وجود متن با in و not in</h2>
+<p>عملگر <code>in</code> بررسی می‌کند که آیا یک زیررشته در متن اصلی وجود دارد یا خیر. نتیجه آن Boolean یعنی True یا False است. <code>not in</code> نتیجه برعکس را بررسی می‌کند.</p>
+<pre><code>message = "Python is useful"
+
+print("Python" in message)
+print("Java" in message)
+print("Java" not in message)</code></pre>
+<p><b>خروجی:</b></p><pre><code>True
+False
+True</code></pre>
+<p>این بررسی به بزرگی و کوچکی حروف حساس است (Case-Sensitive). برای جست‌وجوی بدون حساسیت می‌توانی هر دو متن را با lower() یک‌دست کنی.</p>
+
+<h2>۱۰. پیمایش رشته با حلقه</h2>
+<p>رشته یک دنباله قابل پیمایش است (Iterable). با حلقه for می‌توانی هر نویسه را جداگانه بخوانی. این کار برای شمارش حروف، بررسی نشانه‌ها و تحلیل ساده متن کاربرد دارد.</p>
+<pre><code>word = "CODE"
+
+for character in word:
+    print(character)</code></pre>
+<p><b>خروجی:</b></p><pre><code>C
+O
+D
+E</code></pre>
+<p>در هر تکرار، متغیر character نویسه فعلی را می‌گیرد. اگر به شماره و مقدار هر نویسه نیاز داشته باشی، از enumerate استفاده کن.</p>
+<pre><code>word = "CODE"
+
+for index, character in enumerate(word):
+    print(index, character)</code></pre>
+<p><b>خروجی:</b></p><pre><code>0 C
+1 O
+2 D
+3 E</code></pre>
+
+<h2>۱۱. متدهای تغییر شکل حروف</h2>
+<p>متدها (Methods) عملیات آماده‌ای هستند که روی یک شیء اجرا می‌شوند. متدهای رشته متن اصلی را تغییر نمی‌دهند؛ معمولاً رشته تازه‌ای برمی‌گردانند.</p>
+<pre><code>text = "python programming"
+
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.capitalize())</code></pre>
+<p><b>خروجی:</b></p><pre><code>PYTHON PROGRAMMING
+python programming
+Python Programming
+Python programming</code></pre>
+<ul><li><code>upper()</code>: همه حروف را بزرگ می‌کند.</li><li><code>lower()</code>: همه حروف را کوچک می‌کند.</li><li><code>title()</code>: آغاز واژه‌ها را بزرگ می‌کند.</li><li><code>capitalize()</code>: نخستین نویسه متن را بزرگ می‌کند و بقیه را کوچک می‌سازد.</li><li><code>casefold()</code>: برای مقایسه بدون حساسیت به بزرگی و کوچکی حروف در زبان‌های مختلف مناسب‌تر است.</li></ul>
+
+<h2>۱۲. حذف فاصله‌های اضافی</h2>
+<p>گاهی متن از ورودی کاربر یا فایل می‌آید و ابتدا یا انتهای آن فاصله اضافی دارد. متدهای strip این فاصله‌های اطراف را حذف می‌کنند؛ فاصله‌های میان کلمات را حذف نمی‌کنند.</p>
+<pre><code>raw_name = "   Karim Rahmani   "
+
+print(raw_name.strip())
+print(raw_name.lstrip())
+print(raw_name.rstrip())</code></pre>
+<p><b>خروجی:</b></p><pre><code>Karim Rahmani
+Karim Rahmani   
+   Karim Rahmani</code></pre>
+<p><code>strip()</code> هر دو طرف، <code>lstrip()</code> طرف چپ و <code>rstrip()</code> طرف راست را پاک می‌کند. می‌توانی مجموعه‌ای از نویسه‌های مشخص را نیز به آن بدهی؛ این آرگومان یک عبارت دقیق برای حذف یک زیررشته کامل نیست، بلکه مجموعه نویسه‌ها است.</p>
+
+<h2>۱۳. جست‌وجو و شمارش</h2>
+<p>متد <code>find()</code> محل نخستین رخداد زیررشته را پیدا می‌کند و اگر پیدا نشود، -1 می‌دهد. متد <code>index()</code> نیز جست‌وجو می‌کند، اما در صورت پیدا نشدن ValueError می‌دهد. متد <code>count()</code> تعداد رخدادهای غیرهم‌پوشان را می‌شمارد.</p>
+<pre><code>sentence = "Python is easy and Python is useful"
+
+print(sentence.find("Python"))
+print(sentence.find("Java"))
+print(sentence.count("Python"))
+print(sentence.index("easy"))</code></pre>
+<p><b>خروجی:</b></p><pre><code>0
+-1
+2
+10</code></pre>
+<p>برای برنامه‌ای که احتمال دارد متن مورد جست‌وجو وجود نداشته باشد، find ساده‌تر و امن‌تر است؛ یا پیش از index وجود متن را با in بررسی کن.</p>
+
+<h2>۱۴. جایگزینی و بررسی آغاز و پایان</h2>
+<pre><code>filename = "report.txt"
+message = "Python is difficult"
+
+print(filename.endswith(".txt"))
+print(filename.startswith("report"))
+print(message.replace("difficult", "interesting"))</code></pre>
+<p><b>خروجی:</b></p><pre><code>True
+True
+Python is interesting</code></pre>
+<p><code>replace(old, new)</code> متن قدیمی را با متن تازه جایگزین می‌کند و رشته جدید می‌سازد. متدهای startswith و endswith برای بررسی پیشوند و پسوند به کار می‌روند؛ مثلاً بررسی پسوند فایل، بدون آن‌که فایل را باز کنی.</p>
+
+<h2>۱۵. تقسیم و پیوند متن با split و join</h2>
+<p><code>split()</code> رشته را به فهرستی از بخش‌ها تقسیم می‌کند. اگر جداکننده مشخص نکنی، فاصله‌های پیاپی به عنوان یک جداکننده در نظر گرفته می‌شوند. <code>join()</code> برعکس، چند رشته را با جداکننده دلخواه به هم وصل می‌کند.</p>
+<pre><code>sentence = "learn python step by step"
+words = sentence.split()
+
+print(words)
+
+joined = " | ".join(words)
+print(joined)</code></pre>
+<p><b>خروجی:</b></p><pre><code>['learn', 'python', 'step', 'by', 'step']
+learn | python | step | by | step</code></pre>
+<p>دقت کن که join متد رشته جداکننده است: جداکننده.join(فهرست_رشته‌ها). همه اعضای ورودی باید رشته باشند؛ اگر عدد داری، پیش از اتصال آن را تبدیل کن.</p>
+
+<h2>۱۶. بررسی نوع محتوای رشته</h2>
+<p>چند متد مفید برای بررسی محتوای رشته وجود دارد. این متدها نتیجه True یا False می‌دهند و برای اعتبارسنجی اولیه ورودی‌ها مناسب‌اند.</p>
+<pre><code>print("Karim".isalpha())
+print("12345".isdigit())
+print("Karim123".isalnum())
+print("   ".isspace())
+print("Python".islower())
+print("HELLO".isupper())</code></pre>
+<p><b>خروجی:</b></p><pre><code>True
+True
+True
+True
+True
+True</code></pre>
+<ul><li><code>isalpha()</code>: آیا همه نویسه‌ها حرف هستند؟</li><li><code>isdigit()</code>: آیا همه نویسه‌ها رقم هستند؟</li><li><code>isalnum()</code>: آیا همه نویسه‌ها حرف یا عدد هستند؟</li><li><code>isspace()</code>: آیا متن فقط از فاصله‌ها تشکیل شده است؟</li><li><code>islower()</code> و <code>isupper()</code>: وضعیت بزرگی و کوچکی حروف را بررسی می‌کنند.</li></ul>
+<p>رشته خالی برای بسیاری از این بررسی‌ها False می‌دهد. این متدها جایگزین کامل اعتبارسنجی تخصصی یا بررسی قواعد زبان نیستند.</p>
+
+<h2>۱۷. قالب‌بندی با f-string</h2>
+<p>f-string روش خوانا برای قرار دادن مقدار متغیرها داخل متن است. حرف f پیش از کوتیشن نوشته می‌شود و نام متغیر داخل آکولاد قرار می‌گیرد. عبارت‌های ساده نیز در آکولاد قابل محاسبه‌اند.</p>
+<pre><code>name = "Karim"
+lessons = 15
+
+print(f"Hello {name}")
+print(f"You have studied {lessons} lessons.")
+print(f"Next lesson: {lessons + 1}")</code></pre>
+<p><b>خروجی:</b></p><pre><code>Hello Karim
+You have studied 15 lessons.
+Next lesson: 16</code></pre>
+<p>برای قالب‌بندی عدد می‌توانی از دونقطه و مشخص‌کننده قالب استفاده کنی.</p>
+<pre><code>price = 125.6789
+ratio = 0.875
+
+print(f"Price: {price:.2f}")
+print(f"Ratio: {ratio:.1%}")</code></pre>
+<p><b>خروجی:</b></p><pre><code>Price: 125.68
+Ratio: 87.5%</code></pre>
+<p><code>.2f</code> عدد اعشاری را با دو رقم پس از ممیز نشان می‌دهد. <code>.1%</code> مقدار را به درصد تبدیل می‌کند و یک رقم اعشار نمایش می‌دهد. برای قالب‌بندی‌های قدیمی‌تر، متد format نیز وجود دارد.</p>
+<pre><code>student = "Sara"
+score = 92
+
+message = "Student: {}, Score: {}".format(student, score)
+print(message)</code></pre>
+
+<h2>۱۸. متن فارسی، Unicode و encoding</h2>
+<p>Python 3 از Unicode برای نگهداری متن زبان‌های گوناگون پشتیبانی می‌کند؛ بنابراین می‌توانی متن فارسی، دری و انگلیسی را در یک رشته بنویسی. هنگام ذخیره متن در فایل، encoding مهم است. معمولاً UTF-8 انتخاب مناسب و رایج است.</p>
+<pre><code>message = "سلام، به کتابخانه پایتون خوش آمدی"
+print(message)
+print(len(message))</code></pre>
+<p>برای خواندن و نوشتن فایل متنی بهتر است encoding را روشن مشخص کنی:</p>
+<pre><code>with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("یادگیری پایتون را ادامه می‌دهم.")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)</code></pre>
+<p>اگر فایل با رمزگذاری متفاوت ذخیره شده باشد، ممکن است متن نادرست دیده شود یا خطای رمزگشایی رخ دهد. UTF-8 را در پروژه‌های تازه به‌صورت آگاهانه انتخاب کن.</p>
+
+<h2>۱۹. نکته‌های حرفه‌ای و خطاهای رایج</h2>
+<ul><li>رشته و عدد را بدون تبدیل با هم جمع نکن؛ مثلاً <code>"Age: " + 18</code> خطا می‌دهد.</li><li>اندیس رشته از صفر شروع می‌شود و اندیس نامعتبر خطای IndexError می‌سازد.</li><li>رشته Immutable است؛ تغییر مستقیم یک نویسه مجاز نیست.</li><li>متدهایی مانند upper و replace نتیجه تازه می‌دهند؛ اگر لازم است نگه داری، نتیجه را در متغیر ذخیره کن.</li><li>متد split فهرست می‌سازد و join اعضای رشته‌ای را به هم وصل می‌کند.</li><li>برای نمایش متغیرها در متن، f-string معمولاً خواناتر است.</li><li>برای متن فارسی در فایل، encoding=\"utf-8\" را فراموش نکن.</li></ul>
+
+<h2>۲۰. ارتباط رشته‌ها با تحلیل داده و هوش مصنوعی</h2>
+<p>بخش بزرگی از داده‌های واقعی به شکل متن است: نظرهای کاربران، عنوان کتاب‌ها، پرسش‌ها و اسناد. پیش از تحلیل یا آموزش مدل، ممکن است متن را پاک‌سازی، یک‌دست و به بخش‌های کوچک تقسیم کنیم. متدهای strip، lower، replace و split پایه‌ای برای این کار هستند. این درس فقط پیش‌نیاز است؛ ساخت مدل هوش مصنوعی به دانش و ابزارهای بیشتری نیاز دارد.</p>
+<p>در برنامه‌های دفاعی نیز می‌توان گزارش‌های ساختگی را به صورت متن خواند، واژه‌های مشخص را جست‌وجو کرد و تعداد رخدادها را شمرد. در این تمرین‌ها از داده آزمایشی استفاده می‌کنیم و اطلاعات خصوصی اشخاص را جمع‌آوری نمی‌کنیم.</p>
+
+<h2>۲۱. الگوریتم پروژه اول: تحلیل‌گر متن</h2>
+<p><b>مسئله:</b> یک متن دریافت کن و تعداد نویسه‌ها، واژه‌ها و تعداد تکرار یک واژه مشخص را گزارش بده.</p>
+<p><b>Algorithm:</b></p><ol><li>متن را از کاربر دریافت کن.</li><li>فاصله‌های ابتدا و انتهای متن را پاک کن.</li><li>با len تعداد نویسه‌ها را به دست بیاور.</li><li>با split واژه‌ها را جدا کن.</li><li>واژه مورد نظر را دریافت و متن را برای مقایسه یک‌دست کن.</li><li>نتیجه‌ها را با f-string نمایش بده.</li></ol>
+<p><b>English Pseudocode:</b></p><pre><code>START
+    INPUT text
+    SET cleaned_text = STRIP(text)
+    SET character_count = LENGTH(cleaned_text)
+    SET words = SPLIT(cleaned_text)
+    INPUT target_word
+    SET occurrences = COUNT(LOWER(cleaned_text), LOWER(target_word))
+    DISPLAY character_count
+    DISPLAY LENGTH(words)
+    DISPLAY occurrences
+END</code></pre>
+<p><b>Flowchart:</b></p><div class=\"flowchart\"><div>START</div><span>↓</span><div>Get text and target word</div><span>↓</span><div>Clean and analyze text</div><span>↓</span><div>Display report</div><span>↓</span><div>END</div></div>
+
+<h2>۲۲. پروژه عملی اول: تحلیل‌گر متن (Text Analyzer)</h2>
+<p>این پروژه یک برنامه خط فرمان است که متن را دریافت و گزارش ساده تولید می‌کند. کد را خودت در VS Code بساز و هر خط را تغییر بده.</p>
+<pre><code>text = input("Enter a sentence: ").strip()
+target = input("Word to count: ").strip()
+
+words = text.split()
+character_count = len(text)
+word_count = len(words)
+
+if target:
+    occurrences = text.lower().count(target.lower())
+else:
+    occurrences = 0
+
+print("\\n--- TEXT REPORT ---")
+print(f"Characters: {character_count}")
+print(f"Words: {word_count}")
+print(f"'{target}' occurrences: {occurrences}")</code></pre>
+<p><b>نمونه اجرا:</b></p><pre><code>Enter a sentence: Python is useful and Python is readable
+Word to count: python
+
+--- TEXT REPORT ---
+Characters: 40
+Words: 7
+'python' occurrences: 2</code></pre>
+<p><b>تشریح خط‌به‌خط:</b></p><ol><li><code>input()</code> متن را از کاربر می‌گیرد.</li><li><code>strip()</code> فاصله‌های اضافی دو طرف متن را حذف می‌کند.</li><li><code>split()</code> متن را به فهرست واژه‌ها تبدیل می‌کند.</li><li><code>len(text)</code> تعداد نویسه‌های متن پاک‌سازی‌شده را می‌شمارد.</li><li><code>len(words)</code> تعداد واژه‌های فهرست را می‌دهد.</li><li>شرط <code>if target</code> بررسی می‌کند که واژه هدف خالی نباشد.</li><li><code>lower()</code> هر دو متن را برای مقایسه یک‌دست می‌کند.</li><li><code>count()</code> تعداد رخدادهای زیررشته را می‌شمارد.</li><li>f-string نتیجه را با مقدار متغیرها نمایش می‌دهد.</li></ol>
+<div class=\"info-box\"><b>محدودیت نسخه اول:</b> count زیررشته را می‌شمارد؛ پس ممکن است بخشی از یک واژه بزرگ‌تر را نیز حساب کند. در نسخه پیشرفته‌تر، واژه‌ها را جداگانه مقایسه خواهیم کرد و نشانه‌گذاری را پاک‌سازی می‌کنیم.</div>
+
+<h2>۲۳. پروژه عملی دوم: پاک‌سازی دفترچه یادداشت</h2>
+<p>در این پروژه یک متن چندخطی نمونه را پاک‌سازی می‌کنی: فاصله‌های اضافی هر خط را حذف می‌کنی، خط‌های خالی را کنار می‌گذاری و متن نهایی را مرتب نمایش می‌دهی. فقط با متن آزمایشی کار کن.</p>
+<pre><code>raw_notes = """   
+   Learn Python   
+Practice every day
+
+   Build small projects    
+"""
+
+clean_lines = []
+
+for line in raw_notes.splitlines():
+    cleaned = line.strip()
+    if cleaned:
+        clean_lines.append(cleaned)
+
+final_text = "\\n".join(clean_lines)
+
+print("CLEAN NOTES")
+print(final_text)
+print(f"Total lines: {len(clean_lines)}")</code></pre>
+<p><b>خروجی:</b></p><pre><code>CLEAN NOTES
+Learn Python
+Practice every day
+Build small projects
+Total lines: 3</code></pre>
+<p><b>تشریح:</b></p><ol><li><code>splitlines()</code> متن را بر اساس خط‌ها جدا می‌کند.</li><li>حلقه for هر خط را جداگانه بررسی می‌کند.</li><li><code>strip()</code> فاصله‌های ابتدا و انتهای خط را حذف می‌کند.</li><li>شرط if فقط خط‌هایی را نگه می‌دارد که خالی نیستند.</li><li><code>append()</code> خط پاک‌سازی‌شده را به فهرست اضافه می‌کند.</li><li><code>"\\n".join()</code> خط‌ها را با خط تازه به هم وصل می‌کند.</li><li>len تعداد خط‌های باقی‌مانده را نشان می‌دهد.</li></ol>
+
+<h2>۲۴. تمرین‌های عملی درس</h2>
+<ol>
+<li>متغیر city بساز و نام یک شهر را در آن ذخیره کن؛ نوع داده‌اش را چاپ کن.</li>
+<li>یک رشته با کوتیشن تکی و یک رشته با کوتیشن دوتایی بساز.</li>
+<li>با \\n یک پیام دوخطی تولید کن.</li>
+<li>طول رشته Python Programming را با len پیدا کن.</li>
+<li>اولین و آخرین نویسه رشته Computer را چاپ کن.</li>
+<li>از رشته Learning، بخش Learn را با Slicing جدا کن.</li>
+<li>رشته Python را برعکس چاپ کن.</li>
+<li>با in بررسی کن که واژه code در جمله‌ای وجود دارد یا خیر.</li>
+<li>با حلقه for هر حرف نام خودت را در یک خط چاپ کن.</li>
+<li>یک متن را با upper و lower تبدیل کن و تفاوت را بنویس.</li>
+<li>فاصله‌های اطراف یک نام را با strip حذف کن.</li>
+<li>با replace واژه قدیمی را در یک جمله با واژه تازه عوض کن.</li>
+<li>با split یک جمله را به فهرست واژه‌ها تبدیل کن.</li>
+<li>با join اعضای یک فهرست را با خط تیره به هم وصل کن.</li>
+<li>بررسی کن یک رشته فقط رقم دارد یا نه.</li>
+<li>با f-string نام و سن نمونه را در یک جمله نمایش بده.</li>
+<li>قیمت 123.456 را با دو رقم اعشار چاپ کن.</li>
+<li>برنامه‌ای بنویس که تعداد حرف a را در یک متن انگلیسی بشمارد.</li>
+<li>پروژه تحلیل‌گر متن را طوری تغییر بده که تعداد واژه‌ها را با مقایسه دقیق بشمارد.</li>
+<li>پروژه پاک‌سازی یادداشت را توسعه بده تا متن نهایی را در یک فایل UTF-8 ذخیره کند.</li>
+</ol>
+
+<h2>۲۵. آزمون ارزیابی درس پانزدهم</h2>
+<p>هر پرسش ۲۰ امتیاز دارد. برای قبولی حداقل ۷۰ امتیاز لازم است. همه پنج پرسش را پاسخ بده.</p>
+<div class=\"quiz-box\">
+<p><b>پرسش ۱:</b> کدام گزینه نوع داده رشته را نشان می‌دهد؟</p>
+<label><input type=\"radio\" name=\"q1\" value=\"a\"> int</label><label><input type=\"radio\" name=\"q1\" value=\"b\"> str</label><label><input type=\"radio\" name=\"q1\" value=\"c\"> bool</label>
+<p><b>پرسش ۲:</b> اندیس اولین نویسه رشته در Python چیست؟</p>
+<label><input type=\"radio\" name=\"q2\" value=\"a\"> 1</label><label><input type=\"radio\" name=\"q2\" value=\"b\"> 0</label><label><input type=\"radio\" name=\"q2\" value=\"c\"> -1</label>
+<p><b>پرسش ۳:</b> نتیجه کدام متد در صورت پیدا نشدن متن، -1 است؟</p>
+<label><input type=\"radio\" name=\"q3\" value=\"a\"> index()</label><label><input type=\"radio\" name=\"q3\" value=\"b\"> split()</label><label><input type=\"radio\" name=\"q3\" value=\"c\"> find()</label>
+<p><b>پرسش ۴:</b> کدام روش برای قراردادن متغیر در متن خواناتر است؟</p>
+<label><input type=\"radio\" name=\"q4\" value=\"a\"> f-string</label><label><input type=\"radio\" name=\"q4\" value=\"b\"> حذف متغیر</label><label><input type=\"radio\" name=\"q4\" value=\"c\"> تبدیل همه چیز به list</label>
+<p><b>پرسش ۵:</b> کدام جمله درباره String درست است؟</p>
+<label><input type=\"radio\" name=\"q5\" value=\"a\"> رشته‌ها Immutable هستند.</label><label><input type=\"radio\" name=\"q5\" value=\"b\"> اندیس رشته از 1 شروع می‌شود.</label><label><input type=\"radio\" name=\"q5\" value=\"c\"> join عددها را خودکار به متن تبدیل می‌کند.</label>
+<button class=\"primary-button\" id=\"submitDetailedQuiz\">ثبت پاسخ‌ها و محاسبه نمره</button>
+<div id=\"detailedQuizResult\" class=\"quiz-result\"></div>
+</div>
+<div class=\"lesson-completion\"><h2>۲۶. شرایط تکمیل درس</h2><p>هر دو پروژه را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۷۰ امتیاز بگیر. آزمون خودکار بررسی می‌شود؛ پروژه‌ها و تمرین‌های تشریحی را نیز برای ارزیابی معلم آماده کن.</p><button class=\"primary-button\" id=\"completeDetailedLesson\" disabled>تکمیل درس و بازکردن درس بعدی</button><p id=\"completionHint\" class=\"muted\">ابتدا آزمون را با نمرهٔ قبولی تکمیل کن.</p></div>
+</section>";
+
 const detailedLessonFourteen = "<section class=\"lesson-reading\">\n<h1>درس چهاردهم: دیکشنری در Python (Dictionary)</h1>\n<p class=\"lesson-lead\">در این درس یاد می‌گیری اطلاعات را به شکل کلید و مقدار (Key-Value) ذخیره و مدیریت کنی. دیکشنری برای نگه‌داری مشخصات یک دانشجو، کتاب، محصول یا هر چیزی که چند ویژگی دارد بسیار مناسب است.</p>\n<div class=\"info-box\"><b>هدف‌های یادگیری:</b> شناخت ساختار Dictionary، ساخت دیکشنری، دسترسی با کلید، استفاده از get، افزودن و تغییر مقدار، حذف عضوها، پیمایش keys و values و items، دیکشنری تو در تو، Dictionary Comprehension، کپی و خطاهای رایج.</div>\n<h2>۱. دیکشنری چیست؟</h2>\n<p>Dictionary یک ساختار داده (Data Structure) در Python است که اطلاعات را به شکل جفت‌های کلید و مقدار نگه می‌دارد. هر کلید (Key) برای پیدا کردن مقدار (Value) مربوط به خودش استفاده می‌شود. به جای آن‌که به یک مقدار با شماره اندیس دسترسی پیدا کنیم، با نام کلید آن را پیدا می‌کنیم.</p>\n<pre><code>student = {\n    \"name\": \"Sara\",\n    \"age\": 20,\n    \"major\": \"Software\"\n}\n\nprint(student)</code></pre>\n<p><b>خروجی:</b></p><pre><code>{'name': 'Sara', 'age': 20, 'major': 'Software'}</code></pre>\n<p>در این مثال، name کلید و Sara مقدار آن است. age کلید و 20 مقدار آن است. علامت دونقطه بین کلید و مقدار و کاما بین جفت‌ها قرار می‌گیرد.</p>\n<h2>۲. تفاوت Dictionary با List</h2>\n<table><thead><tr><th>ویژگی</th><th>List</th><th>Dictionary</th></tr></thead><tbody><tr><td>روش دسترسی</td><td>با اندیس مانند [0]</td><td>با کلید مانند [\"name\"]</td></tr><tr><td>ساختار</td><td>مجموعه‌ای از مقدارها</td><td>جفت‌های کلید و مقدار</td></tr><tr><td>نمونه</td><td>[\"Sara\", 20]</td><td>{\"name\": \"Sara\", \"age\": 20}</td></tr><tr><td>تغییرپذیری</td><td>قابل تغییر</td><td>قابل تغییر</td></tr></tbody></table>\n<p>اگر فقط یک فهرست از نام‌ها داشته باشیم، List مناسب است؛ اما اگر برای هر شخص نام، سن و رشته تحصیلی داشته باشیم، Dictionary ساختار روشن‌تری فراهم می‌کند.</p>\n<h2>۳. ساخت دیکشنری</h2>\n<p>برای ساخت دیکشنری از آکولاد باز و بسته استفاده می‌کنیم. هر عضو به شکل key: value نوشته می‌شود. کلیدها باید یکتا و از نوع قابل هش (Hashable) باشند؛ معمولاً از رشته، عدد یا Tuple ثابت استفاده می‌کنیم. مقدارها می‌توانند انواع مختلف داده باشند.</p>\n<pre><code>book = {\n    \"title\": \"Learn Python\",\n    \"pages\": 320,\n    \"price\": 250.5,\n    \"available\": True\n}\n\nempty_dictionary = {}\n\nprint(book[\"title\"])\nprint(type(book))\nprint(empty_dictionary)</code></pre>\n<p><b>خروجی:</b></p><pre><code>Learn Python\n&lt;class 'dict'&gt;\n{}</code></pre>\n<p>برای ساخت دیکشنری خالی می‌توان از {} یا dict() استفاده کرد. توجه کن که {} دیکشنری خالی می‌سازد، نه Set خالی.</p>\n<h2>۴. دسترسی به مقدار با کلید</h2>\n<p>برای خواندن مقدار از نام دیکشنری و کلید داخل قلاب استفاده می‌کنیم. اگر کلید وجود نداشته باشد، روش مستقیم خطای KeyError ایجاد می‌کند.</p>\n<pre><code>student = {\"name\": \"Omid\", \"score\": 88}\n\nprint(student[\"name\"])\nprint(student[\"score\"])\n# print(student[\"city\"])  # این کلید وجود ندارد</code></pre>\n<p><b>خروجی:</b></p><pre><code>Omid\n88</code></pre>\n<h2>۵. روش امن‌تر: get()</h2>\n<p>متد get مقدار یک کلید را برمی‌گرداند. اگر کلید وجود نداشته باشد، به طور پیش‌فرض None می‌دهد و برنامه با KeyError متوقف نمی‌شود. می‌توانیم مقدار جایگزین نیز تعیین کنیم.</p>\n<pre><code>student = {\"name\": \"Omid\", \"score\": 88}\n\nprint(student.get(\"name\"))\nprint(student.get(\"city\"))\nprint(student.get(\"city\", \"نامشخص\"))</code></pre>\n<p><b>خروجی:</b></p><pre><code>Omid\nNone\nنامشخص</code></pre>\n<p>از get زمانی استفاده کن که مطمئن نیستی کلید در دیکشنری وجود دارد یا نه. اگر نبودن کلید باید حتماً یک خطای برنامه‌نویسی محسوب شود، دسترسی مستقیم می‌تواند مناسب باشد.</p>\n<h2>۶. افزودن عضو جدید</h2>\n<p>اگر کلیدی در دیکشنری وجود نداشته باشد، مقداردهی به آن کلید عضو تازه می‌سازد.</p>\n<pre><code>student = {\"name\": \"Sara\"}\nstudent[\"age\"] = 19\nstudent[\"major\"] = \"Software\"\n\nprint(student)</code></pre>\n<p><b>خروجی:</b></p><pre><code>{'name': 'Sara', 'age': 19, 'major': 'Software'}</code></pre>\n<h2>۷. تغییر مقدار موجود</h2>\n<p>اگر کلید از قبل وجود داشته باشد، مقداردهی دوباره مقدار قبلی را جایگزین می‌کند؛ کلید تکراری جداگانه ساخته نمی‌شود.</p>\n<pre><code>student = {\"name\": \"Sara\", \"score\": 75}\nstudent[\"score\"] = 91\n\nprint(student[\"score\"])\nprint(student)</code></pre>\n<p><b>خروجی:</b></p><pre><code>91\n{'name': 'Sara', 'score': 91}</code></pre>\n<h2>۸. به‌روزرسانی با update()</h2>\n<p>با update می‌توان چند جفت کلید و مقدار را یک‌جا اضافه یا تغییر داد.</p>\n<pre><code>student = {\"name\": \"Ali\", \"score\": 70}\n\nstudent.update({\n    \"score\": 85,\n    \"city\": \"Herat\"\n})\n\nprint(student)</code></pre>\n<p><b>خروجی:</b></p><pre><code>{'name': 'Ali', 'score': 85, 'city': 'Herat'}</code></pre>\n<h2>۹. متد setdefault()</h2>\n<p>setdefault اگر کلید وجود داشته باشد مقدار فعلی آن را برمی‌گرداند؛ اگر وجود نداشته باشد، کلید را با مقدار پیش‌فرض وارد می‌کند.</p>\n<pre><code>profile = {\"name\": \"Mina\"}\n\nold_value = profile.setdefault(\"name\", \"Unknown\")\nnew_value = profile.setdefault(\"language\", \"Dari\")\n\nprint(old_value)\nprint(new_value)\nprint(profile)</code></pre>\n<p><b>خروجی:</b></p><pre><code>Mina\nDari\n{'name': 'Mina', 'language': 'Dari'}</code></pre>\n<h2>۱۰. حذف عضوها</h2>\n<p>چند روش برای حذف وجود دارد. del عضو مشخص را حذف می‌کند؛ pop عضو را حذف کرده و مقدار آن را برمی‌گرداند؛ popitem آخرین جفت اضافه‌شده را حذف می‌کند؛ clear تمام محتوا را پاک می‌کند.</p>\n<pre><code>student = {\"name\": \"Ali\", \"age\": 20, \"score\": 90}\n\nremoved_score = student.pop(\"score\")\ndel student[\"age\"]\n\nprint(removed_score)\nprint(student)\n\nstudent.clear()\nprint(student)</code></pre>\n<p><b>خروجی:</b></p><pre><code>90\n{'name': 'Ali'}\n{}</code></pre>\n<p>اگر کلیدی که به pop داده‌ای وجود نداشته باشد، ممکن است KeyError رخ دهد؛ می‌توان مقدار پیش‌فرض به pop داد، مانند student.pop(\"city\", None).</p>\n<h2>۱۱. بررسی وجود کلید و اندازه دیکشنری</h2>\n<p>عملگر in وجود کلید را بررسی می‌کند، نه وجود مقدار را. تابع len تعداد جفت‌های کلید و مقدار را می‌شمارد.</p>\n<pre><code>student = {\"name\": \"Sara\", \"score\": 95}\n\nprint(\"name\" in student)\nprint(\"Sara\" in student)\nprint(len(student))</code></pre>\n<p><b>خروجی:</b></p><pre><code>True\nFalse\n2</code></pre>\n<h2>۱۲. پیمایش دیکشنری با for</h2>\n<p>وقتی مستقیماً روی دیکشنری حلقه می‌زنیم، کلیدها پیمایش می‌شوند. برای دریافت مقدار از کلید استفاده می‌کنیم.</p>\n<pre><code>scores = {\n    \"Ali\": 80,\n    \"Sara\": 95,\n    \"Omid\": 72\n}\n\nfor name in scores:\n    print(name, scores[name])</code></pre>\n<p><b>خروجی:</b></p><pre><code>Ali 80\nSara 95\nOmid 72</code></pre>\n<h2>۱۳. keys()، values() و items()</h2>\n<ul><li><b>keys():</b> نمایی از همه کلیدها می‌دهد.</li><li><b>values():</b> نمایی از همه مقدارها می‌دهد.</li><li><b>items():</b> جفت‌های کلید و مقدار را می‌دهد.</li></ul>\n<pre><code>scores = {\"Ali\": 80, \"Sara\": 95}\n\nprint(list(scores.keys()))\nprint(list(scores.values()))\nprint(list(scores.items()))\n\nfor name, score in scores.items():\n    print(name, \":\", score)</code></pre>\n<p><b>خروجی:</b></p><pre><code>['Ali', 'Sara']\n[80, 95]\n[('Ali', 80), ('Sara', 95)]\nAli : 80\nSara : 95</code></pre>\n<p>در حلقه آخر، هر جفت به دو متغیر name و score باز می‌شود؛ به این کار unpacking می‌گویند.</p>\n<h2>۱۴. ترتیب دیکشنری</h2>\n<p>در نسخه‌های جدید Python ترتیب درج کلیدها حفظ می‌شود. از Python 3.7 به بعد این رفتار بخشی از تضمین زبان است. با این حال Dictionary برای دسترسی بر اساس کلید طراحی شده است، نه برای جایگزین‌کردن List در همه موقعیت‌ها.</p>\n<h2>۱۵. دیکشنری تو در تو (Nested Dictionary)</h2>\n<p>مقدار یک کلید می‌تواند خودش یک دیکشنری باشد. این روش برای نمایش داده‌هایی با چند سطح مفید است.</p>\n<pre><code>students = {\n    \"s101\": {\n        \"name\": \"Sara\",\n        \"score\": 92\n    },\n    \"s102\": {\n        \"name\": \"Omid\",\n        \"score\": 84\n    }\n}\n\nprint(students[\"s101\"][\"name\"])\nprint(students[\"s102\"][\"score\"])</code></pre>\n<p><b>خروجی:</b></p><pre><code>Sara\n84</code></pre>\n<p>برای دسترسی به نمره سارا ابتدا کلید s101 و سپس کلید score را می‌خوانیم. هر سطح را جداگانه دنبال کن تا ساختار پیچیده گیج‌کننده نشود.</p>\n<h2>۱۶. پیمایش دیکشنری تو در تو</h2>\n<pre><code>students = {\n    \"s101\": {\"name\": \"Sara\", \"score\": 92},\n    \"s102\": {\"name\": \"Omid\", \"score\": 84}\n}\n\nfor student_id, info in students.items():\n    print(\"ID:\", student_id)\n    print(\"Name:\", info[\"name\"])\n    print(\"Score:\", info[\"score\"])</code></pre>\n<p>در هر دور حلقه، student_id شناسه و info دیکشنری داخلی همان دانشجو است.</p>\n<h2>۱۷. Dictionary Comprehension</h2>\n<p>Dictionary Comprehension روشی کوتاه برای ساخت دیکشنری از یک حلقه است. ابتدا شکل معمولی را یاد بگیر و سپس از شکل کوتاه استفاده کن.</p>\n<pre><code>squares = {}\n\nfor number in range(1, 6):\n    squares[number] = number ** 2\n\nprint(squares)\n\nshort_squares = {n: n ** 2 for n in range(1, 6)}\nprint(short_squares)</code></pre>\n<p><b>خروجی:</b></p><pre><code>{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}\n{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</code></pre>\n<h2>۱۸. شرط در Dictionary Comprehension</h2>\n<pre><code>even_squares = {\n    n: n ** 2\n    for n in range(1, 11)\n    if n % 2 == 0\n}\n\nprint(even_squares)</code></pre>\n<p><b>خروجی:</b></p><pre><code>{2: 4, 4: 16, 6: 36, 8: 64, 10: 100}</code></pre>\n<p>عبارت if فقط عددهای زوج را وارد دیکشنری می‌کند. علامت % باقی‌مانده تقسیم را می‌دهد و باقی‌مانده صفر یعنی عدد بر ۲ بخش‌پذیر است.</p>\n<h2>۱۹. کپی دیکشنری و تفاوت ارجاع</h2>\n<p>وقتی می‌نویسی second = first، هر دو نام به همان دیکشنری اشاره می‌کنند. برای یک کپی سطحی (Shallow Copy) می‌توان از copy() استفاده کرد. در دیکشنری‌های تو در تو، copy() دیکشنری‌های داخلی را جداگانه کپی نمی‌کند؛ فعلاً این تفاوت را بشناس.</p>\n<pre><code>original = {\"name\": \"Ali\", \"score\": 80}\nreference = original\nseparate = original.copy()\n\nreference[\"score\"] = 95\n\nprint(original[\"score\"])\nprint(separate[\"score\"])</code></pre>\n<p><b>خروجی:</b></p><pre><code>95\n80</code></pre>\n<h2>۲۰. ترکیب دو دیکشنری</h2>\n<p>در Python 3.9 و نسخه‌های جدیدتر، عملگر | می‌تواند دو دیکشنری را ترکیب کند. اگر کلیدی در هر دو باشد، مقدار دیکشنری سمت راست برنده می‌شود. روش update نیز برای تغییر دیکشنری موجود مناسب است.</p>\n<pre><code>first = {\"name\": \"Sara\", \"score\": 80}\nsecond = {\"city\": \"Herat\", \"score\": 95}\n\ncombined = first | second\nprint(combined)</code></pre>\n<p><b>خروجی:</b></p><pre><code>{'name': 'Sara', 'score': 95, 'city': 'Herat'}</code></pre>\n<h2>۲۱. خطاهای رایج</h2>\n<ul><li><b>KeyError:</b> دسترسی به کلیدی که وجود ندارد؛ از get یا بررسی in استفاده کن.</li><li><b>TypeError: unhashable type:</b> استفاده از List یا دیکشنری به عنوان کلید؛ کلید باید Hashable باشد.</li><li><b>کلید تکراری:</b> کلیدها یکتا هستند؛ تعریف دوباره همان کلید مقدار قبلی را جایگزین می‌کند.</li><li><b>اشتباه در نام کلید:</b> \"Name\" و \"name\" دو کلید متفاوت‌اند؛ حروف بزرگ و کوچک فرق دارند.</li><li><b>فراموش‌کردن دونقطه یا کاما:</b> ساختار جفت‌ها و جداکننده‌ها را دقیق بنویس.</li></ul>\n<h2>۲۲. تمرین تحلیل کد</h2>\n<pre><code>person = {\"name\": \"Mina\", \"age\": 18}\nperson[\"age\"] = 19\nperson[\"city\"] = \"Herat\"\n\nfor key, value in person.items():\n    print(key, \"=\", value)</code></pre>\n<p>پیش از اجرا، خروجی را حدس بزن. سپس برنامه را در VS Code اجرا کن و هر خط را با توضیح خودت شرح بده.</p>\n<h2>۲۳. الگوریتم پروژه کوچک</h2>\n<p><b>مسئله:</b> نام و نمره چند دانشجو را در دیکشنری ذخیره کن و میانگین نمره‌ها را محاسبه کن.</p>\n<ol><li>یک دیکشنری خالی بساز.</li><li>نام و نمره هر دانشجو را دریافت کن.</li><li>نام را کلید و نمره را مقدار قرار بده.</li><li>مقدارهای دیکشنری را جمع کن.</li><li>مجموع را بر تعداد دانشجوها تقسیم کن.</li><li>نتیجه را نمایش بده.</li></ol>\n<h3>English Pseudocode</h3>\n<pre><code>START\nCREATE an empty dictionary called scores\nREPEAT for each student\n    INPUT student name\n    INPUT student score\n    STORE score using name as key\nSET total to 0\nFOR each score in scores values\n    ADD score to total\nCALCULATE average\nDISPLAY average\nEND</code></pre>\n<h3>Flowchart</h3>\n<div class=\"flowchart\"><div class=\"flow-node\">START</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">Create empty scores dictionary</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">Input names and scores</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">Store each name: score pair</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">Calculate total and average</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">Display average</div><div class=\"flow-arrow\">↓</div><div class=\"flow-node\">END</div></div>\n<h2>۲۴. پروژه عملی اول: دفترچه مشخصات دانشجویان</h2>\n<p><b>هدف:</b> ساخت برنامه‌ای کوچک که مشخصات چند دانشجو را در دیکشنری تو در تو نگه‌داری کند و امکان نمایش یک دانشجو را بدهد.</p>\n<pre><code>students = {\n    \"s101\": {\"name\": \"Sara\", \"major\": \"Software\", \"score\": 92},\n    \"s102\": {\"name\": \"Omid\", \"major\": \"Software\", \"score\": 84},\n    \"s103\": {\"name\": \"Mina\", \"major\": \"Mathematics\", \"score\": 89}\n}\n\nstudent_id = input(\"Enter student ID: \")\n\nif student_id in students:\n    student = students[student_id]\n    print(\"Name:\", student[\"name\"])\n    print(\"Major:\", student[\"major\"])\n    print(\"Score:\", student[\"score\"])\nelse:\n    print(\"Student not found\")</code></pre>\n<p><b>نمونه اجرا:</b></p><pre><code>Enter student ID: s101\nName: Sara\nMajor: Software\nScore: 92</code></pre>\n<p><b>تشریح کد:</b> ابتدا اطلاعات سه دانشجو در یک دیکشنری اصلی قرار می‌گیرد. شناسه هر دانشجو کلید اصلی است و مقدار آن یک دیکشنری داخلی است. input شناسه را از کاربر می‌گیرد. شرط in بررسی می‌کند که شناسه موجود باشد. سپس student به اطلاعات همان فرد اشاره می‌کند و سه ویژگی چاپ می‌شود. اگر شناسه وجود نداشته باشد، پیام مناسب نمایش داده می‌شود.</p>\n<p><b>توسعه پروژه:</b> قابلیت افزودن دانشجو، تغییر نمره، حذف رکورد، محاسبه میانگین و جلوگیری از ثبت شناسه تکراری را اضافه کن. فعلاً داده‌ها فقط تا زمان بسته‌شدن برنامه در حافظه می‌مانند؛ ذخیره‌سازی در فایل را در درس فایل‌ها می‌آموزیم.</p>\n<h2>۲۵. پروژه عملی دوم: شمارش رخدادهای نمونه</h2>\n<p><b>هدف:</b> تمرین دیکشنری با داده‌های ساختگی و بی‌خطر. این پروژه هیچ دستگاه یا شبکه‌ای را بررسی نمی‌کند و فقط چند مقدار نمونه را می‌شمارد.</p>\n<pre><code>events = [\n    \"login_success\",\n    \"login_failed\",\n    \"login_success\",\n    \"password_reset\",\n    \"login_failed\",\n    \"login_success\"\n]\n\ncounts = {}\n\nfor event in events:\n    if event in counts:\n        counts[event] += 1\n    else:\n        counts[event] = 1\n\nfor event, count in counts.items():\n    print(event, \":\", count)</code></pre>\n<p><b>خروجی:</b></p><pre><code>login_success : 3\nlogin_failed : 2\npassword_reset : 1</code></pre>\n<p><b>تشریح:</b> لیست events داده‌های ساختگی را نگه می‌دارد. دیکشنری counts شمارنده هر نوع رخداد است. اگر رخداد قبلاً دیده شده باشد، شمارنده یک واحد زیاد می‌شود؛ در غیر آن مقدار اولیه یک ثبت می‌شود. در پایان items کلید و شمارنده را برای چاپ فراهم می‌کند.</p>\n<h2>۲۶. تمرین‌های تشریحی</h2>\n<p>تمرین‌ها را خودت در VS Code بنویس. فقط دیدن جواب کافی نیست؛ برای هر تمرین ابتدا الگوریتم را با زبان ساده بنویس و بعد کدنویسی کن.</p>\n<ol>\n<li>دیکشنری با نام، سن و شهر خودت بساز و هر مقدار را جداگانه چاپ کن.</li>\n<li>یک کلید تازه به دیکشنری اضافه کن.</li>\n<li>مقدار یکی از کلیدهای موجود را تغییر بده.</li>\n<li>تفاوت دسترسی مستقیم و get را با یک مثال نشان بده.</li>\n<li>با update دو ویژگی تازه اضافه کن.</li>\n<li>یک کلید را با pop حذف کن و مقدار حذف‌شده را چاپ کن.</li>\n<li>با in بررسی کن که کلید email وجود دارد یا نه.</li>\n<li>با for همه کلیدها و مقدارها را چاپ کن.</li>\n<li>فقط values را پیمایش و مجموع عددی آن‌ها را محاسبه کن.</li>\n<li>دیکشنری سه کتاب بساز که عنوان و تعداد صفحه داشته باشند.</li>\n<li>یک دیکشنری تو در تو برای دو دانشجو بساز و نمره نفر دوم را چاپ کن.</li>\n<li>با Dictionary Comprehension مربع عددهای ۱ تا ۱۰ را بساز.</li>\n<li>فقط عددهای فرد را با شرط در یک دیکشنری جدید نگه‌داری کن.</li>\n<li>با copy یک کپی بساز و تفاوت آن را با انتساب معمولی آزمایش کن.</li>\n<li>برنامه شمارش تکرار کلمه‌ها را با یک جمله انگلیسی یا دری بساز.</li>\n<li>برنامه دفترچه دانشجویان را توسعه بده تا نمره میانگین را نیز نمایش دهد.</li>\n<li>اگر کاربر شناسه ناموجود وارد کرد، برنامه باید بدون خطا پیام مناسب بدهد.</li>\n<li>برای یکی از پروژه‌ها Flowchart و English Pseudocode مستقل تهیه کن.</li>\n</ol>\n<h2>۲۷. پرسش‌های مرور</h2>\n<ul><li>چرا برای مشخصات یک شخص Dictionary می‌تواند از List مناسب‌تر باشد؟</li><li>چرا کلیدهای دیکشنری باید یکتا باشند؟</li><li>تفاوت pop و del چیست؟</li><li>items چه چیزی برمی‌گرداند؟</li><li>چرا استفاده از get گاهی امن‌تر است؟</li></ul>\n<div class=\"quiz-box\"><h2>۲۸. آزمون پایان درس</h2><p>هر پرسش ۲۰ امتیاز دارد. حد نصاب قبولی ۷۰ از ۱۰۰ است. به هر پنج پرسش پاسخ بده.</p>\n<form id=\"lessonQuiz\">\n<div class=\"quiz-question\"><b>۱. Dictionary اطلاعات را چگونه نگه‌داری می‌کند؟</b><label><input type=\"radio\" name=\"q1\" value=\"a\"> فقط با اندیس عددی</label><label><input type=\"radio\" name=\"q1\" value=\"b\"> به شکل جفت‌های کلید و مقدار</label><label><input type=\"radio\" name=\"q1\" value=\"c\"> فقط به شکل متن</label></div>\n<div class=\"quiz-question\"><b>۲. اگر کلید وجود نداشته باشد، کدام روش به طور معمول KeyError نمی‌دهد؟</b><label><input type=\"radio\" name=\"q2\" value=\"a\"> student[\"city\"]</label><label><input type=\"radio\" name=\"q2\" value=\"b\"> del student[\"city\"]</label><label><input type=\"radio\" name=\"q2\" value=\"c\"> student.get(\"city\")</label></div>\n<div class=\"quiz-question\"><b>۳. برای پیمایش هم‌زمان کلید و مقدار از کدام متد استفاده می‌شود؟</b><label><input type=\"radio\" name=\"q3\" value=\"a\"> values()</label><label><input type=\"radio\" name=\"q3\" value=\"b\"> keys()</label><label><input type=\"radio\" name=\"q3\" value=\"c\"> items()</label></div>\n<div class=\"quiz-question\"><b>۴. نتیجه اجرای این کد چیست؟ d={\"x\":2}; d[\"x\"]=5</b><label><input type=\"radio\" name=\"q4\" value=\"a\"> مقدار x برابر ۵ می‌شود</label><label><input type=\"radio\" name=\"q4\" value=\"b\"> دو کلید x ساخته می‌شود</label><label><input type=\"radio\" name=\"q4\" value=\"c\"> دیکشنری خالی می‌شود</label></div>\n<div class=\"quiz-question\"><b>۵. در Dictionary Comprehension کدام نماد بین کلید و مقدار قرار می‌گیرد؟</b><label><input type=\"radio\" name=\"q5\" value=\"a\"> ;</label><label><input type=\"radio\" name=\"q5\" value=\"b\"> :</label><label><input type=\"radio\" name=\"q5\" value=\"c\"> @</label></div>\n<button type=\"button\" class=\"primary-button\" id=\"submitDetailedQuiz\">ثبت پاسخ‌ها و دیدن نمره</button><div id=\"detailedQuizResult\" class=\"quiz-result\" aria-live=\"polite\"></div>\n</form></div>\n<div class=\"lesson-completion\"><h2>۲۹. شرایط تکمیل درس</h2><p>پروژه دفترچه دانشجویان و پروژه شمارش رخدادهای نمونه را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۷۰ امتیاز بگیر. آزمون به‌صورت خودکار بررسی می‌شود؛ پروژه‌ها و تمرین‌های تشریحی را نیز برای ارزیابی معلم آماده کن.</p><button class=\"primary-button\" id=\"completeDetailedLesson\" disabled>تکمیل درس و بازکردن درس بعدی</button><p id=\"completionHint\" class=\"muted\">ابتدا آزمون را با نمرهٔ قبولی تکمیل کن.</p></div>\n</section>";
 
 openLesson = function(n){
-  if(n!==1 && n!==2 && n!==3 && n!==4 && n!==5 && n!==6 && n!==7 && n!==8 && n!==9 && n!==10 && n!==11 && n!==12 && n!==13 && n!==14){showPage("lesson");const l=lessons[n-1];$("#lessonContent").innerHTML='<span class="eyebrow">فصل '+fa(Math.ceil(n/10))+' · درس '+fa(n)+'</span><h1>'+l[0]+'</h1><p>'+l[1]+'</p><div class="info-box">محتوای مفصل این درس هنوز در حال نگارش است. این عنوان را فعلاً متن نهایی در نظر نگیر.</div>';return;}
-  showPage("lesson");$("#lessonContent").innerHTML=(n===1?detailedLessonOne:n===2?detailedLessonTwo:n===3?detailedLessonThree:n===4?detailedLessonFour:n===5?detailedLessonFive:n===6?detailedLessonSix:n===7?detailedLessonSeven:n===8?detailedLessonEight:n===9?detailedLessonNine:n===10?detailedLessonTen:n===11?detailedLessonEleven:n===12?detailedLessonTwelve:n===13?detailedLessonThirteen:detailedLessonFourteen);let passed=false;
+  if(n!==1 && n!==2 && n!==3 && n!==4 && n!==5 && n!==6 && n!==7 && n!==8 && n!==9 && n!==10 && n!==11 && n!==12 && n!==13 && n!==14 && n!==15){showPage("lesson");const l=lessons[n-1];$("#lessonContent").innerHTML='<span class="eyebrow">فصل '+fa(Math.ceil(n/10))+' · درس '+fa(n)+'</span><h1>'+l[0]+'</h1><p>'+l[1]+'</p><div class="info-box">محتوای مفصل این درس هنوز در حال نگارش است. این عنوان را فعلاً متن نهایی در نظر نگیر.</div>';return;}
+  showPage("lesson");$("#lessonContent").innerHTML=(n===1?detailedLessonOne:n===2?detailedLessonTwo:n===3?detailedLessonThree:n===4?detailedLessonFour:n===5?detailedLessonFive:n===6?detailedLessonSix:n===7?detailedLessonSeven:n===8?detailedLessonEight:n===9?detailedLessonNine:n===10?detailedLessonTen:n===11?detailedLessonEleven:n===12?detailedLessonTwelve:n===13?detailedLessonThirteen:n===14?detailedLessonFourteen:detailedLessonFifteen);let passed=false;
   $("#submitDetailedQuiz").onclick=async()=>{
-    const answers=n===1?{q1:"a",q2:"b",q3:"c",q4:"a",q5:"b"}:n===2?{q1:"b",q2:"a",q3:"c",q4:"a",q5:"b"}:n===3?{q1:"a",q2:"a",q3:"b",q4:"c",q5:"a"}:n===4?{q1:"b",q2:"c",q3:"a",q4:"b",q5:"a"}:n===5?{q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"}:n===6?{q1:"b",q2:"c",q3:"a",q4:"c",q5:"b"}:n===7?{q1:"b",q2:"c",q3:"a",q4:"c",q5:"a"}:n===8?{q1:"a",q2:"b",q3:"c",q4:"b",q5:"a"}:n===9?{q1:"a",q2:"a",q3:"b",q4:"b",q5:"c"}:n===10?{q1:"a",q2:"b",q3:"a",q4:"b",q5:"a"}:n===11?{q1:"b",q2:"a",q3:"b",q4:"c",q5:"a"}:n===12?{q1:"b",q2:"c",q3:"a",q4:"b",q5:"c"}:n===13?{q1:"c",q2:"b",q3:"c",q4:"a",q5:"b"}:{q1:"b",q2:"c",q3:"c",q4:"a",q5:"b"};let score=0,answered=0;
+    const answers=n===1?{q1:"a",q2:"b",q3:"c",q4:"a",q5:"b"}:n===2?{q1:"b",q2:"a",q3:"c",q4:"a",q5:"b"}:n===3?{q1:"a",q2:"a",q3:"b",q4:"c",q5:"a"}:n===4?{q1:"b",q2:"c",q3:"a",q4:"b",q5:"a"}:n===5?{q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"}:n===6?{q1:"b",q2:"c",q3:"a",q4:"c",q5:"b"}:n===7?{q1:"b",q2:"c",q3:"a",q4:"c",q5:"a"}:n===8?{q1:"a",q2:"b",q3:"c",q4:"b",q5:"a"}:n===9?{q1:"a",q2:"a",q3:"b",q4:"b",q5:"c"}:n===10?{q1:"a",q2:"b",q3:"a",q4:"b",q5:"a"}:n===11?{q1:"b",q2:"a",q3:"b",q4:"c",q5:"a"}:n===12?{q1:"b",q2:"c",q3:"a",q4:"b",q5:"c"}:n===13?{q1:"c",q2:"b",q3:"c",q4:"a",q5:"b"}:n===14?{q1:"b",q2:"c",q3:"c",q4:"a",q5:"b"}:{q1:"b",q2:"b",q3:"c",q4:"a",q5:"a"};let score=0,answered=0;
     Object.keys(answers).forEach(k=>{const v=document.querySelector('input[name="'+k+'"]:checked');if(v){answered++;if(v.value===answers[k])score+=20;}});
     const result=$("#detailedQuizResult");
     if(answered<5){result.textContent="لطفاً به هر پنج پرسش پاسخ بده. پاسخ داده‌شده: "+answered+" از ۵.";passed=false;$("#completeDetailedLesson").disabled=true;return;}
