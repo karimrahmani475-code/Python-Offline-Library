@@ -83,3 +83,34 @@ body{
   .lesson-document h1{font-size:27px}
   .lesson-document h2{font-size:21px}
 }
+
+
+/* Lesson reading layout, quiz and algorithm diagrams */
+.lesson-document{font-size:16px;line-height:2.2;padding:clamp(18px,3vw,34px);background:#fff;border:1px solid var(--line);border-radius:16px}
+.lesson-document>h1{font-size:32px;line-height:1.8;margin:12px 0}
+.lesson-document>p{font-size:16px;line-height:2.25;color:#354158}
+.lesson-document h2{font-size:23px;margin:34px 0 12px;color:#172b45}
+.lesson-document h3{font-size:18px;margin:23px 0 8px;color:#263d5b}
+.lesson-document li{font-size:15px;line-height:2.2;margin:5px 0}
+.lesson-document table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
+.lesson-document th,.lesson-document td{border:1px solid #e4e9f0;padding:10px 12px;text-align:right;min-width:120px}
+.lesson-document th{background:#edf3f8;color:#203650}
+.lesson-document .project-lesson{background:#f7f9fc;border:1px solid #e1e8f0;border-radius:13px;padding:18px;margin:18px 0}
+.lesson-document .quiz-question{padding:14px 0;border-bottom:1px solid #e8edf3}
+.lesson-document .quiz-question label{display:block;padding:7px 10px;border-radius:8px}
+.lesson-document .quiz-question label:hover{background:#f1f5fa}
+.lesson-document .quiz-question input{margin-left:8px}
+.lesson-document .flowchart{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px;background:#f7f9fc;border:1px solid #e5eaf1;border-radius:12px;margin:18px 0}
+.lesson-document .flow-node{padding:10px 18px;text-align:center;max-width:100%;font:600 14px/1.6 Consolas,monospace;color:#19334d}
+.lesson-document .flow-node.terminal{border:2px solid #438b78;border-radius:30px;background:#e9f7f1;min-width:130px}
+.lesson-document .flow-node.process{border:2px solid #6f82bd;background:#edf1ff;border-radius:5px}
+.lesson-document .flow-node.input-output{border:2px solid #bd9850;background:#fff6df;transform:skew(-8deg)}
+.lesson-document .flow-arrow{font-size:22px;color:#65748b;line-height:1}
+.lesson-document .lesson-completion{border-top:2px solid #e8edf3;margin-top:30px;padding-top:18px}
+.lesson-document button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){
+ .lesson-document{padding:17px;font-size:15px}
+ .lesson-document>h1{font-size:27px}
+ .lesson-document h2{font-size:21px}
+ .lesson-document>p,.lesson-document li{font-size:15px}
+}
