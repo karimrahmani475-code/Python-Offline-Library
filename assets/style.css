@@ -324,3 +324,19 @@ html,body,button,input,textarea,select{
 }
 body{font-size:16px;line-height:2.05}
 .lesson-document p,.lesson-document li{line-height:2.25}
+
+/* Student profile */
+.profile-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start;margin-top:20px}
+.profile-card,.profile-form{padding:24px}
+.profile-id-label{font-size:12px;color:var(--muted)}
+.profile-id{font-size:48px;line-height:1.5;font-weight:800;color:var(--purple);letter-spacing:2px}
+.profile-summary{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;overflow-wrap:anywhere}
+.profile-summary h3{font-size:17px;margin:0 0 8px}
+.profile-summary p{font-size:12px;margin:7px 0;color:var(--ink)}
+.profile-form{display:grid;gap:10px}
+.profile-form label{font-size:12px;font-weight:700;margin-top:5px}
+.profile-form input,.profile-form select,.profile-form textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+.profile-form input:focus,.profile-form select:focus,.profile-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7564e81a}
+.profile-form textarea{resize:vertical}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:760px){.profile-layout{grid-template-columns:1fr}.profile-card,.profile-form{padding:18px}}
