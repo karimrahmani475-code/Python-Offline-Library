@@ -12,15 +12,24 @@ if %errorlevel%==0 (
 if not exist ".venv\Scripts\python.exe" (
     echo Creating local Python environment...
     %PYTHON% -m venv .venv
+    if errorlevel 1 (
+        echo Could not create the Python environment.
+        pause
+        exit /b 1
+    )
 )
 
-echo Installing or checking backend packages...
-".venv\Scripts\python.exe" -m pip install -r backend\requirements.txt
-if errorlevel 1 (
-    echo.
-    echo Package installation failed. Check your internet connection and try again.
-    pause
-    exit /b 1
+if not exist ".venv\backend-ready" (
+    echo Installing backend packages for the first time...
+    echo This first step needs an internet connection.
+    ".venv\Scripts\python.exe" -m pip install -r backend\requirements.txt
+    if errorlevel 1 (
+        echo.
+        echo Package installation failed. Connect to the internet and run this file again.
+        pause
+        exit /b 1
+    )
+    echo ready> ".venv\backend-ready"
 )
 
 echo.
