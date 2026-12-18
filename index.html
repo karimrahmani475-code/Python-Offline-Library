@@ -239,7 +239,7 @@ print("Hello", name)
   <div class="profile-layout">
     <article class="panel profile-card">
       <div class="profile-card-top">
-        <div class="profile-avatar" aria-hidden="true">◎</div>
+        <div class="profile-avatar" id="profileAvatarPreview" aria-label="عکس پروفایل">◎</div>
         <div><span class="profile-id-label">پروفایل یادگیرنده</span><h2 class="profile-card-title">کارت دانشجویی</h2></div>
         <span class="profile-local-tag">محلی</span>
       </div>
@@ -253,6 +253,11 @@ print("Hello", name)
     </article>
     <form class="panel profile-form" id="profileForm">
       <div class="panel-heading"><div><span class="eyebrow">مشخصات شخصی آموزشی</span><h3>اطلاعات دانشجو</h3></div><span class="tag">ذخیره آفلاین</span></div>
+      <div class="profile-photo-control">
+        <label for="profilePhotoInput">عکس پروفایل</label>
+        <div class="profile-photo-actions"><input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><button class="secondary-button" type="button" id="removeProfilePhoto">حذف عکس</button></div>
+        <small>عکس در همین مرورگر ذخیره می‌شود. فرمت‌های JPG، PNG، WebP و GIF؛ حداکثر حجم ۱ مگابایت.</small>
+      </div>
       <label for="profileFullName">نام و تخلص</label><input id="profileFullName" name="fullName" type="text" maxlength="70" autocomplete="name" required placeholder="نام کامل خود را بنویس">
       <label for="profileDisplayName">نام نمایشی (اختیاری)</label><input id="profileDisplayName" name="displayName" type="text" maxlength="35" placeholder="نامی که در کتابخانه دیده شود">
       <label for="profileEducation">سطح فعلی آموزش</label><select id="profileEducation" name="education"><option value="مبتدی">مبتدی</option><option value="آشنایی ابتدایی با پایتون">آشنایی ابتدایی با پایتون</option><option value="متوسط">متوسط</option></select>
