@@ -442,3 +442,79 @@ body{font-size:16px;line-height:2.05}
   .stat-icon{width:35px;height:35px}
   .stat-card strong{font-size:19px}
 }
+
+
+/* Student profile card and mobile-first usability refinement */
+.profile-layout{grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);gap:22px}
+.profile-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#fff 0%,#f7f6ff 100%);border-color:#e4e0fb;min-height:100%}
+.profile-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#7564e8,#39a6b8)}
+.profile-card-top{display:flex;align-items:center;gap:13px;padding-bottom:20px;border-bottom:1px solid #e8e6f3}
+.profile-avatar{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#7564e8,#3c78a5);color:#fff;font-size:29px;box-shadow:0 8px 20px #7564e82e}
+.profile-card-title{font-size:19px;margin:2px 0;color:#1d2b43}
+.profile-local-tag{margin-right:auto;border:1px solid #ccefe3;background:#eaf9f3;color:#168263;padding:4px 10px;border-radius:30px;font-size:11px}
+.profile-id-block{padding:21px 0 8px}
+.profile-id{font-size:54px;line-height:1.35;letter-spacing:1px}
+.profile-id-help{font-size:12px;color:var(--muted);margin:2px 0}
+.profile-summary{margin-top:14px;padding-top:17px}
+.profile-summary h3{font-size:20px;color:#243450}
+.profile-summary p{font-size:14px;line-height:2.1}
+.profile-card-footer{display:flex;align-items:center;gap:8px;margin-top:22px;padding-top:14px;border-top:1px solid #e8e6f3;color:#7c879b;font-size:12px}
+.profile-status-dot{width:8px;height:8px;border-radius:50%;background:#26b58b;box-shadow:0 0 0 4px #26b58b20}
+.profile-form{gap:12px}
+.profile-form label{font-size:14px;margin-top:7px}
+.profile-form input,.profile-form select,.profile-form textarea{font-size:15px;min-height:48px;padding:12px 14px}
+.profile-form textarea{min-height:110px}
+.profile-actions{margin-top:10px}
+.profile-privacy-note{font-size:12px;line-height:2.1;color:#758198;background:#f5f7fb;border:1px solid #e8edf4;border-radius:10px;padding:12px;margin:6px 0 0}
+
+/* Phone and tablet layouts: larger tap targets, no horizontal overflow */
+@media(max-width:900px){
+  .profile-layout{grid-template-columns:1fr}
+  .profile-card{min-height:unset}
+  .profile-card-top{gap:12px}
+  .profile-id{font-size:48px}
+}
+@media(max-width:760px){
+  .sidebar{width:min(86vw,320px);padding:25px 17px;overflow-y:auto}
+  .main-area{width:100%;margin:0;padding:0 17px;min-width:0}
+  .topbar{position:sticky;top:0;z-index:8;background:rgba(244,246,251,.96);backdrop-filter:blur(12px);gap:10px}
+  .breadcrumb{font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{gap:9px;flex-shrink:0}
+  .avatar{width:42px;height:42px;font-size:16px}
+  .menu-button{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:19px}
+  .page{min-width:0}
+  .profile-layout{display:flex;flex-direction:column;gap:15px}
+  .profile-card,.profile-form{width:100%;padding:19px}
+  .profile-card{order:0}
+  .profile-form{order:1}
+  .profile-card-title{font-size:18px}
+  .profile-id{font-size:46px}
+  .profile-summary h3{font-size:18px}
+  .profile-summary p{font-size:14px;overflow-wrap:anywhere}
+  .profile-form label{font-size:14px}
+  .profile-form input,.profile-form select,.profile-form textarea{font-size:16px;min-height:49px}
+  .profile-actions{display:grid;grid-template-columns:1fr}
+  .profile-actions button{width:100%;min-height:48px}
+  .profile-privacy-note{font-size:12px}
+  .lesson-document{width:100%;max-width:100%;overflow-wrap:anywhere}
+  .lesson-document pre{max-width:100%;overflow-x:auto}
+  .toolbar{gap:10px;flex-wrap:wrap}
+  .toolbar input{width:100%;min-width:0}
+  .editor-panel textarea{min-height:260px}
+  .book-cover-wrap{width:100%;gap:24px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid,.project-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .main-area{padding:0 12px}
+  .topbar{height:64px;margin-bottom:17px}
+  .breadcrumb{font-size:12px}
+  .profile-card,.profile-form{padding:16px}
+  .profile-avatar{width:47px;height:47px;font-size:25px}
+  .profile-id{font-size:42px}
+  .profile-id-block{padding-top:17px}
+  .profile-card-footer{font-size:11px}
+  .profile-actions{gap:9px}
+  .profile-form input,.profile-form select,.profile-form textarea{padding:11px}
+  .stats-grid{gap:8px}
+}
