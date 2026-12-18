@@ -40,14 +40,49 @@ $("#resetSettings").onclick=()=>{localStorage.removeItem("pythonLibrarySettings"
 renderLibrarySettings();
 function renderStudentProfile(){
  const p=loadStudentProfile();
- if(!p){$("#profileStudentId").textContent="۱۰۱";$("#profileSummary").innerHTML="<p>هنوز پروفایلی ثبت نشده است. فرم را تکمیل کن.</p>";$("#profileButton").textContent="د";return}
+ const avatar=$("#profileAvatarPreview");
+ if(!p){
+  $("#profileStudentId").textContent="۱۰۱";
+  $("#profileSummary").innerHTML="<p>هنوز پروفایلی ثبت نشده است. فرم را تکمیل کن.</p>";
+  $("#profileButton").textContent="د";
+  avatar.textContent="◎";avatar.style.backgroundImage="";avatar.classList.remove("has-photo");
+  $("#profilePhotoInput").value="";
+  return;
+ }
  $("#profileStudentId").textContent=fa(p.id);
  $("#profileSummary").innerHTML="<h3>"+escapeProfileText(p.displayName||p.fullName)+"</h3><p>نام و تخلص: "+escapeProfileText(p.fullName)+"</p><p>سطح: "+escapeProfileText(p.education)+"</p><p>هدف: "+escapeProfileText(p.goal||"ثبت نشده")+"</p>";
  $("#profileButton").textContent=(p.displayName||p.fullName).trim().slice(0,1);
+ if(p.photo&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(p.photo)){
+  avatar.innerHTML="";avatar.style.backgroundImage="url('"+p.photo+"')";avatar.classList.add("has-photo");
+  $("#profileButton").style.backgroundImage="url('"+p.photo+"')";$("#profileButton").classList.add("avatar-has-photo");
+ }else{
+  avatar.textContent="◎";avatar.style.backgroundImage="";avatar.classList.remove("has-photo");
+  $("#profileButton").style.backgroundImage="";$("#profileButton").classList.remove("avatar-has-photo");
+ }
  $("#profileFullName").value=p.fullName||"";$("#profileDisplayName").value=p.displayName||"";$("#profileEducation").value=p.education||"مبتدی";$("#profileGoal").value=p.goal||"";
 }
 function openStudentProfile(){showPage("profile");renderStudentProfile()}
 $("#profileButton").onclick=openStudentProfile;
+
+$("#profilePhotoInput").onchange=e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const allowed=["image/jpeg","image/png","image/webp","image/gif"];
+ if(!allowed.includes(file.type)){toast("لطفاً یک عکس JPG، PNG، WebP یا GIF انتخاب کن.");e.target.value="";return}
+ if(file.size>1024*1024){toast("حجم عکس باید کمتر از ۱ مگابایت باشد.");e.target.value="";return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const p=loadStudentProfile()||{id:101};
+  p.photo=reader.result;
+  try{localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();toast("عکس پروفایل ذخیره شد.")}
+  catch{toast("فضای ذخیره‌سازی مرورگر کافی نیست؛ عکس کوچک‌تری انتخاب کن.")}
+ };
+ reader.onerror=()=>toast("خواندن عکس انجام نشد؛ دوباره تلاش کن.");
+ reader.readAsDataURL(file);
+};
+$("#removeProfilePhoto").onclick=()=>{
+ const p=loadStudentProfile();if(p){delete p.photo;localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();toast("عکس پروفایل حذف شد.")}
+ $("#profilePhotoInput").value="";
+};
 $("#profileForm").onsubmit=e=>{
  e.preventDefault();const fullName=$("#profileFullName").value.trim();if(!fullName){toast("لطفاً نام و تخلص را وارد کن.");return}
  let p=loadStudentProfile();
