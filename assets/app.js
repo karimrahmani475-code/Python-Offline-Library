@@ -104,7 +104,7 @@ $("#profileForm").onsubmit=async e=>{
  let p=loadStudentProfile()||{};
  p.fullName=fullName;p.displayName=$("#profileDisplayName").value.trim()||fullName;p.education=$("#profileEducation").value;p.goal=$("#profileGoal").value.trim();
  if(backendOnline){
-  const payload={full_name:p.fullName,display_name:p.displayName,education:p.education,goal:p.goal};
+  const payload={full_name:p.fullName,display_name:p.displayName,education:p.education,goal:p.goal,photo:p.photo||""};
   try{
    const saved=backendStudentId
     ?await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify(payload)})
@@ -167,7 +167,7 @@ async function syncProfileFromBackend(){
   try{
    const remote=await apiRequest("/api/students/"+backendStudentId);
    if(local){
-    const payload={full_name:local.fullName,display_name:local.displayName||local.fullName,education:local.education||"مبتدی",goal:local.goal||""};
+    const payload={full_name:local.fullName,display_name:local.displayName||local.fullName,education:local.education||"مبتدی",goal:local.goal||"",photo:local.photo||""};
     const updated=await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify(payload)});
     local={...updated,id:updated.id,...(local.photo?{photo:local.photo}:{})};
    }else local={...remote,id:remote.id};
