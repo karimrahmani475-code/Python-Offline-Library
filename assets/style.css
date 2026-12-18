@@ -225,3 +225,21 @@ body{
  .department-info b{font-size:12px}.department-info small{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.department-card img{transition:none}.department-card:hover img{transform:none}}
+
+
+/* Final local-first library polish */
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+.library-photo img,.department-card img,.hero-art img{background:#10263d}
+.library-photo img{filter:saturate(.92) contrast(1.03)}
+.library-photo:hover img{transform:scale(1.035)}
+.digital-library-3d{border:1px solid #6ba6c455}
+.library3d-scene{transition:transform .5s ease}
+.digital-library-3d:hover .library3d-scene{transform:perspective(1000px) rotateY(-2deg) translateY(-3px)}
+.department-card{border:1px solid #9bbbd52b;transition:transform .25s ease,box-shadow .25s ease}
+.department-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px #0b223b30}
+.department-info small{max-width:95%}
+.photo-section-heading{align-items:end}
+.library-photo-grid{gap:14px}
+.library-photo{border-radius:16px;overflow:hidden}
+.library-photo .photo-overlay{background:linear-gradient(0deg,#071626e8,transparent)}
+@media(prefers-reduced-motion:reduce){.library3d-scene,.department-card{transition:none}.digital-library-3d:hover .library3d-scene,.department-card:hover{transform:none}}
