@@ -49,6 +49,7 @@ def initialize_database() -> None:
                 display_name TEXT NOT NULL DEFAULT '',
                 education TEXT NOT NULL DEFAULT 'مبتدی',
                 goal TEXT NOT NULL DEFAULT '',
+                photo_data TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
@@ -94,6 +95,7 @@ class StudentCreate(BaseModel):
     display_name: str = Field(default="", max_length=60)
     education: Literal["مبتدی", "آشنایی ابتدایی با پایتون", "متوسط"] = "مبتدی"
     goal: str = Field(default="", max_length=500)
+    photo: str = Field(default="", max_length=1_400_000)
 
 
 class StudentUpdate(StudentCreate):
@@ -120,6 +122,20 @@ def student_or_404(db: sqlite3.Connection, student_id: int) -> sqlite3.Row:
     return row
 
 
+def serialize_student(row: sqlite3.Row) -> dict:
+    data = dict(row)
+    data["photo"] = data.pop("photo_data", "")
+    return data
+
+
+def validate_photo(photo: str) -> None:
+    if photo and not any(
+        photo.startswith(f"data:image/{kind};base64,")
+        for kind in ("jpeg", "png", "webp", "gif")
+    ):
+        raise HTTPException(status_code=422, detail="Unsupported profile photo format.")
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "service": "Python Offline Library API", "database": "SQLite"}
@@ -130,6 +146,7 @@ def create_student(payload: StudentCreate):
     full_name = payload.full_name.strip()
     if len(full_name) < 2:
         raise HTTPException(status_code=422, detail="نام و تخلص باید حداقل دو حرف داشته باشد.")
+    validate_photo(payload.photo)
 
     with db_connection() as db:
         # BEGIN IMMEDIATE serializes ID allocation so two registrations cannot get the same ID.
@@ -137,18 +154,18 @@ def create_student(payload: StudentCreate):
         last_id = db.execute("SELECT COALESCE(MAX(id), 100) AS last_id FROM students").fetchone()["last_id"]
         student_id = max(100, int(last_id)) + 1
         db.execute(
-            """INSERT INTO students (id, full_name, display_name, education, goal)
-               VALUES (?, ?, ?, ?, ?)""",
-            (student_id, full_name, payload.display_name.strip(), payload.education, payload.goal.strip()),
+            """INSERT INTO students (id, full_name, display_name, education, goal, photo_data)
+               VALUES (?, ?, ?, ?, ?, ?)""",
+            (student_id, full_name, payload.display_name.strip(), payload.education, payload.goal.strip(), payload.photo),
         )
         row = db.execute("SELECT * FROM students WHERE id = ?", (student_id,)).fetchone()
-        return dict(row)
+        return serialize_student(row)
 
 
 @app.get("/api/students/{student_id}")
 def get_student(student_id: int):
     with db_connection() as db:
-        return dict(student_or_404(db, student_id))
+        return serialize_student(student_or_404(db, student_id))
 
 
 @app.put("/api/students/{student_id}")
@@ -156,16 +173,17 @@ def update_student(student_id: int, payload: StudentUpdate):
     full_name = payload.full_name.strip()
     if len(full_name) < 2:
         raise HTTPException(status_code=422, detail="نام و تخلص باید حداقل دو حرف داشته باشد.")
+    validate_photo(payload.photo)
     with db_connection() as db:
         student_or_404(db, student_id)
         db.execute(
             """UPDATE students
-               SET full_name = ?, display_name = ?, education = ?, goal = ?,
+               SET full_name = ?, display_name = ?, education = ?, goal = ?, photo_data = ?,
                    updated_at = CURRENT_TIMESTAMP
                WHERE id = ?""",
-            (full_name, payload.display_name.strip(), payload.education, payload.goal.strip(), student_id),
+            (full_name, payload.display_name.strip(), payload.education, payload.goal.strip(), payload.photo, student_id),
         )
-        return dict(student_or_404(db, student_id))
+        return serialize_student(student_or_404(db, student_id))
 
 
 @app.post("/api/students/{student_id}/quiz")
