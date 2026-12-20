@@ -497,7 +497,7 @@ window.openLesson = function(number) {
      if(selected){answered++;if(Number(selected.value)===q[2])score+=20;}
    });
    if(answered!==5){$('#detailedQuizResult').textContent='لطفاً به هر پنج پرسش پاسخ بده.';passed=false;$('#completeDetailedLesson').disabled=true;return;}
-   passed=score>=70;
+   passed=score>=80;
    $('#detailedQuizResult').textContent='نمره: '+score+' از ۱۰۰. '+(passed?'آزمون را قبول شدی.':'درس را مرور کن و دوباره تلاش کن.');
    if(backendOnline&&backendStudentId){
      try{await apiRequest('/api/students/'+backendStudentId+'/quiz',{method:'POST',body:JSON.stringify({lesson_id:number,score})});}
