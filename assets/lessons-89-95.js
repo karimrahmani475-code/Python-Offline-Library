@@ -388,7 +388,7 @@ IF score >= 70: mark foundation complete
 ELSE: revise weak topics
 END</code></pre><div class="flowchart"><div class="flow-node">START</div><div class="flow-arrow">↓</div><div class="flow-node">Review and solve tasks</div><div class="flow-arrow">↓</div><div class="flow-node">Complete capstone projects</div><div class="flow-arrow">↓</div><div class="flow-node">Run tests and assess</div><div class="flow-arrow">↓</div><div class="flow-node flow-decision">Score at least 70?</div><div class="flow-arrow">Yes: foundation complete / No: review weak topics</div><div class="flow-node">END</div></div>
 <h2>۱۲. خودارزیابی</h2><ol><li>آیا می‌توانی بدون نگاه‌کردن تابع بنویسی؟</li><li>آیا می‌توانی ساختار داده مناسب انتخاب کنی؟</li><li>آیا خطاها را بخوانی و علت را پیدا کنی؟</li><li>آیا فایل را بخوانی و بنویسی؟</li><li>آیا تست و حالت مرزی طراحی کنی؟</li><li>آیا پروژه چندفایلی را توضیح بدهی؟</li></ol><p>برای هر پرسش یک نمونه واقعی از کد خودت ارائه کن. اعتماد به نفس باید بر اساس اجرای موفق و فهم کد باشد، نه فقط دیدن آموزش.</p>`,
-"quiz":[["برای جلوگیری از تقسیم بر صفر چه باید کرد؟",["بررسی فهرست خالی پیش از تقسیم","حذف تابع","استفاده از print"],0],["with چه فایده‌ای دارد؟",["مدیریت درست باز و بسته‌شدن منبع","تبدیل عدد به متن","ساخت حلقه"],0],["برای داده جدولی کدام کتابخانه مناسب است؟",["Pandas","random فقط","sys فقط"],0],["حد قبولی دوره چند است؟",["۷۰ از ۱۰۰","۲۰ از ۱۰۰","۱۰۰۰ از ۱۰۰"],0],["اگر در آزمون ضعیف بودی چه کار می‌کنی؟",["مرور بخش ضعیف و اصلاح پروژه","ردکردن همه درس‌ها","کپی پاسخ"],0]]
+"quiz":[["برای جلوگیری از تقسیم بر صفر چه باید کرد؟",["بررسی فهرست خالی پیش از تقسیم","حذف تابع","استفاده از print"],0],["with چه فایده‌ای دارد؟",["مدیریت درست باز و بسته‌شدن منبع","تبدیل عدد به متن","ساخت حلقه"],0],["برای داده جدولی کدام کتابخانه مناسب است؟",["Pandas","random فقط","sys فقط"],0],["حد قبولی دوره چند است؟",["۸۰ از ۱۰۰","۲۰ از ۱۰۰","۱۰۰۰ از ۱۰۰"],0],["اگر در آزمون ضعیف بودی چه کار می‌کنی؟",["مرور بخش ضعیف و اصلاح پروژه","ردکردن همه درس‌ها","کپی پاسخ"],0]]
 },
 "95":{
 "title":"درس ۹۵: نقشه راه بعد از پایتون — آمادگی برای مسیر AI",
@@ -435,7 +435,7 @@ window.openLesson = function(number) {
    '<h1>'+lesson.title+'</h1><p class="lesson-lead">'+lesson.lead+'</p>'+
    '<div class="info-box"><b>روش مطالعه:</b> ابتدا تمام بخش را بخوان، سپس کدها را خودت تایپ و اجرا کن. پروژه‌ها را بدون کپی‌کردن کامل حل کن و در پایان آزمون بده.</div>'+
    lesson.sections+
-   '<div class="quiz-box"><h2>آزمون پایان درس</h2><p>پنج پرسش؛ حد قبولی ۷۰ از ۱۰۰ است.</p><form>'+quizHtml+
+   '<div class="quiz-box"><h2>آزمون پایان درس</h2><p>پنج پرسش؛ حد قبولی ۸۰ از ۱۰۰ است.</p><form>'+quizHtml+
    '<button type="button" class="primary-button" id="submitDetailedQuiz">بررسی پاسخ‌ها</button><div id="detailedQuizResult" aria-live="polite"></div></form></div>'+
    '<div class="lesson-completion"><h2>تکمیل درس</h2><p>پس از قبولی آزمون می‌توانی درس را تکمیل کنی.</p><button class="primary-button" id="completeDetailedLesson" disabled>تکمیل درس و بازکردن درس بعدی</button></div></section>';
  let passed = false;
