@@ -620,3 +620,14 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 .task-report-pending ul{padding-inline-start:22px;line-height:2}
 .task-report-note{margin-top:18px;padding:12px;border-inline-start:3px solid var(--purple);background:var(--bg);font-size:12px;line-height:1.9;color:var(--muted)}
 @media(max-width:600px){.task-report-grid{grid-template-columns:1fr}.task-report-card{flex-direction:row;align-items:center;justify-content:space-between}}
+
+
+/* Lesson-specific algorithm and English pseudocode supplements */
+.algorithm-supplement{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.algorithm-supplement h2{margin:0 0 12px;color:var(--purple);font-size:19px}
+.algorithm-supplement h3{margin:18px 0 9px;font-size:15px}
+.algorithm-supplement p,.algorithm-supplement li{font-size:14px;line-height:2}
+.algorithm-supplement ol{padding-inline-start:24px}
+.algorithm-supplement pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:12px;background:var(--code-bg,#151827);color:var(--code-text,#f1f3f8);line-height:1.8;overflow-x:auto}
+.algorithm-supplement .info-box{line-height:2}
+@media(max-width:600px){.algorithm-supplement{padding:14px}.algorithm-supplement h2{font-size:17px}.algorithm-supplement p,.algorithm-supplement li{font-size:13px}}
