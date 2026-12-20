@@ -66,7 +66,7 @@
           return;
         }
         if (data.type === "run-error") {
-          writeOutput("\\nخطای اجرا:\\n" + data.message + "\\n");
+          writeOutput("\nخطای اجرا:\n" + data.message + "\n");
           clearTimeout(watchdog);
           busy = false;
           runButton.disabled = false;
@@ -75,12 +75,12 @@
           return;
         }
         if (data.type === "fatal") {
-          writeOutput("\\nخطای آماده‌سازی محیط:\\n" + data.message + "\\n");
+          writeOutput("\nخطای آماده‌سازی محیط:\n" + data.message + "\n");
           terminateWorker("فایل‌های Pyodide پیدا نشد یا بارگذاری ناموفق بود.");
         }
       };
       worker.onerror = (event) => {
-        writeOutput("\\nخطای Worker: " + (event.message || "خطای ناشناخته") + "\\n");
+        writeOutput("\nخطای Worker: " + (event.message || "خطای ناشناخته") + "\n");
         terminateWorker("خطا در محیط اجرا");
       };
       setStatus("در حال بارگذاری محیط پایتون…");
@@ -108,17 +108,17 @@
     runButton.disabled = true;
     stopButton.disabled = false;
     setStatus("کد در حال اجرا است…");
-    const inputs = inputBox.value.split(/\\r?\\n/).filter((line, index, all) => line.length || index < all.length - 1);
+    const inputs = inputBox.value.split(/\r?\n/).filter((line, index, all) => line.length || index < all.length - 1);
     worker.postMessage({ type: "run", code, inputs });
     watchdog = setTimeout(() => {
       terminateWorker("زمان اجرا تمام شد؛ احتمالاً حلقهٔ بی‌پایان وجود دارد.");
-      writeOutput("\\nاجرا پس از ۱۲ ثانیه متوقف شد. کد را بررسی کن و دوباره تلاش کن.\\n");
+      writeOutput("\nاجرا پس از ۱۲ ثانیه متوقف شد. کد را بررسی کن و دوباره تلاش کن.\n");
     }, 12000);
   });
   stopButton.addEventListener("click", () => {
     if (!busy) return;
     terminateWorker("اجرا توسط کاربر متوقف شد");
-    writeOutput("\\nاجرای برنامه متوقف شد.\\n");
+    writeOutput("\nاجرای برنامه متوقف شد.\n");
   });
   clearOutput.addEventListener("click", () => {
     output.textContent = "خروجی پاک شد.";
