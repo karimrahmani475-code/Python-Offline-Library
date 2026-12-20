@@ -80,21 +80,31 @@ function renderStudentProfile(){
   $("#profileStudentId").textContent="۱۰۱";
   $("#profileSummary").innerHTML="<p>هنوز پروفایلی ثبت نشده است. فرم را تکمیل کن.</p>";
   $("#profileButton").textContent="د";
+  $("#profileButton").style.backgroundImage="";
+  $("#profileButton").classList.remove("avatar-has-photo");
   avatar.textContent="◎";avatar.style.backgroundImage="";avatar.classList.remove("has-photo");
   $("#profilePhotoInput").value="";
   return;
  }
- $("#profileStudentId").textContent=fa(p.id);
- $("#profileSummary").innerHTML="<h3>"+escapeProfileText(p.displayName||p.fullName)+"</h3><p>نام و تخلص: "+escapeProfileText(p.fullName)+"</p><p>سطح: "+escapeProfileText(p.education)+"</p><p>هدف: "+escapeProfileText(p.goal||"ثبت نشده")+"</p>";
- $("#profileButton").textContent=(p.displayName||p.fullName).trim().slice(0,1);
- if(p.photo&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(p.photo)){
-  avatar.innerHTML="";avatar.style.backgroundImage="url('"+p.photo+"')";avatar.classList.add("has-photo");
-  $("#profileButton").style.backgroundImage="url('"+p.photo+"')";$("#profileButton").classList.add("avatar-has-photo");
+ const fullName=String(p.fullName||p.full_name||"");
+ const displayName=String(p.displayName||p.display_name||fullName||"دانشجو");
+ const education=String(p.education||"مبتدی");
+ const goal=String(p.goal||"");
+ const photo=String(p.photo||"");
+ $("#profileStudentId").textContent=fa(Number(p.id)||101);
+ $("#profileSummary").innerHTML="<h3>"+escapeProfileText(displayName)+"</h3><p>نام و تخلص: "+escapeProfileText(fullName||"ثبت نشده")+"</p><p>سطح: "+escapeProfileText(education)+"</p><p>هدف: "+escapeProfileText(goal||"ثبت نشده")+"</p>";
+ $("#profileButton").textContent=displayName.trim().slice(0,1)||"د";
+ if(photo&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(photo)){
+  avatar.innerHTML="";avatar.style.backgroundImage="url('"+photo+"')";avatar.classList.add("has-photo");
+  $("#profileButton").style.backgroundImage="url('"+photo+"')";$("#profileButton").classList.add("avatar-has-photo");
  }else{
   avatar.textContent="◎";avatar.style.backgroundImage="";avatar.classList.remove("has-photo");
   $("#profileButton").style.backgroundImage="";$("#profileButton").classList.remove("avatar-has-photo");
  }
- $("#profileFullName").value=p.fullName||"";$("#profileDisplayName").value=p.displayName||"";$("#profileEducation").value=p.education||"مبتدی";$("#profileGoal").value=p.goal||"";
+ $("#profileFullName").value=fullName;
+ $("#profileDisplayName").value=displayName==="دانشجو"?"":displayName;
+ $("#profileEducation").value=education;
+ $("#profileGoal").value=goal;
 }
 function openStudentProfile(){showPage("profile");renderStudentProfile()}
 $("#profileButton").onclick=openStudentProfile;
@@ -226,17 +236,46 @@ async function syncProfileFromBackend(){
  if(backendStudentId){
   try{
    const remote=await apiRequest("/api/students/"+backendStudentId);
-   if(local){
-    const payload={full_name:local.fullName,display_name:local.displayName||local.fullName,education:local.education||"مبتدی",goal:local.goal||"",photo:local.photo||""};
-    const updated=await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify(payload)});
-    local={...updated,id:updated.id,...(local.photo?{photo:local.photo}:{})};
-   }else local={...remote,id:remote.id};
-   localStorage.setItem("pythonLibraryProfile",JSON.stringify(local));renderStudentProfile();return;
-  }catch{localStorage.removeItem("pythonLibraryBackendStudentId");backendStudentId=0;}
+   const fullName=String((local&&(local.fullName||local.full_name))||remote.full_name||"");
+   const displayName=String((local&&(local.displayName||local.display_name))||remote.display_name||fullName);
+   const education=String((local&&local.education)||remote.education||"مبتدی");
+   const goal=String((local&&local.goal)||remote.goal||"");
+   const photo=String((local&&local.photo)||remote.photo||"");
+   const updated=local?await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify({
+    full_name:fullName,display_name:displayName,education,goal,photo
+   })}):remote;
+   local={
+    id:updated.id,
+    fullName:updated.full_name||fullName,
+    displayName:updated.display_name||displayName||fullName,
+    education:updated.education||education,
+    goal:updated.goal||goal,
+    photo:updated.photo||photo
+   };
+   localStorage.setItem("pythonLibraryProfile",JSON.stringify(local));
+   renderStudentProfile();
+   return;
+  }catch{
+   localStorage.removeItem("pythonLibraryBackendStudentId");
+   backendStudentId=0;
+  }
  }
  if(local){
-  const payload={full_name:local.fullName,display_name:local.displayName||local.fullName,education:local.education||"مبتدی",goal:local.goal||""};
-  try{const created=await apiRequest("/api/students",{method:"POST",body:JSON.stringify(payload)});backendStudentId=created.id;localStorage.setItem("pythonLibraryBackendStudentId",String(created.id));local={...local,id:created.id};localStorage.setItem("pythonLibraryProfile",JSON.stringify(local));renderStudentProfile();}catch(err){toast("همگام‌سازی پروفایل انجام نشد: "+err.message);}
+  const fullName=String(local.fullName||local.full_name||"");
+  if(fullName.trim().length<2){renderStudentProfile();return;}
+  const displayName=String(local.displayName||local.display_name||fullName);
+  const education=String(local.education||"مبتدی");
+  const goal=String(local.goal||"");
+  const photo=String(local.photo||"");
+  const payload={full_name:fullName,display_name:displayName,education,goal,photo};
+  try{
+   const created=await apiRequest("/api/students",{method:"POST",body:JSON.stringify(payload)});
+   backendStudentId=created.id;
+   localStorage.setItem("pythonLibraryBackendStudentId",String(created.id));
+   local={id:created.id,fullName,displayName,education,goal,photo};
+   localStorage.setItem("pythonLibraryProfile",JSON.stringify(local));
+   renderStudentProfile();
+  }catch(err){toast("همگام‌سازی پروفایل انجام نشد: "+err.message);}
  }
 }
 async function syncSettingsFromBackend(){
