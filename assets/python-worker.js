@@ -1,3 +1,5 @@
+import { loadPyodide } from "./pyodide/pyodide.mjs";
+
 let pyodideInstance = null;
 let initPromise = null;
 
@@ -5,7 +7,6 @@ async function ensurePython() {
   if (pyodideInstance) return pyodideInstance;
   if (!initPromise) {
     initPromise = (async () => {
-      importScripts("./pyodide/pyodide.js");
       const indexURL = new URL("./pyodide/", self.location.href).href;
       pyodideInstance = await loadPyodide({ indexURL });
       pyodideInstance.setStdout({ batched: (message) => self.postMessage({ type: "output", text: message + "\n" }) });
