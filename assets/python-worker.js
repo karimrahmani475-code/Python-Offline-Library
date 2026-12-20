@@ -38,7 +38,7 @@ self.onmessage = async (event) => {
         "__library_original_input = __library_builtins.input",
         "def __library_input(prompt=''):",
         "    if prompt:",
-        "        print(prompt, end='')",
+        "        print(prompt, end='', flush=True)",
         "    if not __library_inputs:",
         "        raise EOFError('ورودی کافی نیست؛ برای هر input() یک خط در بخش ورودی‌ها بنویس.')",
         "    return __library_inputs.pop(0)",
