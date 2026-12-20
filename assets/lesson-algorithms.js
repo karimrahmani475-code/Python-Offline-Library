@@ -275,6 +275,84 @@
       steps: ["ساختار پوشه‌ها و نقطه ورود را مشخص کن.", "وابستگی‌ها را در فایل مناسب ثبت کن.", "تنظیمات را از محیط بخوان.", "راهنمای نصب و اجرا بنویس.", "محیط تازه بساز و پروژه را از ابتدا نصب و آزمایش کن."],
       pseudo: "START\n    ORGANIZE source and test directories\n    DECLARE project dependencies\n    MOVE environment-specific settings to environment variables\n    WRITE installation and usage instructions\n    CREATE clean virtual environment\n    INSTALL dependencies\n    RUN tests and startup checks\n    PACKAGE release\nEND",
       flow: "شروع → سازمان‌دهی ساختار → ثبت وابستگی‌ها → تنظیم محیط → نوشتن راهنما → نصب در محیط تازه → تست → آماده‌سازی انتشار → پایان"
+    },
+
+    83: {
+      title: "پردازش داده با Pandas",
+      goal: "یک DataFrame را بارگذاری، بررسی، پاک‌سازی و برای تحلیل آماده می‌کنیم.",
+      steps: ["داده را از فایل CSV بخوان.", "با head و info ساختار و نوع ستون‌ها را بررسی کن.", "مقادیر خالی و تکراری را شناسایی کن.", "ستون‌ها را به نوع درست تبدیل کن.", "داده پاک‌شده را فیلتر و ذخیره کن."],
+      pseudo: "START\n    LOAD dataset into a DataFrame\n    INSPECT rows, columns and data types\n    IDENTIFY missing and duplicate values\n    CLEAN or convert invalid fields\n    FILTER rows for the analysis task\n    SAVE cleaned dataset\nEND",
+      flow: "شروع → بارگذاری داده → بررسی ساختار → یافتن داده ناقص و تکراری → پاک‌سازی → فیلتر → ذخیره → پایان"
+    },
+    84: {
+      title: "ساخت نمودار با Matplotlib",
+      goal: "داده را به محورهای مناسب وصل می‌کنیم و نموداری می‌سازیم که پیام داده را درست منتقل کند.",
+      steps: ["سؤال تحلیلی را مشخص کن.", "داده‌های محور X و Y را آماده کن.", "نوع نمودار مناسب را انتخاب کن.", "عنوان، نام محور و واحد را اضافه کن.", "نمودار را بررسی و در صورت نیاز ذخیره کن."],
+      pseudo: "START\n    DEFINE the question to visualize\n    PREPARE x and y data\n    SELECT suitable chart type\n    CREATE figure and axes\n    PLOT data\n    ADD title, labels and legend\n    REVIEW and SAVE figure\nEND",
+      flow: "شروع → تعیین سؤال → آماده‌سازی داده → انتخاب نمودار → رسم → افزودن عنوان و برچسب → بررسی و ذخیره → پایان"
+    },
+    85: {
+      title: "حل مسئله عددی با بردار و آمار",
+      goal: "داده عددی را به شکل بردار نمایش می‌دهیم و معیارهای ساده آماری را برای توصیف آن محاسبه می‌کنیم.",
+      steps: ["مقادیر عددی را جمع‌آوری کن.", "آن‌ها را به بردار یا آرایه تبدیل کن.", "میانگین و میانه را محاسبه کن.", "پراکندگی را با دامنه یا انحراف معیار بررسی کن.", "نتیجه را با توجه به واحد و مقیاس تفسیر کن."],
+      pseudo: "START\n    COLLECT numeric observations\n    REPRESENT observations as a vector\n    CALCULATE mean and median\n    CALCULATE spread such as standard deviation\n    CHECK units and scale\n    INTERPRET statistics in context\nEND",
+      flow: "شروع → جمع‌آوری اعداد → ساخت بردار → محاسبه میانگین و میانه → محاسبه پراکندگی → تفسیر → پایان"
+    },
+    86: {
+      title: "تشخیص نوع مسئله هوش مصنوعی",
+      goal: "پیش از انتخاب روش، نوع مسئله و داده مورد نیاز را مشخص می‌کنیم و AI، ML و DL را از هم تفکیک می‌کنیم.",
+      steps: ["مسئله واقعی را با یک جمله تعریف کن.", "مشخص کن آیا به قانون‌های دستی، یادگیری از داده یا شبکه عصبی نیاز است.", "ورودی و خروجی مورد انتظار را تعیین کن.", "داده و معیار ارزیابی را مشخص کن.", "محدودیت‌ها و خطرهای خطا را بررسی کن."],
+      pseudo: "START\n    DEFINE the real-world problem\n    IDENTIFY expected inputs and outputs\n    IF explicit rules solve the task THEN consider rule-based AI\n    ELSE IF patterns can be learned from data THEN consider ML\n    ELSE IF large-scale representation learning is needed THEN consider DL\n    DEFINE evaluation metric and limitations\nEND",
+      flow: "شروع → تعریف مسئله → تعیین ورودی و خروجی → قانون‌محور؟ یادگیری از داده؟ شبکه عصبی؟ → انتخاب رویکرد → تعیین معیار و محدودیت → پایان"
+    },
+    89: {
+      title: "جریان پروژه دفتر نمرات",
+      goal: "ثبت شاگرد، افزودن نمره و محاسبه گزارش باید از اعتبارسنجی عبور کند و پس از هر تغییر ذخیره شود.",
+      steps: ["اطلاعات شاگردان را از JSON بارگذاری کن.", "منوی ثبت، جست‌وجو، افزودن نمره و گزارش را نمایش بده.", "شناسه و نمره را اعتبارسنجی کن.", "عملیات انتخاب‌شده را انجام بده.", "پس از تغییر موفق، فایل را ذخیره کن.", "گزارش میانگین را فقط از نمره‌های معتبر بساز."],
+      pseudo: "START\n    LOAD student records\n    DISPLAY gradebook menu\n    GET and validate user choice\n    IF ADD STUDENT THEN validate and store student\n    ELSE IF ADD SCORE THEN validate score and update student\n    ELSE IF REPORT THEN calculate averages and summaries\n    SAVE changes after successful update\n    REPEAT until EXIT\nEND",
+      flow: "شروع → بارگذاری شاگردان → منو → انتخاب عملیات → اعتبارسنجی → ثبت یا گزارش → ذخیره تغییرات → خروج؟ → پایان"
+    },
+    90: {
+      title: "جریان پروژه مدیریت هزینه",
+      goal: "هزینه‌ها را با مبلغ، تاریخ و دسته‌بندی ثبت می‌کنیم و گزارش‌ها را از داده‌های معتبر می‌سازیم.",
+      steps: ["فهرست هزینه‌ها را بارگذاری کن.", "مبلغ، تاریخ و دسته‌بندی را دریافت کن.", "مبلغ و تاریخ را اعتبارسنجی کن.", "رکورد معتبر را ثبت کن.", "مجموع هزینه را بر اساس بازه یا دسته محاسبه کن.", "گزارش را نمایش بده و داده‌ها را ذخیره کن."],
+      pseudo: "START\n    LOAD expense records\n    GET expense amount, date and category\n    VALIDATE amount and date\n    IF valid THEN ADD expense record\n    CALCULATE totals by category or period\n    DISPLAY summary\n    SAVE records\nEND",
+      flow: "شروع → بارگذاری هزینه‌ها → دریافت ورودی → اعتبارسنجی → ثبت رکورد → محاسبه مجموع‌ها → نمایش و ذخیره گزارش → پایان"
+    },
+    91: {
+      title: "جریان پروژه تحلیل داده",
+      goal: "تحلیل را از پرسش روشن شروع می‌کنیم، سپس داده را پاک‌سازی و نتیجه را با نمودار و معیار پشتیبانی می‌کنیم.",
+      steps: ["پرسش تحلیلی را تعریف کن.", "داده را بارگذاری و ساختار آن را بررسی کن.", "مقادیر ناقص، تکراری و غیرعادی را بررسی کن.", "معیارهای آماری مرتبط را محاسبه کن.", "نمودار مناسب بساز.", "نتیجه و محدودیت تحلیل را بنویس."],
+      pseudo: "START\n    DEFINE analysis question\n    LOAD dataset\n    INSPECT schema and data quality\n    CLEAN missing, duplicate and invalid values\n    CALCULATE relevant statistics\n    CREATE visualizations\n    WRITE findings and limitations\nEND",
+      flow: "شروع → پرسش → بارگذاری → بررسی کیفیت → پاک‌سازی → تحلیل آماری → نمودار → نتیجه‌گیری و محدودیت → پایان"
+    },
+    92: {
+      title: "فرآیند بازبینی کد",
+      goal: "بازبینی را بر اساس رفتار، خوانایی، تست، امنیت و نگهداشت انجام می‌دهیم؛ نه سلیقه شخصی.",
+      steps: ["هدف تغییر و نیازمندی را بخوان.", "تغییرات را در قطعه‌های کوچک بررسی کن.", "منطق، نام‌گذاری و مدیریت خطا را ارزیابی کن.", "تست‌ها و حالت‌های مرزی را بررسی کن.", "ریسک امنیتی و افشای اطلاعات را بررسی کن.", "بازخورد دقیق و قابل اجرا بنویس."],
+      pseudo: "START\n    READ change description and requirements\n    INSPECT changed files and logic\n    CHECK readability and maintainability\n    REVIEW tests and edge cases\n    CHECK security and data handling\n    RECORD actionable findings with severity\n    APPROVE or REQUEST changes\nEND",
+      flow: "شروع → خواندن هدف تغییر → بررسی منطق → بررسی خوانایی و تست → بررسی امنیت → ثبت یافته‌ها → تأیید یا درخواست اصلاح → پایان"
+    },
+    93: {
+      title: "بازبینی امنیتی ورودی و اطلاعات",
+      goal: "ورودی را نامطمئن فرض می‌کنیم، آن را اعتبارسنجی می‌کنیم و از روش‌های امن برای ذخیره و نمایش داده استفاده می‌کنیم.",
+      steps: ["منابع ورودی را شناسایی کن.", "نوع، طول و محدوده ورودی را بررسی کن.", "برای SQL از پرس‌وجوی پارامتری استفاده کن.", "اطلاعات محرمانه را در کد یا Log قرار نده.", "خطاها را بدون افشای جزئیات حساس مدیریت کن.", "آزمون ورودی نامعتبر و مرزی انجام بده."],
+      pseudo: "START\n    IDENTIFY all untrusted input sources\n    VALIDATE type, length and allowed range\n    USE parameterized database queries\n    PROTECT secrets and sensitive records\n    HANDLE errors without leaking private details\n    TEST invalid and boundary inputs\nEND",
+      flow: "شروع → شناسایی ورودی → اعتبارسنجی → استفاده از Query پارامتری → حفاظت از اطلاعات → مدیریت امن خطا → تست → پایان"
+    },
+    94: {
+      title: "روش اجرای آزمون جامع Python",
+      goal: "آزمون جامع باید دانش مفهومی، توانایی خواندن کد و مهارت حل مسئله را جداگانه بسنجد.",
+      steps: ["سؤال را کامل بخوان.", "نوع سؤال را تشخیص بده: مفهوم، خروجی کد یا حل مسئله.", "ورودی و خروجی مورد انتظار را مشخص کن.", "راه‌حل را مرحله‌به‌مرحله بنویس.", "کد را با مثال عادی و مرزی بررسی کن.", "پاسخ نهایی را بازبینی کن."],
+      pseudo: "START\n    READ question carefully\n    IDENTIFY question type and constraints\n    DETERMINE expected input and output\n    DESIGN step-by-step solution\n    TRACE code with sample and boundary cases\n    REVIEW answer for correctness\n    SUBMIT response\nEND",
+      flow: "شروع → خواندن سؤال → تشخیص نوع و محدودیت → طراحی راه‌حل → بررسی نمونه‌ها → بازبینی → ثبت پاسخ → پایان"
+    },
+    95: {
+      title: "انتخاب مسیر پس از یادگیری Python",
+      goal: "مسیر بعدی را بر اساس علاقه، پیش‌نیازها و پروژه قابل اجرا انتخاب می‌کنیم؛ نه فقط نام پرطرفدار یک حوزه.",
+      steps: ["مهارت‌های پایه Python را با پروژه بسنج.", "علاقه و مسئله‌ای را که می‌خواهی حل کنی مشخص کن.", "پیش‌نیازهای مسیر را فهرست کن.", "یک پروژه کوچک و قابل تکمیل انتخاب کن.", "نتیجه را ارزیابی و مسیر را اصلاح کن."],
+      pseudo: "START\n    ASSESS Python fundamentals with a practical project\n    IDENTIFY interests and problem domain\n    LIST prerequisites for candidate paths\n    SELECT one focused learning path\n    BUILD a small portfolio project\n    REVIEW progress and adjust next steps\nEND",
+      flow: "شروع → ارزیابی Python → شناسایی علاقه → بررسی پیش‌نیازها → انتخاب مسیر → ساخت پروژه → ارزیابی و اصلاح مسیر → پایان"
     }
   };
 
