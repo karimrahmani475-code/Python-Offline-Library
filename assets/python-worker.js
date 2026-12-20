@@ -8,8 +8,8 @@ async function ensurePython() {
       importScripts("./pyodide/pyodide.js");
       const indexURL = new URL("./pyodide/", self.location.href).href;
       pyodideInstance = await loadPyodide({ indexURL });
-      pyodideInstance.setStdout({ batched: (message) => self.postMessage({ type: "output", text: message + "\\n" }) });
-      pyodideInstance.setStderr({ batched: (message) => self.postMessage({ type: "error-output", text: message + "\\n" }) });
+      pyodideInstance.setStdout({ batched: (message) => self.postMessage({ type: "output", text: message + "\n" }) });
+      pyodideInstance.setStderr({ batched: (message) => self.postMessage({ type: "error-output", text: message + "\n" }) });
       self.postMessage({ type: "ready", version: pyodideInstance.version });
       return pyodideInstance;
     })();
@@ -47,7 +47,7 @@ self.onmessage = async (event) => {
         "    exec(compile(__library_code, '<student-code>', 'exec'), {'__name__': '__main__'})",
         "finally:",
         "    __library_builtins.input = __library_original_input"
-      ].join("\\n"));
+      ].join("\n"));
       self.postMessage({ type: "finished" });
     } finally {
       py.globals.delete("__library_code");
