@@ -220,6 +220,16 @@ def save_quiz_result(student_id: int, payload: QuizResult):
         }
 
 
+@app.delete("/api/students/{student_id}/progress")
+def reset_progress(student_id: int):
+    """Clear lesson progress and quiz history for this student."""
+    with db_connection() as db:
+        student_or_404(db, student_id)
+        db.execute("DELETE FROM lesson_progress WHERE student_id = ?", (student_id,))
+        db.execute("DELETE FROM quiz_attempts WHERE student_id = ?", (student_id,))
+    return {"student_id": student_id, "reset": True}
+
+
 @app.get("/api/students/{student_id}/progress")
 def get_progress(student_id: int):
     with db_connection() as db:
