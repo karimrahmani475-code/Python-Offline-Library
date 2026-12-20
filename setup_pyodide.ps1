@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Path $Temp | Out-Null
 tar.exe -xjf $Archive -C $Temp
 if ($LASTEXITCODE -ne 0) { throw "استخراج بسته Pyodide ناموفق بود." }
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
-$Required = @("pyodide.js", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json")
+$Required = @("pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json")
 foreach ($Name in $Required) {
   $Found = Get-ChildItem -Path $Temp -Filter $Name -Recurse | Select-Object -First 1
   if (-not $Found) { throw "فایل ضروری پیدا نشد: $Name" }
