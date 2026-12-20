@@ -34,6 +34,13 @@
       ? all[String(lessonNumber)] : {};
     current.quizScore = Number(score);
     current.quizPassed = Number(score) >= 70;
+    current.quizAttempts = Array.isArray(current.quizAttempts) ? current.quizAttempts : [];
+    current.quizAttempts.push({
+      score: Number(score),
+      passed: Number(score) >= 70,
+      at: new Date().toISOString()
+    });
+    current.quizAttempts = current.quizAttempts.slice(-10);
     all[String(lessonNumber)] = current;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); } catch (_) {}
   }
@@ -54,24 +61,40 @@
     if (!root || !Array.isArray(window.lessons) && typeof lessons === "undefined") return;
     const all = readAllTasks();
     const rows = Array.isArray(lessons) ? lessons : [];
-    let p1 = 0, p2 = 0, ex = 0, quizzes = 0;
+    let p1 = 0, p2 = 0, ex = 0, quizzes = 0, attempts = 0, scoreTotal = 0, scoredAttempts = 0;
     rows.forEach((_, index) => {
       const t = all[String(index + 1)] || {};
       if (t.projectOne) p1++;
       if (t.projectTwo) p2++;
       if (t.exercises) ex++;
       if (t.quizPassed) quizzes++;
+      const history = Array.isArray(t.quizAttempts) ? t.quizAttempts : [];
+      attempts += history.length;
+      history.forEach(item => {
+        const value = Number(item && item.score);
+        if (Number.isFinite(value) && value >= 0 && value <= 100) {
+          scoreTotal += value;
+          scoredAttempts++;
+        }
+      });
+      if (!history.length && Number.isFinite(Number(t.quizScore))) {
+        scoreTotal += Number(t.quizScore);
+        scoredAttempts++;
+        attempts++;
+      }
     });
     const total = rows.length || 95;
-    const percent = value => Math.round(value / total * 100);
+    const averageScore = scoredAttempts ? Math.round(scoreTotal / scoredAttempts) : 0;
     const metrics = [
-      ["پروژه اول", p1, total],
-      ["پروژه دوم", p2, total],
-      ["تمرین‌ها", ex, total],
-      ["آزمون‌های قبول‌شده", quizzes, total]
+      ["پروژه اول", p1, total, Math.round(p1 / total * 100)],
+      ["پروژه دوم", p2, total, Math.round(p2 / total * 100)],
+      ["تمرین‌ها", ex, total, Math.round(ex / total * 100)],
+      ["آزمون‌های قبول‌شده", quizzes, total, Math.round(quizzes / total * 100)],
+      ["تلاش‌های ثبت‌شده", attempts, attempts || 1, attempts ? 100 : 0],
+      ["میانگین نمره آزمون‌ها", averageScore, 100, averageScore]
     ];
-    const metricHtml = metrics.map(([label, value, max]) =>
-      '<article class="task-metric"><span>' + label + '</span><b>' + fa(value) + ' / ' + fa(max) + '</b><div class="task-metric-bar"><i style="width:' + percent(value) + '%"></i></div></article>'
+    const metricHtml = metrics.map(([label, value, max, barPercent]) =>
+      '<article class="task-metric"><span>' + label + '</span><b>' + fa(value) + ' / ' + fa(max) + '</b><div class="task-metric-bar"><i style="width:' + Math.min(100, barPercent) + '%"></i></div></article>'
     ).join("");
     const listHtml = rows.map((lesson, index) => {
       const n = index + 1;
@@ -79,7 +102,10 @@
       const completed = Boolean(t.projectOne && t.projectTwo && t.exercises && t.quizPassed);
       const marks = [t.projectOne, t.projectTwo, t.exercises, t.quizPassed].filter(Boolean).length;
       const status = completed ? "آماده تکمیل" : marks ? "در حال انجام" : "شروع‌نشده";
-      return '<article class="task-progress-row"><div class="task-progress-main"><b>' + fa(n) + '. ' + escapeHtml(String(lesson[0] || ("درس " + n))) + '</b><small>' + status + ' · ' + fa(marks) + ' از ۴ شرط</small></div><div class="task-progress-badges"><span class="' + (t.projectOne ? "is-done" : "") + '">پ۱</span><span class="' + (t.projectTwo ? "is-done" : "") + '">پ۲</span><span class="' + (t.exercises ? "is-done" : "") + '">تمرین</span><span class="' + (t.quizPassed ? "is-done" : "") + '">آزمون</span></div><button type="button" class="secondary-button task-open-lesson" data-open-task-lesson="' + n + '">رفتن به درس</button></article>';
+      const scoreInfo = Number.isFinite(Number(t.quizScore))
+        ? '<small>آخرین نمره: ' + fa(Number(t.quizScore)) + ' از ۱۰۰ · تلاش‌های ثبت‌شده: ' + fa((Array.isArray(t.quizAttempts) ? t.quizAttempts.length : 0) || (t.quizScore !== undefined ? 1 : 0)) + '</small>'
+        : '';
+      return '<article class="task-progress-row"><div class="task-progress-main"><b>' + fa(n) + '. ' + escapeHtml(String(lesson[0] || ("درس " + n))) + '</b><small>' + status + ' · ' + fa(marks) + ' از ۴ شرط</small>' + scoreInfo + '</div><div class="task-progress-badges"><span class="' + (t.projectOne ? "is-done" : "") + '">پ۱</span><span class="' + (t.projectTwo ? "is-done" : "") + '">پ۲</span><span class="' + (t.exercises ? "is-done" : "") + '">تمرین</span><span class="' + (t.quizPassed ? "is-done" : "") + '">آزمون</span></div><button type="button" class="secondary-button task-open-lesson" data-open-task-lesson="' + n + '">رفتن به درس</button></article>';
     }).join("");
     root.innerHTML = '<div class="task-metrics-grid">' + metricHtml + '</div><div class="task-progress-list-heading"><h3>گزارش جزئی هر درس</h3><p>پ۱ و پ۲ یعنی دو پروژه؛ علامت سبز یعنی انجام آن مورد ثبت شده است.</p></div><div class="task-progress-list">' + listHtml + '</div>';
   }
