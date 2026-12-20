@@ -474,14 +474,16 @@
 
   window.openLesson = function (number) {
     const result = previousOpenLesson.apply(this, arguments);
-    const item = material[Number(number)];
-    if (!item) return result;
+    const lessonNumber = Number(number);
+    const item = material[lessonNumber];
+    if (!item && (lessonNumber < 1 || lessonNumber > 42)) return result;
+
     window.setTimeout(() => {
       const root = document.querySelector("#lessonContent .lesson-reading") || document.getElementById("lessonContent");
       if (item && root && !root.querySelector("[data-algorithm-supplement]")) {
         const block = document.createElement("section");
         block.className = "algorithm-supplement";
-        block.setAttribute("data-algorithm-supplement", String(number));
+        block.setAttribute("data-algorithm-supplement", String(lessonNumber));
         block.innerHTML =
           '<h2>الگوریتم و Pseudocode انگلیسی</h2>' +
           '<p>' + escapeHTML(item.goal) + '</p>' +
@@ -492,7 +494,12 @@
         if (quiz) root.insertBefore(block, quiz);
         else root.appendChild(block);
       }
-      mountProjectQuality(Number(number));
+
+      // Project quality guidance applies to every lesson from 1 through 42,
+      // even when that lesson already contains its own algorithm section.
+      if (lessonNumber >= 1 && lessonNumber <= 42) {
+        mountProjectQuality(lessonNumber);
+      }
     }, 0);
     return result;
   };
