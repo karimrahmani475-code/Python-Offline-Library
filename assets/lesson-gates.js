@@ -179,7 +179,7 @@
       completeButton.disabled = !(quizPassed && allDone);
       const hint = content.querySelector("#completionHint");
       if (hint) {
-        if (!quizPassed) hint.textContent = "ابتدا آزمون پایان درس را با حداقل ۷۰ امتیاز قبول شو.";
+        if (!quizPassed) hint.textContent = "ابتدا آزمون پایان درس را با حداقل ۸۰ امتیاز قبول شو.";
         else if (!allDone) hint.textContent = "برای بازشدن درس بعدی، هر دو پروژه و تمام تمرین‌ها را تکمیل و علامت بزن.";
         else hint.textContent = "آزمون قبول شده و چک‌لیست کامل است؛ اکنون می‌توانی درس را تکمیل کنی.";
       }
