@@ -185,8 +185,16 @@
 name = "Python"
 print("Hello", name)
 </textarea>
-          <div class="editor-actions"><button class="primary-button" id="copyCode">کپی کد</button><button class="secondary-button" id="downloadCode">دانلود فایل .py</button><button class="secondary-button" id="loadPersianSample">نمونه کد فارسی</button><button class="secondary-button" id="clearCode">پاک‌کردن</button></div>
-          <p class="editor-hint"><b>پشتیبانی فارسی:</b> پایتون متن فارسی و دری را به‌صورت Unicode پشتیبانی می‌کند. می‌توانی در رشته‌ها، ورودی، خروجی و توضیحات کد از فارسی استفاده کنی. فایل دانلودشده با UTF-8 ذخیره می‌شود. دکمه «نمونه کد فارسی» را بزن و فایل را در VS Code با Python اجرا کن. <b>وضعیت اجرا:</b> این بخش فعلاً ویرایشگر و ذخیره‌ساز آفلاین است؛ مفسر داخل مرورگر هنوز فعال نشده است.</p>
+          <div class="editor-actions"><button class="primary-button" id="runPythonCode">▶ اجرای کد پایتون</button><button class="secondary-button" id="copyCode">کپی کد</button><button class="secondary-button" id="downloadCode">دانلود فایل .py</button><button class="secondary-button" id="loadPersianSample">نمونه کد فارسی</button><button class="secondary-button" id="clearCode">پاک‌کردن</button></div>
+          <section class="python-runner" aria-label="محیط اجرای پایتون">
+            <div class="runner-heading"><div><strong>کنسول اجرای پایتون</strong><small>اجرای محلی در مرورگر با Pyodide و WebAssembly</small></div><span id="pythonRuntimeStatus" class="runtime-status">برای آماده‌سازی، بستهٔ محلی لازم است</span></div>
+            <label for="pythonInputLines">ورودی‌های برنامه (هر ورودی در یک خط؛ برای دستور input)</label>
+            <textarea id="pythonInputLines" rows="2" dir="auto" placeholder="مثلاً اگر برنامه دو بار input() دارد، دو خط ورودی بنویس."></textarea>
+            <div class="runner-output-heading"><b>خروجی برنامه</b><button type="button" class="secondary-button" id="clearPythonOutput">پاک‌کردن خروجی</button></div>
+            <pre id="pythonOutput" class="python-output" dir="auto" aria-live="polite">هنوز برنامه‌ای اجرا نشده است.</pre>
+            <p class="runner-note">برای حفظ کارکرد آفلاین، فایل‌های Pyodide باید یک‌بار با اسکریپت آماده‌سازی دریافت شوند. اجرای برنامه در WebAssembly انجام می‌شود؛ کدهای بی‌نهایت یا بسیار سنگین ممکن است متوقف شوند.</p>
+          </section>
+          <p class="editor-hint"><b>پشتیبانی فارسی و دری:</b> متن، ورودی و خروجی فارسی با UTF-8 پشتیبانی می‌شود. دستورهای پایتون همچنان به انگلیسی نوشته می‌شوند. کدهای این محیط در مرورگر اجرا می‌شوند و برای استفادهٔ آفلاین باید بستهٔ محلی Pyodide را یک‌بار نصب کنی.</p>
         </div>
       </section>
 
@@ -309,6 +317,7 @@ print("Hello", name)
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="assets/app.js"></script>
+  <script src="assets/python-runner.js"></script>
   <script src="assets/lessons-1-5.js"></script>
   <script src="assets/lessons-30-34.js"></script>
   <script src="assets/lessons-35-40.js"></script>
