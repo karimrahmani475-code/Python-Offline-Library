@@ -119,6 +119,9 @@ class SettingsPayload(BaseModel):
     comfort: bool = False
     reduceMotion: bool = False
 
+class ProgressSyncPayload(BaseModel):
+    lesson_ids: list[int] = Field(default_factory=list, max_length=95)
+
 
 def student_or_404(db: sqlite3.Connection, student_id: int) -> sqlite3.Row:
     row = db.execute("SELECT * FROM students WHERE id = ?", (student_id,)).fetchone()
@@ -240,6 +243,27 @@ def get_progress(student_id: int):
             (student_id,),
         ).fetchall()
         return {"student_id": student_id, "lessons": [dict(row) for row in rows]}
+
+
+@app.post("/api/students/{student_id}/progress/sync")
+def sync_local_progress(student_id: int, payload: ProgressSyncPayload):
+    lesson_ids = sorted(set(payload.lesson_ids))
+    if any(lesson_id < 1 or lesson_id > 95 for lesson_id in lesson_ids):
+        raise HTTPException(status_code=422, detail="Lesson IDs must be between 1 and 95.")
+
+    with db_connection() as db:
+        student_or_404(db, student_id)
+        for lesson_id in lesson_ids:
+            db.execute(
+                """INSERT INTO lesson_progress
+                   (student_id, lesson_id, best_score, completed, attempts)
+                   VALUES (?, ?, 0, 1, 0)
+                   ON CONFLICT(student_id, lesson_id) DO UPDATE SET
+                     completed = MAX(completed, 1),
+                     updated_at = CURRENT_TIMESTAMP""",
+                (student_id, lesson_id),
+            )
+    return {"student_id": student_id, "synced": len(lesson_ids)}
 
 
 @app.get("/api/students/{student_id}/quiz-history")
