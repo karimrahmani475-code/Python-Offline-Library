@@ -6,7 +6,7 @@
 
 1. کمپیوتر باید Python 3 و دستور `py` داشته باشد.
 2. در پوشه اصلی پروژه، روی `setup_pyodide.ps1` راست‌کلیک کن و با PowerShell اجرا کن؛ یا در PowerShell این دستور را اجرا کن:
-   `powershell -ExecutionPolicy Bypass -File .\\setup_pyodide.ps1`
+   `powershell -ExecutionPolicy Bypass -File .\setup_pyodide.ps1`
 3. اسکریپت، بسته هسته Pyodide نسخه 314.0.8 را از انتشار رسمی دریافت می‌کند و فایل‌های ضروری را در `assets/pyodide/` قرار می‌دهد.
 4. سپس `start_library.bat` را اجرا کن و آدرس محلی بازشده را در مرورگر ببین.
 
