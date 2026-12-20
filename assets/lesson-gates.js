@@ -33,7 +33,7 @@
     const current = all[String(lessonNumber)] && typeof all[String(lessonNumber)] === "object"
       ? all[String(lessonNumber)] : {};
     current.quizScore = Number(score);
-    current.quizPassed = Number(score) >= 70;
+    current.quizPassed = Number(score) >= 80;
     current.quizAttempts = Array.isArray(current.quizAttempts) ? current.quizAttempts : [];
     current.quizAttempts.push({
       score: Number(score),
@@ -202,7 +202,7 @@
         const match = result && result.textContent.match(/نمره(?: تو)?:\s*(\d+)\s*از\s*۱۰۰|نمره(?: تو)?:\s*(\d+)\s*از\s*100/);
         if (match) {
           const score = Number(match[1] || match[2]);
-          quizPassed = score >= 70;
+          quizPassed = score >= 80;
           writeQuizResult(lessonNumber, score);
         } else {
           quizPassed = false;
