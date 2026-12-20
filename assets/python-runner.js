@@ -108,7 +108,7 @@
     runButton.disabled = true;
     stopButton.disabled = false;
     setStatus("کد در حال اجرا است…");
-    const inputs = inputBox.value.split(/\r?\n/).filter((line, index, all) => line.length || index < all.length - 1);
+    const inputs = inputBox.value.replace(/\r\n/g, "\n").split("\n");
     worker.postMessage({ type: "run", code, inputs });
     watchdog = setTimeout(() => {
       terminateWorker("زمان اجرا تمام شد؛ احتمالاً حلقهٔ بی‌پایان وجود دارد.");
