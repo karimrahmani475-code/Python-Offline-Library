@@ -340,13 +340,6 @@
       pseudo: "START\n    IDENTIFY all untrusted input sources\n    VALIDATE type, length and allowed range\n    USE parameterized database queries\n    PROTECT secrets and sensitive records\n    HANDLE errors without leaking private details\n    TEST invalid and boundary inputs\nEND",
       flow: "شروع → شناسایی ورودی → اعتبارسنجی → استفاده از Query پارامتری → حفاظت از اطلاعات → مدیریت امن خطا → تست → پایان"
     },
-    94: {
-      title: "روش اجرای آزمون جامع Python",
-      goal: "آزمون جامع باید دانش مفهومی، توانایی خواندن کد و مهارت حل مسئله را جداگانه بسنجد.",
-      steps: ["سؤال را کامل بخوان.", "نوع سؤال را تشخیص بده: مفهوم، خروجی کد یا حل مسئله.", "ورودی و خروجی مورد انتظار را مشخص کن.", "راه‌حل را مرحله‌به‌مرحله بنویس.", "کد را با مثال عادی و مرزی بررسی کن.", "پاسخ نهایی را بازبینی کن."],
-      pseudo: "START\n    READ question carefully\n    IDENTIFY question type and constraints\n    DETERMINE expected input and output\n    DESIGN step-by-step solution\n    TRACE code with sample and boundary cases\n    REVIEW answer for correctness\n    SUBMIT response\nEND",
-      flow: "شروع → خواندن سؤال → تشخیص نوع و محدودیت → طراحی راه‌حل → بررسی نمونه‌ها → بازبینی → ثبت پاسخ → پایان"
-    },
     95: {
       title: "انتخاب مسیر پس از یادگیری Python",
       goal: "مسیر بعدی را بر اساس علاقه، پیش‌نیازها و پروژه قابل اجرا انتخاب می‌کنیم؛ نه فقط نام پرطرفدار یک حوزه.",
