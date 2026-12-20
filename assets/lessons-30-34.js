@@ -393,9 +393,9 @@ print(f, "F =", fahrenheit_to_celsius(f), "C")</code></pre><p>هر تابع یک
       '<h1>' + lesson.title + '</h1><p class="lesson-lead">' + lesson.lead + '</p>' +
       '<div class="info-box"><b>هدف درس:</b> مفهوم را توضیح بدهی، مثال‌ها را تغییر بدهی و دو پروژه را مستقل اجرا کنی. زمان پیشنهادی: ۶۰ تا ۹۰ دقیقه.</div>' +
       lesson.sections +
-      '<div class="quiz-box"><h2>آزمون پایان درس</h2><p>هر پرسش ۲۰ امتیاز دارد؛ حد نصاب قبولی ۸۰ از ۱۰۰ است.</p><form id="detailedLessonQuiz">' +
+      '<div class="quiz-box"><h2>آزمون پایان درس</h2><p>هر پرسش ۲۰ امتیاز دارد؛ حد نصاب قبولی ۷۰ از ۱۰۰ است.</p><form id="detailedLessonQuiz">' +
       quizHtml + '<button type="button" class="primary-button" id="submitDetailedQuiz">بررسی پاسخ‌ها</button><div id="detailedQuizResult" aria-live="polite"></div></form></div>' +
-      '<div class="lesson-completion"><h2>شرایط تکمیل درس</h2><p>دو پروژه را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۸۰ امتیاز بگیر. پروژه‌ها را نیز برای ارزیابی تشریحی آماده کن.</p><button class="primary-button" id="completeDetailedLesson" disabled>تکمیل درس و بازکردن درس بعدی</button><p id="completionHint" class="muted">ابتدا آزمون را با نمره قبولی سپری کن.</p></div></section>';
+      '<div class="lesson-completion"><h2>شرایط تکمیل درس</h2><p>دو پروژه را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۷۰ امتیاز بگیر. پروژه‌ها را نیز برای ارزیابی تشریحی آماده کن.</p><button class="primary-button" id="completeDetailedLesson" disabled>تکمیل درس و بازکردن درس بعدی</button><p id="completionHint" class="muted">ابتدا آزمون را با نمره قبولی سپری کن.</p></div></section>';
 
     let passed = false;
     $("#submitDetailedQuiz").onclick = async () => {
@@ -409,14 +409,14 @@ print(f, "F =", fahrenheit_to_celsius(f), "C")</code></pre><p>هر تابع یک
         result.textContent = "لطفاً به هر پنج پرسش پاسخ بده.";
         passed = false; $("#completeDetailedLesson").disabled = true; return;
       }
-      passed = score >= 80;
+      passed = score >= 70;
       result.textContent = "نمره: " + score + " از ۱۰۰. " + (passed ? "قبول شدی؛ درس را می‌توانی تکمیل کنی." : "درس را مرور کن و دوباره تلاش کن.");
       if (backendOnline && backendStudentId) {
         try { await apiRequest("/api/students/" + backendStudentId + "/quiz", {method:"POST", body:JSON.stringify({lesson_id:number, score})}); }
         catch (error) { toast("نمره در مرورگر بررسی شد؛ ذخیره پایگاه داده انجام نشد."); }
       }
       $("#completeDetailedLesson").disabled = !passed;
-      $("#completionHint").textContent = passed ? "آزمون قبول شد؛ پروژه‌ها را نیز انجام بده." : "برای بازشدن درس بعدی حداقل ۸۰ امتیاز لازم است.";
+      $("#completionHint").textContent = passed ? "آزمون قبول شد؛ پروژه‌ها را نیز انجام بده." : "برای بازشدن درس بعدی حداقل ۷۰ امتیاز لازم است.";
     };
     $("#completeDetailedLesson").onclick = () => {
       if (!passed) return;
