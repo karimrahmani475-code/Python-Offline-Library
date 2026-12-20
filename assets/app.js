@@ -253,7 +253,7 @@ openLesson = function(n){
     Object.keys(answers).forEach(k=>{const v=document.querySelector('input[name="'+k+'"]:checked');if(v){answered++;if(v.value===answers[k])score+=20;}});
     const result=$("#detailedQuizResult");
     if(answered<5){result.textContent="لطفاً به هر پنج پرسش پاسخ بده. پاسخ داده‌شده: "+answered+" از ۵.";passed=false;$("#completeDetailedLesson").disabled=true;return;}
-    passed=score>=70;result.textContent="نمره تو: "+score+" از ۱۰۰. "+(passed?"قبول شدی؛ اکنون می‌توانی درس را تکمیل کنی.":"هنوز به حد نصاب نرسیدی. درس را مرور کن و دوباره تلاش کن.");
+    passed=score>= 80;result.textContent="نمره تو: "+score+" از ۱۰۰. "+(passed?"قبول شدی؛ اکنون می‌توانی درس را تکمیل کنی.":"هنوز به حد نصاب نرسیدی. درس را مرور کن و دوباره تلاش کن.");
     if(backendOnline&&backendStudentId){try{await apiRequest("/api/students/"+backendStudentId+"/quiz",{method:"POST",body:JSON.stringify({lesson_id:n,score})});}catch(err){toast("نمره در مرورگر ثبت شد، اما در پایگاه داده ذخیره نشد: "+err.message);}}
     $("#completeDetailedLesson").disabled=!passed;$("#completionHint").textContent=passed?"آزمون با موفقیت سپری شد. پروژه‌ها و تمرین‌ها را نیز انجام بده.":"برای بازشدن درس بعدی حداقل ۸۰ امتیاز لازم است.";
   };
