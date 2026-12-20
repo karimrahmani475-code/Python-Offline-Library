@@ -271,7 +271,7 @@ def get_settings(student_id: int):
 
 @app.put("/api/students/{student_id}/settings")
 def save_settings(student_id: int, payload: SettingsPayload):
-    data = payload.model_dump()
+    data = payload.model_dump() if hasattr(payload, "model_dump") else payload.dict()
     with db_connection() as db:
         student_or_404(db, student_id)
         db.execute(
