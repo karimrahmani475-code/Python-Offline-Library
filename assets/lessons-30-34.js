@@ -409,7 +409,7 @@ print(f, "F =", fahrenheit_to_celsius(f), "C")</code></pre><p>هر تابع یک
         result.textContent = "لطفاً به هر پنج پرسش پاسخ بده.";
         passed = false; $("#completeDetailedLesson").disabled = true; return;
       }
-      passed = score >= 70;
+      passed = score >= 80;
       result.textContent = "نمره: " + score + " از ۱۰۰. " + (passed ? "قبول شدی؛ درس را می‌توانی تکمیل کنی." : "درس را مرور کن و دوباره تلاش کن.");
       if (backendOnline && backendStudentId) {
         try { await apiRequest("/api/students/" + backendStudentId + "/quiz", {method:"POST", body:JSON.stringify({lesson_id:number, score})}); }
