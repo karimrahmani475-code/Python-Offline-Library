@@ -555,3 +555,5 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 .profile-photo-control small{font-size:12px;color:var(--muted);line-height:1.8}
 #profileButton.avatar-has-photo{background-size:cover;background-position:center;color:transparent}
 @media(max-width:760px){.profile-photo-actions{display:grid;grid-template-columns:1fr}.profile-photo-actions button{min-height:46px}}
+
+.draft-status{font-size:11px;color:#b9f1df;background:#173c35;border:1px solid #2d6658;padding:4px 10px;border-radius:20px}.editor-hint b{color:var(--ink)}
