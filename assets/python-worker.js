@@ -47,7 +47,10 @@ self.onmessage = async (event) => {
         "try:",
         "    exec(compile(__library_code, '<student-code>', 'exec'), {'__name__': '__main__'})",
         "finally:",
-        "    __library_builtins.input = __library_original_input"
+        "    __library_builtins.input = __library_original_input",
+        "    import sys as __library_sys",
+        "    __library_sys.stdout.flush()",
+        "    __library_sys.stderr.flush()"
       ].join("\n"));
       self.postMessage({ type: "finished" });
     } finally {
