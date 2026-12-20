@@ -583,3 +583,27 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 .lesson-task-status{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--purple)}
 .lesson-completion button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.lesson-task-gate{padding:13px}.lesson-task-item{padding:10px}.lesson-task-item span{font-size:12px}}
+
+
+/* Detailed learner task report */
+.task-progress-report-panel{margin-top:18px}
+.task-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.task-metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:9px}
+.task-metric span{font-size:12px;color:var(--muted)}
+.task-metric b{font-size:20px;color:var(--ink)}
+.task-metric-bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.task-metric-bar i{display:block;height:100%;border-radius:inherit;background:var(--purple)}
+.task-progress-list-heading{margin:18px 0 10px}
+.task-progress-list-heading h3{margin:0 0 5px}
+.task-progress-list-heading p{margin:0;color:var(--muted);font-size:12px}
+.task-progress-list{display:grid;gap:8px}
+.task-progress-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.task-progress-main{display:grid;gap:4px;min-width:0}
+.task-progress-main b{font-size:13px;overflow-wrap:anywhere}
+.task-progress-main small{font-size:11px;color:var(--muted)}
+.task-progress-badges{display:flex;gap:4px;flex-wrap:wrap}
+.task-progress-badges span{font-size:10px;padding:4px 6px;border-radius:6px;background:var(--line);color:var(--muted)}
+.task-progress-badges span.is-done{background:rgba(31,160,100,.13);color:#168653}
+.task-open-lesson{font-size:11px;padding:7px 10px;white-space:nowrap}
+@media(max-width:850px){.task-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.task-progress-row{grid-template-columns:1fr;gap:8px}.task-progress-badges{order:2}.task-open-lesson{justify-self:start}.task-metrics-grid{gap:8px}.task-metric{padding:10px}.task-metric b{font-size:17px}}
