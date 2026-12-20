@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 $Version = "314.0.8"
 $ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Target = Join-Path $ProjectRoot "assets\\pyodide"
+$Target = Join-Path $ProjectRoot "assets\pyodide"
 $Temp = Join-Path $env:TEMP ("pyodide-core-" + $Version)
 $Archive = Join-Path $env:TEMP ("pyodide-core-" + $Version + ".tar.bz2")
 $Download = "https://github.com/pyodide/pyodide/releases/download/$Version/pyodide-core-$Version.tar.bz2"
@@ -21,5 +21,5 @@ foreach ($Name in $Required) {
   Copy-Item $Found.FullName (Join-Path $Target $Name) -Force
 }
 Write-Host ""
-Write-Host "آماده شد. فایل‌های موتور در assets\\pyodide ذخیره شدند." -ForegroundColor Green
+Write-Host "آماده شد. فایل‌های موتور در assets\pyodide ذخیره شدند." -ForegroundColor Green
 Write-Host "حالا start_library.bat را اجرا کن و کتابخانه را در مرورگر باز کن." -ForegroundColor Green
