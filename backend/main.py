@@ -196,7 +196,7 @@ def update_student(student_id: int, payload: StudentUpdate):
 
 @app.post("/api/students/{student_id}/quiz")
 def save_quiz_result(student_id: int, payload: QuizResult):
-    passed = payload.score >= 80
+    passed = payload.score >= 70
     with db_connection() as db:
         student_or_404(db, student_id)
         db.execute(
