@@ -87,7 +87,8 @@ function renderStudentProfile(){
   return;
  }
  const fullName=String(p.fullName||p.full_name||"");
- const displayName=String(p.displayName||p.display_name||fullName||"دانشجو");
+ const savedDisplayName=String(p.displayName||p.display_name||"");
+ const displayName=savedDisplayName||fullName||"دانشجو";
  const education=String(p.education||"مبتدی");
  const goal=String(p.goal||"");
  const photo=String(p.photo||"");
@@ -102,7 +103,7 @@ function renderStudentProfile(){
   $("#profileButton").style.backgroundImage="";$("#profileButton").classList.remove("avatar-has-photo");
  }
  $("#profileFullName").value=fullName;
- $("#profileDisplayName").value=displayName==="دانشجو"?"":displayName;
+ $("#profileDisplayName").value=savedDisplayName;
  $("#profileEducation").value=education;
  $("#profileGoal").value=goal;
 }
