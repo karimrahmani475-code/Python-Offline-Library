@@ -290,5 +290,10 @@ def home():
     return FileResponse(ROOT / "index.html")
 
 
-# Serve the existing offline frontend and its local assets from the same origin as the API.
-app.mount("/", StaticFiles(directory=ROOT, html=True), name="frontend")
+@app.get("/PROJECT_ROADMAP.md")
+def project_roadmap():
+    return FileResponse(ROOT / "PROJECT_ROADMAP.md", media_type="text/markdown; charset=utf-8")
+
+
+# Only publish frontend assets. Never expose backend/, its SQLite database, or project scripts.
+app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
