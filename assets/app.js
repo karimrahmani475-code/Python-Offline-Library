@@ -16,7 +16,16 @@ async function connectLocalBackend(){
  if(!LOCAL_API_HOST)return false;
  try{const health=await apiRequest("/api/health");return health.status==="ok"}catch{return false}
 }
-let state=JSON.parse(localStorage.getItem("pythonLibraryProgress")||'{"done":[],"unlocked":1}');
+function loadProgressState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("pythonLibraryProgress")||"{}");
+  const done=Array.isArray(saved.done)?[...new Set(saved.done.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL_LESSONS))]:[];
+  const savedUnlocked=Number(saved.unlocked);
+  const unlocked=Number.isInteger(savedUnlocked)?Math.min(TOTAL_LESSONS,Math.max(1,savedUnlocked)):1;
+  return {done,unlocked};
+ }catch{return {done:[],unlocked:1};}
+}
+let state=loadProgressState();
 function save(){localStorage.setItem("pythonLibraryProgress",JSON.stringify(state));renderProgress()}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const p=$("#page-"+name);if(p)p.classList.add("active");document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page===name));$("#crumb").textContent=({home:"پیشخوان",courses:"فهرست درس‌ها",practice:"محیط تمرین",projects:"پروژه‌ها",book:"کتاب قابل چاپ",progress:"پیشرفت من",profile:"پروفایل دانشجو",settings:"تنظیمات",lesson:"متن درس"})[name]||"کتابخانه";$("#sidebar").classList.remove("open");window.scrollTo(0,0)}
@@ -35,7 +44,7 @@ $("#codeEditor").addEventListener("input",()=>{setDraftStatus("در حال ذخ�
 $("#codeEditor").addEventListener("keydown",event=>{if(event.key==="Tab"){event.preventDefault();const editor=event.currentTarget,start=editor.selectionStart,end=editor.selectionEnd;editor.setRangeText("    ",start,end,"end");editor.dispatchEvent(new Event("input",{bubbles:true}))}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){event.preventDefault();saveEditorDraft();toast("پیش‌نویس ذخیره شد.")}});
 $("#copyCode").onclick=async()=>{try{await navigator.clipboard.writeText($("#codeEditor").value);toast("کد کاپی شد.")}catch{toast("کپی خودکار در این مرورگر در دسترس نیست.")}};
 $("#downloadCode").onclick=()=>{saveEditorDraft();const blob=new Blob([$("#codeEditor").value],{type:"text/x-python;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="main.py";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("فایل پایتون آماده شد.")};
-$("#loadPersianSample").onclick=()=>{const sample='# نمونه پشتیبانی فارسی و دری در Python\n# توضیحات فارسی در کد مجاز است.\nname = input("نام خود را به فارسی وارد کنید: ")\nprint("سلام", name)\nprint("به کتابخانه آموزش پایتون خوش آمدی!")\n';$("#codeEditor").value=sample;$("#codeEditor").dispatchEvent(new Event("input",{bubbles:true}));toast("نمونه کد فارسی بارگذاری شد.")};$("#clearCode").onclick=()=>{if(!confirm("متن فعلی ویرایشگر پاک شود؟"))return;$("#codeEditor").value="";saveEditorDraft();toast("ویرایشگر پاک شد.")};$("#printBook").onclick=()=>window.print();$("#resetProgress").onclick=async()=>{if(!confirm("آیا از بازنشانی همه پیشرفت‌ها و تاریخچه آزمون‌ها مطمئن هستی؟"))return;if(backendOnline&&backendStudentId){try{await apiRequest("/api/students/"+backendStudentId+"/progress",{method:"DELETE"});}catch(err){toast("پیشرفت محلی پاک می‌شود؛ پاک‌سازی پایگاه داده انجام نشد: "+err.message);}}state={done:[],unlocked:1};save();renderLessons();toast("پیشرفت این دستگاه بازنشانی شد.")};function loadStudentProfile(){try{return JSON.parse(localStorage.getItem("pythonLibraryProfile")||"null")}catch{return null}}
+$("#loadPersianSample").onclick=()=>{const sample='# نمونه پشتیبانی فارسی و دری در Python\n# توضیحات فارسی در کد مجاز است.\nname = input("نام خود را به فارسی وارد کنید: ")\nprint("سلام", name)\nprint("به کتابخانه آموزش پایتون خوش آمدی!")\n';$("#codeEditor").value=sample;$("#codeEditor").dispatchEvent(new Event("input",{bubbles:true}));toast("نمونه کد فارسی بارگذاری شد.")};$("#clearCode").onclick=()=>{if(!confirm("متن فعلی ویرایشگر پاک شود؟"))return;$("#codeEditor").value="";saveEditorDraft();toast("ویرایشگر پاک شد.")};$("#printBook").onclick=()=>window.print();$("#resetProgress").onclick=async()=>{if(!confirm("آیا از بازنشانی همه پیشرفت‌ها و تاریخچه آزمون‌ها مطمئن هستی؟"))return;if(backendStudentId&&!backendOnline){toast("برای بازنشانی کامل، ابتدا سرور محلی را اجرا کن تا اطلاعات SQLite نیز پاک شود.");return;}if(backendOnline&&backendStudentId){try{await apiRequest("/api/students/"+backendStudentId+"/progress",{method:"DELETE"});}catch(err){toast("بازنشانی انجام نشد؛ پایگاه داده پاسخ نداد: "+err.message);return;}}state={done:[],unlocked:1};save();renderLessons();toast("پیشرفت این دستگاه بازنشانی شد.")};function loadStudentProfile(){try{return JSON.parse(localStorage.getItem("pythonLibraryProfile")||"null")}catch{return null}}
 function escapeProfileText(value){return String(value||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 
 const defaultLibrarySettings={theme:"light",accent:"purple",fontSize:"normal",comfort:false,reduceMotion:false};
@@ -62,7 +71,7 @@ async function saveLibrarySettings(){
  else toast("تنظیمات ذخیره شد.");
 }
 ["#settingTheme","#settingAccent","#settingFontSize","#settingComfort","#settingMotion"].forEach(selector=>$(selector).addEventListener("change",saveLibrarySettings));
-$("#resetSettings").onclick=()=>{localStorage.removeItem("pythonLibrarySettings");renderLibrarySettings();toast("تنظیمات به حالت پیش‌فرض برگشت.")};
+$("#resetSettings").onclick=async()=>{const defaults={...defaultLibrarySettings};if(backendStudentId&&!backendOnline){toast("برای بازنشانی پایدار تنظیمات، ابتدا سرور محلی را اجرا کن.");return;}if(backendOnline&&backendStudentId){try{await apiRequest("/api/students/"+backendStudentId+"/settings",{method:"PUT",body:JSON.stringify(defaults)});}catch(err){toast("تنظیمات بازنشانی نشد؛ ذخیره در پایگاه داده ناموفق بود: "+err.message);return;}}localStorage.setItem("pythonLibrarySettings",JSON.stringify(defaults));renderLibrarySettings();toast("تنظیمات به حالت پیش‌فرض برگشت.")};
 renderLibrarySettings();
 function renderStudentProfile(){
  const p=loadStudentProfile();
