@@ -120,7 +120,7 @@ class SettingsPayload(BaseModel):
     reduceMotion: bool = False
 
 class ProgressSyncPayload(BaseModel):
-    lesson_ids: list[int] = Field(default_factory=list, max_length=95)
+    lesson_ids: list[int] = Field(default_factory=list)
 
 
 def student_or_404(db: sqlite3.Connection, student_id: int) -> sqlite3.Row:
@@ -247,6 +247,8 @@ def get_progress(student_id: int):
 
 @app.post("/api/students/{student_id}/progress/sync")
 def sync_local_progress(student_id: int, payload: ProgressSyncPayload):
+    if len(payload.lesson_ids) > 95:
+        raise HTTPException(status_code=422, detail="At most 95 lesson IDs may be synchronized.")
     lesson_ids = sorted(set(payload.lesson_ids))
     if any(lesson_id < 1 or lesson_id > 95 for lesson_id in lesson_ids):
         raise HTTPException(status_code=422, detail="Lesson IDs must be between 1 and 95.")
