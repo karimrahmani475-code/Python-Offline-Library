@@ -570,3 +570,16 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 .python-output{min-height:105px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;color:#d7e7f7;border-radius:10px;padding:15px;font:13px/1.8 Consolas,"Cascadia Code",monospace;direction:auto;text-align:start}
 .runner-note{font-size:11px;color:#7a8496;line-height:1.9;margin:10px 0 0}
 @media(max-width:760px){.python-runner{padding:14px}.runner-heading{align-items:flex-start}.python-output{font-size:12px}}
+
+
+/* Shared exercise and project completion gate */
+.lesson-task-gate{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.lesson-task-gate h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.lesson-task-intro{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.9}
+.lesson-task-list{display:grid;gap:10px}
+.lesson-task-item{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;line-height:1.8}
+.lesson-task-item input{width:19px;height:19px;flex:none;margin:3px 0 0;accent-color:var(--purple)}
+.lesson-task-item span{font-size:13px;color:var(--ink)}
+.lesson-task-status{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--purple)}
+.lesson-completion button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.lesson-task-gate{padding:13px}.lesson-task-item{padding:10px}.lesson-task-item span{font-size:12px}}
