@@ -18,5 +18,5 @@ if not errorlevel 1 (
 echo Starting the offline Python learning library...
 echo Open: http://127.0.0.1:8080
 start "" http://127.0.0.1:8080
-%PYTHON% -m http.server 8080 --bind 127.0.0.1
+%PYTHON% serve_library.py
 pause
