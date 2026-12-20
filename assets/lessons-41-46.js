@@ -175,7 +175,7 @@ print('Not passed:', len(class_scores) - passed)</code></pre><p>ماژول اب�
 <h2>۱۰. تمرین‌ها</h2><ol><li>پوشه‌ای با دو فایل main.py و geometry.py بساز.</li><li>تابع مساحت مستطیل را در geometry.py بنویس.</li><li>تابع را با import کامل فراخوانی کن.</li><li>همان تابع را با from ... import وارد کن.</li><li>یک نام مستعار معنادار با as انتخاب کن.</li><li>شرط __name__ را اضافه و آزمایش کن.</li><li>برنامه نمرات را به سه فایل تقسیم کن.</li><li>توضیح بده چه کدی باید در main بماند و چه کدی باید در ماژول باشد.</li></ol>
 <h2>۱۱. خطاهای رایج</h2><ul><li>ModuleNotFoundError: فایل در مسیر مورد انتظار نیست یا نام ماژول اشتباه است.</li><li>ImportError: تابع در فایل تعریف نشده یا املای آن فرق دارد.</li><li>نام فایل با ماژول استاندارد تداخل دارد.</li><li>اجرای ناخواسته کد هنگام import؛ بخش اجرایی را در main قرار بده.</li><li>وابستگی حلقوی میان دو ماژول طراحی را پیچیده می‌کند؛ مسئولیت‌ها را دوباره تقسیم کن.</li></ul>
 ` ,quiz:[['ماژول شخصی معمولاً چیست؟',['فایل py با کد قابل استفاده مجدد','فقط عکس','فقط دستور چاپ'],0],['from grade_tools import average چه می‌کند؟',['تابع average را وارد می‌کند','فایل را حذف می‌کند','Python را نصب می‌کند'],0],['پس از import grade_tools تابع چگونه فراخوانی می‌شود؟',['grade_tools.function_name()','function_name.grade_tools()','import.function()'],0],['شرط __name__ چه هدفی دارد؟',['اجرای مستقیم بخش اصلی فایل','تغییر نام فایل','نصب بسته'],0],['ساختار بهتر پروژه چیست؟',['فایل‌ها در پوشه با مسئولیت روشن','فایل‌ها پراکنده و بی‌نام','همه فایل‌ها هم‌نام'],0]]},
-44:{title:'درس چهل‌وچهارم: pip و مدیریت بسته‌های Python',lead:'pip ابزار نصب و مدیریت بسته‌های بیرونی است. نصب در محیط درست، بررسی نسخه‌ها و ثبت وابستگی‌ها برای پروژه قابل انتقال اهمیت دارد.',sections:`
+44:{title:'درس چهل‌وچهارم: pip و محیط‌های مجازی (venv)',lead:'pip ابزار نصب و مدیریت بسته‌های بیرونی است. نصب در محیط درست، بررسی نسخه‌ها و ثبت وابستگی‌ها برای پروژه قابل انتقال اهمیت دارد.',sections:`
 <h2>۱. ماژول، بسته و کتابخانه</h2><p>ماژول معمولاً یک فایل Python است. بسته مجموعه‌ای سازمان‌یافته از ماژول‌هاست. کتابخانه استاندارد همراه Python می‌آید، اما بسته‌های بیرونی را در صورت نیاز نصب می‌کنیم. پیش از نصب، نام دقیق، مستندات، نسخه پشتیبانی‌شده و منبع انتشار را بررسی کن.</p>
 <h2>۲. pip چیست؟</h2><p>pip ابزار رایج نصب و مدیریت بسته‌های Python است. در Windows بهتر است از <code>py -m pip</code> یا <code>python -m pip</code> استفاده کنی؛ این روش pip مربوط به همان مفسر را اجرا می‌کند.</p><pre><code>py --version
 py -m pip --version
@@ -187,7 +187,47 @@ py -m pip list</code></pre><p>install بسته را نصب و show اطلاعا�
 print(Fore.GREEN + 'Success')
 print(Style.RESET_ALL + 'Normal text')</code></pre><p>پس از نصب موفق می‌توانی اعضای بسته را وارد کنی. اگر VS Code بسته را پیدا نکرد، احتمال دارد بسته در مفسر دیگری نصب شده باشد. Interpreter انتخاب‌شده در VS Code باید با محیط نصب یکسان باشد.</p>
 <h2>۵. requirements.txt</h2><pre><code>colorama==0.4.6</code></pre><p>فایل requirements.txt وابستگی‌های پروژه را ثبت می‌کند. برای دیدن بسته‌ها و نسخه‌ها از <code>py -m pip freeze</code> استفاده کن و خروجی مناسب پروژه را در فایل ثبت کن. برای نصب دوباره از <code>py -m pip install -r requirements.txt</code> استفاده می‌شود. نسخه ثابت بازسازی محیط را قابل پیش‌بینی‌تر می‌کند.</p>
-<h2>۶. الگوریتم و Flowchart</h2><pre><code>START
+
+<h2>۶. محیط مجازی (Virtual Environment) چیست؟</h2>
+<p>هر پروژه ممکن است به نسخه‌ها و بسته‌های متفاوت نیاز داشته باشد. اگر همه بسته‌ها را به شکل سراسری روی Python اصلی نصب کنی، پروژه‌ها ممکن است با هم تداخل پیدا کنند. محیط مجازی یک محیط مستقل برای همان پروژه می‌سازد؛ بسته‌هایی که در آن نصب می‌کنی از بسته‌های محیط‌های دیگر جدا می‌مانند. نام ابزار استاندارد Python برای ساخت آن venv است.</p>
+<h3>ساخت پوشه و محیط مجازی در Windows</h3>
+<pre><code>mkdir study_report
+cd study_report
+py -m venv .venv</code></pre>
+<p>دستور نخست پوشه پروژه را می‌سازد، دستور دوم وارد آن می‌شود و دستور سوم محیطی به نام .venv می‌سازد. نقطه ابتدای نام باعث می‌شود پوشه محیط در فهرست فایل‌ها کمتر شلوغ‌کننده باشد؛ این فقط یک قرارداد نام‌گذاری است.</p>
+<h3>فعال‌سازی در Windows PowerShell</h3>
+<pre><code>.venv\\Scripts\\Activate.ps1</code></pre>
+<p>اگر از Command Prompt استفاده می‌کنی، فرمان فعال‌سازی متفاوت است:</p>
+<pre><code>.venv\\Scripts\\activate.bat</code></pre>
+<p>پس از فعال‌سازی معمولاً نام محیط مانند (.venv) در ابتدای خط ترمینال دیده می‌شود. اگر PowerShell درباره اجرای اسکریپت هشدار داد، تنظیمات امنیتی را بی‌دلیل تغییر نده؛ از Command Prompt استفاده کن یا راهنمای رسمی Python و سیاست‌های کمپیوتر خود را بررسی کن.</p>
+<h3>نصب بسته داخل محیط مجازی</h3>
+<pre><code>python -m pip install colorama
+python -m pip list
+python -m pip freeze</code></pre>
+<p>وقتی محیط فعال است، python و pip به همان محیط اشاره می‌کنند. بسته‌های این پروژه جدا از Python سراسری نصب می‌شوند. برای خروج از محیط مجازی فرمان زیر را اجرا کن:</p>
+<pre><code>deactivate</code></pre>
+<h3>انتخاب محیط در VS Code</h3>
+<ol><li>پوشه اصلی پروژه را با Open Folder باز کن.</li><li>از فرمان Python: Select Interpreter مفسر داخل پوشه .venv را انتخاب کن.</li><li>یک فایل آزمایشی بساز و بسته نصب‌شده را import کن.</li><li>در ترمینال VS Code بررسی کن که نام .venv در ابتدای خط دیده شود.</li></ol>
+<p>اگر VS Code محیط را پیدا نکرد، پنجره را دوباره باز کن یا مسیر مفسر را بررسی کن. نصب بسته در یک محیط و اجرای برنامه در محیط دیگر علت رایج ModuleNotFoundError است.</p>
+<h3>ساختار نهایی پروژه</h3>
+<pre><code>study_report/
+    .venv/
+    main.py
+    requirements.txt
+    README.md</code></pre>
+<p>پوشه .venv را معمولاً در GitHub بارگذاری نمی‌کنیم؛ چون روی سیستم دیگر باید محیط تازه ساخته شود. فایل requirements.txt را نگه می‌داریم تا بسته‌های لازم دوباره نصب شوند. پوشه .venv را به فایل .gitignore اضافه کن.</p>
+<h3>مراحل ساخت محیط با شبه‌کد</h3>
+<pre><code>START
+CREATE project folder
+CREATE virtual environment
+ACTIVATE environment
+INSTALL project dependencies
+SELECT environment in editor
+RUN and test project
+DEACTIVATE when finished
+END</code></pre>
+<div class='flowchart'><div class='flow-node'>START</div><div class='flow-arrow'>↓</div><div class='flow-node'>Create project folder</div><div class='flow-arrow'>↓</div><div class='flow-node'>Create .venv</div><div class='flow-arrow'>↓</div><div class='flow-node'>Activate environment</div><div class='flow-arrow'>↓</div><div class='flow-node'>Install requirements</div><div class='flow-arrow'>↓</div><div class='flow-node'>Select interpreter and test</div><div class='flow-arrow'>↓</div><div class='flow-node'>Deactivate → END</div></div>
+<h2>۷. الگوریتم و Flowchart</h2><pre><code>START
 CHECK Python version
 CHECK pip availability
 SELECT project interpreter
@@ -195,7 +235,7 @@ INSTALL required package
 VERIFY package information
 RUN a small import test
 END</code></pre><div class='flowchart'><div class='flow-node'>START</div><div class='flow-arrow'>↓</div><div class='flow-node'>Check Python and pip</div><div class='flow-arrow'>↓</div><div class='flow-node flow-decision'>Correct environment selected?</div><div class='flow-arrow'>No → Select the right interpreter</div><div class='flow-node'>Install package</div><div class='flow-arrow'>↓</div><div class='flow-node'>Verify import and version → END</div></div>
-<h2>۷. پروژه اول: بررسی مفسر و pip</h2><pre><code>import sys
+<h2>۸. پروژه اول: بررسی مفسر و pip در محیط مجازی</h2><pre><code>import sys
 import subprocess
 print('Python executable:', sys.executable)
 print('Python version:', sys.version)
@@ -204,11 +244,11 @@ result = subprocess.run(
     capture_output=True, text=True, check=False
 )
 print(result.stdout or result.stderr)</code></pre><p>sys.executable مسیر مفسر فعال را نشان می‌دهد. subprocess همان مفسر را برای بررسی pip به کار می‌گیرد. این پروژه کمک می‌کند بفهمی چرا نصب بسته در یک Python ممکن است در Python دیگر دیده نشود.</p>
-<h2>۸. پروژه دوم: بازسازی وابستگی پروژه</h2><p>پوشه‌ای به نام study_report بساز و فایل‌های main.py و requirements.txt را در آن قرار بده. بسته موردنیاز را با نسخه مشخص در requirements.txt بنویس. سپس محیط پروژه را فعال کن، وابستگی‌ها را از فایل نصب کن و در main.py قابلیت بسته را آزمایش کن. دستورهای راه‌اندازی را در README ثبت کن.</p><pre><code>from colorama import Fore, Style
+<h2>۹. پروژه دوم: بازسازی وابستگی پروژه</h2><p>پوشه‌ای به نام study_report بساز و فایل‌های main.py و requirements.txt را در آن قرار بده. بسته موردنیاز را با نسخه مشخص در requirements.txt بنویس. سپس محیط پروژه را فعال کن، وابستگی‌ها را از فایل نصب کن و در main.py قابلیت بسته را آزمایش کن. دستورهای راه‌اندازی را در README ثبت کن.</p><pre><code>from colorama import Fore, Style
 print(Fore.CYAN + 'Python project is ready')
 print(Style.RESET_ALL + 'Dependency test completed')</code></pre><p>هدف اصلی پروژه رنگی‌کردن متن نیست؛ هدف این است که بتوانی محیط پروژه را روی کمپیوتر دیگر با فهرست وابستگی‌ها دوباره بسازی.</p>
-<h2>۹. فرمان‌های مهم</h2><ul><li><code>py -m pip --version</code>: نسخه و مسیر pip.</li><li><code>py -m pip list</code>: فهرست بسته‌ها.</li><li><code>py -m pip show PACKAGE</code>: اطلاعات بسته.</li><li><code>py -m pip install PACKAGE</code>: نصب بسته.</li><li><code>py -m pip uninstall PACKAGE</code>: حذف بسته؛ نام را پیش از تأیید بررسی کن.</li><li><code>py -m pip freeze</code>: نمایش نسخه وابستگی‌ها.</li><li><code>py -m pip install -r requirements.txt</code>: نصب از فایل وابستگی‌ها.</li></ul>
-<h2>۱۰. تمرین‌ها و خطاهای رایج</h2><ol><li>نسخه Python و pip را بررسی کن.</li><li>فهرست بسته‌ها را مشاهده کن.</li><li>بسته شناخته‌شده‌ای را در محیط تمرینی نصب کن.</li><li>با pip show نسخه و محل نصب را پیدا کن.</li><li>فایل requirements.txt بساز.</li><li>تفاوت کتابخانه استاندارد و بسته بیرونی را توضیح بده.</li><li>Interpreter در VS Code را بررسی کن.</li><li>توضیح بده چرا py -m pip مفید است.</li></ol><ul><li>pip شناخته نمی‌شود: از py -m pip یا python -m pip استفاده کن.</li><li>ModuleNotFoundError: بسته در محیط دیگری نصب شده است.</li><li>Permission denied: محیط مجازی پروژه را ترجیح بده.</li><li>نسخه ناسازگار: نیازمندی‌های بسته و نسخه Python را بررسی کن.</li><li>دستورهای ناشناس اینترنتی را کورکورانه اجرا نکن.</li></ul>
+<h2>۱۰. فرمان‌های مهم pip و venv</h2><ul><li><code>py -m pip --version</code>: نسخه و مسیر pip.</li><li><code>py -m pip list</code>: فهرست بسته‌ها.</li><li><code>py -m pip show PACKAGE</code>: اطلاعات بسته.</li><li><code>py -m pip install PACKAGE</code>: نصب بسته.</li><li><code>py -m pip uninstall PACKAGE</code>: حذف بسته؛ نام را پیش از تأیید بررسی کن.</li><li><code>py -m pip freeze</code>: نمایش نسخه وابستگی‌ها.</li><li><code>py -m pip install -r requirements.txt</code>: نصب از فایل وابستگی‌ها.</li></ul>
+<h2>۱۱. تمرین‌ها و خطاهای رایج</h2><ol><li>نسخه Python و pip را بررسی کن.</li><li>فهرست بسته‌ها را مشاهده کن.</li><li>بسته شناخته‌شده‌ای را در محیط تمرینی نصب کن.</li><li>با pip show نسخه و محل نصب را پیدا کن.</li><li>فایل requirements.txt بساز.</li><li>تفاوت کتابخانه استاندارد و بسته بیرونی را توضیح بده.</li><li>Interpreter در VS Code را بررسی کن.</li><li>توضیح بده چرا py -m pip مفید است.</li><li>در پوشه تمرینی محیط .venv بساز و فعال کن.</li><li>یک بسته را داخل محیط مجازی نصب و سپس محیط را deactivate کن.</li><li>مفسر .venv را در VS Code انتخاب کن.</li><li>توضیح بده چرا پوشه .venv را به GitHub نمی‌فرستیم.</li></ol><ul><li>pip شناخته نمی‌شود: از py -m pip یا python -m pip استفاده کن.</li><li>ModuleNotFoundError: بسته در محیط دیگری نصب شده است.</li><li>Permission denied: محیط مجازی پروژه را ترجیح بده.</li><li>نسخه ناسازگار: نیازمندی‌های بسته و نسخه Python را بررسی کن.</li><li>دستورهای ناشناس اینترنتی را کورکورانه اجرا نکن.</li></ul>
 ` ,quiz:[['pip برای چیست؟',['نصب و مدیریت بسته‌های Python','طراحی تصویر','ساخت پوشه'],0],['چرا py -m pip مفید است؟',['pip مربوط به همان مفسر را اجرا می‌کند','اینترنت را خاموش می‌کند','کد را ترجمه می‌کند'],0],['requirements.txt چه نگه می‌دارد؟',['وابستگی‌های پروژه','عکس‌ها','فقط نام متغیرها'],0],['برای دیدن اطلاعات بسته کدام فرمان است؟',['pip show','pip draw','pip date'],0],['پیش از نصب بسته ناشناس چه باید کرد؟',['بررسی منبع و مستندات','اجرای فوری هر دستور','نادیده‌گرفتن هشدارها'],0]]},
 45:{title:'درس چهل‌وپنجم: شناخت و عیب‌یابی خطاها',lead:'خطای نحوی، خطای زمان اجرا و خطای منطقی یکسان نیستند. یاد می‌گیری پیام خطا را بخوانی، علت را محدود کنی و اصلاح را با آزمایش ثابت کنی.',sections:`
 <h2>۱. عیب‌یابی بخشی از برنامه‌نویسی است</h2><p>برنامه‌نویس حرفه‌ای هم خطا می‌کند؛ تفاوت در روش پیدا کردن و رفع خطاست. به‌جای تغییر تصادفی چند خط، پیام خطا را بخوان، نوع مشکل را مشخص کن، یک نمونه کوچک بساز و هر بار فقط یک علت را اصلاح کن.</p>
