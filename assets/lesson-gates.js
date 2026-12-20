@@ -203,6 +203,7 @@
   window.addEventListener("storage", event => {
     if (event.key === STORAGE_KEY) renderProgressReport();
   });
+  window.renderTaskProgressReport = renderProgressReport;
   window.setTimeout(renderProgressReport, 0);
 
   window.openLesson = function (lessonNumber) {
