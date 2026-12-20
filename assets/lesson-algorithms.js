@@ -2341,7 +2341,7 @@
         else root.appendChild(block);
       }
 
-      // Project quality guidance applies to every lesson from 1 through 52,
+      // Project quality guidance applies to every lesson from 1 through 64,
       // including lessons with their own algorithm section.
       if (lessonNumber >= 1 && lessonNumber <= 64) {
         mountProjectQuality(lessonNumber);
