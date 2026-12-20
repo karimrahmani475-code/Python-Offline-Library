@@ -31,6 +31,7 @@ After dependencies are installed, the application and SQLite database work local
 | PUT | `/api/students/{id}` | Update a student profile |
 | POST | `/api/students/{id}/quiz` | Save a quiz attempt and update progress |
 | GET | `/api/students/{id}/progress` | Read lesson progress |
+| POST | `/api/students/{id}/progress/sync` | Synchronize lessons completed while offline |
 | GET | `/api/students/{id}/quiz-history` | Read quiz history |
 | GET | `/api/students/{id}/settings` | Read settings |
 | PUT | `/api/students/{id}/settings` | Save settings |
@@ -40,5 +41,7 @@ After dependencies are installed, the application and SQLite database work local
 - The server binds to **127.0.0.1** so it is available only on the local computer by default.
 - No passwords, phone numbers, addresses or other unnecessary sensitive details are collected.
 - This is a local learning application, not a public multi-user authentication service.
-- The current browser interface still has its existing localStorage behavior. The API is now available; connecting the profile, quiz, progress and settings screens to these endpoints is the next integration step.
+- The browser interface uses the API for profile records, quiz attempts, settings and progress when the local backend is available.
+- Progress completed while offline is synchronized after a profile is registered or the backend reconnects. The sync endpoint records completion without inventing a quiz score.
+- Local settings are preserved and sent to SQLite when a local profile is connected; a missing local settings record is loaded from SQLite.
 - GitHub Pages cannot run this Python backend. Pages can display the static frontend, while this local backend runs on the user's computer.
