@@ -18,7 +18,7 @@ window.openLesson = function(number) {
    '<h1>'+lesson.title+'</h1><p class="lesson-lead">'+lesson.lead+'</p>'+
    '<div class="info-box"><b>روش مطالعه:</b> کدها را در VS Code در فایل‌های جدا اجرا کن. برای درس‌های هم‌زمانی، ترتیب خروجی را چند بار آزمایش کن؛ ترتیب چاپ همیشه ثابت نیست. زمان پیشنهادی: ۹۰ تا ۱۲۰ دقیقه.</div>'+
    lesson.sections+
-   '<div class="quiz-box"><h2>آزمون پایان درس</h2><p>پنج پرسش؛ برای قبولی حداقل ۸۰ از ۱۰۰ لازم است.</p><form>'+quizHtml+
+   '<div class="quiz-box"><h2>آزمون پایان درس</h2><p>پنج پرسش؛ برای قبولی حداقل ۷۰ از ۱۰۰ لازم است.</p><form>'+quizHtml+
    '<button type="button" class="primary-button" id="submitDetailedQuiz">بررسی پاسخ‌ها</button><div id="detailedQuizResult" aria-live="polite"></div></form></div>'+
    '<div class="lesson-completion"><h2>تکمیل درس</h2><p>پروژه‌ها را اجرا و آزمون را قبول کن.</p><button class="primary-button" id="completeDetailedLesson" disabled>تکمیل درس و بازکردن درس بعدی</button></div></section>';
  let passed = false;
@@ -29,7 +29,7 @@ window.openLesson = function(number) {
      if(selected){answered++;if(Number(selected.value)===q[2])score+=20;}
    });
    if(answered!==5){$('#detailedQuizResult').textContent='لطفاً به هر پنج پرسش پاسخ بده.';passed=false;$('#completeDetailedLesson').disabled=true;return;}
-   passed=score>=80;
+   passed=score>=70;
    $('#detailedQuizResult').textContent='نمره: '+score+' از ۱۰۰. '+(passed?'آزمون را قبول شدی.':'درس را مرور کن و دوباره تلاش کن.');
    if(backendOnline&&backendStudentId){
      try{await apiRequest('/api/students/'+backendStudentId+'/quiz',{method:'POST',body:JSON.stringify({lesson_id:number,score})});}
