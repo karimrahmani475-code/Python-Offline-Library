@@ -28,6 +28,68 @@
     return current;
   }
 
+  function writeQuizResult(lessonNumber, score) {
+    const all = readAllTasks();
+    const current = all[String(lessonNumber)] && typeof all[String(lessonNumber)] === "object"
+      ? all[String(lessonNumber)] : {};
+    current.quizScore = Number(score);
+    current.quizPassed = Number(score) >= 70;
+    all[String(lessonNumber)] = current;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); } catch (_) {}
+  }
+
+  function getLessonTaskSummary(lessonNumber) {
+    const task = readAllTasks()[String(lessonNumber)] || {};
+    return {
+      projectOne: Boolean(task.projectOne),
+      projectTwo: Boolean(task.projectTwo),
+      exercises: Boolean(task.exercises),
+      quizPassed: Boolean(task.quizPassed),
+      quizScore: Number.isFinite(Number(task.quizScore)) ? Number(task.quizScore) : null
+    };
+  }
+
+  function renderProgressReport() {
+    const root = document.getElementById("taskProgressReport");
+    if (!root || !Array.isArray(window.lessons) && typeof lessons === "undefined") return;
+    const all = readAllTasks();
+    const rows = Array.isArray(lessons) ? lessons : [];
+    let p1 = 0, p2 = 0, ex = 0, quizzes = 0;
+    rows.forEach((_, index) => {
+      const t = all[String(index + 1)] || {};
+      if (t.projectOne) p1++;
+      if (t.projectTwo) p2++;
+      if (t.exercises) ex++;
+      if (t.quizPassed) quizzes++;
+    });
+    const total = rows.length || 95;
+    const percent = value => Math.round(value / total * 100);
+    const metrics = [
+      ["پروژه اول", p1, total],
+      ["پروژه دوم", p2, total],
+      ["تمرین‌ها", ex, total],
+      ["آزمون‌های قبول‌شده", quizzes, total]
+    ];
+    const metricHtml = metrics.map(([label, value, max]) =>
+      '<article class="task-metric"><span>' + label + '</span><b>' + fa(value) + ' / ' + fa(max) + '</b><div class="task-metric-bar"><i style="width:' + percent(value) + '%"></i></div></article>'
+    ).join("");
+    const listHtml = rows.map((lesson, index) => {
+      const n = index + 1;
+      const t = all[String(n)] || {};
+      const completed = Boolean(t.projectOne && t.projectTwo && t.exercises && t.quizPassed);
+      const marks = [t.projectOne, t.projectTwo, t.exercises, t.quizPassed].filter(Boolean).length;
+      const status = completed ? "آماده تکمیل" : marks ? "در حال انجام" : "شروع‌نشده";
+      return '<article class="task-progress-row"><div class="task-progress-main"><b>' + fa(n) + '. ' + escapeHtml(String(lesson[0] || ("درس " + n))) + '</b><small>' + status + ' · ' + fa(marks) + ' از ۴ شرط</small></div><div class="task-progress-badges"><span class="' + (t.projectOne ? "is-done" : "") + '">پ۱</span><span class="' + (t.projectTwo ? "is-done" : "") + '">پ۲</span><span class="' + (t.exercises ? "is-done" : "") + '">تمرین</span><span class="' + (t.quizPassed ? "is-done" : "") + '">آزمون</span></div><button type="button" class="secondary-button task-open-lesson" data-open-task-lesson="' + n + '">رفتن به درس</button></article>';
+    }).join("");
+    root.innerHTML = '<div class="task-metrics-grid">' + metricHtml + '</div><div class="task-progress-list-heading"><h3>گزارش جزئی هر درس</h3><p>پ۱ و پ۲ یعنی دو پروژه؛ علامت سبز یعنی انجام آن مورد ثبت شده است.</p></div><div class="task-progress-list">' + listHtml + '</div>';
+  }
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[character]));
+  }
+
   function mountRequirements(lessonNumber) {
     const content = document.getElementById("lessonContent");
     if (!content || content.querySelector("[data-task-gate]")) return;
@@ -36,7 +98,7 @@
     const completeButton = content.querySelector("#completeDetailedLesson, #completeLesson");
     if (!completion || !completeButton) return;
 
-    const saved = readAllTasks()[String(lessonNumber)] || {};
+    const saved = getLessonTaskSummary(lessonNumber);
     const items = [
       ["projectOne", "پروژه اول را در VS Code از نو نوشته و اجرا کرده‌ام."],
       ["projectTwo", "پروژه دوم را در VS Code از نو نوشته و اجرا کرده‌ام."],
@@ -53,7 +115,7 @@
 
     const intro = document.createElement("p");
     intro.className = "lesson-task-intro";
-    intro.textContent = "هر سه مورد را پس از انجام واقعی کار علامت بزن. این چک‌لیست خوداظهاری است؛ برنامه کد پروژه‌ها را به‌صورت خودکار ارزیابی نمی‌کند.";
+    intro.textContent = "هر مورد را پس از انجام واقعی کار علامت بزن. این چک‌لیست خوداظهاری است؛ برنامه هنوز کد پروژه‌ها را به‌صورت خودکار نمره‌دهی نمی‌کند.";
     panel.appendChild(intro);
 
     const checklist = document.createElement("div");
@@ -78,11 +140,10 @@
     status.className = "lesson-task-status";
     status.setAttribute("aria-live", "polite");
     panel.appendChild(status);
-
     completion.insertBefore(panel, completeButton);
 
     const submitButton = content.querySelector("#submitDetailedQuiz");
-    let quizPassed = false;
+    let quizPassed = Boolean(saved.quizPassed);
 
     function refresh() {
       const checks = Array.from(panel.querySelectorAll('input[type="checkbox"]'));
@@ -96,6 +157,7 @@
         else if (!allDone) hint.textContent = "برای بازشدن درس بعدی، هر دو پروژه و تمام تمرین‌ها را تکمیل و علامت بزن.";
         else hint.textContent = "آزمون قبول شده و چک‌لیست کامل است؛ اکنون می‌توانی درس را تکمیل کنی.";
       }
+      renderProgressReport();
     }
 
     checklist.addEventListener("change", event => {
@@ -109,7 +171,15 @@
       const originalSubmit = submitButton.onclick;
       submitButton.onclick = async function (event) {
         await originalSubmit.call(this, event);
-        quizPassed = !completeButton.disabled;
+        const result = content.querySelector("#detailedQuizResult");
+        const match = result && result.textContent.match(/نمره(?: تو)?:\s*(\d+)\s*از\s*۱۰۰|نمره(?: تو)?:\s*(\d+)\s*از\s*100/);
+        if (match) {
+          const score = Number(match[1] || match[2]);
+          quizPassed = score >= 70;
+          writeQuizResult(lessonNumber, score);
+        } else {
+          quizPassed = false;
+        }
         refresh();
       };
     }
@@ -119,6 +189,21 @@
 
   const previousOpenLesson = window.openLesson;
   if (typeof previousOpenLesson !== "function") return;
+
+  document.addEventListener("click", event => {
+    const reportButton = event.target.closest("[data-open-task-lesson]");
+    if (reportButton) {
+      const number = Number(reportButton.getAttribute("data-open-task-lesson"));
+      if (typeof window.openLesson === "function") window.openLesson(number);
+    }
+    if (event.target.closest('[data-page="progress"]')) {
+      window.setTimeout(renderProgressReport, 0);
+    }
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === STORAGE_KEY) renderProgressReport();
+  });
+  window.setTimeout(renderProgressReport, 0);
 
   window.openLesson = function (lessonNumber) {
     const result = previousOpenLesson.apply(this, arguments);
