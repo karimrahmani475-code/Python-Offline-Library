@@ -17,6 +17,7 @@
   let worker = null;
   let ready = false;
   let busy = false;
+  let pendingRun = null;
   let watchdog = 0;
 
   function setStatus(message, kind) {
@@ -33,6 +34,7 @@
     worker = null;
     ready = false;
     busy = false;
+    pendingRun = null;
     clearTimeout(watchdog);
     runButton.disabled = false;
     stopButton.disabled = true;
@@ -51,6 +53,7 @@
         if (data.type === "ready") {
           ready = true;
           setStatus("پایتون آماده است · نسخه " + data.version, "ready");
+          if (pendingRun) startPendingRun();
           return;
         }
         if (data.type === "output" || data.type === "error-output") {
@@ -90,6 +93,22 @@
       writeOutput(String(error));
     }
   }
+  function startPendingRun() {
+    if (!worker || !ready || busy || !pendingRun) return;
+    const task = pendingRun;
+    pendingRun = null;
+    output.textContent = "";
+    busy = true;
+    runButton.disabled = true;
+    stopButton.disabled = false;
+    setStatus("کد در حال اجرا است…");
+    worker.postMessage({ type: "run", code: task.code, inputs: task.inputs });
+    watchdog = setTimeout(() => {
+      terminateWorker("زمان اجرا تمام شد؛ احتمالاً حلقهٔ بی‌پایان وجود دارد.");
+      writeOutput("\nاجرا پس از ۱۲ ثانیه متوقف شد. کد را بررسی کن و دوباره تلاش کن.\n");
+    }, 12000);
+  }
+
   runButton.addEventListener("click", () => {
     if (busy) return;
     const code = editor.value;
@@ -97,24 +116,16 @@
       setStatus("ابتدا کد پایتون بنویس.", "error");
       return;
     }
-    if (!worker) createWorker();
-    if (!worker) return;
-    if (!ready) {
-      setStatus("محیط هنوز آماده نشده است؛ چند لحظه صبر کن.");
-      return;
-    }
-    output.textContent = "";
-    busy = true;
-    runButton.disabled = true;
-    stopButton.disabled = false;
-    setStatus("کد در حال اجرا است…");
     const rawInputs = inputBox.value.replace(/\r\n/g, "\n");
     const inputs = rawInputs.length === 0 ? [] : rawInputs.split("\n");
-    worker.postMessage({ type: "run", code, inputs });
-    watchdog = setTimeout(() => {
-      terminateWorker("زمان اجرا تمام شد؛ احتمالاً حلقهٔ بی‌پایان وجود دارد.");
-      writeOutput("\nاجرا پس از ۱۲ ثانیه متوقف شد. کد را بررسی کن و دوباره تلاش کن.\n");
-    }, 12000);
+    pendingRun = { code, inputs };
+    if (!worker) createWorker();
+    if (!worker) { pendingRun = null; return; }
+    if (!ready) {
+      setStatus("در حال آماده‌سازی پایتون؛ پس از آماده‌شدن کد اجرا می‌شود.");
+      return;
+    }
+    startPendingRun();
   });
   stopButton.addEventListener("click", () => {
     if (!busy) return;
@@ -124,5 +135,4 @@
   clearOutput.addEventListener("click", () => {
     output.textContent = "خروجی پاک شد.";
   });
-  createWorker();
 })();
