@@ -165,6 +165,7 @@
       if (!(input instanceof HTMLInputElement) || input.type !== "checkbox") return;
       writeTask(lessonNumber, input.dataset.taskKey, input.checked);
       refresh();
+      if (typeof window.renderTaskProgressReport === "function") window.renderTaskProgressReport();
     });
 
     if (submitButton && typeof submitButton.onclick === "function") {
