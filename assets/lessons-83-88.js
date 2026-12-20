@@ -448,13 +448,22 @@ class StudySession:
 <h2>۵. پایگاه داده</h2><pre><code># database.py
 import sqlite3
 from pathlib import Path
+from contextlib import contextmanager
 
 DB_PATH = Path(__file__).with_name("study_tracker.db")
 
+@contextmanager
 def connect():
     db = sqlite3.connect(DB_PATH)
     db.execute("PRAGMA foreign_keys = ON")
-    return db
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
 
 def initialize():
     with connect() as db:
