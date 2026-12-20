@@ -106,6 +106,175 @@
       steps: ["هنگام شروع، داده‌ها را از فایل بخوان یا ساختار خالی بساز.", "فرمان کاربر را نمایش بده.", "ورودی و شناسه دانشجو را اعتبارسنجی کن.", "عملیات ثبت، جست‌وجو یا تغییر را انجام بده.", "پس از تغییر موفق، داده را در فایل ذخیره کن.", "تا انتخاب خروج ادامه بده."],
       pseudo: "START\n    LOAD student records from JSON\n    REPEAT\n        DISPLAY menu\n        GET user choice\n        VALIDATE choice and required inputs\n        IF choice is ADD THEN add student\n        ELSE IF choice is SEARCH THEN find student\n        ELSE IF choice is UPDATE THEN update student\n        ELSE IF choice is EXIT THEN stop loop\n        IF data changed THEN SAVE records to JSON\n    UNTIL user chooses EXIT\nEND",
       flow: "شروع → بارگذاری داده‌ها → نمایش منو → دریافت انتخاب → اعتبارسنجی → انجام عملیات → ذخیره تغییرات → خروج؟ → تکرار یا پایان"
+    },
+
+    59: {
+      title: "طراحی آزمون برای تابع",
+      goal: "برای هر تابع، ورودی‌های معمولی، مرزی و نامعتبر را جداگانه آزمایش می‌کنیم.",
+      steps: ["رفتار مورد انتظار تابع را بنویس.", "یک ورودی عادی انتخاب کن.", "مقادیر مرزی مانند صفر، مقدار خالی یا حد بالا را آزمایش کن.", "ورودی نامعتبر را بررسی کن.", "نتیجه واقعی را با انتظار مقایسه و شکست تست را تحلیل کن."],
+      pseudo: "START\n    DEFINE expected behavior\n    CREATE normal test cases\n    CREATE boundary test cases\n    CREATE invalid-input test cases\n    FOR each test case\n        RUN function with input\n        COMPARE actual result with expected result\n        REPORT PASS or FAIL\n    END FOR\nEND",
+      flow: "شروع → تعریف رفتار → ساخت تست‌های عادی و مرزی و نامعتبر → اجرای هر تست → مقایسه نتیجه → گزارش PASS یا FAIL → پایان"
+    },
+    60: {
+      title: "اجرای آزمون‌ها با unittest",
+      goal: "آزمون‌ها را در یک کلاس سازمان‌دهی می‌کنیم تا با یک فرمان تکرارپذیر اجرا شوند.",
+      steps: ["ماژول unittest را وارد کن.", "یک کلاس از TestCase بساز.", "برای هر رفتار یک متد با نام test_ بنویس.", "با assertEqual و assertRaises نتیجه را بررسی کن.", "آزمون‌ها را با unittest.main اجرا کن."],
+      pseudo: "START\n    IMPORT unittest\n    DEFINE a TestCase class\n    FOR each behavior\n        CREATE a test method\n        CALL function under test\n        ASSERT expected result or expected exception\n    END FOR\n    RUN unittest test discovery\n    REVIEW failures and errors\nEND",
+      flow: "شروع → تعریف TestCase → نوشتن متدهای test → اجرای تست‌ها → همه موفق؟ → بررسی خطا یا ثبت موفقیت → پایان"
+    },
+    61: {
+      title: "عیب‌یابی مرحله‌ای با Debugger",
+      goal: "با توقف کنترل‌شده اجرای برنامه، مقدار متغیرها و مسیر اجرای کد را مشاهده می‌کنیم.",
+      steps: ["نقطه توقف را روی خط مشکوک بگذار.", "برنامه را با گزینه Run and Debug اجرا کن.", "با Step Over و Step Into مسیر را دنبال کن.", "مقدار متغیرها و Call Stack را بررسی کن.", "پس از یافتن علت، اصلاح کن و تست‌ها را دوباره اجرا کن."],
+      pseudo: "START\n    SET breakpoint near suspected code\n    START debugger\n    WHEN breakpoint is reached\n        INSPECT variables and call stack\n        STEP OVER or STEP INTO relevant calls\n        IDENTIFY unexpected value or branch\n    END WHEN\n    FIX root cause\n    RUN tests again\nEND",
+      flow: "شروع → تعیین Breakpoint → اجرای Debugger → بررسی متغیرها → دنبال‌کردن مسیر → یافتن علت → اصلاح و تست دوباره → پایان"
+    },
+    62: {
+      title: "طراحی تابع با Type Hints",
+      goal: "نوع ورودی و خروجی را مستند می‌کنیم تا قرارداد تابع برای انسان و ابزارهای تحلیل روشن باشد.",
+      steps: ["نوع هر پارامتر را مشخص کن.", "نوع بازگشتی را پس از -> بنویس.", "برای مقدارهای اختیاری از نوع مناسب مانند str | None استفاده کن.", "نمونه‌های واقعی را با تابع اجرا کن.", "به یاد داشته باش Type Hints به‌تنهایی ورودی را در زمان اجرا اعتبارسنجی نمی‌کند."],
+      pseudo: "START\n    IDENTIFY function inputs and output\n    ASSIGN a type hint to each parameter\n    DECLARE return type\n    DOCUMENT special or optional values\n    RUN static type checker if available\n    ADD runtime validation where required\nEND",
+      flow: "شروع → شناسایی ورودی و خروجی → نوشتن Type Hints → تحلیل نوع → اعتبارسنجی زمان اجرا در صورت نیاز → پایان"
+    },
+    63: {
+      title: "مدل‌سازی داده با dataclass",
+      goal: "وقتی کلاس عمدتاً برای نگهداری داده است، dataclass کد سازنده و نمایش را ساده می‌کند.",
+      steps: ["فیلدهای مورد نیاز شیء را مشخص کن.", "کلاس را با decorator dataclass تعریف کن.", "نوع و مقدار پیش‌فرض فیلدها را بنویس.", "نمونه بساز و مقدارهایش را بخوان یا تغییر بده.", "در صورت نیاز داده را به dict تبدیل و اعتبارسنجی کن."],
+      pseudo: "START\n    IDENTIFY fields for the data record\n    DEFINE a dataclass with typed fields\n    CREATE an instance with valid values\n    READ or UPDATE instance attributes\n    SERIALIZE fields if required\nEND",
+      flow: "شروع → تعیین فیلدها → تعریف dataclass → ساخت نمونه → استفاده از ویژگی‌ها → تبدیل یا ذخیره در صورت نیاز → پایان"
+    },
+    64: {
+      title: "طراحی با ترکیب اشیا",
+      goal: "یک شیء می‌تواند شیء دیگری را در خود نگه دارد؛ این رابطه برای مدل‌کردن اجزای واقعی کاربرد دارد.",
+      steps: ["مسئله را به موجودیت‌های جدا تقسیم کن.", "برای هر موجودیت کلاس با مسئولیت روشن بساز.", "شیء وابسته را به‌عنوان ویژگی کلاس اصلی قرار بده.", "رفتارهای هر کلاس را در همان کلاس نگه دار.", "تعامل اشیا را با یک سناریوی واقعی آزمایش کن."],
+      pseudo: "START\n    IDENTIFY main entity and component entities\n    DEFINE a class for each responsibility\n    CREATE component objects\n    INJECT components into the main object\n    CALL main behavior\n    VERIFY collaboration between objects\nEND",
+      flow: "شروع → شناسایی موجودیت‌ها → تعریف کلاس‌ها → ساخت اجزا → ترکیب در شیء اصلی → اجرای رفتار مشترک → پایان"
+    },
+    65: {
+      title: "پیمایش Iterable و Iterator",
+      goal: "یک Iterable را به Iterator تبدیل می‌کنیم و عضوها را تا پایان با next دریافت می‌کنیم.",
+      steps: ["یک ساختار قابل پیمایش مانند List بساز.", "با iter آن را به Iterator تبدیل کن.", "با next عضو بعدی را بگیر.", "تا زمانی که داده وجود دارد ادامه بده.", "پایان طبیعی پیمایش با StopIteration مشخص می‌شود."],
+      pseudo: "START\n    CREATE an iterable collection\n    CREATE iterator using iter(collection)\n    REPEAT\n        TRY to GET next item\n        PROCESS item\n    UNTIL StopIteration occurs\n    DISPLAY completion\nEND",
+      flow: "شروع → ساخت Iterable → ساخت Iterator → دریافت next → عضو موجود است؟ → پردازش و تکرار یا پایان پیمایش → پایان"
+    },
+    66: {
+      title: "تولید مقدار با Generator",
+      goal: "Generator مقدارها را هنگام نیاز تولید می‌کند و لازم نیست همه نتیجه‌ها هم‌زمان در حافظه نگهداری شوند.",
+      steps: ["تابعی تعریف کن که چند مقدار تولید کند.", "به‌جای return برای هر مقدار از yield استفاده کن.", "Generator را با فراخوانی تابع بساز.", "با for مقدارها را یکی‌یکی دریافت کن.", "مصرف حافظه و زمان تولید را با ساختار لیستی مقایسه کن."],
+      pseudo: "START\n    DEFINE generator function\n    FOR each required value\n        YIELD one value\n    END FOR\n    CREATE generator object\n    ITERATE over generated values\n    PROCESS each value as received\nEND",
+      flow: "شروع → تعریف تابع Generator → تولید یک مقدار با yield → دریافت مقدار → مقدار دیگری باقی است؟ → تکرار یا پایان → پایان"
+    },
+    67: {
+      title: "ساخت داده با Comprehension",
+      goal: "با یک عبارت فشرده، داده را تبدیل یا فیلتر می‌کنیم؛ ابتدا باید منطق حلقه معمولی را درست بفهمیم.",
+      steps: ["ساختار خروجی را تعیین کن.", "منبع داده را مشخص کن.", "عبارت تبدیل هر عضو را بنویس.", "در صورت نیاز شرط if اضافه کن.", "خروجی را با حلقه معمولی مقایسه و خوانایی را ارزیابی کن."],
+      pseudo: "START\n    DEFINE source collection\n    DEFINE transformation expression\n    FOR each item in source\n        IF filter condition is true THEN\n            ADD transformed item to result\n        END IF\n    END FOR\n    RETURN result collection\nEND",
+      flow: "شروع → تعیین منبع → بررسی هر عضو → شرط برقرار است؟ → تبدیل و افزودن به نتیجه → ادامه یا پایان → نمایش نتیجه"
+    },
+    68: {
+      title: "گسترش رفتار تابع با Decorator",
+      goal: "Decorator تابع اصلی را می‌گیرد و یک wrapper برای افزودن رفتار پیش یا پس از اجرای آن برمی‌گرداند.",
+      steps: ["رفتار افزوده مانند ثبت زمان یا گزارش را تعیین کن.", "تابع decorator را تعریف کن.", "درون آن wrapper بنویس.", "تابع اصلی را با *args و **kwargs فراخوانی کن.", "با @decorator رفتار تازه را آزمایش کن."],
+      pseudo: "START\n    DEFINE decorator(function)\n    DEFINE wrapper(*args, **kwargs)\n        RUN additional behavior before call\n        CALL original function\n        RUN additional behavior after call\n        RETURN original result\n    END wrapper\n    RETURN wrapper\nEND",
+      flow: "شروع → دریافت تابع اصلی → ساخت Wrapper → اجرای رفتار پیشین → فراخوانی تابع → اجرای رفتار پسین → بازگرداندن نتیجه → پایان"
+    },
+    69: {
+      title: "مدیریت منبع با Context Manager",
+      goal: "Context Manager تضمین می‌کند عملیات ورود و خروج منبع به شکل منظم انجام شود.",
+      steps: ["منبعی مانند فایل را مشخص کن.", "با دستور with وارد Context شو.", "عملیات لازم را داخل بلوک انجام بده.", "پس از خروج عادی یا خطا، cleanup خودکار انجام می‌شود.", "برای منبع سفارشی، رفتار ورود و خروج را تعریف کن."],
+      pseudo: "START\n    ENTER managed context\n    ACQUIRE resource\n    TRY\n        PERFORM operations with resource\n    FINALLY\n        RELEASE resource\n    END TRY\nEND",
+      flow: "شروع → ورود به with → دریافت منبع → انجام عملیات → خروج از بلوک → آزادسازی خودکار → پایان"
+    },
+    70: {
+      title: "ساخت ابزار خط فرمان با argparse",
+      goal: "پارامترهای خط فرمان را تعریف می‌کنیم تا برنامه بدون تغییر کد، ورودی‌های مختلف بگیرد.",
+      steps: ["یک ArgumentParser بساز.", "آرگومان‌های لازم و اختیاری را تعریف کن.", "نوع و مقدار پیش‌فرض را مشخص کن.", "با parse_args ورودی را بخوان.", "بر اساس مقدار آرگومان‌ها عملیات مناسب را اجرا کن."],
+      pseudo: "START\n    CREATE ArgumentParser\n    DEFINE required and optional arguments\n    PARSE command-line arguments\n    VALIDATE parsed values\n    SELECT operation based on arguments\n    EXECUTE operation\n    DISPLAY result or help\nEND",
+      flow: "شروع → تعریف Parser → تعریف آرگومان‌ها → خواندن فرمان → اعتبارسنجی → اجرای عملیات → نمایش نتیجه → پایان"
+    },
+    71: {
+      title: "جست‌وجوی الگو با Regular Expressions",
+      goal: "الگوی متن را تعریف و با آن رشته را جست‌وجو یا اعتبارسنجی می‌کنیم؛ الگو باید دقیق و محدود باشد.",
+      steps: ["قالب متن مورد نظر را مشخص کن.", "Regex را به شکل raw string بنویس.", "با re.search یا re.fullmatch تطبیق را انجام بده.", "گروه‌های لازم را استخراج کن.", "ورودی‌های معتبر و نامعتبر مرزی را آزمایش کن."],
+      pseudo: "START\n    DEFINE expected text pattern\n    COMPILE regular expression\n    RECEIVE input text\n    MATCH using fullmatch or search as required\n    IF match exists THEN EXTRACT groups\n    ELSE REPORT invalid format\nEND",
+      flow: "شروع → تعریف الگو → دریافت متن → اجرای Match → تطبیق پیدا شد؟ → استخراج یا گزارش نامعتبر → پایان"
+    },
+    72: {
+      title: "انتخاب ابزار مناسب از collections",
+      goal: "ساختار مناسب را بر اساس عملیات مورد نیاز انتخاب می‌کنیم؛ Counter برای شمارش و deque برای صف دوطرفه مناسب است.",
+      steps: ["نوع مسئله را مشخص کن: شمارش، مقدار پیش‌فرض، صف یا رکورد.", "ساختار مناسب را از collections انتخاب کن.", "داده‌ها را وارد ساختار کن.", "عملیات مورد نیاز را اجرا کن.", "پیچیدگی و خوانایی را با ساختار ساده‌تر مقایسه کن."],
+      pseudo: "START\n    IDENTIFY data-processing requirement\n    IF frequency counting THEN USE Counter\n    ELSE IF queue at both ends THEN USE deque\n    ELSE IF grouped default values THEN USE defaultdict\n    ELSE CHOOSE another suitable structure\n    APPLY required operations\n    VERIFY result\nEND",
+      flow: "شروع → تشخیص نیاز → شمارش؟ صف؟ گروه‌بندی؟ → انتخاب ساختار مناسب → اجرای عملیات → بررسی نتیجه → پایان"
+    },
+    73: {
+      title: "چرخه پایه کار با SQLite",
+      goal: "اتصال، ایجاد جدول، اجرای پرس‌وجوی پارامتری و خواندن نتیجه را در یک چرخه منظم انجام می‌دهیم.",
+      steps: ["به فایل پایگاه داده وصل شو.", "جدول را با دستور CREATE TABLE IF NOT EXISTS آماده کن.", "داده را با placeholder و پارامتر جداگانه وارد کن.", "تغییرات را commit کن.", "با SELECT داده را بخوان و در پایان اتصال را ببند."],
+      pseudo: "START\n    CONNECT to SQLite database\n    CREATE table if it does not exist\n    EXECUTE parameterized INSERT or UPDATE\n    COMMIT transaction\n    EXECUTE SELECT query\n    FETCH and PROCESS rows\n    CLOSE connection\nEND",
+      flow: "شروع → اتصال SQLite → آماده‌سازی جدول → اجرای Query پارامتری → Commit → خواندن نتیجه → بستن اتصال → پایان"
+    },
+    74: {
+      title: "مدل‌سازی رابطه و کلید خارجی",
+      goal: "رابطه میان دو جدول را با کلید اصلی و خارجی تعریف می‌کنیم تا داده‌های مرتبط سازگار بمانند.",
+      steps: ["موجودیت‌های مستقل را به جدول جدا تقسیم کن.", "برای هر جدول Primary Key تعیین کن.", "در جدول وابسته Foreign Key بساز.", "فعال‌بودن foreign_keys را در SQLite بررسی کن.", "درج و حذف داده مرتبط را آزمایش کن."],
+      pseudo: "START\n    DEFINE parent table with PRIMARY KEY\n    DEFINE child table with FOREIGN KEY reference\n    ENABLE foreign key enforcement\n    INSERT parent record\n    INSERT child record using valid parent id\n    TEST invalid reference is rejected\nEND",
+      flow: "شروع → تعریف جدول اصلی → تعریف جدول وابسته → فعال‌سازی FK → درج داده معتبر → آزمایش رابطه نامعتبر → پایان"
+    },
+    75: {
+      title: "تراکنش و گزارش SQL",
+      goal: "چند تغییر مرتبط باید یا همگی ثبت شوند یا در صورت خطا همگی بازگردانده شوند.",
+      steps: ["تراکنش را آغاز کن.", "عملیات مرتبط را اجرا کن.", "اگر همه موفق بودند commit کن.", "اگر خطا رخ داد rollback کن.", "برای گزارش از GROUP BY و تابع‌های تجمیعی استفاده کن."],
+      pseudo: "START\n    BEGIN transaction\n    TRY\n        EXECUTE related database updates\n        IF all operations succeed THEN COMMIT\n    EXCEPT database error\n        ROLLBACK transaction\n        REPORT failure\n    END TRY\n    RUN aggregate SELECT with GROUP BY\n    DISPLAY report\nEND",
+      flow: "شروع → آغاز تراکنش → اجرای تغییرها → موفق؟ → Commit یا Rollback → اجرای گزارش تجمیعی → پایان"
+    },
+    76: {
+      title: "جریان پروژه مدیریت کتابخانه",
+      goal: "سامانه کتابخانه را با جدول‌های کتاب و امانت، اعتبارسنجی وضعیت و ثبت بازگشت طراحی می‌کنیم.",
+      steps: ["جدول کتاب و اعضا را ایجاد کن.", "جدول امانت را با کلیدهای خارجی بساز.", "هنگام امانت، موجودبودن کتاب و اعتبار عضو را بررسی کن.", "امانت را ثبت و وضعیت کتاب را به‌روز کن.", "هنگام بازگشت، تاریخ و وضعیت را ثبت کن.", "گزارش کتاب‌های موجود و امانت‌رفته را بساز."],
+      pseudo: "START\n    INITIALIZE library database tables\n    DISPLAY library menu\n    IF user selects BORROW THEN\n        CHECK member and book availability\n        IF valid THEN INSERT loan and UPDATE book status\n    ELSE IF user selects RETURN THEN\n        FIND active loan\n        MARK loan returned and UPDATE book status\n    ELSE IF user selects REPORT THEN\n        QUERY available and borrowed books\n    END IF\nEND",
+      flow: "شروع → منوی کتابخانه → امانت، بازگشت یا گزارش → اعتبارسنجی → ثبت تراکنش → به‌روزرسانی وضعیت → پایان"
+    },
+    77: {
+      title: "دریافت اطلاعات از وب با urllib",
+      goal: "درخواست HTTP را ارسال می‌کنیم و پاسخ را با مدیریت خطا و محدودیت زمان دریافت می‌کنیم.",
+      steps: ["نشانی معتبر و مجاز را مشخص کن.", "درخواست را با timeout ارسال کن.", "کد وضعیت و سرآیند پاسخ را بررسی کن.", "بدنه پاسخ را با encoding مناسب بخوان.", "خطاهای شبکه و پاسخ ناموفق را مدیریت کن."],
+      pseudo: "START\n    BUILD request for approved URL\n    SEND request with timeout\n    TRY\n        RECEIVE HTTP response\n        CHECK status code and headers\n        READ response body\n        DECODE using declared encoding\n    EXCEPT network or HTTP error\n        REPORT failure safely\nEND",
+      flow: "شروع → ساخت درخواست → ارسال با Timeout → دریافت پاسخ → بررسی وضعیت → خواندن بدنه یا مدیریت خطا → پایان"
+    },
+    78: {
+      title: "مصرف API و اعتبارسنجی پاسخ",
+      goal: "پاسخ API را داده قابل‌اعتماد فرض نمی‌کنیم؛ وضعیت HTTP و ساختار JSON را بررسی می‌کنیم.",
+      steps: ["Endpoint و روش درخواست را مشخص کن.", "درخواست را با timeout بفرست.", "کد وضعیت را بررسی کن.", "JSON را تجزیه کن.", "وجود کلیدها و نوع مقدارها را اعتبارسنجی کن.", "در صورت خطا پیام کنترل‌شده نمایش بده."],
+      pseudo: "START\n    SEND API request with timeout\n    CHECK HTTP status\n    IF status is unsuccessful THEN HANDLE error\n    PARSE JSON response\n    VALIDATE required fields and types\n    IF schema is valid THEN USE data\n    ELSE REJECT response\nEND",
+      flow: "شروع → درخواست API → بررسی Status → تجزیه JSON → اعتبارسنجی Schema → استفاده یا رد پاسخ → پایان"
+    },
+    79: {
+      title: "اجرای هم‌زمان با asyncio",
+      goal: "برای عملیات انتظارمحور، Coroutineها را تعریف و با await به event loop واگذار می‌کنیم.",
+      steps: ["تابع async تعریف کن.", "عملیات انتظارمحور را با await فراخوانی کن.", "چند Coroutine را آماده کن.", "با gather آن‌ها را هم‌زمان زمان‌بندی کن.", "خطا و لغو وظیفه‌ها را مدیریت کن."],
+      pseudo: "START\n    DEFINE async task functions\n    CREATE coroutine objects\n    SCHEDULE coroutines on event loop\n    AWAIT gather of concurrent tasks\n    COLLECT results and handle exceptions\n    CLOSE event loop cleanly\nEND",
+      flow: "شروع → تعریف Coroutine → ایجاد وظیفه‌ها → اجرای Event Loop → انتظار برای نتایج → مدیریت خطا → پایان"
+    },
+    80: {
+      title: "تقسیم کار با Threading",
+      goal: "برای چند عملیات انتظارمحور، Threadها را اجرا و پایان آن‌ها را با join هماهنگ می‌کنیم.",
+      steps: ["کار انتظارمحور را در تابع قرار بده.", "Threadها را با هدف و آرگومان مشخص بساز.", "Threadها را start کن.", "با join منتظر پایانشان بمان.", "داده مشترک را با قفل مناسب محافظت کن."],
+      pseudo: "START\n    DEFINE I/O-bound worker function\n    CREATE thread objects\n    START all required threads\n    WAIT for each thread using join\n    PROTECT shared mutable data with a lock\n    COLLECT final results\nEND",
+      flow: "شروع → تعریف Worker → ساخت Threadها → Start → اجرای موازی → Join و هماهنگی → جمع‌آوری نتیجه → پایان"
+    },
+    81: {
+      title: "محاسبات موازی با Multiprocessing",
+      goal: "برای کارهای CPU-bound، کار را میان Processهای جدا تقسیم می‌کنیم و نتیجه‌ها را جمع می‌کنیم.",
+      steps: ["مسئله را به بخش‌های مستقل تقسیم کن.", "تابع Worker را در سطح ماژول تعریف کن.", "در ویندوز نقطه ورود را زیر if __name__ == '__main__' قرار بده.", "کارها را به Process Pool بسپار.", "نتیجه‌ها را جمع و با اجرای ترتیبی مقایسه کن."],
+      pseudo: "START\n    DIVIDE CPU-bound work into independent tasks\n    DEFINE worker function at module level\n    CREATE process pool\n    MAP tasks to worker processes\n    COLLECT results\n    COMPARE with sequential result\n    SHUT DOWN pool safely\nEND",
+      flow: "شروع → تقسیم مسئله → تعریف Worker → ساخت Pool → اجرای Processها → جمع‌آوری نتایج → بستن Pool → پایان"
+    },
+    82: {
+      title: "آماده‌سازی پروژه برای انتشار",
+      goal: "پروژه را از تنظیمات محلی جدا، وابستگی‌ها را ثبت و اجرای تمیز آن را بررسی می‌کنیم.",
+      steps: ["ساختار پوشه‌ها و نقطه ورود را مشخص کن.", "وابستگی‌ها را در فایل مناسب ثبت کن.", "تنظیمات را از محیط بخوان.", "راهنمای نصب و اجرا بنویس.", "محیط تازه بساز و پروژه را از ابتدا نصب و آزمایش کن."],
+      pseudo: "START\n    ORGANIZE source and test directories\n    DECLARE project dependencies\n    MOVE environment-specific settings to environment variables\n    WRITE installation and usage instructions\n    CREATE clean virtual environment\n    INSTALL dependencies\n    RUN tests and startup checks\n    PACKAGE release\nEND",
+      flow: "شروع → سازمان‌دهی ساختار → ثبت وابستگی‌ها → تنظیم محیط → نوشتن راهنما → نصب در محیط تازه → تست → آماده‌سازی انتشار → پایان"
     }
   };
 
