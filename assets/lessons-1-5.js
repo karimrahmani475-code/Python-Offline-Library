@@ -300,7 +300,7 @@ window.openLesson=function(number){
  if(number>state.unlocked){toast("ابتدا درس‌های قبلی را تکمیل کن.");return;}
  showPage("lesson");
  const quizHtml=lesson.quiz.map((q,i)=>'<div class="quiz-question"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((choice,j)=>'<label><input type="radio" name="q'+(i+1)+'" value="'+j+'"> '+choice+'</label>').join("")+'</div>').join("");
- $("#lessonContent").innerHTML='<section class="lesson-reading"><span class="eyebrow">مبانی پایتون · درس '+fa(number)+'</span><h1>'+lesson.title+'</h1><p class="lesson-lead">'+lesson.lead+'</p><div class="info-box"><b>روش مطالعه:</b> هر کد را خودت تایپ کن، خروجی را پیش‌بینی کن و سپس اجرا کن. پروژه اول را با راهنمایی و پروژه دوم را مستقل انجام بده. زمان پیشنهادی: ۶۰ تا ۹۰ دقیقه.</div>'+lesson.sections+'<div class="quiz-box"><h2>آزمون پایان درس</h2><p>هر پرسش ۲۰ امتیاز دارد؛ برای قبولی حداقل ۷۰ از ۱۰۰ لازم است.</p><form>'+quizHtml+'<button type="button" class="primary-button" id="submitDetailedQuiz">بررسی پاسخ‌ها</button><div id="detailedQuizResult" aria-live="polite"></div></form></div><div class="lesson-completion"><h2>شرایط تکمیل درس</h2><p>پروژه‌ها را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۷۰ امتیاز بگیر.</p><button class="primary-button" id="completeDetailedLesson" disabled>تکمیل درس و بازکردن درس بعدی</button><p id="completionHint" class="muted">ابتدا به هر پنج پرسش پاسخ بده.</p></div></section>';
+ $("#lessonContent").innerHTML='<section class="lesson-reading"><span class="eyebrow">مبانی پایتون · درس '+fa(number)+'</span><h1>'+lesson.title+'</h1><p class="lesson-lead">'+lesson.lead+'</p><div class="info-box"><b>روش مطالعه:</b> هر کد را خودت تایپ کن، خروجی را پیش‌بینی کن و سپس اجرا کن. پروژه اول را با راهنمایی و پروژه دوم را مستقل انجام بده. زمان پیشنهادی: ۶۰ تا ۹۰ دقیقه.</div>'+lesson.sections+'<div class="quiz-box"><h2>آزمون پایان درس</h2><p>هر پرسش ۲۰ امتیاز دارد؛ برای قبولی حداقل ۸۰ از ۱۰۰ لازم است.</p><form>'+quizHtml+'<button type="button" class="primary-button" id="submitDetailedQuiz">بررسی پاسخ‌ها</button><div id="detailedQuizResult" aria-live="polite"></div></form></div><div class="lesson-completion"><h2>شرایط تکمیل درس</h2><p>پروژه‌ها را اجرا کن، تمرین‌ها را حل کن و در آزمون حداقل ۸۰ امتیاز بگیر.</p><button class="primary-button" id="completeDetailedLesson" disabled>تکمیل درس و بازکردن درس بعدی</button><p id="completionHint" class="muted">ابتدا به هر پنج پرسش پاسخ بده.</p></div></section>';
  let passed=false;
  $("#submitDetailedQuiz").onclick=async()=>{
   let score=0,answered=0;
@@ -310,7 +310,7 @@ window.openLesson=function(number){
   $("#detailedQuizResult").textContent="نمره: "+score+" از ۱۰۰. "+(passed?"آزمون را قبول شدی.":"درس را مرور کن و دوباره تلاش کن.");
   if(backendOnline&&backendStudentId){try{await apiRequest("/api/students/"+backendStudentId+"/quiz",{method:"POST",body:JSON.stringify({lesson_id:number,score})});}catch(error){toast("نمره بررسی شد؛ ذخیره پایگاه داده انجام نشد.");}}
   $("#completeDetailedLesson").disabled=!passed;
-  $("#completionHint").textContent=passed?"آزمون قبول شد؛ پروژه‌ها را نیز انجام بده.":"برای بازشدن درس بعدی حداقل ۷۰ امتیاز لازم است.";
+  $("#completionHint").textContent=passed?"آزمون قبول شد؛ پروژه‌ها را نیز انجام بده.":"برای بازشدن درس بعدی حداقل ۸۰ امتیاز لازم است.";
  };
  $("#completeDetailedLesson").onclick=()=>{
   if(!passed)return;
