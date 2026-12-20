@@ -45,7 +45,7 @@
       return;
     }
     try {
-      worker = new Worker("assets/python-worker.js");
+      worker = new Worker("assets/python-worker.js", { type: "module" });
       worker.onmessage = (event) => {
         const data = event.data || {};
         if (data.type === "ready") {
