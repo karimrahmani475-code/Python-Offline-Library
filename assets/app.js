@@ -151,7 +151,7 @@ $("#profileForm").onsubmit=async e=>{
     ?await apiRequest("/api/students/"+backendStudentId,{method:"PUT",body:JSON.stringify(payload)})
     :await apiRequest("/api/students",{method:"POST",body:JSON.stringify(payload)});
    backendStudentId=saved.id;localStorage.setItem("pythonLibraryBackendStudentId",String(saved.id));p.id=saved.id;
-   localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();toast("پروفایل در پایگاه داده ذخیره شد؛ شناسه: "+fa(saved.id));return;
+   localStorage.setItem("pythonLibraryProfile",JSON.stringify(p));renderStudentProfile();await syncSettingsFromBackend();await syncProgressFromBackend();toast("پروفایل در پایگاه داده ذخیره شد؛ شناسه: "+fa(saved.id));return;
   }catch(err){toast("ذخیره در سرور انجام نشد: "+err.message);return}
  }
  if(!p.id){let id=Number(localStorage.getItem("pythonLibraryNextStudentId")||101);if(!Number.isSafeInteger(id)||id<101)id=101;p.id=id;localStorage.setItem("pythonLibraryNextStudentId",String(id+1))}
@@ -284,17 +284,33 @@ async function syncProfileFromBackend(){
 }
 async function syncSettingsFromBackend(){
  if(!backendOnline||!backendStudentId)return;
- try{const settings=await apiRequest("/api/students/"+backendStudentId+"/settings");localStorage.setItem("pythonLibrarySettings",JSON.stringify(settings));renderLibrarySettings();}catch{}
+ try{
+  const localSettings=localStorage.getItem("pythonLibrarySettings");
+  if(localSettings!==null){
+   const settings=loadLibrarySettings();
+   await apiRequest("/api/students/"+backendStudentId+"/settings",{method:"PUT",body:JSON.stringify(settings)});
+   localStorage.setItem("pythonLibrarySettings",JSON.stringify(settings));
+   renderLibrarySettings();
+  }else{
+   const settings=await apiRequest("/api/students/"+backendStudentId+"/settings");
+   localStorage.setItem("pythonLibrarySettings",JSON.stringify(settings));
+   renderLibrarySettings();
+  }
+ }catch{toast("همگام‌سازی تنظیمات انجام نشد؛ نسخه محلی حفظ شد.")}
 }
 async function syncProgressFromBackend(){
  if(!backendOnline||!backendStudentId)return;
  try{
+  const localCompleted=Array.from(new Set((state.done||[]).filter(id=>Number.isInteger(id)&&id>=1&&id<=TOTAL_LESSONS)));
+  if(localCompleted.length){
+   await apiRequest("/api/students/"+backendStudentId+"/progress/sync",{method:"POST",body:JSON.stringify({lesson_ids:localCompleted})});
+  }
   const data=await apiRequest("/api/students/"+backendStudentId+"/progress");
   const completed=data.lessons.filter(x=>x.completed).map(x=>x.lesson_id);
-  state.done=Array.from(new Set([...(state.done||[]),...completed])).sort((a,b)=>a-b);
-  if(completed.length)state.unlocked=Math.max(state.unlocked,Math.min(TOTAL_LESSONS,Math.max(...completed)+1));
+  state.done=Array.from(new Set([...localCompleted,...completed])).sort((a,b)=>a-b);
+  if(state.done.length)state.unlocked=Math.max(state.unlocked,Math.min(TOTAL_LESSONS,Math.max(...state.done)+1));
   save();renderLessons();
- }catch{}
+ }catch{toast("همگام‌سازی پیشرفت کامل نشد؛ اطلاعات محلی حفظ شد.")}
 }
 renderModules();renderLessons();renderProgress();
 (async()=>{backendOnline=await connectLocalBackend();if(backendOnline){await syncProfileFromBackend();await syncSettingsFromBackend();await syncProgressFromBackend();document.documentElement.dataset.backend="connected";}else{document.documentElement.dataset.backend="offline";}})();
