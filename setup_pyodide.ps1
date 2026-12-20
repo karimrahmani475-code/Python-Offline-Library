@@ -7,7 +7,7 @@ $Archive = Join-Path $env:TEMP ("pyodide-core-" + $Version + ".tar.bz2")
 $Download = "https://github.com/pyodide/pyodide/releases/download/$Version/pyodide-core-$Version.tar.bz2"
 
 Write-Host "دریافت موتور پایتون آفلاین (Pyodide $Version)..." -ForegroundColor Cyan
-Write-Host "حجم بسته هسته حدود ۶ تا ۷ مگابایت است؛ بسته‌های علمی بزرگ در این مرحله دانلود نمی‌شوند." -ForegroundColor Yellow
+Write-Host "بسته هسته از نسخه کامل بسیار کوچک‌تر است؛ حجم دانلود را در صفحه دریافت بررسی کن. بسته‌های علمی بزرگ در این مرحله دانلود نمی‌شوند." -ForegroundColor Yellow
 Invoke-WebRequest -Uri $Download -OutFile $Archive
 if (Test-Path $Temp) { Remove-Item $Temp -Recurse -Force }
 New-Item -ItemType Directory -Path $Temp | Out-Null
