@@ -33,7 +33,7 @@
     const current = all[String(lessonNumber)] && typeof all[String(lessonNumber)] === "object"
       ? all[String(lessonNumber)] : {};
     current.quizScore = Number(score);
-    current.quizPassed = Number(score) >= 80;
+    current.quizPassed = Number(score) >= 70;
     current.quizAttempts = Array.isArray(current.quizAttempts) ? current.quizAttempts : [];
     current.quizAttempts.push({
       score: Number(score),
@@ -179,7 +179,7 @@
       completeButton.disabled = !(quizPassed && allDone);
       const hint = content.querySelector("#completionHint");
       if (hint) {
-        if (!quizPassed) hint.textContent = "ابتدا آزمون پایان درس را با حداقل ۸۰ امتیاز قبول شو.";
+        if (!quizPassed) hint.textContent = "ابتدا آزمون پایان درس را با حداقل ۷۰ امتیاز قبول شو.";
         else if (!allDone) hint.textContent = "برای بازشدن درس بعدی، هر دو پروژه و تمام تمرین‌ها را تکمیل و علامت بزن.";
         else hint.textContent = "آزمون قبول شده و چک‌لیست کامل است؛ اکنون می‌توانی درس را تکمیل کنی.";
       }
@@ -202,7 +202,7 @@
         const match = result && result.textContent.match(/نمره(?: تو)?:\s*(\d+)\s*از\s*۱۰۰|نمره(?: تو)?:\s*(\d+)\s*از\s*100/);
         if (match) {
           const score = Number(match[1] || match[2]);
-          quizPassed = score >= 80;
+          quizPassed = score >= 70;
           writeQuizResult(lessonNumber, score);
         } else {
           quizPassed = false;
