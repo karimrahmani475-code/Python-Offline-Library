@@ -69,6 +69,7 @@ const PYTHON_CODE_BANK = [
 {"id":55,"cat":"رابط گرافیکی","title":"فرم ثبت دانشجو","level":"متوسط","goal":"ترکیب ورودی و انتخاب گزینه","code":"import tkinter as tk\n\ndef show_student():\n    name = name_entry.get().strip()\n    course = course_var.get()\n    if not name:\n        output.config(text=\"نام را وارد کن.\")\n        return\n    output.config(text=f\"نام: {name}\\nرشته: {course}\")\n\nroot = tk.Tk()\nroot.title(\"ثبت اطلاعات آموزشی\")\nname_entry = tk.Entry(root, width=28)\nname_entry.pack(pady=6)\ncourse_var = tk.StringVar(value=\"مهندسی نرم‌افزار\")\ntk.OptionMenu(root, course_var, \"مهندسی نرم‌افزار\", \"علوم کامپیوتر\", \"ریاضی\").pack()\ntk.Button(root, text=\"نمایش اطلاعات\", command=show_student).pack(pady=8)\noutput = tk.Label(root, text=\"\", justify=\"left\")\noutput.pack(pady=8)\nroot.mainloop()","output":"با واردکردن نام، نام و رشتهٔ انتخاب‌شده نمایش داده می‌شود.","lines":["StringVar مقدار انتخابی را نگه می‌دارد.","OptionMenu گزینه‌ها را می‌سازد.","return تابع را در صورت نام خالی متوقف می‌کند.","Label خروجی را نشان می‌دهد."],"practice":"اطلاعات فرم را در فایل CSV ذخیره کن."}
 ];
 (()=>{
+ try {
  const list=document.getElementById("codeBankList"),search=document.getElementById("codeBankSearch"),category=document.getElementById("codeBankCategory"),count=document.getElementById("codeBankCount");
  if(!list||!search||!category||!count)return;
  [...new Set(PYTHON_CODE_BANK.map(x=>x.cat))].forEach(cat=>{const o=document.createElement("option");o.value=cat;o.textContent=cat;category.appendChild(o)});
@@ -88,4 +89,9 @@ const PYTHON_CODE_BANK = [
   if(typeof showPage==="function")showPage("practice");
  });
  render();
+ } catch(error) {
+  const target=document.getElementById("codeBankList");
+  if(target) target.innerHTML="<p class=\"codebank-empty\">بارگذاری بانک کدها با خطا روبه‌رو شد. صفحه را تازه‌سازی کن؛ اگر مشکل ادامه داشت، نسخهٔ تازهٔ کتابخانه را باز کن.</p>";
+  console.error("Code bank error:", error);
+ }
 })();
