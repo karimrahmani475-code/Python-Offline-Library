@@ -638,3 +638,17 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 
 /* تمرینگاه مستقل */
 .practice-challenge-panel{margin:28px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}.practice-task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.practice-task{padding:15px;border:1px solid var(--line);border-radius:12px}.practice-task h3{font-size:14px;margin:10px 0 4px}.practice-task p,.practice-task li{font-size:12px;line-height:2}.practice-task-head{display:flex;justify-content:space-between;align-items:center}.practice-task-head label{font-size:11px;color:var(--muted)}.practice-task details{padding:8px 0;border-top:1px solid var(--line)}.practice-task summary{font-size:12px;color:var(--purple);cursor:pointer;font-weight:700}.practice-task pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#111c2d;color:#e8edfa;padding:12px;border-radius:9px;overflow:auto}.practice-task>.secondary-button{margin-top:8px}@media(max-width:650px){.practice-task-list{grid-template-columns:1fr}.practice-challenge-panel{padding:13px}}
+
+/* دسته‌بندی منظم بانک کدها */
+.codebank-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.codebank-category-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:105px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);text-align:right;cursor:pointer;transition:transform .15s,border-color .15s}
+.codebank-category-tile:not(:disabled):hover{transform:translateY(-2px);border-color:var(--purple)}
+.codebank-category-tile strong{font-size:13px;line-height:1.7}
+.codebank-category-tile small{font-size:11px;color:var(--muted)}
+.codebank-category-number{font-size:11px;font-weight:800;color:var(--purple);direction:ltr}
+.codebank-category-tile.is-coming{opacity:.55;cursor:not-allowed}
+.codebank-group-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 0;padding:10px 13px;border-inline-start:4px solid var(--purple);border-radius:9px;background:var(--purple2)}
+.codebank-group-heading h2{margin:0;font-size:16px;color:var(--ink)}
+.codebank-group-heading span{font-size:11px;color:var(--muted);white-space:nowrap}
+@media(max-width:900px){.codebank-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.codebank-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.codebank-category-tile{min-height:96px;padding:10px}.codebank-category-tile strong{font-size:12px}.codebank-group-heading h2{font-size:14px}}
