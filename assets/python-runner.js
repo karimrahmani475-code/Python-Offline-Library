@@ -47,7 +47,7 @@
       return;
     }
     try {
-      worker = new Worker("assets/python-worker.js", { type: "module" });
+      worker = new Worker(new URL("./assets/python-worker.js", document.baseURI), { type: "module" });
       worker.onmessage = (event) => {
         const data = event.data || {};
         if (data.type === "ready") {
@@ -79,7 +79,7 @@
         }
         if (data.type === "fatal") {
           writeOutput("\nخطای آماده‌سازی محیط:\n" + data.message + "\n");
-          terminateWorker("فایل‌های Pyodide پیدا نشد یا بارگذاری ناموفق بود.");
+          terminateWorker("موتور پایتون در این نسخه نصب نشده است؛ بخش‌های درس و بانک کد همچنان قابل استفاده‌اند.");
         }
       };
       worker.onerror = (event) => {
