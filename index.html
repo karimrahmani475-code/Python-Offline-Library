@@ -234,7 +234,7 @@ print("Hello", name)
       <section class="page" id="page-codebank">
         <div class="page-intro"><span class="eyebrow">قفسهٔ نمونه‌های توضیح‌دار</span><h1>بانک کدهای پایتون</h1><p>هر نمونه با هدف، توضیح خط‌به‌خط، خروجی و تمرین مستقل ارائه می‌شود. جست‌وجو کن، یاد بگیر و کد را در کارگاه اجرا کن.</p></div>
         <div class="codebank-banner"><div><strong>هدف نهایی: ۱۰٬۰۰۰ نمونهٔ آموزشی</strong><p>این بانک به‌صورت مرحله‌ای و با کنترل کیفیت گسترش می‌یابد؛ تعداد نمایش‌داده‌شده فقط نمونه‌های واقعاً منتشرشده را می‌شمارد.</p></div><span class="codebank-target">۱۰K</span></div>
-        <div class="codebank-toolbar"><input id="codeBankSearch" type="search" placeholder="جست‌وجو در عنوان، موضوع یا کاربرد کد…" aria-label="جست‌وجو در بانک کدها"><select id="codeBankCategory" aria-label="دسته‌بندی کدها"><option value="all">همهٔ دسته‌ها</option></select><span id="codeBankCount" class="tag">۶۵ نمونهٔ آماده</span></div>
+        <div class="codebank-toolbar"><input id="codeBankSearch" type="search" placeholder="جست‌وجو در عنوان، موضوع یا کاربرد کد…" aria-label="جست‌وجو در بانک کدها"><select id="codeBankCategory" aria-label="دسته‌بندی کدها"><option value="all">همهٔ دسته‌ها</option></select><span id="codeBankCount" class="tag">۵۵ نمونهٔ آماده</span></div>
         <div id="codeBankList" class="codebank-grid" aria-live="polite">
 <article class="codebank-card"><div class="codebank-meta"><span class="tag">مبانی</span><span class="tag tag-soft">مبتدی</span><span class="muted">کد شماره 0001</span></div><h3>نمایش پیام</h3><p><b>هدف:</b> آشنایی با print برای نمایش متن در خروجی.</p><pre><code>print(&quot;سلام، پایتون!&quot;)</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>print نام تابعی است که مقدار را در خروجی نشان می‌دهد.</li><li>متن داخل کوتیشن یک رشته (str) است.</li><li>پرانتزها آرگومان تابع را مشخص می‌کنند.</li></ol><h4>خروجی نمونه</h4><pre>سلام، پایتون!</pre><h4>تمرین مستقل</h4><p>پیام را به نام خودت و یک جمله خوشامدگویی تغییر بده.</p></details></article>
 <article class="codebank-card"><div class="codebank-meta"><span class="tag">مبانی</span><span class="tag tag-soft">مبتدی</span><span class="muted">کد شماره 0002</span></div><h3>ذخیره نام در متغیر</h3><p><b>هدف:</b> نگهداری یک مقدار متنی برای استفاده دوباره.</p><pre><code>student_name = &quot;Sara&quot;
@@ -611,181 +611,16 @@ print(tracker.summary())</code></pre><details><summary>توضیح خط‌به‌
 order = Order(101, 250)
 order.mark_completed()
 print(order.summary())</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>Order الگوی ساخت سفارش را تعریف می‌کند.</li><li>سازنده شناسه، مبلغ و وضعیت اولیه را تنظیم می‌کند.</li><li>مبلغ منفی با ValueError رد می‌شود.</li><li>mark_completed وضعیت سفارش را تغییر می‌دهد.</li><li>summary اطلاعات سفارش را به شکل متن برمی‌گرداند.</li></ol><h4>خروجی نمونه</h4><pre>سفارش 101: تکمیل‌شده، مبلغ 250</pre><h4>تمرین مستقل</h4><p>متد لغو سفارش بساز و نگذار سفارش تکمیل‌شده دوباره لغو شود.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">مبتدی تا متوسط</span><span class="muted">کد شماره 0056</span></div><h3>پنجرهٔ نخستین برنامه</h3><p><b>هدف:</b> ساخت پنجرهٔ Tkinter و عنوان</p><pre><code>import tkinter as tk
 
-root = tk.Tk()
-root.title(&quot;اولین برنامه&quot;)
-root.geometry(&quot;420x260&quot;)
 
-message = tk.Label(root, text=&quot;سلام! به پایتون خوش آمدی&quot;, font=(&quot;Arial&quot;, 16))
-message.pack(pady=35)
 
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>Tk() پنجرهٔ اصلی را می‌سازد.</li><li>title عنوان پنجره را تنظیم می‌کند.</li><li>geometry اندازهٔ اولیه را می‌دهد.</li><li>Label متن را نمایش می‌دهد.</li><li>pack ابزار را در پنجره می‌چیند.</li><li>mainloop رویدادهای پنجره را مدیریت می‌کند..</li></ol><h4>خروجی نمونه</h4><pre>پنجره‌ای با عنوان «اولین برنامه» و پیام خوشامدگویی باز می‌شود.</pre><h4>تمرین مستقل</h4><p>رنگ و اندازهٔ پنجره را تغییر بده و نتیجه را مقایسه کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">مبتدی تا متوسط</span><span class="muted">کد شماره 0057</span></div><h3>دکمهٔ تغییر پیام</h3><p><b>هدف:</b> اتصال رویداد کلیک به تابع</p><pre><code>import tkinter as tk
 
-def change_message():
-    label.config(text=&quot;دکمه کلیک شد!&quot;)
 
-root = tk.Tk()
-root.title(&quot;رویداد دکمه&quot;)
-label = tk.Label(root, text=&quot;هنوز کلیک نکرده‌ای&quot;)
-label.pack(pady=15)
-button = tk.Button(root, text=&quot;کلیک کن&quot;, command=change_message)
-button.pack()
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>تابع change_message رفتار دکمه را تعریف می‌کند.</li><li>config ویژگی متن Label را عوض می‌کند.</li><li>command تابع را هنگام کلیک اجرا می‌کند..</li></ol><h4>خروجی نمونه</h4><pre>با کلیک روی دکمه، متن برچسب تغییر می‌کند.</pre><h4>تمرین مستقل</h4><p>یک دکمهٔ پاک‌کردن یا بازنشانی اضافه کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">مبتدی تا متوسط</span><span class="muted">کد شماره 0058</span></div><h3>دریافت نام در فرم</h3><p><b>هدف:</b> استفاده از Entry برای ورودی متنی</p><pre><code>import tkinter as tk
 
-def greet():
-    name = name_entry.get().strip()
-    if name:
-        result.config(text=f&quot;سلام {name}!&quot;)
-    else:
-        result.config(text=&quot;لطفاً نام را وارد کن.&quot;)
 
-root = tk.Tk()
-root.title(&quot;فرم نام&quot;)
-name_entry = tk.Entry(root, width=28)
-name_entry.pack(pady=10)
-tk.Button(root, text=&quot;نمایش پیام&quot;, command=greet).pack()
-result = tk.Label(root, text=&quot;&quot;)
-result.pack(pady=10)
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>Entry کادر ورودی است.</li><li>get متن را می‌خواند.</li><li>strip فاصله‌های ابتدا و انتها را حذف می‌کند.</li><li>شرط از ورودی خالی جلوگیری می‌کند..</li></ol><h4>خروجی نمونه</h4><pre>با واردکردن نام، پیام خوشامد نمایش داده می‌شود.</pre><h4>تمرین مستقل</h4><p>ورودی خالی را بررسی و پیام مناسب نشان بده.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0059</span></div><h3>شمارندهٔ کلیک</h3><p><b>هدف:</b> به‌روزرسانی یک مقدار در رابط</p><pre><code>import tkinter as tk
 
-count = 0
 
-def increase():
-    global count
-    count += 1
-    counter_label.config(text=f&quot;تعداد کلیک: {count}&quot;)
 
-root = tk.Tk()
-root.title(&quot;شمارنده&quot;)
-counter_label = tk.Label(root, text=&quot;تعداد کلیک: 0&quot;)
-counter_label.pack(pady=12)
-tk.Button(root, text=&quot;افزایش&quot;, command=increase).pack()
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>count مقدار اولیه را نگه می‌دارد.</li><li>global اجازه می‌دهد تابع همان متغیر سطح بیرونی را تغییر دهد.</li><li>config متن تازه را نشان می‌دهد..</li></ol><h4>خروجی نمونه</h4><pre>هر کلیک عدد شمارنده را یک واحد افزایش می‌دهد.</pre><h4>تمرین مستقل</h4><p>شمارنده را با دکمهٔ بازنشانی تکمیل کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0060</span></div><h3>تبدیل دما در پنجره</h3><p><b>هدف:</b> گرفتن ورودی و مدیریت ValueError</p><pre><code>import tkinter as tk
-
-def convert():
-    try:
-        celsius = float(entry.get())
-        fahrenheit = celsius * 9 / 5 + 32
-        result.config(text=f&quot;فارنهایت: {fahrenheit:.1f}&quot;)
-    except ValueError:
-        result.config(text=&quot;یک عدد معتبر وارد کن.&quot;)
-
-root = tk.Tk()
-root.title(&quot;تبدیل دما&quot;)
-entry = tk.Entry(root)
-entry.pack(pady=8)
-tk.Button(root, text=&quot;تبدیل&quot;, command=convert).pack()
-result = tk.Label(root, text=&quot;نتیجه اینجا نمایش داده می‌شود&quot;)
-result.pack(pady=8)
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>float ورودی را اعشاری می‌کند.</li><li>فرمول تبدیل اجرا می‌شود.</li><li>:.1f نتیجه را با یک رقم اعشار نشان می‌دهد.</li><li>except ورودی نامعتبر را مدیریت می‌کند..</li></ol><h4>خروجی نمونه</h4><pre>برای ورودی 25 نتیجه فارنهایت: 77.0 است.</pre><h4>تمرین مستقل</h4><p>برای ورودی نامعتبر پیام روشن نمایش بده.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0061</span></div><h3>فهرست کارهای روزانه</h3><p><b>هدف:</b> نمایش و افزودن آیتم در Listbox</p><pre><code>import tkinter as tk
-
-def add_task():
-    task = task_entry.get().strip()
-    if task:
-        task_list.insert(tk.END, task)
-        task_entry.delete(0, tk.END)
-
-root = tk.Tk()
-root.title(&quot;فهرست کارها&quot;)
-task_entry = tk.Entry(root, width=30)
-task_entry.pack(pady=8)
-tk.Button(root, text=&quot;افزودن کار&quot;, command=add_task).pack()
-task_list = tk.Listbox(root, width=38, height=8)
-task_list.pack(pady=8)
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>Listbox فهرست دیداری می‌سازد.</li><li>insert(tk.END, task) عضو را آخر فهرست قرار می‌دهد.</li><li>delete کادر ورودی را پاک می‌کند..</li></ol><h4>خروجی نمونه</h4><pre>متن واردشده به انتهای فهرست اضافه و کادر ورودی خالی می‌شود.</pre><h4>تمرین مستقل</h4><p>قابلیت انتخاب و علامت‌گذاری کار تکمیل‌شده اضافه کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0062</span></div><h3>حذف مورد انتخاب‌شده</h3><p><b>هدف:</b> کار با انتخاب در Listbox</p><pre><code>import tkinter as tk
-
-def remove_selected():
-    selection = items.curselection()
-    if selection:
-        items.delete(selection[0])
-
-root = tk.Tk()
-root.title(&quot;مدیریت فهرست&quot;)
-items = tk.Listbox(root, width=32)
-for value in [&quot;کتاب&quot;, &quot;دفتر&quot;, &quot;قلم&quot;]:
-    items.insert(tk.END, value)
-items.pack(pady=10)
-tk.Button(root, text=&quot;حذف انتخاب&quot;, command=remove_selected).pack()
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>curselection اندیس انتخاب‌شده را برمی‌گرداند.</li><li>شرط بررسی می‌کند انتخابی وجود داشته باشد.</li><li>delete همان اندیس را حذف می‌کند..</li></ol><h4>خروجی نمونه</h4><pre>با انتخاب یک مورد و فشردن دکمه، همان مورد از فهرست حذف می‌شود.</pre><h4>تمرین مستقل</h4><p>از کاربر تأیید بگیر و سپس مورد را حذف کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0063</span></div><h3>ذخیره یادداشت متنی</h3><p><b>هدف:</b> ذخیرهٔ ساده در فایل با pathlib</p><pre><code>from pathlib import Path
-import tkinter as tk
-
-FILE_PATH = Path(&quot;my_note.txt&quot;)
-
-def save_note():
-    FILE_PATH.write_text(note.get(&quot;1.0&quot;, tk.END).strip(), encoding=&quot;utf-8&quot;)
-    status.config(text=f&quot;ذخیره شد: {FILE_PATH.resolve()}&quot;)
-
-root = tk.Tk()
-root.title(&quot;یادداشت محلی&quot;)
-note = tk.Text(root, width=42, height=10)
-note.pack(padx=10, pady=10)
-tk.Button(root, text=&quot;ذخیره یادداشت&quot;, command=save_note).pack()
-status = tk.Label(root, text=&quot;&quot;)
-status.pack(pady=6)
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>Path مسیر فایل را نگه می‌دارد.</li><li>Text کادر چندخطی است.</li><li>get متن را می‌خواند.</li><li>write_text فایل را با UTF-8 ذخیره می‌کند.</li><li>resolve مسیر کامل را برای نمایش می‌دهد..</li></ol><h4>خروجی نمونه</h4><pre>متن داخل فایل my_note.txt در پوشهٔ اجرای برنامه ذخیره می‌شود.</pre><h4>تمرین مستقل</h4><p>قابلیت خواندن فایل ذخیره‌شده را اضافه کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0064</span></div><h3>ماشین‌حساب گرافیکی</h3><p><b>هدف:</b> ساخت فرم محاسبه با اعتبارسنجی</p><pre><code>import tkinter as tk
-
-def calculate():
-    try:
-        first = float(first_entry.get())
-        second = float(second_entry.get())
-        operation = operation_var.get()
-        if operation == &quot;+&quot;:
-            answer = first + second
-        elif operation == &quot;-&quot;:
-            answer = first - second
-        elif operation == &quot;*&quot;:
-            answer = first * second
-        elif operation == &quot;/&quot;:
-            if second == 0:
-                raise ZeroDivisionError
-            answer = first / second
-        result.config(text=f&quot;نتیجه: {answer:g}&quot;)
-    except ValueError:
-        result.config(text=&quot;هر دو ورودی باید عدد باشند.&quot;)
-    except ZeroDivisionError:
-        result.config(text=&quot;تقسیم بر صفر مجاز نیست.&quot;)
-
-root = tk.Tk()
-root.title(&quot;ماشین حساب&quot;)
-first_entry = tk.Entry(root)
-second_entry = tk.Entry(root)
-first_entry.pack(pady=4)
-second_entry.pack(pady=4)
-operation_var = tk.StringVar(value=&quot;+&quot;)
-tk.OptionMenu(root, operation_var, &quot;+&quot;, &quot;-&quot;, &quot;*&quot;, &quot;/&quot;).pack()
-tk.Button(root, text=&quot;محاسبه&quot;, command=calculate).pack(pady=6)
-result = tk.Label(root, text=&quot;نتیجه&quot;)
-result.pack()
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>StringVar انتخاب عملگر را نگه می‌دارد.</li><li>OptionMenu منوی انتخاب می‌سازد.</li><li>if/elif عملیات را تعیین می‌کنند.</li><li>دو except خطاهای ورودی و تقسیم بر صفر را جداگانه می‌گیرند..</li></ol><h4>خروجی نمونه</h4><pre>برای ورودی‌های 12 و 4 و عملگر +، نتیجه: 16 نمایش داده می‌شود.</pre><h4>تمرین مستقل</h4><p>دکمهٔ پاک‌کردن ورودی‌ها را اضافه کن.</p></details></article>
-<article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">متوسط</span><span class="muted">کد شماره 0065</span></div><h3>فرم ثبت دانشجو</h3><p><b>هدف:</b> ترکیب Entry، انتخاب و نمایش داده</p><pre><code>import tkinter as tk
-
-def show_student():
-    name = name_entry.get().strip()
-    course = course_var.get()
-    if not name:
-        output.config(text=&quot;نام را وارد کن.&quot;)
-        return
-    output.config(text=f&quot;نام: {name}\nرشته: {course}&quot;)
-
-root = tk.Tk()
-root.title(&quot;ثبت اطلاعات آموزشی&quot;)
-name_entry = tk.Entry(root, width=28)
-name_entry.pack(pady=6)
-course_var = tk.StringVar(value=&quot;مهندسی نرم‌افزار&quot;)
-tk.OptionMenu(root, course_var, &quot;مهندسی نرم‌افزار&quot;, &quot;علوم کامپیوتر&quot;, &quot;ریاضی&quot;).pack()
-tk.Button(root, text=&quot;نمایش اطلاعات&quot;, command=show_student).pack(pady=8)
-output = tk.Label(root, text=&quot;&quot;, justify=&quot;left&quot;)
-output.pack(pady=8)
-root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>StringVar مقدار انتخابی را نگه می‌دارد.</li><li>OptionMenu گزینه‌ها را نمایش می‌دهد.</li><li>return تابع را در صورت نام خالی متوقف می‌کند.</li><li>Label خروجی چندخطی را نشان می‌دهد..</li></ol><h4>خروجی نمونه</h4><pre>با واردکردن نام، نام و رشتهٔ انتخاب‌شده در پنجره نمایش داده می‌شود.</pre><h4>تمرین مستقل</h4><p>فرم را با ذخیرهٔ محلی CSV توسعه بده.</p></details></article>
 <article class="codebank-card"><div class="codebank-meta"><span class="tag">رابط گرافیکی</span><span class="tag tag-soft">مبتدی</span><span class="muted">کد شماره 0046</span></div><h3>پنجرهٔ نخستین برنامه</h3><p><b>هدف:</b> ساخت پنجرهٔ Tkinter و عنوان</p><pre><code>import tkinter as tk
 
 root = tk.Tk()
@@ -956,8 +791,8 @@ output = tk.Label(root, text=&quot;&quot;, justify=&quot;left&quot;)
 output.pack(pady=8)
 root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol><li>StringVar مقدار انتخابی را نگه می‌دارد.</li><li>OptionMenu گزینه‌ها را می‌سازد.</li><li>return تابع را در صورت نام خالی متوقف می‌کند.</li><li>Label خروجی را نشان می‌دهد.</li></ol><h4>خروجی نمونه</h4><pre>با واردکردن نام، نام و رشتهٔ انتخاب‌شده نمایش داده می‌شود.</pre><h4>تمرین مستقل</h4><p>اطلاعات فرم را در فایل CSV ذخیره کن.</p></details></article>
 </div><h3>نمایش پیام</h3><p><b>هدف:</b> آشنایی با دستور print</p><pre><code>print("سلام، پایتون!")</code></pre><details><summary>خروجی و توضیح</summary><p>تابع print متن را در خروجی نمایش می‌دهد.</p><pre>سلام، پایتون!</pre></details></article>
-          <article class="codebank-card"><div class="codebank-meta"><span class="tag">شرط‌ها</span><span class="tag tag-soft">مبتدی</span></div><h3>شرط if و else</h3><p><b>هدف:</b> انتخاب مسیر بر اساس شرط</p><pre><code>score = 75\nif score >= 50:\n    print("قبول")\nelse:\n    print("نیاز به تمرین")</code></pre><details><summary>خروجی و توضیح</summary><p>اگر نمره حداقل ۵۰ باشد پیام قبول نمایش داده می‌شود.</p><pre>قبول</pre></details></article>
-          <article class="codebank-card"><div class="codebank-meta"><span class="tag">حلقه‌ها</span><span class="tag tag-soft">مبتدی</span></div><h3>حلقه for</h3><p><b>هدف:</b> تکرار یک دستور برای چند عدد</p><pre><code>for number in range(1, 6):\n    print(number)</code></pre><details><summary>خروجی و توضیح</summary><p>range(1, 6) عددهای ۱ تا ۵ را تولید می‌کند.</p><pre>1\n2\n3\n4\n5</pre></details></article>
+          
+          
         </div>
       </section>
 
@@ -1118,7 +953,7 @@ root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و �
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="assets/app.js"></script>
-  <script src="assets/code-bank.js?v=20261223-5"></script>
+  <script src="assets/code-bank.js?v=20261223-6"></script>
   <script src="assets/practice-tasks.js"></script>
   <script src="assets/python-runner.js"></script>
   <script src="assets/lessons-1-5.js"></script>
