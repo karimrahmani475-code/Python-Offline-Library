@@ -321,5 +321,16 @@ def project_roadmap():
     return FileResponse(ROOT / "PROJECT_ROADMAP.md", media_type="text/markdown; charset=utf-8")
 
 
-# Only publish frontend assets. Never expose backend/, its SQLite database, or project scripts.
+@app.get("/WINTER_60_DAY_PLAN_FA.md")
+def winter_plan():
+    return FileResponse(ROOT / "WINTER_60_DAY_PLAN_FA.md", media_type="text/markdown; charset=utf-8")
+
+
+@app.get("/PROJECTS_10000_ROADMAP_FA.md")
+def projects_10000_roadmap():
+    return FileResponse(ROOT / "PROJECTS_10000_ROADMAP_FA.md", media_type="text/markdown; charset=utf-8")
+
+
+# Only publish frontend assets and Markdown project guides. Never expose backend/ or its database.
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
+app.mount("/projects", StaticFiles(directory=ROOT / "projects", html=False), name="projects")
