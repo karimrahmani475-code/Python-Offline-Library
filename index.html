@@ -235,7 +235,11 @@ print("Hello", name)
         <div class="page-intro"><span class="eyebrow">قفسهٔ نمونه‌های توضیح‌دار</span><h1>بانک کدهای پایتون</h1><p>هر نمونه با هدف، توضیح خط‌به‌خط، خروجی و تمرین مستقل ارائه می‌شود. جست‌وجو کن، یاد بگیر و کد را در کارگاه اجرا کن.</p></div>
         <div class="codebank-banner"><div><strong>هدف نهایی: ۱۰٬۰۰۰ نمونهٔ آموزشی</strong><p>این بانک به‌صورت مرحله‌ای و با کنترل کیفیت گسترش می‌یابد؛ تعداد نمایش‌داده‌شده فقط نمونه‌های واقعاً منتشرشده را می‌شمارد.</p></div><span class="codebank-target">۱۰K</span></div>
         <div class="codebank-toolbar"><input id="codeBankSearch" type="search" placeholder="جست‌وجو در عنوان، موضوع یا کاربرد کد…" aria-label="جست‌وجو در بانک کدها"><select id="codeBankCategory" aria-label="دسته‌بندی کدها"><option value="all">همهٔ دسته‌ها</option></select><span id="codeBankCount" class="tag">در حال بارگذاری…</span></div>
-        <div id="codeBankList" class="codebank-grid" aria-live="polite"></div>
+        <div id="codeBankList" class="codebank-grid" aria-live="polite">
+          <article class="codebank-card"><div class="codebank-meta"><span class="tag">مبانی</span><span class="tag tag-soft">مبتدی</span></div><h3>نمایش پیام</h3><p><b>هدف:</b> آشنایی با دستور print</p><pre><code>print("سلام، پایتون!")</code></pre><details><summary>خروجی و توضیح</summary><p>تابع print متن را در خروجی نمایش می‌دهد.</p><pre>سلام، پایتون!</pre></details></article>
+          <article class="codebank-card"><div class="codebank-meta"><span class="tag">شرط‌ها</span><span class="tag tag-soft">مبتدی</span></div><h3>شرط if و else</h3><p><b>هدف:</b> انتخاب مسیر بر اساس شرط</p><pre><code>score = 75\nif score >= 50:\n    print("قبول")\nelse:\n    print("نیاز به تمرین")</code></pre><details><summary>خروجی و توضیح</summary><p>اگر نمره حداقل ۵۰ باشد پیام قبول نمایش داده می‌شود.</p><pre>قبول</pre></details></article>
+          <article class="codebank-card"><div class="codebank-meta"><span class="tag">حلقه‌ها</span><span class="tag tag-soft">مبتدی</span></div><h3>حلقه for</h3><p><b>هدف:</b> تکرار یک دستور برای چند عدد</p><pre><code>for number in range(1, 6):\n    print(number)</code></pre><details><summary>خروجی و توضیح</summary><p>range(1, 6) عددهای ۱ تا ۵ را تولید می‌کند.</p><pre>1\n2\n3\n4\n5</pre></details></article>
+        </div>
       </section>
 
       <section class="page" id="page-projects">
@@ -245,11 +249,11 @@ print("Hello", name)
         <section class="project-library-section" aria-labelledby="publishedProjectPacks">
           <div class="section-heading">
             <div><span class="eyebrow">مخزن پروژه‌های تکمیل‌شده</span><h2 id="publishedProjectPacks">پروژه‌های ثبت‌شده در کتابخانه</h2></div>
-            <span class="tag">۵۰ پروژهٔ منتشرشده</span>
+            <span class="tag">۶۰ پروژهٔ منتشرشده</span>
           </div>
           <div class="codebank-banner">
-            <div><strong>۵ بستهٔ آموزشی · پروژه‌های ۰۰۱ تا ۰۵۰</strong><p>این‌ها فایل‌های واقعی پروژه در مخزن کتابخانه‌اند؛ هر بسته را باز کن تا کدها، توضیحات، آزمون‌ها و تمرین‌ها را بخوانی.</p></div>
-            <span class="codebank-target">40</span>
+            <div><strong>۶ بستهٔ آموزشی · پروژه‌های ۰۰۱ تا ۰۶۰</strong><p>این‌ها فایل‌های واقعی پروژه در مخزن کتابخانه‌اند؛ هر بسته را باز کن تا کدها، توضیحات، آزمون‌ها و تمرین‌ها را بخوانی.</p></div>
+            <span class="codebank-target">60</span>
           </div>
           <div class="project-grid">
             <article class="project-card">
@@ -395,7 +399,7 @@ print("Hello", name)
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="assets/app.js"></script>
-  <script src="assets/code-bank.js?v=20261223-3"></script>
+  <script src="assets/code-bank.js?v=20261223-4"></script>
   <script src="assets/practice-tasks.js"></script>
   <script src="assets/python-runner.js"></script>
   <script src="assets/lessons-1-5.js"></script>
