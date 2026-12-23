@@ -688,3 +688,31 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 .ai-lesson-content code{font-family:Consolas,monospace}
 .ai-lesson-check{margin-top:18px;padding:14px;border-radius:12px;background:rgba(30,160,115,.09);border:1px solid rgba(30,160,115,.2)}
 @media(max-width:600px){.ai-lesson-card summary{padding:14px;gap:10px}.ai-lesson-content{padding:0 15px 18px}.ai-lesson-number{width:36px;height:36px}}
+
+/* Scroll recovery: keep the document and library pages vertically scrollable. */
+html,
+body {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+.app-shell {
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+.main-area {
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+.page.active {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
