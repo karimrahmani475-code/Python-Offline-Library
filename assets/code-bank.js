@@ -116,20 +116,56 @@ const PYTHON_CODE_BANK = [
 ];
 (()=>{
  try {
- const list=document.getElementById("codeBankList"),search=document.getElementById("codeBankSearch"),category=document.getElementById("codeBankCategory"),count=document.getElementById("codeBankCount");
+ const list=document.getElementById("codeBankList"),search=document.getElementById("codeBankSearch"),category=document.getElementById("codeBankCategory"),count=document.getElementById("codeBankCount"),nav=document.getElementById("codeBankCategories");
  if(!list||!search||!category||!count)return;
- [...new Set(PYTHON_CODE_BANK.map(x=>x.cat))].forEach(cat=>{const o=document.createElement("option");o.value=cat;o.textContent=cat;category.appendChild(o)});
+ const categoryMap={
+  "مبانی":"مبانی پایتون",
+  "ورودی و خروجی":"ورودی، خروجی و محاسبات","محاسبات":"ورودی، خروجی و محاسبات",
+  "شرط‌ها":"شرط‌ها و حلقه‌ها","حلقه‌ها":"شرط‌ها و حلقه‌ها",
+  "رشته‌ها":"رشته‌ها و پردازش متن","پردازش متن":"رشته‌ها و پردازش متن",
+  "فهرست‌ها":"ساختارهای داده","دیکشنری":"ساختارهای داده","ساختار داده":"ساختارهای داده",
+  "توابع":"توابع و ماژول‌ها","توابع پیشرفته":"توابع و ماژول‌ها","ماژول‌ها":"توابع و ماژول‌ها","نوع‌گذاری":"توابع و ماژول‌ها",
+  "خطا و فایل":"فایل‌ها و پوشه‌ها","فایل و JSON":"فایل‌ها و پوشه‌ها","فایل و پوشه":"فایل‌ها و پوشه‌ها","داده و CSV":"فایل‌ها و پوشه‌ها",
+  "توابع و خطاها":"خطاها، آزمون و گزارش‌گیری","مدیریت خطا":"خطاها، آزمون و گزارش‌گیری","گزارش‌گیری":"خطاها، آزمون و گزارش‌گیری","آزمون و تست":"خطاها، آزمون و گزارش‌گیری",
+  "کلاس و شیء":"برنامه‌نویسی شیءگرا","برنامه‌نویسی شیءگرا":"برنامه‌نویسی شیءگرا",
+  "الگوریتم‌ها":"الگوریتم‌ها و حل مسئله",
+  "رابط گرافیکی":"رابط گرافیکی (GUI)",
+  "پایگاه داده":"پایگاه داده‌ها",
+  "ابزار خط فرمان":"ابزارهای خط فرمان",
+  "تاریخ و گزارش":"تحلیل داده و آمار","تاریخ و زمان":"تحلیل داده و آمار","پردازش داده":"تحلیل داده و آمار","آمار":"تحلیل داده و آمار",
+  "ساختار برنامه":"ساختار برنامه و مهندسی نرم‌افزار"
+ };
+ const roadmap=[
+  "مبانی پایتون","ورودی، خروجی و محاسبات","شرط‌ها و حلقه‌ها","رشته‌ها و پردازش متن","ساختارهای داده",
+  "توابع و ماژول‌ها","فایل‌ها و پوشه‌ها","خطاها، آزمون و گزارش‌گیری","برنامه‌نویسی شیءگرا","الگوریتم‌ها و حل مسئله",
+  "رابط گرافیکی (GUI)","پایگاه داده‌ها","وب و API","اتوماسیون و کار با Office","شبکه و ابزارهای سیستمی",
+  "تحلیل داده و آمار","مصورسازی داده","یادگیری ماشین","هوش مصنوعی و پردازش زبان","پروژه‌های حرفه‌ای"
+ ];
+ const groupOf=x=>categoryMap[x.cat]||"پروژه‌های حرفه‌ای";
+ const counts={};PYTHON_CODE_BANK.forEach(x=>{const g=groupOf(x);counts[g]=(counts[g]||0)+1;});
+ category.innerHTML='<option value="all">همهٔ دسته‌ها (۱۰٬۰۰۰ هدف)</option>'+roadmap.map(g=>'<option value="'+g+'"'+(counts[g]?'':' disabled')+'>'+g+' — '+(counts[g]||'به‌زودی')+'</option>').join("");
+ if(nav){
+  nav.innerHTML=roadmap.map((g,index)=>'<button type="button" class="codebank-category-tile'+(counts[g]?'':' is-coming')+'" data-code-category="'+g+'" '+(counts[g]?'':'disabled')+'><span class="codebank-category-number">'+String(index+1).padStart(2,"0")+'</span><strong>'+g+'</strong><small>'+(counts[g]||'در برنامهٔ توسعه')+(counts[g]?' نمونه':'')+'</small></button>').join("");
+  nav.addEventListener("click",e=>{const btn=e.target.closest("[data-code-category]");if(!btn)return;category.value=btn.dataset.codeCategory;render();document.getElementById("codeBankList").scrollIntoView({behavior:"smooth",block:"start"});});
+ }
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function render(){
   const q=search.value.trim().toLocaleLowerCase(),cat=category.value;
-  const items=PYTHON_CODE_BANK.filter(x=>(cat==="all"||x.cat===cat)&&[x.title,x.goal,x.cat,x.level].join(" ").toLocaleLowerCase().includes(q));
+  const items=PYTHON_CODE_BANK.filter(x=>(cat==="all"||groupOf(x)===cat)&&[x.title,x.goal,x.cat,groupOf(x),x.level].join(" ").toLocaleLowerCase().includes(q)).sort((a,b)=>groupOf(a).localeCompare(groupOf(b),"fa")||a.id-b.id);
   count.textContent=items.length+" از "+PYTHON_CODE_BANK.length+" نمونه";
-  list.innerHTML=items.length?items.map(x=>'<article class="codebank-card"><div class="codebank-meta"><span class="tag">'+esc(x.cat)+'</span><span class="tag tag-soft">'+esc(x.level)+'</span><span class="muted">کد شماره '+String(x.id).padStart(4,"0")+'</span></div><h3>'+esc(x.title)+'</h3><p><b>هدف:</b> '+esc(x.goal)+'</p><pre><code>'+esc(x.code)+'</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol>'+x.lines.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol><h4>خروجی نمونه</h4><pre>'+esc(x.output)+'</pre><h4>تمرین مستقل</h4><p>'+esc(x.practice)+'</p></details><div class="codebank-actions"><button type="button" data-load-code="'+x.id+'">بازکردن در محیط تمرین</button><button type="button" data-copy-code="'+x.id+'">کپی کد</button></div></article>').join(""):'<div class="codebank-empty">نمونه‌ای با این جست‌وجو پیدا نشد. واژه دیگری امتحان کن.</div>';
+  if(!items.length){list.innerHTML='<div class="codebank-empty">نمونه‌ای با این جست‌وجو پیدا نشد. واژهٔ دیگری امتحان کن.</div>';return;}
+  let lastGroup="";
+  list.innerHTML=items.map(x=>{
+   const group=groupOf(x);
+   const heading=group!==lastGroup?'<div class="codebank-group-heading"><h2>'+esc(group)+'</h2><span>'+items.filter(y=>groupOf(y)===group).length+' نمونه</span></div>':"";
+   lastGroup=group;
+   return heading+'<article class="codebank-card"><div class="codebank-meta"><span class="tag">'+esc(group)+'</span><span class="tag tag-soft">'+esc(x.level)+'</span><span class="muted">کد شماره '+String(x.id).padStart(4,"0")+'</span></div><h3>'+esc(x.title)+'</h3><p><b>هدف:</b> '+esc(x.goal)+'</p><pre><code>'+esc(x.code)+'</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol>'+x.lines.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol><h4>خروجی نمونه</h4><pre>'+esc(x.output)+'</pre><h4>تمرین مستقل</h4><p>'+esc(x.practice)+'</p></details><div class="codebank-actions"><button type="button" data-load-code="'+x.id+'">بازکردن در محیط تمرین</button><button type="button" data-copy-code="'+x.id+'">کپی کد</button></div></article>';
+  }).join("");
  }
  search.addEventListener("input",render);category.addEventListener("change",render);
  list.addEventListener("click",async e=>{
-  const load=e.target.closest("[data-load-code]"),copy=e.target.closest("[data-copy-code]");const id=Number((load||copy)?.dataset.loadCode||(load||copy)?.dataset.copyCode);if(!id)return;
-  const item=PYTHON_CODE_BANK.find(x=>x.id===id);if(!item)return;
+  const load=e.target.closest("[data-load-code]"),copy=e.target.closest("[data-copy-code]");const button=load||copy;if(!button)return;
+  const id=Number(button.dataset.loadCode||button.dataset.copyCode),item=PYTHON_CODE_BANK.find(x=>x.id===id);if(!item)return;
   if(copy){try{await navigator.clipboard.writeText(item.code);alert("کد کپی شد.");}catch{alert("کپی خودکار در این مرورگر در دسترس نیست؛ کد را انتخاب و کپی کن.");}return;}
   const editor=document.getElementById("codeEditor");if(editor){editor.value=item.code;editor.dispatchEvent(new Event("input",{bubbles:true}));}
   if(typeof showPage==="function")showPage("practice");
@@ -137,7 +173,7 @@ const PYTHON_CODE_BANK = [
  render();
  } catch(error) {
   const target=document.getElementById("codeBankList");
-  if(target) target.innerHTML="<p class=\"codebank-empty\">بارگذاری بانک کدها با خطا روبه‌رو شد. صفحه را تازه‌سازی کن؛ اگر مشکل ادامه داشت، نسخهٔ تازهٔ کتابخانه را باز کن.</p>";
-  console.error("Code bank error:", error);
+  if(target)target.innerHTML='<p class="codebank-empty">بارگذاری بانک کدها با خطا روبه‌رو شد. صفحه را تازه‌سازی کن.</p>';
+  console.error("Code bank error:",error);
  }
 })();
