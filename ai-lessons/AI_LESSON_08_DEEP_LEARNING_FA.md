@@ -315,7 +315,7 @@ Softmax چند امتیاز را به احتمال‌هایی تبدیل می‌
 
 شبکه عصبی از یک یا چند لایه تشکیل می‌شود.
 
-<AsyncImage query="simple artificial neural network diagram input layer hidden layer output layer labeled educational clean diagram" aspectRatio="16:9" width="100%" />
+**نمایش متنی معماری:** ورودی‌ها ← لایه پنهان اول ← لایه پنهان دوم (در صورت نیاز) ← خروجی. هر پیکان نشان‌دهنده انتقال داده میان لایه‌هاست.
 
 ### ۷.۱ لایه ورودی (Input Layer)
 
@@ -670,7 +670,7 @@ print("خروجی نورون:", result)
 خروجی:
 
 ```text
-خروجی نورون: 1.0
+خروجی نورون: 1.2
 ```
 
 ### توضیح کامل کد
