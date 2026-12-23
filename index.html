@@ -26,6 +26,7 @@
         <a class="nav-link" href="#courses" data-page="courses"><span>▤</span> فهرست درس‌ها</a>
         <a class="nav-link" href="#winter" data-page="winter"><span>❄</span> برنامه زمستانی</a>
         <a class="nav-link" href="#practice" data-page="practice"><span>⌨</span> محیط تمرین</a>
+        <a class="nav-link" href="#codebank" data-page="codebank"><span>⌘</span> بانک کدها</a>
         <a class="nav-link" href="#projects" data-page="projects"><span>▣</span> پروژه‌ها</a>
         <a class="nav-link" href="#book" data-page="book"><span>▥</span> کتاب قابل چاپ</a>
         <a class="nav-link" href="#progress" data-page="progress"><span>◷</span> پیشرفت من</a>
@@ -229,6 +230,14 @@ print("Hello", name)
         </div>
       </section>
 
+      
+      <section class="page" id="page-codebank">
+        <div class="page-intro"><span class="eyebrow">قفسهٔ نمونه‌های توضیح‌دار</span><h1>بانک کدهای پایتون</h1><p>هر نمونه با هدف، توضیح خط‌به‌خط، خروجی و تمرین مستقل ارائه می‌شود. جست‌وجو کن، یاد بگیر و کد را در کارگاه اجرا کن.</p></div>
+        <div class="codebank-banner"><div><strong>هدف نهایی: ۱۰٬۰۰۰ نمونهٔ آموزشی</strong><p>این بانک به‌صورت مرحله‌ای و با کنترل کیفیت گسترش می‌یابد؛ تعداد نمایش‌داده‌شده فقط نمونه‌های واقعاً منتشرشده را می‌شمارد.</p></div><span class="codebank-target">۱۰K</span></div>
+        <div class="codebank-toolbar"><input id="codeBankSearch" type="search" placeholder="جست‌وجو در عنوان، موضوع یا کاربرد کد…" aria-label="جست‌وجو در بانک کدها"><select id="codeBankCategory" aria-label="دسته‌بندی کدها"><option value="all">همهٔ دسته‌ها</option></select><span id="codeBankCount" class="tag">در حال بارگذاری…</span></div>
+        <div id="codeBankList" class="codebank-grid" aria-live="polite"></div>
+      </section>
+
       <section class="page" id="page-projects">
         <div class="page-intro"><span class="eyebrow">یادگیری عملی · از مبتدی تا پیشرفته</span><h1>مسیر پروژه‌های واقعی</h1><p>پروژه‌ها مرحله‌به‌مرحله ساخته می‌شوند. هر پروژه شامل طراحی، الگوریتم، کد کامل، تشریح خط‌به‌خط، تست، رفع خطا و توسعه نسخه بعدی خواهد بود. پروژه‌های پیشرفته AI و امنیت سایبری پس از یادگیری پیش‌نیازها انجام می‌شوند.</p></div>
         <div class="info-box"><b>روش کار:</b> اول نسخه ساده را می‌سازیم، سپس قابلیت‌ها را اضافه می‌کنیم. کد را فقط کاپی نمی‌کنی؛ باید بتوانی منطق آن را توضیح بدهی و تغییرش بدهی.</div>
@@ -348,6 +357,7 @@ print("Hello", name)
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="assets/app.js"></script>
+  <script src="assets/code-bank.js"></script>
   <script src="assets/python-runner.js"></script>
   <script src="assets/lessons-1-5.js"></script>
   <script src="assets/lessons-30-34.js"></script>
