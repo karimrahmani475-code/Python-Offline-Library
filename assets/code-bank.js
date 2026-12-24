@@ -1,139 +1,1930 @@
 /* بانک کدهای توضیح‌دار؛ هر رکورد شامل هدف، خروجی، تشریح خط‌ها و تمرین است. */
 const PYTHON_CODE_BANK = [
-{ id:1,cat:"مبانی",title:"نمایش پیام",level:"مبتدی",goal:"آشنایی با print برای نمایش متن در خروجی.",code:'print("سلام، پایتون!")',output:"سلام، پایتون!",lines:["print نام تابعی است که مقدار را در خروجی نشان می‌دهد.","متن داخل کوتیشن یک رشته (str) است.","پرانتزها آرگومان تابع را مشخص می‌کنند."],practice:"پیام را به نام خودت و یک جمله خوشامدگویی تغییر بده."},
-{ id:2,cat:"مبانی",title:"ذخیره نام در متغیر",level:"مبتدی",goal:"نگهداری یک مقدار متنی برای استفاده دوباره.",code:'student_name = "Sara"\nprint(student_name)',output:"Sara",lines:["student_name نام متغیر است؛ نام‌ها بهتر است معنی‌دار باشند.","علامت = مقدار سمت راست را در متغیر سمت چپ ذخیره می‌کند.","print مقدار فعلی متغیر را نمایش می‌دهد."],practice:"نام متغیر را به city تغییر بده و نام یک شهر را ذخیره کن."},
-{ id:3,cat:"مبانی",title:"چند نوع داده",level:"مبتدی",goal:"شناخت عدد صحیح، اعشاری، متن و مقدار منطقی.",code:'age = 18\nheight = 1.72\nname = "Ali"\nis_student = True\nprint(type(age), type(height), type(name), type(is_student))',output:"<class 'int'> <class 'float'> <class 'str'> <class 'bool'>",lines:["age یک عدد صحیح (int) است.","height عدد اعشاری (float) است.","name یک رشته متنی (str) است.","True یک مقدار منطقی (bool) است؛ فقط True و False داریم.","type() نوع داده هر مقدار را برمی‌گرداند."],practice:"برای یک کتاب، عنوان، قیمت، تعداد صفحه و موجودبودن را با نوع مناسب تعریف کن."},
-{ id:4,cat:"ورودی و خروجی",title:"گرفتن نام از کاربر",level:"مبتدی",goal:"دریافت اطلاعات با input و نمایش پاسخ.",code:'name = input("نامت چیست؟ ")\nprint("خوش آمدی", name)',output:"اگر ورودی Karim باشد: خوش آمدی Karim",lines:["input پیام راهنما را نمایش می‌دهد و منتظر تایپ کاربر می‌ماند.","مقدار واردشده به شکل رشته برگردانده می‌شود.","مقدار دریافتی در name ذخیره می‌شود.","print چند مقدار را با فاصله نمایش می‌دهد."],practice:"سن را نیز بگیر و همراه نام نمایش بده."},
-{ id:5,cat:"ورودی و خروجی",title:"تبدیل ورودی به عدد",level:"مبتدی",goal:"تبدیل رشته دریافتی به عدد صحیح.",code:'age_text = input("سن: ")\nage = int(age_text)\nprint(age + 1)',output:"برای ورودی 17 خروجی 18 است.",lines:["input همیشه متن برمی‌گرداند؛ حتی اگر کاربر عدد بنویسد.","int() رشته عددی را به عدد صحیح تبدیل می‌کند.","پس از تبدیل، می‌توان محاسبات عددی انجام داد.","اگر ورودی عدد معتبر نباشد، ValueError رخ می‌دهد."],practice:"قیمت یک کالا را بگیر و مالیات فرضی ۱۰ درصد را محاسبه کن."},
-{ id:6,cat:"محاسبات",title:"چهار عمل اصلی",level:"مبتدی",goal:"استفاده از جمع، تفریق، ضرب و تقسیم.",code:'a = 12\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)',output:"16\n8\n48\n3.0",lines:["دو متغیر عددی تعریف می‌شوند.","+ جمع دو مقدار را انجام می‌دهد.","- تفریق مقدار دوم از اول را انجام می‌دهد.","* ضرب را انجام می‌دهد.","/ تقسیم معمولی انجام می‌دهد و نتیجه آن float است."],practice:"برای دو عدد دیگر همین چهار عمل را انجام بده."},
-{ id:7,cat:"محاسبات",title:"باقی‌مانده تقسیم",level:"مبتدی",goal:"یادگیری عملگر % برای تشخیص زوج و فرد.",code:'number = 17\nremainder = number % 2\nprint(remainder)',output:"1",lines:["number عدد مورد بررسی است.","% باقی‌مانده تقسیم عدد اول بر دوم را محاسبه می‌کند.","اگر باقی‌مانده تقسیم بر ۲ صفر باشد عدد زوج است؛ در غیر این صورت فرد است.","print باقی‌مانده را نشان می‌دهد."],practice:"بررسی کن عدد 24 زوج است یا فرد و نتیجه را چاپ کن."},
-{ id:8,cat:"شرط‌ها",title:"شرط ساده if",level:"مبتدی",goal:"اجرای دستور فقط در صورت درست بودن شرط.",code:'temperature = 28\nif temperature > 25:\n    print("هوا گرم است")',output:"هوا گرم است",lines:["متغیر دما مقدار ۲۸ را نگه می‌دارد.","if شرط را بررسی می‌کند.","> یعنی بزرگ‌تر از؛ شرط ۲۸ > ۲۵ درست است.","خط داخل if با چهار فاصله تورفتگی دارد و فقط در صورت درست بودن شرط اجرا می‌شود."],practice:"اگر موجودی حساب بیشتر از ۱۰۰ باشد پیام «کافی است» نمایش بده."},
-{ id:9,cat:"شرط‌ها",title:"if و else",level:"مبتدی",goal:"انتخاب یکی از دو مسیر بر اساس شرط.",code:'score = 63\nif score >= 50:\n    print("قبول")\nelse:\n    print("نیاز به تمرین")',output:"قبول",lines:["score نمره را نگه می‌دارد.",">= یعنی بزرگ‌تر یا مساوی.","اگر شرط درست باشد بلوک if اجرا می‌شود.","else مسیر جایگزین است و وقتی شرط نادرست باشد اجرا می‌شود."],practice:"شرطی بنویس که دمای زیر صفر را «یخبندان» اعلام کند."},
-{ id:10,cat:"شرط‌ها",title:"چند حالت با elif",level:"مبتدی",goal:"دسته‌بندی مقدار در چند بازه.",code:'score = 82\nif score >= 90:\n    level = "عالی"\nelif score >= 70:\n    level = "خوب"\nelse:\n    level = "نیازمند تلاش"\nprint(level)',output:"خوب",lines:["ابتدا نمره ذخیره می‌شود.","if نخستین شرط را بررسی می‌کند.","elif فقط وقتی شرط‌های قبلی درست نبوده‌اند بررسی می‌شود.","else وقتی هیچ شرط قبلی درست نباشد اجرا می‌شود.","در پایان مقدار دسته‌بندی‌شده چاپ می‌شود."],practice:"سه سطح برای نمره‌های ۸۰، ۶۰ و کمتر از ۶۰ تعریف کن."},
-{ id:11,cat:"حلقه‌ها",title:"تکرار با for و range",level:"مبتدی",goal:"اجرای یک دستور برای چند عدد.",code:'for number in range(1, 6):\n    print(number)',output:"1\n2\n3\n4\n5",lines:["for حلقه‌ای برای پیمایش مقدارها می‌سازد.","number در هر دور مقدار بعدی را می‌گیرد.","range(1, 6) عددهای ۱ تا ۵ را تولید می‌کند؛ عدد ۶ شامل نیست.","دستور print در هر دور یک‌بار اجرا می‌شود."],practice:"عددهای ۲ تا ۲۰ را با فاصله ۲ چاپ کن."},
-{ id:12,cat:"حلقه‌ها",title:"جمع عددها با حلقه",level:"مبتدی",goal:"ساخت مجموع تدریجی با یک متغیر.",code:'total = 0\nfor number in range(1, 5):\n    total = total + number\nprint(total)',output:"10",lines:["total از صفر آغاز می‌شود تا جمع قبلی را نگه دارد.","حلقه عددهای ۱، ۲، ۳ و ۴ را تولید می‌کند.","در هر دور، عدد فعلی به مجموع قبلی افزوده می‌شود.","پس از پایان حلقه، مجموع برابر ۱۰ است."],practice:"مجموع عددهای ۱ تا ۱۰ را حساب کن."},
-{ id:13,cat:"حلقه‌ها",title:"حلقه while",level:"مبتدی",goal:"تکرار تا زمانی که شرط درست است.",code:'count = 1\nwhile count <= 3:\n    print(count)\n    count += 1',output:"1\n2\n3",lines:["count شمارنده را از ۱ شروع می‌کند.","while تا وقتی count <= 3 درست باشد ادامه می‌یابد.","عدد فعلی چاپ می‌شود.","count += 1 معادل count = count + 1 است و شمارنده را افزایش می‌دهد؛ این کار از حلقه بی‌پایان جلوگیری می‌کند."],practice:"از ۵ تا ۱ به شکل معکوس شمارش کن."},
-{ id:14,cat:"رشته‌ها",title:"حروف بزرگ و کوچک",level:"مبتدی",goal:"تبدیل شکل حروف با متدهای رشته.",code:'word = "Python"\nprint(word.upper())\nprint(word.lower())',output:"PYTHON\npython",lines:["word رشته Python را نگه می‌دارد.","upper() یک نسخه با حروف بزرگ برمی‌گرداند.","lower() یک نسخه با حروف کوچک برمی‌گرداند.","این متدها رشته اصلی را تغییر نمی‌دهند؛ نتیجه جدید برمی‌گردانند."],practice:"نام شهر را با title() به شکل عنوانی نمایش بده."},
-{ id:15,cat:"رشته‌ها",title:"طول یک متن",level:"مبتدی",goal:"شمارش تعداد نویسه‌های یک رشته.",code:'message = "Hello"\nsize = len(message)\nprint(size)',output:"5",lines:["message متن مورد بررسی است.","len() تعداد نویسه‌های رشته را برمی‌گرداند.","عدد برگشتی در size ذخیره می‌شود.","فاصله‌ها نیز در شمارش طول رشته حساب می‌شوند."],practice:"طول نام خودت را محاسبه کن."},
-{ id:16,cat:"رشته‌ها",title:"قالب‌بندی با f-string",level:"مبتدی",goal:"قرار دادن مقدار متغیر داخل متن.",code:'name = "Mina"\nage = 19\nprint(f"{name} is {age} years old.")',output:"Mina is 19 years old.",lines:["نام و سن در دو متغیر جداگانه ذخیره می‌شوند.","حرف f پیش از کوتیشن، رشته را f-string می‌کند.","عبارت داخل آکولادها با مقدار متغیر جایگزین می‌شود.","این روش برای ساخت پیام‌های خوانا کاربرد دارد."],practice:"نام یک کتاب و تعداد صفحه‌هایش را در یک f-string نمایش بده."},
-{ id:17,cat:"فهرست‌ها",title:"ساخت و دسترسی به List",level:"مبتدی",goal:"نگهداری چند مقدار مرتب در یک فهرست.",code:'fruits = ["apple", "banana", "orange"]\nprint(fruits[0])\nprint(fruits[2])',output:"apple\norange",lines:["کروشه‌ها یک List می‌سازند.","اعضای فهرست با کاما جدا می‌شوند.","اندیس‌گذاری از صفر آغاز می‌شود؛ پس fruits[0] عضو اول است.","fruits[2] عضو سوم را برمی‌گرداند."],practice:"فهرست سه مضمون بساز و عضو دوم را چاپ کن."},
-{ id:18,cat:"فهرست‌ها",title:"افزودن عضو به List",level:"مبتدی",goal:"افزودن یک مقدار در پایان فهرست.",code:'tasks = ["study", "read"]\ntasks.append("practice")\nprint(tasks)',output:"['study', 'read', 'practice']",lines:["tasks فهرستی از دو کار است.","append() یک عضو را به انتهای فهرست اضافه می‌کند.","خود فهرست تغییر می‌کند؛ append فهرست تازه‌ای برنمی‌گرداند.","print فهرست جدید را نشان می‌دهد."],practice:"یک فهرست خرید بساز و دو کالا به آن اضافه کن."},
-{ id:19,cat:"فهرست‌ها",title:"پیمایش اعضای فهرست",level:"مبتدی",goal:"خواندن تک‌تک اعضای یک List.",code:'subjects = ["Math", "Python", "English"]\nfor subject in subjects:\n    print(subject)',output:"Math\nPython\nEnglish",lines:["فهرست subjects سه مضمون دارد.","for هر بار یکی از اعضای فهرست را در subject قرار می‌دهد.","دستور print برای هر عضو اجرا می‌شود.","برای پیمایش مستقیم فهرست معمولاً نیازی به اندیس نیست."],practice:"فهرست پنج نام بساز و همه را با حلقه چاپ کن."},
-{ id:20,cat:"دیکشنری",title:"ساخت Dictionary",level:"مبتدی",goal:"ذخیره داده به شکل کلید و مقدار.",code:'student = {"name": "Omid", "age": 20}\nprint(student["name"])\nprint(student["age"])',output:"Omid\n20",lines:["آکولاد با جفت‌های کلید و مقدار یک Dictionary می‌سازد.","name کلید اول و Omid مقدار آن است.","student['name'] مقدار وابسته به کلید name را می‌خواند.","کلید age مقدار عددی ۲۰ را نگه می‌دارد."],practice:"برای یک لپ‌تاپ، brand و ram و price را در دیکشنری ذخیره کن."},
-{ id:21,cat:"دیکشنری",title:"افزودن و تغییر مقدار",level:"مبتدی",goal:"به‌روزرسانی یک Dictionary با کلید.",code:'profile = {"name": "Sara"}\nprofile["city"] = "Herat"\nprofile["name"] = "Sahar"\nprint(profile)',output:"{'name': 'Sahar', 'city': 'Herat'}",lines:["دیکشنری اولیه فقط کلید name را دارد.","اگر کلید city وجود نداشته باشد، انتساب مقدار آن را ایجاد می‌کند.","انتساب به کلید name مقدار قبلی را جایگزین می‌کند.","print ساختار به‌روزشده را نشان می‌دهد."],practice:"کلید رشته تحصیلی را اضافه کن و مقدار شهر را تغییر بده."},
-{ id:22,cat:"توابع",title:"تعریف تابع ساده",level:"مبتدی",goal:"بسته‌بندی دستورها برای استفاده دوباره.",code:'def greet():\n    print("Welcome!")\n\ngreet()',output:"Welcome!",lines:["def برای تعریف تابع استفاده می‌شود.","greet نام تابع است و پرانتزها محل پارامترها هستند.","بدنه تابع با تورفتگی مشخص می‌شود.","تعریف تابع به‌تنهایی آن را اجرا نمی‌کند؛ greet() تابع را فراخوانی می‌کند."],practice:"تابعی به نام show_subject بساز که نام مضمون دلخواه را چاپ کند."},
-{ id:23,cat:"توابع",title:"تابع با پارامتر",level:"مبتدی",goal:"فرستادن داده به تابع هنگام فراخوانی.",code:'def greet(name):\n    print("Hello", name)\n\ngreet("Karim")',output:"Hello Karim",lines:["تابع greet یک پارامتر به نام name دارد.","پارامتر متغیری است که هنگام فراخوانی مقدار می‌گیرد.","در فراخوانی، رشته Karim به تابع فرستاده می‌شود.","تابع همان مقدار را در پیام چاپ می‌کند."],practice:"تابعی بنویس که نام و شهر را بگیرد و یک جمله بسازد."},
-{ id:24,cat:"توابع",title:"بازگرداندن مقدار با return",level:"مبتدی",goal:"دریافت نتیجه محاسبه از تابع.",code:'def square(number):\n    return number * number\n\nresult = square(5)\nprint(result)',output:"25",lines:["def تابع square را با پارامتر number تعریف می‌کند.","return حاصل ضرب عدد در خودش را به فراخواننده برمی‌گرداند.","square(5) تابع را با مقدار ۵ اجرا می‌کند.","نتیجه بازگشتی در result ذخیره می‌شود و چاپ می‌گردد."],practice:"تابعی بنویس که دو عدد را بگیرد و حاصل جمع را برگرداند."},
-{ id:25,cat:"خطا و فایل",title:"مدیریت خطای تبدیل عدد",level:"مبتدی تا متوسط",goal:"جلوگیری از توقف ناگهانی برنامه هنگام ورودی نامعتبر.",code:'text = "abc"\ntry:\n    number = int(text)\nexcept ValueError:\n    print("لطفاً عدد معتبر وارد کن")',output:"لطفاً عدد معتبر وارد کن",lines:["text رشته‌ای است که عدد معتبر نیست.","try بخش کدی را مشخص می‌کند که ممکن است خطا بدهد.","int(text) تلاش می‌کند رشته را به عدد صحیح تبدیل کند.","چون abc عدد نیست، ValueError رخ می‌دهد.","except ValueError خطای مشخص را می‌گیرد و پیام مناسب نمایش می‌دهد."],practice:"ورودی کاربر را با input بگیر و تبدیل به عدد را داخل try قرار بده."}
-,{id:26,cat:"ماژول‌ها",title:"ساخت ماژول و واردکردن تابع",level:"متوسط",goal:"جداکردن یک تابع در فایل مستقل و استفاده از آن در برنامه اصلی.",code:'def greet(name):\n    return f"سلام {name}"\n\n# در main.py:\n# from greetings import greet\n# print(greet("سارا"))',output:"سلام سارا",lines:["فایل greetings.py می‌تواند تابع greet را نگه دارد.","def تابعی با پارامتر name تعریف می‌کند.","return نتیجه را به برنامه فراخواننده برمی‌گرداند.","در فایل دیگر، دستور from greetings import greet تابع را وارد می‌کند؛ دو فایل باید در مسیر قابل دسترس باشند."],practice:"فایل math_tools.py بساز و تابعی برای محاسبه مربع عدد در آن قرار بده."},
-{id:27,cat:"کلاس و شیء",title:"ساخت کلاس Task",level:"متوسط",goal:"تعریف یک نوع داده با ویژگی و رفتار مشخص.",code:'class Task:\n    def __init__(self, title):\n        self.title = title\n        self.done = False\n\n    def complete(self):\n        self.done = True\n\ntask = Task("مطالعه پایتون")\ntask.complete()\nprint(task.title, task.done)',output:"مطالعه پایتون True",lines:["class یک الگو برای ساخت اشیا تعریف می‌کند.","__init__ هنگام ساخت شیء اجرا می‌شود.","self به همان شیء ساخته‌شده اشاره می‌کند.","title و done ویژگی‌های هر کار هستند.","complete وضعیت کار را به انجام‌شده تغییر می‌دهد."],practice:"متدی به نام reopen بساز که وضعیت کار را دوباره False کند."},
-{id:28,cat:"آزمون و تست",title:"نوشتن تست با unittest",level:"متوسط",goal:"بررسی خودکار خروجی تابع با مقدار مورد انتظار.",code:'import unittest\n\ndef add(a, b):\n    return a + b\n\nclass AddTests(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\nif __name__ == "__main__":\n    unittest.main()',output:"Ran 1 test ... OK",lines:["unittest ابزار استاندارد تست در پایتون است.","تابع add دو مقدار را جمع می‌کند.","کلاس تست از unittest.TestCase ارث می‌برد.","نام متد تست با test_ آغاز می‌شود.","assertEqual نتیجه تابع را با مقدار مورد انتظار مقایسه می‌کند.","unittest.main تست‌ها را اجرا می‌کند."],practice:"یک تست اضافه کن که جمع عدد منفی و مثبت را بررسی کند."},
-{id:29,cat:"گزارش‌گیری",title:"ثبت رویداد با logging",level:"متوسط",goal:"ثبت پیام‌های برنامه در فایل گزارش برای بررسی بعدی.",code:'import logging\n\nlogging.basicConfig(\n    filename="app.log",\n    level=logging.INFO,\n    format="%(levelname)s: %(message)s"\n)\n\nlogging.info("برنامه آغاز شد")\nlogging.warning("یک ورودی نیاز به بررسی دارد")',output:"در فایل app.log دو رویداد ثبت می‌شود.",lines:["logging کتابخانه استاندارد ثبت رویدادهاست.","basicConfig محل و سطح ثبت پیام‌ها را تعیین می‌کند.","filename نام فایل گزارش است.","INFO برای رویدادهای عادی و WARNING برای وضعیت‌های نیازمند توجه است.","پیام‌ها به‌جای نمایش صرف در صفحه، در فایل گزارش ذخیره می‌شوند."],practice:"در یک تابع محاسبه میانگین، شروع و پایان موفق محاسبه را ثبت کن."},
-{id:30,cat:"فایل و JSON",title:"خواندن تنظیمات با مقدار پیش‌فرض",level:"متوسط",goal:"خواندن تنظیمات JSON و استفاده از مقدارهای پیش‌فرض در صورت نبود فایل.",code:'import json\nfrom pathlib import Path\n\nconfig_file = Path("config.json")\ndefaults = {"language": "fa", "items": 10}\n\nif config_file.exists():\n    settings = json.loads(config_file.read_text(encoding="utf-8"))\nelse:\n    settings = defaults.copy()\n\nprint(settings["language"])',output:"اگر فایل وجود نداشته باشد: fa",lines:["Path مسیر فایل تنظیمات را نگه می‌دارد.","exists بررسی می‌کند فایل وجود دارد یا نه.","read_text محتوای فایل را با UTF-8 می‌خواند.","json.loads متن JSON را به ساختار پایتون تبدیل می‌کند.","copy یک دیکشنری مستقل از مقدارهای پیش‌فرض می‌سازد."],practice:"اگر کلید language در فایل نبود، مقدار fa را به تنظیمات اضافه کن."},
-{id:31,cat:"فایل و پوشه",title:"پیمایش فایل‌های متنی با pathlib",level:"متوسط",goal:"یافتن فایل‌های txt در پوشه انتخاب‌شده و خواندن امن آن‌ها.",code:'from pathlib import Path\n\nfolder = Path("notes")\nfor file_path in folder.glob("*.txt"):\n    try:\n        content = file_path.read_text(encoding="utf-8")\n        print(file_path.name, len(content))\n    except (OSError, UnicodeDecodeError) as error:\n        print("خواندن فایل ناموفق بود:", error)',output:"برای هر فایل متنی، نام و تعداد نویسه‌ها نمایش داده می‌شود.",lines:["Path یک مسیر قابل مدیریت می‌سازد.","glob با الگوی *.txt فایل‌های متنی را پیدا می‌کند.","read_text محتوای هر فایل را می‌خواند.","try/except خطاهای دسترسی یا رمزگذاری را مدیریت می‌کند.","len تعداد نویسه‌های متن را برمی‌گرداند."],practice:"فقط فایل‌هایی را نمایش بده که عبارت Python در متن آن‌ها وجود دارد."},
-{id:32,cat:"داده و CSV",title:"اعتبارسنجی ردیف‌های CSV",level:"متوسط",goal:"خواندن داده جدولی و جداکردن ردیف‌های معتبر از نامعتبر.",code:'import csv\n\nvalid = []\nwith open("grades.csv", newline="", encoding="utf-8") as file:\n    for row in csv.DictReader(file):\n        try:\n            score = float(row["score"])\n            if 0 <= score <= 20:\n                valid.append((row["name"], score))\n        except (ValueError, KeyError):\n            print("ردیف نامعتبر:", row)\n\nprint("تعداد معتبر:", len(valid))',output:"تعداد معتبر: تعداد ردیف‌های دارای نمره عددی بین صفر و بیست",lines:["csv.DictReader هر ردیف را به صورت دیکشنری می‌خواند.","float مقدار نمره را به عدد اعشاری تبدیل می‌کند.","شرط بازه نمره را بررسی می‌کند.","ردیف معتبر به فهرست اضافه می‌شود.","ValueError یا KeyError برای داده نامعتبر مدیریت می‌شود."],practice:"میانگین نمره‌های معتبر را حساب و نمایش بده."},
-{id:33,cat:"توابع و خطاها",title:"اعتبارسنجی نمره در تابع",level:"متوسط",goal:"ساخت تابع قابل استفاده مجدد برای بررسی محدوده عدد.",code:'def validate_score(value):\n    score = float(value)\n    if not 0 <= score <= 20:\n        raise ValueError("نمره باید بین صفر و بیست باشد.")\n    return score\n\ntry:\n    print(validate_score("18.5"))\nexcept ValueError as error:\n    print("خطا:", error)',output:"18.5",lines:["تابع validate_score یک مقدار دریافت می‌کند.","float مقدار متنی عددی را به عدد تبدیل می‌کند.","شرط زنجیره‌ای بررسی می‌کند عدد در بازه صفر تا بیست باشد.","raise خطای مشخصی ایجاد می‌کند اگر مقدار خارج از بازه باشد.","return مقدار معتبر را برمی‌گرداند."],practice:"تابع مشابهی برای اعتبارسنجی سن بین صفر تا ۱۲۰ بساز."},
-{id:34,cat:"تاریخ و گزارش",title:"ساخت گزارش متنی",level:"متوسط",goal:"ترکیب داده‌ها و ذخیره گزارش خوانا در فایل.",code:'from pathlib import Path\nfrom datetime import datetime\n\nstudents = [("سارا", 19), ("علی", 15)]\naverage = sum(score for name, score in students) / len(students)\nreport = [\n    "گزارش نمره‌ها",\n    datetime.now().strftime("%Y-%m-%d %H:%M"),\n    *(f"{name}: {score}" for name, score in students),\n    f"میانگین: {average:.2f}"\n]\nPath("report.txt").write_text("\\n".join(report), encoding="utf-8")',output:"گزارش در فایل report.txt ذخیره می‌شود.",lines:["datetime.now زمان فعلی را می‌گیرد.","strftime زمان را به متن با قالب مشخص تبدیل می‌کند.","عبارت مولد، نام و نمره هر دانشجو را به خط گزارش تبدیل می‌کند.","average میانگین نمره‌ها را محاسبه می‌کند.","join خط‌ها را به یک متن پیوسته تبدیل می‌کند.","write_text گزارش را با UTF-8 ذخیره می‌کند."],practice:"بالاترین نمره را نیز به گزارش اضافه کن."},
-{id:35,cat:"ساختار برنامه",title:"جداکردن منطق برنامه از رابط کاربر",level:"متوسط",goal:"قرار دادن توابع اصلی در یک فایل و استفاده از آن‌ها در فایل برنامه.",code:'# gradebook.py\ndef class_average(scores):\n    if not scores:\n        raise ValueError("فهرست خالی است")\n    return sum(scores) / len(scores)\n\n# app.py\n# from gradebook import class_average\n# print(class_average([12, 16, 20]))',output:"16.0",lines:["فایل gradebook.py منطق محاسبه را نگه می‌دارد.","تابع از تقسیم بر فهرست خالی جلوگیری می‌کند.","sum مجموع نمره‌ها و len تعداد آن‌ها را می‌دهد.","در app.py تابع از ماژول وارد می‌شود.","این جداسازی تست، توسعه و نگهداری برنامه را آسان‌تر می‌کند."],practice:"تابع result_label را به gradebook.py اضافه کن و در app.py فراخوانی کن."},
-{id:36,"cat":"برنامه‌نویسی شیءگرا","title":"پروژه کتاب با کلاس","level":"متوسط","goal":"ساخت شیء کتاب و تغییر وضعیت خوانده‌شدن آن.","code":"class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n        self.is_read = False\n\n    def mark_as_read(self):\n        self.is_read = True\n\nbook = Book(\"Python\", \"Sample Author\")\nbook.mark_as_read()\nprint(book.title, book.is_read)","output":"Python True","lines":["class Book الگوی ساخت اشیای کتاب را تعریف می‌کند.","__init__ هنگام ساخته‌شدن شیء اجرا می‌شود.","self.title و self.author ویژگی‌های هر کتاب هستند.","is_read در آغاز False است.","متد mark_as_read وضعیت همان شیء را تغییر می‌دهد."],"practice":"متدی اضافه کن که نام نویسنده و وضعیت کتاب را در یک جمله برگرداند."},
-{id:37,"cat":"برنامه‌نویسی شیءگرا","title":"حساب تمرینی با اعتبارسنجی","level":"متوسط","goal":"تمرین کپسوله‌سازی و کنترل مقدارهای ورودی در یک کلاس آموزشی.","code":"class PracticeAccount:\n    def __init__(self, balance=0):\n        if balance < 0:\n            raise ValueError(\"موجودی منفی مجاز نیست\")\n        self._balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"مبلغ باید مثبت باشد\")\n        self._balance += amount\n\n    @property\n    def balance(self):\n        return self._balance\n\naccount = PracticeAccount(100)\naccount.deposit(25)\nprint(account.balance)","output":"125","lines":["این کلاس فقط یک شبیه‌سازی آموزشی است.","__init__ مقدار آغازین را بررسی می‌کند.","_balance با قرارداد نام‌گذاری به‌عنوان ویژگی داخلی مشخص شده است.","deposit مبلغ مثبت را به موجودی تمرینی می‌افزاید.","property امکان خواندن کنترل‌شده موجودی را می‌دهد."],"practice":"متد برداشت تمرینی بساز که برداشت بیشتر از موجودی را رد کند."},
-{id:38,"cat":"وراثت و چندریختی","title":"شکل‌ها با وراثت","level":"متوسط","goal":"استفاده از کلاس پایه و بازنویسی متد در کلاس‌های فرزند.","code":"class Shape:\n    def area(self):\n        raise NotImplementedError\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\nshape = Rectangle(4, 3)\nprint(shape.area())","output":"12","lines":["Shape کلاس پایه است.","area در کلاس پایه قرارداد محاسبه مساحت را مشخص می‌کند.","Rectangle از Shape ارث می‌برد.","سازنده طول و عرض را در ویژگی‌ها ذخیره می‌کند.","Rectangle متد area را با فرمول مستطیل پیاده‌سازی می‌کند."],"practice":"کلاس Circle را با شعاع و مساحت تقریبی pi*r*r اضافه کن."},
-{id:39,"cat":"وراثت و چندریختی","title":"پرداخت کارمند با چندریختی","level":"متوسط","goal":"فراخوانی یک نام متد با رفتار متفاوت در کلاس‌های مختلف.","code":"class Employee:\n    def payment(self):\n        raise NotImplementedError\n\nclass MonthlyEmployee(Employee):\n    def __init__(self, salary):\n        self.salary = salary\n\n    def payment(self):\n        return self.salary\n\nclass HourlyEmployee(Employee):\n    def __init__(self, hours, rate):\n        self.hours = hours\n        self.rate = rate\n\n    def payment(self):\n        return self.hours * self.rate\n\nworkers = [MonthlyEmployee(1200), HourlyEmployee(10, 15)]\nfor worker in workers:\n    print(worker.payment())","output":"1200\n150","lines":["Employee کلاس پایه برای انواع کارمند است.","MonthlyEmployee پرداخت ثابت ماهانه را برمی‌گرداند.","HourlyEmployee پرداخت را از ساعت ضربدر نرخ محاسبه می‌کند.","هر دو کلاس متد payment دارند اما پیاده‌سازی متفاوت است.","حلقه بدون دانستن نوع دقیق شیء همان متد را فراخوانی می‌کند."],"practice":"کلاس کارمند پروژه‌ای بساز که مبلغ هر پروژه را برگرداند."},
-{id:40,"cat":"کلاس و فهرست‌ها","title":"سبد خرید شیءگرا","level":"متوسط","goal":"نگهداری چند کالا و محاسبه مجموع قیمت با کلاس‌ها.","code":"class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price):\n        if price < 0:\n            raise ValueError(\"قیمت نامعتبر است\")\n        self.items.append({\"name\": name, \"price\": price})\n\n    def total(self):\n        return sum(item[\"price\"] for item in self.items)\n\ncart = Cart()\ncart.add(\"Notebook\", 30)\ncart.add(\"Pen\", 5)\nprint(cart.total())","output":"35","lines":["Cart یک سبد خرید می‌سازد.","items فهرست کالاهای سبد است.","add پیش از افزودن، قیمت منفی را رد می‌کند.","هر کالا به شکل دیکشنری نام و قیمت دارد.","total با عبارت مولد قیمت‌ها را جمع می‌کند."],"practice":"متدی بساز که تعداد کالاها را برگرداند."},
-{id:41,"cat":"کلاس و آزمون","title":"آزمون چندگزینه‌ای با کلاس","level":"متوسط","goal":"مدل‌سازی پرسش و پاسخ و محاسبه امتیاز.","code":"class Question:\n    def __init__(self, text, answer):\n        self.text = text\n        self.answer = answer\n\nquestions = [\n    Question(\"2 + 2 چند است؟\", \"4\"),\n    Question(\"نام زبان ما چیست؟\", \"Python\")\n]\nscore = 0\nfor question in questions:\n    print(question.text)\n    user_answer = input(\"پاسخ: \").strip()\n    if user_answer.lower() == question.answer.lower():\n        score += 1\nprint(\"امتیاز:\", score, \"از\", len(questions))","output":"خروجی به پاسخ‌هایی که کاربر وارد می‌کند بستگی دارد.","lines":["Question داده‌های هر پرسش را کنار هم نگه می‌دارد.","فهرست questions دو شیء پرسش دارد.","score امتیاز را از صفر آغاز می‌کند.","حلقه هر پرسش را نمایش می‌دهد و پاسخ می‌گیرد.","lower مقایسه متن را نسبت به بزرگی حروف بی‌تفاوت می‌کند."],"practice":"برای هر پرسش یک توضیح پاسخ درست نیز ذخیره کن."},
-{id:42,"cat":"فایل و JSON","title":"ذخیره کارها با کلاس و JSON","level":"متوسط","goal":"تبدیل فهرست اشیا به داده JSON و ذخیره محلی.","code":"import json\nfrom pathlib import Path\n\nclass Task:\n    def __init__(self, title, done=False):\n        self.title = title\n        self.done = done\n\ntasks = [Task(\"تمرین پایتون\"), Task(\"مرور درس\", True)]\ndata = [{\"title\": task.title, \"done\": task.done} for task in tasks]\nPath(\"tasks.json\").write_text(\n    json.dumps(data, ensure_ascii=False, indent=2),\n    encoding=\"utf-8\"\n)\nprint(\"تعداد کارها:\", len(data))","output":"تعداد کارها: 2","lines":["json برای تبدیل داده پایتون به قالب JSON استفاده می‌شود.","Task ساختار هر کار را تعریف می‌کند.","فهرست tasks دو شیء کار دارد.","عبارت مولد ویژگی‌های هر شیء را به دیکشنری تبدیل می‌کند.","ensure_ascii=False حروف فارسی را خوانا نگه می‌دارد.","write_text داده را در فایل محلی ذخیره می‌کند."],"practice":"فایل tasks.json را بخوان و کارهای انجام‌شده را جداگانه نمایش بده."},
-{id:43,"cat":"کلاس و مدیریت داده","title":"مدیریت موجودی کالا","level":"متوسط","goal":"مدیریت نام کالا و تعداد موجودی با متدهای کلاس.","code":"class Product:\n    def __init__(self, name, quantity):\n        if quantity < 0:\n            raise ValueError(\"تعداد منفی مجاز نیست\")\n        self.name = name\n        self.quantity = quantity\n\n    def add_stock(self, amount):\n        if amount <= 0:\n            raise ValueError(\"مقدار باید مثبت باشد\")\n        self.quantity += amount\n\n    def describe(self):\n        return f\"{self.name}: {self.quantity} عدد\"\n\nitem = Product(\"Notebook\", 8)\nitem.add_stock(4)\nprint(item.describe())","output":"Notebook: 12 عدد","lines":["Product الگوی ساخت کالا است.","سازنده تعداد آغازین منفی را نمی‌پذیرد.","add_stock مقدار مثبت را به موجودی می‌افزاید.","describe یک گزارش متنی از کالا برمی‌گرداند.","شیء item وضعیت مستقل یک کالا را نگه می‌دارد."],"practice":"متد کاهش موجودی اضافه کن که اجازه ندهد تعداد منفی شود."},
-{id:44,"cat":"کلاس و پیگیری","title":"پیگیری زمان مطالعه","level":"متوسط","goal":"جمع‌کردن دقیقه‌های مطالعه و محاسبه ساعت.","code":"class StudyTracker:\n    def __init__(self, subject):\n        self.subject = subject\n        self.minutes = 0\n\n    def add_session(self, minutes):\n        if minutes <= 0:\n            raise ValueError(\"زمان باید مثبت باشد\")\n        self.minutes += minutes\n\n    def summary(self):\n        hours = self.minutes / 60\n        return f\"{self.subject}: {self.minutes} دقیقه ({hours:.1f} ساعت)\"\n\ntracker = StudyTracker(\"Python\")\ntracker.add_session(45)\ntracker.add_session(30)\nprint(tracker.summary())","output":"Python: 75 دقیقه (1.2 ساعت)","lines":["StudyTracker موضوع مطالعه و زمان کل را نگه می‌دارد.","minutes از صفر شروع می‌شود.","add_session مدت معتبر را به مجموع اضافه می‌کند.","summary دقیقه را به ساعت تبدیل می‌کند.","f-string گزارش خوانا می‌سازد."],"practice":"فهرستی از جلسه‌ها و میانگین مدت هر جلسه را نیز نگهداری کن."},
-{id:45,"cat":"کلاس و سفارش","title":"مدیریت سفارش آموزشی","level":"متوسط","goal":"ساخت شیء سفارش و تغییر وضعیت آن با متد.","code":"class Order:\n    def __init__(self, order_id, total):\n        if total < 0:\n            raise ValueError(\"مبلغ نامعتبر است\")\n        self.order_id = order_id\n        self.total = total\n        self.status = \"ثبت‌شده\"\n\n    def mark_completed(self):\n        self.status = \"تکمیل‌شده\"\n\n    def summary(self):\n        return f\"سفارش {self.order_id}: {self.status}، مبلغ {self.total}\"\n\norder = Order(101, 250)\norder.mark_completed()\nprint(order.summary())","output":"سفارش 101: تکمیل‌شده، مبلغ 250","lines":["Order الگوی ساخت سفارش را تعریف می‌کند.","سازنده شناسه، مبلغ و وضعیت اولیه را تنظیم می‌کند.","مبلغ منفی با ValueError رد می‌شود.","mark_completed وضعیت سفارش را تغییر می‌دهد.","summary اطلاعات سفارش را به شکل متن برمی‌گرداند."],"practice":"متد لغو سفارش بساز و نگذار سفارش تکمیل‌شده دوباره لغو شود."}
-
-,
-{id:46,"cat":"رابط گرافیکی","title":"پنجرهٔ نخستین برنامه","level":"مبتدی","goal":"ساخت پنجرهٔ Tkinter و عنوان","code":"import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"اولین برنامه\")\nroot.geometry(\"420x260\")\ntk.Label(root, text=\"سلام! به پایتون خوش آمدی\", font=(\"Arial\", 16)).pack(pady=35)\nroot.mainloop()","output":"پنجره‌ای با عنوان و پیام خوشامدگویی باز می‌شود.","lines":["Tk پنجره را می‌سازد؛ title عنوان را تنظیم می‌کند.","geometry اندازهٔ اولیه را تعیین می‌کند.","Label متن را نمایش می‌دهد و pack آن را می‌چیند.","mainloop رویدادهای پنجره را فعال نگه می‌دارد."],"practice":"رنگ پس‌زمینه و اندازهٔ پنجره را تغییر بده."},
-{id:47,"cat":"رابط گرافیکی","title":"دکمهٔ تغییر پیام","level":"متوسط","goal":"اتصال کلیک به تابع","code":"import tkinter as tk\n\ndef change_message():\n    label.config(text=\"دکمه کلیک شد!\")\n\nroot = tk.Tk()\nroot.title(\"رویداد دکمه\")\nlabel = tk.Label(root, text=\"هنوز کلیک نکرده‌ای\")\nlabel.pack(pady=15)\ntk.Button(root, text=\"کلیک کن\", command=change_message).pack()\nroot.mainloop()","output":"با کلیک روی دکمه، متن برچسب تغییر می‌کند.","lines":["تابع change_message رفتار کلیک را تعریف می‌کند.","config متن Label را تغییر می‌دهد.","command تابع را هنگام کلیک اجرا می‌کند."],"practice":"یک دکمهٔ بازنشانی اضافه کن."},
-{id:48,"cat":"رابط گرافیکی","title":"دریافت نام در فرم","level":"متوسط","goal":"خواندن ورودی با Entry","code":"import tkinter as tk\n\ndef greet():\n    name = name_entry.get().strip()\n    result.config(text=f\"سلام {name}!\" if name else \"لطفاً نام را وارد کن.\")\n\nroot = tk.Tk()\nroot.title(\"فرم نام\")\nname_entry = tk.Entry(root, width=28)\nname_entry.pack(pady=10)\ntk.Button(root, text=\"نمایش پیام\", command=greet).pack()\nresult = tk.Label(root, text=\"\")\nresult.pack(pady=10)\nroot.mainloop()","output":"با واردکردن نام، پیام خوشامد نمایش داده می‌شود.","lines":["Entry کادر ورودی است.","get متن را می‌خواند و strip فاصله‌های کناری را حذف می‌کند.","شرط، ورودی خالی را مدیریت می‌کند."],"practice":"یک کادر جداگانه برای شهر اضافه کن."},
-{id:49,"cat":"رابط گرافیکی","title":"شمارندهٔ کلیک","level":"متوسط","goal":"به‌روزرسانی مقدار در رابط","code":"import tkinter as tk\n\ncount = 0\n\ndef increase():\n    global count\n    count += 1\n    counter_label.config(text=f\"تعداد کلیک: {count}\")\n\nroot = tk.Tk()\nroot.title(\"شمارنده\")\ncounter_label = tk.Label(root, text=\"تعداد کلیک: 0\")\ncounter_label.pack(pady=12)\ntk.Button(root, text=\"افزایش\", command=increase).pack()\nroot.mainloop()","output":"هر کلیک شمارنده را یک واحد افزایش می‌دهد.","lines":["count مقدار را نگه می‌دارد.","global اجازه می‌دهد تابع متغیر بیرونی را تغییر دهد.","config مقدار تازه را نمایش می‌دهد."],"practice":"دکمهٔ بازنشانی شمارنده بساز."},
-{id:50,"cat":"رابط گرافیکی","title":"تبدیل دما در پنجره","level":"متوسط","goal":"ورودی عددی و مدیریت خطا","code":"import tkinter as tk\n\ndef convert():\n    try:\n        celsius = float(entry.get())\n        fahrenheit = celsius * 9 / 5 + 32\n        result.config(text=f\"فارنهایت: {fahrenheit:.1f}\")\n    except ValueError:\n        result.config(text=\"یک عدد معتبر وارد کن.\")\n\nroot = tk.Tk()\nroot.title(\"تبدیل دما\")\nentry = tk.Entry(root)\nentry.pack(pady=8)\ntk.Button(root, text=\"تبدیل\", command=convert).pack()\nresult = tk.Label(root, text=\"نتیجه\")\nresult.pack(pady=8)\nroot.mainloop()","output":"برای ورودی 25 نتیجهٔ 77.0 فارنهایت نمایش داده می‌شود.","lines":["float متن را به عدد اعشاری تبدیل می‌کند.","فرمول تبدیل سلسیوس به فارنهایت اجرا می‌شود.","ValueError ورودی نامعتبر را مدیریت می‌کند."],"practice":"واحد سلسیوس را کنار ورودی بنویس."},
-{id:51,"cat":"رابط گرافیکی","title":"فهرست کارهای روزانه","level":"متوسط","goal":"افزودن آیتم به Listbox","code":"import tkinter as tk\n\ndef add_task():\n    task = task_entry.get().strip()\n    if task:\n        task_list.insert(tk.END, task)\n        task_entry.delete(0, tk.END)\n\nroot = tk.Tk()\nroot.title(\"فهرست کارها\")\ntask_entry = tk.Entry(root, width=30)\ntask_entry.pack(pady=8)\ntk.Button(root, text=\"افزودن کار\", command=add_task).pack()\ntask_list = tk.Listbox(root, width=38, height=8)\ntask_list.pack(pady=8)\nroot.mainloop()","output":"متن ورودی به انتهای فهرست اضافه می‌شود.","lines":["Listbox فهرست دیداری است.","insert(tk.END, task) آیتم را به انتها می‌افزاید.","delete کادر ورودی را پاک می‌کند."],"practice":"برای هر کار قابلیت علامت‌گذاری انجام‌شده بساز."},
-{id:52,"cat":"رابط گرافیکی","title":"حذف مورد انتخاب‌شده","level":"متوسط","goal":"کار با انتخاب در Listbox","code":"import tkinter as tk\n\ndef remove_selected():\n    selection = items.curselection()\n    if selection:\n        items.delete(selection[0])\n\nroot = tk.Tk()\nroot.title(\"مدیریت فهرست\")\nitems = tk.Listbox(root, width=32)\nfor value in [\"کتاب\", \"دفتر\", \"قلم\"]:\n    items.insert(tk.END, value)\nitems.pack(pady=10)\ntk.Button(root, text=\"حذف انتخاب\", command=remove_selected).pack()\nroot.mainloop()","output":"با انتخاب یک مورد و کلیک، همان مورد حذف می‌شود.","lines":["curselection اندیس انتخاب را برمی‌گرداند.","شرط بررسی می‌کند انتخابی وجود داشته باشد.","delete عضو انتخاب‌شده را حذف می‌کند."],"practice":"پیش از حذف، عنوان مورد را در Label نمایش بده."},
-{id:53,"cat":"رابط گرافیکی","title":"ذخیره یادداشت متنی","level":"متوسط","goal":"ذخیرهٔ متن با pathlib","code":"from pathlib import Path\nimport tkinter as tk\n\nFILE_PATH = Path(\"my_note.txt\")\n\ndef save_note():\n    content = note.get(\"1.0\", tk.END).strip()\n    FILE_PATH.write_text(content, encoding=\"utf-8\")\n    status.config(text=\"یادداشت ذخیره شد.\")\n\nroot = tk.Tk()\nroot.title(\"یادداشت محلی\")\nnote = tk.Text(root, width=42, height=10)\nnote.pack(padx=10, pady=10)\ntk.Button(root, text=\"ذخیره یادداشت\", command=save_note).pack()\nstatus = tk.Label(root, text=\"\")\nstatus.pack(pady=6)\nroot.mainloop()","output":"متن در فایل my_note.txt در پوشهٔ اجرای برنامه ذخیره می‌شود.","lines":["Path مسیر فایل را نگه می‌دارد.","Text کادر چندخطی است و get متن را می‌خواند.","write_text متن را با UTF-8 ذخیره می‌کند."],"practice":"دکمهٔ بازکردن و نمایش یادداشت ذخیره‌شده اضافه کن."},
-{id:54,"cat":"رابط گرافیکی","title":"ماشین‌حساب گرافیکی","level":"متوسط","goal":"فرم محاسبه و اعتبارسنجی","code":"import tkinter as tk\n\ndef calculate():\n    try:\n        first = float(first_entry.get())\n        second = float(second_entry.get())\n        operation = operation_var.get()\n        if operation == \"+\":\n            answer = first + second\n        elif operation == \"-\":\n            answer = first - second\n        elif operation == \"*\":\n            answer = first * second\n        else:\n            if second == 0:\n                raise ZeroDivisionError\n            answer = first / second\n        result.config(text=f\"نتیجه: {answer:g}\")\n    except ValueError:\n        result.config(text=\"هر دو ورودی باید عدد باشند.\")\n    except ZeroDivisionError:\n        result.config(text=\"تقسیم بر صفر مجاز نیست.\")\n\nroot = tk.Tk()\nroot.title(\"ماشین حساب\")\nfirst_entry = tk.Entry(root)\nsecond_entry = tk.Entry(root)\nfirst_entry.pack(pady=4)\nsecond_entry.pack(pady=4)\noperation_var = tk.StringVar(value=\"+\")\ntk.OptionMenu(root, operation_var, \"+\", \"-\", \"*\", \"/\").pack()\ntk.Button(root, text=\"محاسبه\", command=calculate).pack(pady=6)\nresult = tk.Label(root, text=\"نتیجه\")\nresult.pack()\nroot.mainloop()","output":"برای ورودی‌های 12 و 4 و عملگر +، نتیجه 16 است.","lines":["StringVar عملگر را نگه می‌دارد.","OptionMenu گزینه‌ها را نمایش می‌دهد.","شرط‌ها عملیات را انتخاب می‌کنند.","ValueError و ZeroDivisionError جداگانه مدیریت می‌شوند."],"practice":"دکمهٔ پاک‌کردن ورودی‌ها اضافه کن."},
-{id:55,"cat":"رابط گرافیکی","title":"فرم ثبت دانشجو","level":"متوسط","goal":"ترکیب ورودی و انتخاب گزینه","code":"import tkinter as tk\n\ndef show_student():\n    name = name_entry.get().strip()\n    course = course_var.get()\n    if not name:\n        output.config(text=\"نام را وارد کن.\")\n        return\n    output.config(text=f\"نام: {name}\\nرشته: {course}\")\n\nroot = tk.Tk()\nroot.title(\"ثبت اطلاعات آموزشی\")\nname_entry = tk.Entry(root, width=28)\nname_entry.pack(pady=6)\ncourse_var = tk.StringVar(value=\"مهندسی نرم‌افزار\")\ntk.OptionMenu(root, course_var, \"مهندسی نرم‌افزار\", \"علوم کامپیوتر\", \"ریاضی\").pack()\ntk.Button(root, text=\"نمایش اطلاعات\", command=show_student).pack(pady=8)\noutput = tk.Label(root, text=\"\", justify=\"left\")\noutput.pack(pady=8)\nroot.mainloop()","output":"با واردکردن نام، نام و رشتهٔ انتخاب‌شده نمایش داده می‌شود.","lines":["StringVar مقدار انتخابی را نگه می‌دارد.","OptionMenu گزینه‌ها را می‌سازد.","return تابع را در صورت نام خالی متوقف می‌کند.","Label خروجی را نشان می‌دهد."],"practice":"اطلاعات فرم را در فایل CSV ذخیره کن."}
-,
-{id:56,"cat":"فهرست‌ها","title":"ساخت فهرست با List Comprehension","level":"متوسط","goal":"ساخت فهرست تازه از روی یک بازه با یک عبارت کوتاه و خوانا.","code":"squares = [number ** 2 for number in range(1, 6)]\nprint(squares)","output":"[1, 4, 9, 16, 25]","lines":["عبارت داخل کروشه یک فهرست تازه می‌سازد.","number در هر دور یکی از عددهای بازه را می‌گیرد.","** 2 توان دوم عدد را محاسبه می‌کند.","range(1, 6) عددهای ۱ تا ۵ را تولید می‌کند.","نتیجه هر دور به فهرست squares افزوده می‌شود."],"practice":"فهرستی از مکعب عددهای ۱ تا ۸ بساز."},
-{id:57,"cat":"حلقه‌ها","title":"استفاده از enumerate برای شماره‌گذاری","level":"متوسط","goal":"دریافت هم‌زمان شماره و مقدار هنگام پیمایش فهرست.","code":"subjects = [\"Python\", \"Math\", \"English\"]\nfor index, subject in enumerate(subjects, start=1):\n    print(index, subject)","output":"1 Python\n2 Math\n3 English","lines":["subjects فهرستی از سه مضمون است.","enumerate شماره و مقدار هر عضو را هم‌زمان تولید می‌کند.","start=1 شماره‌گذاری را از یک آغاز می‌کند.","index شماره فعلی و subject متن مضمون را نگه می‌دارد.","print هر شماره و مضمون را نمایش می‌دهد."],"practice":"فهرست پنج نام را با شماره‌گذاری از ۱ چاپ کن."},
-{id:58,"cat":"حلقه‌ها","title":"ترکیب دو فهرست با zip","level":"متوسط","goal":"پیمایش هم‌زمان اعضای دو فهرست هم‌اندازه.","code":"names = [\"Amin\", \"Sara\", \"Omid\"]\nscores = [18, 20, 16]\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")","output":"Amin: 18\nSara: 20\nOmid: 16","lines":["فهرست names نام‌ها را نگه می‌دارد.","فهرست scores نمره‌های متناظر را نگه می‌دارد.","zip اعضای هم‌موقعیت دو فهرست را جفت می‌کند.","در هر دور، یک نام و نمره در متغیرها قرار می‌گیرد.","f-string خروجی خوانا می‌سازد."],"practice":"دو فهرست از نام کالاها و قیمت‌ها بساز و آن‌ها را کنار هم چاپ کن."},
-{id:59,"cat":"مجموعه‌ها","title":"حذف مقدارهای تکراری با set","level":"متوسط","goal":"شناخت مجموعه برای نگهداری مقدارهای یکتا.","code":"cities = [\"Herat\", \"Kabul\", \"Herat\", \"Bamyan\", \"Kabul\"]\nunique_cities = set(cities)\nprint(sorted(unique_cities))","output":"['Bamyan', 'Herat', 'Kabul']","lines":["cities فهرستی است که بعضی شهرها در آن تکرار شده‌اند.","set(cities) مجموعه‌ای می‌سازد که مقدار تکراری ندارد.","مجموعه ترتیب ثابت برای نمایش تضمین نمی‌کند.","sorted مقدارها را مرتب می‌کند و یک فهرست برمی‌گرداند.","print فهرست مرتب و بدون تکرار را نشان می‌دهد."],"practice":"از یک فهرست نام، مقدارهای تکراری را حذف و نتیجه را مرتب چاپ کن."},
-{id:60,"cat":"دیکشنری","title":"خواندن امن مقدار با get","level":"متوسط","goal":"جلوگیری از خطای KeyError هنگام نبودن یک کلید در دیکشنری.","code":"student = {\"name\": \"Mina\", \"score\": 19}\ncity = student.get(\"city\", \"ثبت نشده\")\nprint(city)","output":"ثبت نشده","lines":["student یک دیکشنری با نام و نمره است.","get مقدار مربوط به کلید city را جست‌وجو می‌کند.","چون city وجود ندارد، مقدار پیش‌فرض ثبت نشده برگردانده می‌شود.","این روش برای کلیدهای اختیاری از KeyError جلوگیری می‌کند."],"practice":"با get مقدار اختیاری phone را با پیش‌فرض «بدون شماره» بخوان."},
-{id:61,"cat":"مرتب‌سازی","title":"مرتب‌سازی داده با sorted و key","level":"متوسط","goal":"مرتب‌سازی فهرست دیکشنری‌ها بر اساس یک ویژگی مشخص.","code":"students = [\n    {\"name\": \"Ali\", \"score\": 15},\n    {\"name\": \"Sara\", \"score\": 19},\n    {\"name\": \"Omid\", \"score\": 17}\n]\nordered = sorted(students, key=lambda item: item[\"score\"], reverse=True)\nfor student in ordered:\n    print(student[\"name\"], student[\"score\"])","output":"Sara 19\nOmid 17\nAli 15","lines":["students فهرستی از دیکشنری‌های دانشجویان است.","sorted فهرست تازه‌ای بر اساس معیار انتخاب‌شده می‌سازد.","lambda یک تابع کوتاه می‌سازد که نمره هر دانشجو را برمی‌گرداند.","reverse=True ترتیب را از بزرگ به کوچک می‌کند.","حلقه نتیجه مرتب‌شده را نمایش می‌دهد."],"practice":"فهرست کالاها را بر اساس قیمت از ارزان به گران مرتب کن."},
-{id:62,"cat":"فایل و پوشه","title":"ساخت پوشه و فایل با pathlib","level":"متوسط","goal":"ساخت پوشه در صورت نبودن و ایجاد یک فایل متنی در آن.","code":"from pathlib import Path\n\nfolder = Path(\"study_notes\")\nfolder.mkdir(exist_ok=True)\nfile_path = folder / \"lesson.txt\"\nfile_path.write_text(\"یادداشت درس پایتون\", encoding=\"utf-8\")\nprint(file_path.exists())","output":"True","lines":["Path مسیر پوشه را به شکل شیء مسیر نگه می‌دارد.","mkdir پوشه را ایجاد می‌کند.","exist_ok=True اجازه می‌دهد اگر پوشه از قبل وجود داشت خطا ندهد.","عملگر / نام فایل را به مسیر پوشه اضافه می‌کند.","write_text متن را با رمزگذاری UTF-8 ذخیره می‌کند.","exists وجود فایل را بررسی می‌کند."],"practice":"فایل دوم به نام تمرین.txt بساز و یک جمله داخل آن ذخیره کن."},
-{id:63,"cat":"JSON","title":"ذخیره و بازیابی اطلاعات JSON","level":"متوسط","goal":"تبدیل دیکشنری پایتون به فایل JSON و خواندن دوباره آن.","code":"import json\nfrom pathlib import Path\n\nsettings = {\"language\": \"fa\", \"font_size\": 16}\npath = Path(\"settings.json\")\npath.write_text(json.dumps(settings, ensure_ascii=False, indent=2), encoding=\"utf-8\")\nloaded = json.loads(path.read_text(encoding=\"utf-8\"))\nprint(loaded[\"language\"])","output":"fa","lines":["json کتابخانه استاندارد کار با قالب JSON است.","settings یک دیکشنری پایتون است.","dumps دیکشنری را به متن JSON تبدیل می‌کند.","ensure_ascii=False متن فارسی را خوانا نگه می‌دارد.","write_text متن را در فایل ذخیره می‌کند.","read_text فایل را می‌خواند و loads آن را به دیکشنری تبدیل می‌کند."],"practice":"نام و رنگ دلخواه را در فایل profile.json ذخیره کن و دوباره بخوان."},
-{id:64,"cat":"توابع","title":"پارامتر پیش‌فرض در تابع","level":"متوسط","goal":"تعیین مقدار پیش‌فرض برای پارامتری که هنگام فراخوانی ممکن است داده نشود.","code":"def welcome(name, language=\"fa\"):\n    if language == \"fa\":\n        return f\"سلام {name}\"\n    return f\"Hello {name}\"\n\nprint(welcome(\"سارا\"))\nprint(welcome(\"Ali\", \"en\"))","output":"سلام سارا\nHello Ali","lines":["تابع welcome دو پارامتر می‌گیرد.","name باید هنگام فراخوانی داده شود.","language مقدار پیش‌فرض fa دارد.","اگر زبان fa باشد پیام فارسی برگردانده می‌شود.","در غیر این صورت پیام انگلیسی برگردانده می‌شود.","فراخوانی دوم مقدار en را به‌صورت صریح می‌فرستد."],"practice":"تابعی بساز که نام کالا و تعداد آن را بگیرد؛ تعداد پیش‌فرض ۱ باشد."},
-{id:65,"cat":"آزمون و تست","title":"بررسی چند حالت با unittest","level":"متوسط","goal":"نوشتن چند آزمون برای تابعی که میانگین دو عدد را محاسبه می‌کند.","code":"import unittest\n\ndef average(a, b):\n    return (a + b) / 2\n\nclass AverageTests(unittest.TestCase):\n    def test_two_positive_numbers(self):\n        self.assertEqual(average(10, 20), 15)\n\n    def test_negative_and_positive(self):\n        self.assertEqual(average(-2, 2), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()","output":"Ran 2 tests ... OK","lines":["unittest ابزار استاندارد پایتون برای آزمون خودکار است.","average میانگین دو عدد را برمی‌گرداند.","کلاس AverageTests مجموعه آزمون‌ها را نگه می‌دارد.","نام هر تابع آزمون با test_ آغاز می‌شود.","assertEqual مقدار واقعی را با مقدار مورد انتظار مقایسه می‌کند.","بخش پایانی آزمون‌ها را هنگام اجرای مستقیم فایل راه‌اندازی می‌کند."],"practice":"یک آزمون برای دو عدد اعشاری به کلاس اضافه کن."}
-,
-{id:66,"cat":"پایگاه داده","title":"ساخت جدول و ثبت داده در SQLite","level":"متوسط","goal":"ساخت پایگاه داده موقت، ایجاد جدول و ثبت رکورد با پارامتر امن.","code":"import sqlite3\n\nconnection = sqlite3.connect(\":memory:\")\ncursor = connection.cursor()\ncursor.execute(\"CREATE TABLE students (name TEXT, score INTEGER)\")\ncursor.execute(\"INSERT INTO students VALUES (?, ?)\", (\"Sara\", 19))\nconnection.commit()\nfor row in cursor.execute(\"SELECT name, score FROM students\"):\n    print(row)\nconnection.close()","output":"('Sara', 19)","lines":["sqlite3 کتابخانه استاندارد پایتون برای SQLite است.","اتصال :memory: پایگاه داده موقت در حافظه می‌سازد و فایلی روی دیسک ایجاد نمی‌کند.","cursor ابزار اجرای دستورهای SQL است.","CREATE TABLE جدولی با دو ستون می‌سازد.","علامت‌های ? جای‌نگهدار پارامترها هستند و داده‌ها جداگانه فرستاده می‌شوند.","SELECT داده‌های جدول را می‌خواند و حلقه نتیجه را نمایش می‌دهد.","در پایان اتصال بسته می‌شود."],"practice":"جدولی به نام books با ستون title و pages بساز و دو کتاب آزمایشی ثبت کن."},
-{id:67,"cat":"تاریخ و زمان","title":"نمایش تاریخ و ساعت فعلی","level":"متوسط","goal":"دریافت تاریخ و ساعت سیستم و قالب‌بندی آن برای نمایش.","code":"from datetime import datetime\n\nnow = datetime.now()\nprint(now.strftime(\"%Y-%m-%d\"))\nprint(now.strftime(\"%H:%M\"))","output":"نمونه: 2026-12-23\nنمونه: 14:35","lines":["datetime ابزارهای استاندارد تاریخ و زمان را فراهم می‌کند.","datetime.now() تاریخ و ساعت محلی سیستم را می‌خواند.","strftime تاریخ یا زمان را به متن با قالب دلخواه تبدیل می‌کند.","%Y سال چهاررقمی، %m ماه، %d روز، %H ساعت و %M دقیقه است.","خروجی دقیق به زمان اجرای برنامه بستگی دارد."],"practice":"تاریخ را به شکل روز/ماه/سال چاپ کن."},
-{id:68,"cat":"پردازش داده","title":"شمارش فراوانی با Counter","level":"متوسط","goal":"شمارش تعداد تکرار هر مقدار در مجموعه داده.","code":"from collections import Counter\n\nwords = [\"python\", \"ai\", \"python\", \"data\", \"ai\", \"python\"]\ncounts = Counter(words)\nprint(counts[\"python\"])\nprint(counts.most_common(2))","output":"3\n[('python', 3), ('ai', 2)]","lines":["Counter از collections برای شمارش مقدارهای تکراری استفاده می‌شود.","words فهرست داده‌های نمونه است.","Counter(words) تعداد تکرار هر واژه را محاسبه می‌کند.","counts[\"python\"] تعداد تکرار python را برمی‌گرداند.","most_common(2) دو مقدار پرتکرار را همراه تعدادشان می‌دهد."],"practice":"تعداد تکرار حروف یک کلمه را با Counter محاسبه کن."},
-{id:69,"cat":"توابع","title":"آشنایی با بازگشت تابع (Recursion)","level":"متوسط","goal":"حل مسئله با تابعی که نسخه کوچک‌تر همان مسئله را فراخوانی می‌کند.","code":"def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))","output":"120","lines":["factorial تابعی برای محاسبه فاکتوریل عدد نامنفی است.","شرط اول ورودی منفی را نامعتبر اعلام می‌کند.","شرط number in (0, 1) حالت پایه است و از ادامه فراخوانی جلوگیری می‌کند.","در حالت دیگر، تابع عدد را در فاکتوریل عدد قبلی ضرب می‌کند.","factorial(5) برابر ۵×۴×۳×۲×۱ یعنی ۱۲۰ است."],"practice":"تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."},
-{id:70,"cat":"الگوریتم‌ها","title":"جست‌وجوی خطی در فهرست","level":"متوسط","goal":"پیداکردن جایگاه مقدار با بررسی اعضا از ابتدا تا انتها.","code":"numbers = [12, 7, 25, 9, 18]\ntarget = 25\nfound_index = -1\n\nfor index, value in enumerate(numbers):\n    if value == target:\n        found_index = index\n        break\n\nprint(found_index)","output":"2","lines":["numbers فهرستی از عددهاست.","target مقداری است که می‌خواهیم پیدا کنیم.","found_index با مقدار ۱- آغاز می‌شود تا نبودن مقدار را نشان دهد.","enumerate هم‌زمان اندیس و مقدار هر عضو را تولید می‌کند.","اگر مقدار برابر هدف باشد، اندیس ذخیره می‌شود.","break پس از یافتن مقدار حلقه را متوقف می‌کند؛ اندیس‌ها از صفر آغاز می‌شوند."],"practice":"اگر عدد پیدا نشد پیام «پیدا نشد» نمایش بده."},
-{id:71,"cat":"الگوریتم‌ها","title":"جست‌وجوی دودویی در فهرست مرتب","level":"متوسط تا پیشرفته","goal":"یافتن مقدار در فهرست مرتب با نصف‌کردن محدوده جست‌وجو.","code":"numbers = [3, 7, 11, 15, 19, 23, 27]\ntarget = 19\nleft, right = 0, len(numbers) - 1\nfound_index = -1\n\nwhile left <= right:\n    middle = (left + right) // 2\n    if numbers[middle] == target:\n        found_index = middle\n        break\n    if numbers[middle] < target:\n        left = middle + 1\n    else:\n        right = middle - 1\n\nprint(found_index)","output":"4","lines":["جست‌وجوی دودویی فقط برای داده‌های مرتب‌شده مناسب است.","left و right ابتدا و انتهای محدوده جست‌وجو را مشخص می‌کنند.","middle اندیس وسط محدوده است؛ // تقسیم صحیح انجام می‌دهد.","اگر عضو وسط هدف باشد، اندیس پیدا شده است.","اگر مقدار وسط کوچک‌تر از هدف باشد، نیمه چپ کنار گذاشته می‌شود.","در غیر این صورت نیمه راست کنار گذاشته می‌شود.","با هر مرحله محدوده کوچک‌تر می‌شود."],"practice":"هدف را به ۷ تغییر بده و سپس حالتی را آزمایش کن که عدد در فهرست نیست."},
-{id:72,"cat":"توابع","title":"بررسی گروهی شرط‌ها با any و all","level":"متوسط","goal":"بررسی اینکه دست‌کم یک شرط یا همه شرط‌ها درست هستند.","code":"scores = [18, 14, 9, 17]\npassed_all = all(score >= 10 for score in scores)\nany_excellent = any(score >= 18 for score in scores)\nprint(passed_all)\nprint(any_excellent)","output":"False\nTrue","lines":["scores فهرستی از نمره‌های نمونه است.","all زمانی True می‌دهد که همه مقدارها شرط را داشته باشند.","عبارت score >= 10 برای هر نمره بررسی می‌شود.","any زمانی True می‌دهد که دست‌کم یک مقدار شرط را داشته باشد.","در این نمونه همه نمره‌ها حداقل ۱۰ نیستند، اما یک نمره ۱۸ یا بیشتر وجود دارد."],"practice":"بررسی کن آیا همه عددهای یک فهرست مثبت هستند و آیا دست‌کم یک عدد زوج وجود دارد."},
-{id:73,"cat":"مدیریت خطا","title":"استفاده از else و finally در try","level":"متوسط","goal":"اجرای بخش موفقیت و بخش پایانی در مدیریت خطا.","code":"text = \"42\"\ntry:\n    number = int(text)\nexcept ValueError:\n    print(\"ورودی عددی نیست\")\nelse:\n    print(\"عدد معتبر:\", number)\nfinally:\n    print(\"پایان بررسی\")","output":"عدد معتبر: 42\nپایان بررسی","lines":["try کدی را دربرمی‌گیرد که ممکن است خطا ایجاد کند.","int(text) متن عددی را به عدد صحیح تبدیل می‌کند.","except ValueError خطای تبدیل نامعتبر را مدیریت می‌کند.","else وقتی اجرا می‌شود که در بخش try خطایی رخ نداده باشد.","finally در پایان اجرا می‌شود؛ چه خطا رخ بدهد و چه ندهد."],"practice":"مقدار text را به «hello» تغییر بده و تفاوت خروجی را توضیح بده."},
-{id:74,"cat":"فایل و داده","title":"خواندن ردیف‌های CSV با DictReader","level":"متوسط","goal":"خواندن فایل CSV به شکل دیکشنری با نام ستون‌ها.","code":"import csv\nfrom io import StringIO\n\ncsv_text = \"name,score\\nSara,19\\nOmid,17\\n\"\nfile_like = StringIO(csv_text)\nreader = csv.DictReader(file_like)\nfor row in reader:\n    print(row[\"name\"], row[\"score\"])","output":"Sara 19\nOmid 17","lines":["csv ابزار استاندارد خواندن و نوشتن فایل‌های CSV است.","StringIO یک متن را مانند فایل در اختیار برنامه قرار می‌دهد؛ فایل واقعی لازم نیست.","DictReader ردیف‌ها را به شکل دیکشنری می‌خواند.","سطر اول نام ستون‌ها را تعیین می‌کند.","row[\"name\"] و row[\"score\"] مقدارها را با نام ستون می‌خوانند."],"practice":"ستون city را به داده نمونه اضافه کن و آن را نیز چاپ کن."},
-{id:75,"cat":"تحلیل داده","title":"محاسبه میانگین و میانه","level":"متوسط","goal":"استفاده از statistics برای محاسبه شاخص‌های ساده آماری.","code":"from statistics import mean, median\n\nscores = [12, 15, 18, 19, 16]\nprint(mean(scores))\nprint(median(scores))","output":"16\n16","lines":["statistics ماژول استاندارد پایتون برای آمارهای پایه است.","mean میانگین حسابی مقدارها را محاسبه می‌کند.","median مقدار میانی داده‌های مرتب‌شده را برمی‌گرداند.","در این فهرست هر دو نتیجه برابر ۱۶ هستند.","برای تعداد زوج داده‌ها، median میانگین دو مقدار میانی را می‌دهد."],"practice":"عدد ۲۰ را به فهرست اضافه کن و میانگین و میانه تازه را محاسبه کن."},
-{id:76,cat:"پایگاه داده",title:"ساخت پایگاه داده SQLite",level:"متوسط",goal:"ایجاد جدول و ثبت چند رکورد در پایگاه داده محلی.",code:'import sqlite3\n\nwith sqlite3.connect("school.db") as connection:\n    connection.execute("""\n        CREATE TABLE IF NOT EXISTS students (\n            id INTEGER PRIMARY KEY,\n            name TEXT NOT NULL,\n            score REAL NOT NULL\n        )\n    """)\n    connection.execute(\n        "INSERT INTO students (name, score) VALUES (?, ?)",\n        ("سارا", 18.5)\n    )\n    connection.commit()\n    rows = connection.execute(\n        "SELECT name, score FROM students"\n    ).fetchall()\n    print(rows)',output:"[('سارا', 18.5)] (با فرض خالی بودن جدول در آغاز)",lines:["sqlite3 کتابخانه استاندارد کار با پایگاه داده SQLite است.","connect فایل پایگاه داده را باز می‌کند یا اگر وجود نداشته باشد می‌سازد.","CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.","علامت‌های ? جای امن مقدارها در دستور SQL هستند؛ مقدارها جداگانه فرستاده می‌شوند.","SELECT داده‌ها را می‌خواند و fetchall همه ردیف‌های نتیجه را می‌گیرد.","ساختار with اتصال را پس از پایان بلوک مدیریت می‌کند."],practice:"یک ستون city اضافه کن و نام و شهر دو دانشجو را ذخیره و بخوان."},
-{id:77,cat:"تاریخ و زمان",title:"محاسبه فاصله دو تاریخ",level:"متوسط",goal:"تبدیل متن تاریخ به تاریخ واقعی و محاسبه اختلاف روزها.",code:'from datetime import date\n\nstart = date.fromisoformat("2026-01-01")\nend = date.fromisoformat("2026-01-15")\ndifference = end - start\nprint(difference.days)',output:"14",lines:["date کلاس تاریخ بدون ساعت است.","fromisoformat متن استاندارد سال-ماه-روز را به تاریخ تبدیل می‌کند.","تفریق دو تاریخ یک timedelta می‌سازد.","ویژگی days تعداد روزهای فاصله را نشان می‌دهد."],practice:"تاریخ دیگری انتخاب کن و فاصله آن تا اول ماه را حساب کن."},
-{id:78,cat:"پردازش داده",title:"شمارش تکرار با Counter",level:"متوسط",goal:"یافتن تعداد تکرار هر مقدار در یک مجموعه داده.",code:'from collections import Counter\n\nwords = ["python", "ai", "python", "data", "ai", "python"]\ncounts = Counter(words)\nprint(counts["python"])\nprint(counts.most_common(2))',output:"3\n[('python', 3), ('ai', 2)]",lines:["Counter از collections برای شمارش تکرارها استفاده می‌شود.","فهرست words داده‌های ورودی است.","Counter(words) تعداد هر عضو را محاسبه می‌کند.","counts['python'] تعداد تکرار واژه python را می‌دهد.","most_common(2) دو مقدار پرتکرار را برمی‌گرداند."],practice:"تعداد تکرار حروف یک کلمه را با Counter محاسبه کن."},
-{id:79,cat:"الگوریتم‌ها",title:"بازگشت تابعی برای فاکتوریل",level:"متوسط",goal:"درک فراخوانی تابع توسط خودش و شرط توقف.",code:'def factorial(number):\n    if number < 0:\n        raise ValueError("عدد باید نامنفی باشد")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))',output:"120",lines:["تابع factorial عدد ورودی را دریافت می‌کند.","ورودی منفی با ValueError رد می‌شود.","۰ و ۱ حالت پایه هستند و نتیجه آن‌ها ۱ است.","برای عددهای بزرگ‌تر، تابع خودش را با یک عدد کوچک‌تر فراخوانی می‌کند.","هر فراخوانی در پایان نتیجه‌ها را در هم ضرب می‌کند."],practice:"تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."},
-{id:80,cat:"الگوریتم‌ها",title:"جست‌وجوی دودویی",level:"متوسط",goal:"یافتن یک مقدار در فهرست مرتب با نصف‌کردن محدوده جست‌وجو.",code:'def binary_search(items, target):\n    left, right = 0, len(items) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n    return -1\n\nnumbers = [2, 5, 8, 12, 16, 23, 38]\nprint(binary_search(numbers, 16))',output:"4 (اندیس عضو ۱۶)",lines:["فهرست ورودی باید از قبل مرتب شده باشد.","left و right ابتدا ابتدا و انتهای محدوده را مشخص می‌کنند.","middle اندیس میانی محدوده است.","اگر مقدار میانی کوچک‌تر از هدف باشد، نیمه چپ کنار گذاشته می‌شود.","در غیر این صورت نیمه راست کنار گذاشته می‌شود.","اگر مقدار پیدا نشود، تابع ۱- برمی‌گرداند."],practice:"جست‌وجو را برای عدد ۷ انجام بده و نتیجه پیدا نشدن را بررسی کن."},
-{id:81,cat:"الگوریتم‌ها",title:"جست‌وجوی خطی",level:"مبتدی تا متوسط",goal:"بررسی اعضای فهرست به ترتیب تا یافتن مقدار موردنظر.",code:'def linear_search(items, target):\n    for index, value in enumerate(items):\n        if value == target:\n            return index\n    return -1\n\ncolors = ["red", "green", "blue"]\nprint(linear_search(colors, "green"))',output:"1",lines:["تابع فهرست و مقدار هدف را می‌گیرد.","enumerate هم اندیس و هم مقدار هر عضو را تولید می‌کند.","شرط بررسی می‌کند مقدار فعلی با هدف برابر است یا نه.","با پیدا شدن مقدار، اندیس آن فوراً برگردانده می‌شود.","اگر حلقه تمام شود و چیزی پیدا نشود، ۱- برمی‌گردد."],practice:"تابع را با یک مقدار موجود و یک مقدار ناموجود آزمایش کن."},
-{id:82,cat:"شرط‌ها",title:"بررسی گروهی با any و all",level:"متوسط",goal:"بررسی اینکه دست‌کم یک یا همه اعضای یک مجموعه شرطی را دارند.",code:'scores = [14, 17, 19]\nall_passed = all(score >= 10 for score in scores)\nsome_excellent = any(score >= 18 for score in scores)\nprint(all_passed)\nprint(some_excellent)',output:"True\nTrue",lines:["all زمانی True می‌دهد که همه مقدارها شرط را داشته باشند.","عبارت score >= 10 برای تک‌تک نمره‌ها بررسی می‌شود.","any زمانی True می‌دهد که حداقل یک مقدار شرط را داشته باشد.","این توابع برای بررسی مجموعه‌ای از داده‌ها بسیار مفیدند."],practice:"بررسی کن آیا دست‌کم یک نمره کمتر از ۱۰ وجود دارد."},
-{id:83,cat:"مدیریت خطا",title:"استفاده از else و finally در try",level:"متوسط",goal:"اجرای بخش موفقیت و بخش پایانی در مدیریت خطا.",code:'text = "42"\ntry:\n    number = int(text)\nexcept ValueError:\n    print("ورودی عددی نیست")\nelse:\n    print("عدد معتبر:", number)\nfinally:\n    print("پایان بررسی")',output:"عدد معتبر: 42\nپایان بررسی",lines:["try کدی را در بر می‌گیرد که احتمال خطا دارد.","except فقط هنگام رخ دادن ValueError اجرا می‌شود.","else زمانی اجرا می‌شود که در try خطایی رخ نداده باشد.","finally در هر دو حالت موفق یا دارای خطا اجرا می‌شود."],practice:"مقدار text را به abc تغییر بده و تفاوت خروجی را ببین."},
-{id:84,cat:"داده و CSV",title:"خواندن CSV با DictReader",level:"متوسط",goal:"خواندن فایل جدولی با نام ستون‌ها و محاسبه یک مقدار.",code:'import csv\n\nwith open("scores.csv", newline="", encoding="utf-8") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row["name"], row["score"])',output:"برای نمونه فایل با ستون‌های name,score هر ردیف به صورت نام و نمره نمایش داده می‌شود.",lines:["csv.DictReader ردیف نخست را به عنوان نام ستون‌ها در نظر می‌گیرد.","open فایل را با رمزگذاری UTF-8 باز می‌کند.","newline خالی برای خواندن درست خط‌های CSV توصیه می‌شود.","هر row یک دیکشنری است؛ نام ستون کلید آن است.","with فایل را پس از پایان بلوک به‌درستی می‌بندد."],practice:"فایل scores.csv نمونه‌ای با دو ستون name و score بساز و فقط نمره‌های بالاتر از ۱۵ را چاپ کن."},
-{id:85,cat:"آمار",title:"میانگین و میانه با statistics",level:"متوسط",goal:"محاسبه شاخص‌های آماری پایه با کتابخانه استاندارد.",code:'import statistics\n\nscores = [12, 15, 18, 20, 15]\nprint(statistics.mean(scores))\nprint(statistics.median(scores))',output:"16\n15",lines:["statistics کتابخانه استاندارد آمار در پایتون است.","mean میانگین حسابی داده‌ها را محاسبه می‌کند.","median مقدار میانی داده‌های مرتب‌شده را برمی‌گرداند.","برای این فهرست میانگین ۱۶ و میانه ۱۵ است."],practice:"یک فهرست از هفت عدد بساز و میانگین و میانه آن را مقایسه کن."},
-
-
-{id:86,cat:"توابع پیشرفته",title:"مرتب‌سازی با lambda",level:"متوسط",goal:"مرتب‌کردن داده‌های پیچیده بر اساس یک ویژگی.",code:'students = [("سارا", 18), ("علی", 15), ("مینا", 20)]\nsorted_students = sorted(students, key=lambda student: student[1])\nfor name, score in sorted_students:\n    print(name, score)',output:"علی 15\nسارا 18\nمینا 20",lines:["sorted یک فهرست مرتب‌شده جدید می‌سازد و فهرست اصلی را تغییر نمی‌دهد.","key مشخص می‌کند مرتب‌سازی بر اساس کدام بخش هر عضو انجام شود.","lambda یک تابع کوتاه و بدون نام می‌سازد.","student[1] نمره عضو را انتخاب می‌کند.","حلقه نتیجه مرتب‌شده را چاپ می‌کند."],practice:"مرتب‌سازی را از بیشترین نمره به کمترین تغییر بده."},
-{id:87,cat:"توابع پیشرفته",title:"ساخت Generator با yield",level:"پیشرفته",goal:"تولید مقدارها یکی‌یکی به‌جای ساخت یک فهرست کامل در حافظه.",code:'def count_up_to(limit):\n    number = 1\n    while number <= limit:\n        yield number\n        number += 1\n\nfor value in count_up_to(3):\n    print(value)',output:"1\n2\n3",lines:["تابعی که yield دارد یک generator می‌سازد.","yield مقدار فعلی را تحویل می‌دهد و وضعیت تابع را برای ادامه نگه می‌دارد.","با درخواست مقدار بعدی، اجرای تابع از همان نقطه ادامه می‌یابد.","این روش برای پیمایش جریان‌های بزرگ داده مفید است."],practice:"ژنراتوری بساز که عددهای زوج تا یک حد مشخص را تولید کند."},
-{id:88,cat:"توابع پیشرفته",title:"ساخت Decorator ساده",level:"پیشرفته",goal:"افزودن رفتاری به تابع بدون تغییر مستقیم کد اصلی آن.",code:'from functools import wraps\n\ndef announce(function):\n    @wraps(function)\n    def wrapper(*args, **kwargs):\n        print("شروع تابع")\n        result = function(*args, **kwargs)\n        print("پایان تابع")\n        return result\n    return wrapper\n\n@announce\ndef greet(name):\n    return f"سلام {name}"\n\nprint(greet("سارا"))',output:"شروع تابع\nپایان تابع\nسلام سارا",lines:["announce تابع اصلی را به عنوان ورودی می‌گیرد.","wrapper اجرای تابع اصلی را در بر می‌گیرد.","*args و **kwargs آرگومان‌های موقعیتی و نام‌دار را دریافت می‌کنند.","wraps اطلاعات اصلی تابع مانند نام و توضیح آن را حفظ می‌کند.","علامت @announce دکوراتور را به تابع greet اعمال می‌کند."],practice:"دکوراتوری بساز که پیش از اجرای تابع، نام آن را چاپ کند."},
-{id:89,cat:"برنامه‌نویسی شیءگرا",title:"استفاده از dataclass",level:"متوسط",goal:"ساخت کلاس داده‌ای با کد کمتر و مقداردهی اولیه خودکار.",code:'from dataclasses import dataclass\n\n@dataclass\nclass Book:\n    title: str\n    pages: int\n\nbook = Book("Python Basics", 240)\nprint(book.title)\nprint(book)',output:"Python Basics\nBook(title='Python Basics', pages=240)",lines:["dataclass از کتابخانه استاندارد dataclasses وارد می‌شود.","دکوراتور @dataclass متدهایی مانند __init__ و __repr__ را خودکار می‌سازد.","عنوان و تعداد صفحه با type hint مشخص شده‌اند.","ساخت Book مقدارها را در ویژگی‌های شیء قرار می‌دهد.","print نمایش خوانایی از شیء ارائه می‌کند."],practice:"یک dataclass به نام Student با name و score بساز."},
-{id:90,cat:"برنامه‌نویسی شیءگرا",title:"تعریف وضعیت‌ها با Enum",level:"متوسط",goal:"نمایش مجموعه‌ای محدود و مشخص از حالت‌ها.",code:'from enum import Enum\n\nclass OrderStatus(Enum):\n    PENDING = "در انتظار"\n    PAID = "پرداخت‌شده"\n    SENT = "ارسال‌شده"\n\nstatus = OrderStatus.PAID\nprint(status.value)\nprint(status == OrderStatus.PAID)',output:"پرداخت‌شده\nTrue",lines:["Enum برای تعریف مجموعه‌ای از مقدارهای ثابت و نام‌دار است.","هر عضو Enum یک نام و یک مقدار دارد.","OrderStatus.PAID عضو مشخصی از این مجموعه است.","ویژگی value متن وابسته به عضو را برمی‌گرداند.","مقایسه اعضای Enum از مقایسه رشته‌های پراکنده مطمئن‌تر است."],practice:"یک Enum برای وضعیت کارهای روزانه با سه حالت تعریف کن."},
-{id:91,cat:"پردازش متن",title:"جست‌وجوی الگو با Regular Expression",level:"متوسط",goal:"استخراج الگوهای متنی ساده با ماژول re.",code:'import re\n\ntext = "اتصل بنا: 0791234567"\nmatch = re.search(r"07\\d{8}", text)\nif match:\n    print(match.group())\nelse:\n    print("الگویی پیدا نشد")',output:"0791234567",lines:["re کتابخانه استاندارد عبارت‌های منظم است.","search اولین بخش متن منطبق با الگو را پیدا می‌کند.","در الگو، 07 دو رقم آغازین را مشخص می‌کند.","\\d یک رقم و {8} دقیقاً هشت رقم دیگر را مشخص می‌کند.","group متن پیدا‌شده را برمی‌گرداند."],practice:"الگویی بنویس که یک کد پنج‌رقمی را از متن پیدا کند."},
-{id:92,cat:"نوع‌گذاری",title:"نوشتن Type Hint برای تابع",level:"متوسط",goal:"خواناترکردن قرارداد ورودی و خروجی تابع با نوع‌گذاری.",code:'def calculate_average(scores: list[float]) -> float:\n    if not scores:\n        raise ValueError("فهرست نمره‌ها خالی است")\n    return sum(scores) / len(scores)\n\nprint(calculate_average([12.0, 16.0, 20.0]))',output:"16.0",lines:["scores: list[float] نشان می‌دهد انتظار می‌رود ورودی فهرستی از عددهای اعشاری باشد.","-> float نوع مورد انتظار خروجی را مشخص می‌کند.","Type Hint به‌تنهایی ورودی را در زمان اجرا کنترل نمی‌کند.","شرط فهرست خالی از تقسیم بر صفر جلوگیری می‌کند.","sum و len برای محاسبه میانگین استفاده می‌شوند."],practice:"برای تابعی که دو عدد می‌گیرد و حاصل‌ضرب را برمی‌گرداند Type Hint بنویس."},
-{id:93,cat:"ساختار داده",title:"گروه‌بندی داده با defaultdict",level:"متوسط",goal:"گروه‌بندی رکوردها بدون بررسی دستی وجود کلید.",code:'from collections import defaultdict\n\nrecords = [("سارا", "برنامه‌نویسی"), ("علی", "شبکه"), ("مینا", "برنامه‌نویسی")]\ngroups = defaultdict(list)\nfor name, field in records:\n    groups[field].append(name)\n\nfor field, names in groups.items():\n    print(field, names)',output:"برنامه‌نویسی ['سارا', 'مینا']\nشبکه ['علی']",lines:["defaultdict از collections وارد می‌شود.","list تعیین می‌کند مقدار پیش‌فرض هر کلید یک فهرست خالی باشد.","هنگام دسترسی به کلید تازه، فهرست خالی خودکار ساخته می‌شود.","append نام را به گروه مربوط اضافه می‌کند.","items جفت کلید و مقدارهای دیکشنری را پیمایش می‌کند."],practice:"رکوردهای چند شهر را بر اساس شهر گروه‌بندی کن."},
-{id:94,cat:"ابزار خط فرمان",title:"دریافت ورودی با argparse",level:"متوسط",goal:"ساخت برنامه خط فرمان با آرگومان نام‌دار.",code:'import argparse\n\nparser = argparse.ArgumentParser(description="برنامه خوشامدگویی")\nparser.add_argument("--name", default="دوست", help="نام کاربر")\nargs = parser.parse_args()\nprint(f"سلام {args.name}")',output:"با اجرای python app.py --name سارا : سلام سارا",lines:["argparse کتابخانه استاندارد ساخت رابط خط فرمان است.","ArgumentParser توضیح برنامه را تعریف می‌کند.","add_argument آرگومان --name را معرفی می‌کند.","default مقدار پیش‌فرض را تعیین می‌کند اگر آرگومان داده نشود.","parse_args آرگومان‌های خط فرمان را می‌خواند."],practice:"آرگومان --language با مقدار پیش‌فرض fa اضافه کن و آن را چاپ کن."},
-{id:95,cat:"فایل و پوشه",title:"پیداکردن فایل‌ها با rglob",level:"متوسط",goal:"جست‌وجوی بازگشتی فایل‌ها در پوشه‌ها بدون تغییر محتوای آن‌ها.",code:'from pathlib import Path\n\nroot = Path("project_notes")\nif root.exists():\n    for path in root.rglob("*.txt"):\n        if path.is_file():\n            print(path)\nelse:\n    print("پوشه پیدا نشد")',output:"مسیر نسبی هر فایل txt در پوشه و زیرپوشه‌ها چاپ می‌شود.",lines:["Path مسیر پوشه مورد بررسی را می‌سازد.","exists بررسی می‌کند مسیر وجود دارد یا نه.","rglob به‌صورت بازگشتی فایل‌های منطبق با الگو را در زیرپوشه‌ها پیدا می‌کند.","is_file فقط فایل‌ها را از نتیجه جدا می‌کند.","این مثال فقط مسیرها را می‌خواند و هیچ فایلی را تغییر نمی‌دهد."],practice:"الگو را به *.md تغییر بده تا فایل‌های Markdown پیدا شوند."},
-,
-{id:96,"cat":"هم‌روندی","title":"اجرای کار با Thread","level":"متوسط","goal":"آشنایی با نخ‌ها برای کارهای هم‌زمانِ ورودی و خروجی؛ ترتیب چاپ را با join مدیریت کنیم.","code":"from threading import Thread\nfrom time import sleep\n\ndef download_simulation(name):\n    print(f\"شروع کار: {name}\")\n    sleep(0.2)\n    print(f\"پایان کار: {name}\")\n\nworkers = [\n    Thread(target=download_simulation, args=(\"فایل A\",)),\n    Thread(target=download_simulation, args=(\"فایل B\",)),\n]\nfor worker in workers:\n    worker.start()\nfor worker in workers:\n    worker.join()\nprint(\"همه کارها تمام شد\")","output":"ترتیب شروع و پایان دو کار ممکن است متفاوت باشد؛ اما پیام آخر پس از پایان هر دو نخ چاپ می‌شود.","lines":["Thread ابزار ساخت یک نخ اجرایی تازه است.","تابع download_simulation کار هر نخ را تعریف می‌کند.","args آرگومان‌های تابع را به صورت یک tuple می‌فرستد؛ ویرگول تک‌عضوی مهم است.","start اجرای نخ را آغاز می‌کند.","join برنامه اصلی را تا پایان هر نخ منتظر نگه می‌دارد.","این نمونه فقط تأخیر کوتاه را شبیه‌سازی می‌کند و فایل یا شبکه‌ای را دست‌کاری نمی‌کند."],"practice":"یک نخ سوم با نام فایل C اضافه کن و بررسی کن پیام پایانی همچنان بعد از پایان همه نخ‌ها می‌آید."},
-{id:97,"cat":"پردازش موازی","title":"محاسبه با ProcessPoolExecutor","level":"پیشرفته","goal":"تقسیم محاسبات مستقل میان فرایندها با الگوی استاندارد کتابخانه concurrent.futures.","code":"from concurrent.futures import ProcessPoolExecutor\n\ndef square(number):\n    return number * number\n\nif __name__ == \"__main__\":\n    numbers = [2, 3, 4, 5]\n    with ProcessPoolExecutor(max_workers=2) as pool:\n        results = list(pool.map(square, numbers))\n    print(results)","output":"[4, 9, 16, 25]","lines":["ProcessPoolExecutor مجموعه‌ای از فرایندهای کاری را مدیریت می‌کند.","تابع square باید در سطح اصلی ماژول تعریف شود تا فرایندها بتوانند آن را پیدا کنند.","بلوک if __name__ == '__main__' در ویندوز اهمیت ویژه دارد و از اجرای ناخواسته هنگام ایجاد فرایند جلوگیری می‌کند.","max_workers تعداد فرایندهای هم‌زمان را محدود می‌کند.","map تابع را روی هر عضو numbers اجرا می‌کند و نتایج به ترتیب ورودی برمی‌گردند.","برای کارهای بسیار کوچک، هزینه ایجاد فرایند ممکن است از سود موازی‌سازی بیشتر باشد."],"practice":"مربع عددهای ۱ تا ۸ را محاسبه کن و max_workers را به ۳ تغییر بده."},
-{id:98,"cat":"آزمون‌نویسی","title":"نوشتن آزمون با unittest","level":"متوسط","goal":"تبدیل انتظارهای برنامه به آزمون‌های خودکار و قابل تکرار.","code":"import unittest\n\ndef calculate_total(prices):\n    return sum(prices)\n\nclass TotalTests(unittest.TestCase):\n    def test_normal_values(self):\n        self.assertEqual(calculate_total([10, 20, 5]), 35)\n\n    def test_empty_list(self):\n        self.assertEqual(calculate_total([]), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()","output":"اگر هر دو آزمون موفق باشند، unittest نتیجه OK را نمایش می‌دهد.","lines":["unittest کتابخانه استاندارد آزمون‌نویسی پایتون است.","calculate_total تابعی است که قرار است آزمایش شود.","کلاس آزمون از unittest.TestCase ارث‌بری می‌کند.","نام متدهای آزمون با test_ شروع می‌شود تا چارچوب آن‌ها را شناسایی کند.","assertEqual نتیجه واقعی را با مقدار مورد انتظار مقایسه می‌کند.","unittest.main آزمون‌ها را اجرا می‌کند."],"practice":"یک آزمون سوم برای فهرست [1, 1, 1] با نتیجه مورد انتظار ۳ اضافه کن."},
-{id:99,"cat":"داده و JSON","title":"خواندن JSON تو‌در‌تو","level":"متوسط","goal":"دسترسی امن به ساختارهای چندلایه با dict.get.","code":"import json\n\ntext = '''{\n  \"student\": {\n    \"name\": \"Mina\",\n    \"scores\": [18, 17, 20]\n  }\n}'''\ndata = json.loads(text)\nstudent = data.get(\"student\", {})\nscores = student.get(\"scores\", [])\naverage = sum(scores) / len(scores) if scores else 0\nprint(student.get(\"name\", \"بدون نام\"))\nprint(round(average, 2))","output":"Mina\n18.33","lines":["json.loads متن JSON را به دیکشنری و فهرست پایتون تبدیل می‌کند.","سه کوتیشن متن چندخطی را نگه می‌دارد.","get با کلید student مقدار تو‌در‌تو را می‌گیرد و در نبود کلید دیکشنری خالی می‌دهد.","scores فهرستی از نمره‌هاست.","عبارت شرطی از تقسیم بر صفر در صورت خالی بودن فهرست جلوگیری می‌کند.","round نتیجه را تا دو رقم اعشار گرد می‌کند."],"practice":"یک فیلد city به ساختار JSON اضافه کن و آن را با get نمایش بده."},
-{id:100,"cat":"مدیریت منابع","title":"ساخت Context Manager","level":"پیشرفته","goal":"مدیریت آغاز و پایان یک منبع با دستور with و پروتکل context manager.","code":"class ManagedMessage:\n    def __enter__(self):\n        print(\"ورود به بخش مدیریت‌شده\")\n        return self\n\n    def __exit__(self, exc_type, exc_value, traceback):\n        print(\"خروج و آزادسازی منابع\")\n        return False\n\nwith ManagedMessage() as resource:\n    print(\"اجرای کار\")","output":"ورود به بخش مدیریت‌شده\nاجرای کار\nخروج و آزادسازی منابع","lines":["__enter__ هنگام ورود به بلوک with اجرا می‌شود.","return self شیء را به متغیر resource می‌دهد.","__exit__ هنگام خروج از بلوک اجرا می‌شود؛ حتی اگر درون بلوک خطایی رخ دهد.","سه پارامتر __exit__ اطلاعات خطای احتمالی را دریافت می‌کنند.","بازگرداندن False یعنی خطای احتمالی پنهان نشود.","در پروژه واقعی این الگو برای مدیریت منابعی مانند فایل یا اتصال پایگاه داده مفید است."],"practice":"در __enter__ یک پیام آغاز و در __exit__ پیام پایان متفاوت چاپ کن."},
-{id:101,"cat":"بهینه‌سازی","title":"ذخیره نتیجه با lru_cache","level":"متوسط","goal":"استفاده از حافظه نهان برای جلوگیری از محاسبه تکراری تابع‌های خالص.","code":"from functools import lru_cache\n\n@lru_cache(maxsize=128)\ndef fibonacci(number):\n    if number < 2:\n        return number\n    return fibonacci(number - 1) + fibonacci(number - 2)\n\nprint(fibonacci(10))\nprint(fibonacci.cache_info())","output":"55\nاطلاعاتی شامل تعداد hit و miss و اندازه فعلی cache نمایش داده می‌شود.","lines":["lru_cache یک دکوراتور آماده برای نگهداری نتیجه فراخوانی‌های قبلی است.","maxsize=128 حداکثر تعداد نتیجه‌های ذخیره‌شده را تعیین می‌کند.","حالت پایه بازگشت برای عددهای کمتر از ۲ است.","فراخوانی‌های بازگشتی نتیجه‌های میانی را نیز در cache ذخیره می‌کنند.","cache_info آمار استفاده از حافظه نهان را نشان می‌دهد.","این روش برای تابع‌های قطعی و آرگومان‌های قابل هش مناسب است."],"practice":"fibonacci(20) را اجرا کن و آمار cache را پیش و پس از آن مقایسه کن."},
-{id:102,"cat":"پایگاه داده","title":"کوئری امن SQLite با پارامتر","level":"متوسط","goal":"جداکردن داده ورودی از متن SQL با placeholder به جای چسباندن رشته‌ها.","code":"import sqlite3\n\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE books (title TEXT, year INTEGER)\")\nconnection.execute(\n    \"INSERT INTO books (title, year) VALUES (?, ?)\",\n    (\"Python Basics\", 2025)\n)\nrows = connection.execute(\n    \"SELECT title, year FROM books WHERE year >= ?\",\n    (2020,)\n).fetchall()\nprint(rows)\nconnection.close()","output":"[('Python Basics', 2025)]","lines":["sqlite3 ابزار اتصال به پایگاه داده SQLite است.","نام :memory: یک پایگاه داده موقت در حافظه می‌سازد.","execute دستور SQL را اجرا می‌کند.","علامت سؤال placeholder پارامتر است؛ مقدارها جداگانه فرستاده می‌شوند.","این روش از ترکیب مستقیم ورودی با متن SQL جلوگیری می‌کند.","fetchall همه ردیف‌های نتیجه را به شکل فهرست برمی‌گرداند.","در پایان اتصال بسته می‌شود."],"practice":"یک کتاب دیگر با سال ۲۰۱۹ اضافه کن و شرط جست‌وجو را به سال‌های ۲۰۱۸ به بعد تغییر بده."},
-{id:103,"cat":"فایل و CSV","title":"خواندن CSV با DictReader","level":"متوسط","goal":"خواندن داده جدولی با نام ستون‌ها به جای شماره اندیس.","code":"import csv\nfrom io import StringIO\n\ncsv_text = \"name,score\\nMina,18\\nOmid,16\\n\"\nfile_like = StringIO(csv_text)\nreader = csv.DictReader(file_like)\nfor row in reader:\n    print(f\"{row['name']}: {row['score']}\")","output":"Mina: 18\nOmid: 16","lines":["csv ابزار استاندارد کار با فایل‌های CSV است.","StringIO متن را مانند یک فایل قابل خواندن در اختیار برنامه می‌گذارد.","DictReader سطر نخست را نام ستون‌ها در نظر می‌گیرد.","هر row یک دیکشنری است؛ نام ستون کلید آن می‌شود.","f-string مقدارهای هر ردیف را در پیام قرار می‌دهد.","در این تمرین فایل واقعی ساخته نمی‌شود."],"practice":"ستون city را به داده اضافه کن و نام شهر را نیز در خروجی چاپ کن."},
-{id:104,"cat":"ساختار داده","title":"ساخت کلاس کم‌حافظه با slots","level":"پیشرفته","goal":"آشنایی با __slots__ برای محدودکردن ویژگی‌های نمونه در کلاس‌های ساده.","code":"class Point:\n    __slots__ = (\"x\", \"y\")\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def distance_from_origin(self):\n        return (self.x ** 2 + self.y ** 2) ** 0.5\n\npoint = Point(3, 4)\nprint(point.distance_from_origin())","output":"5.0","lines":["__slots__ نام ویژگی‌هایی را مشخص می‌کند که نمونه اجازه نگهداری آن‌ها را دارد.","در این کلاس فقط x و y تعریف شده‌اند.","__init__ مقدارهای اولیه مختصات را ذخیره می‌کند.","متد distance_from_origin فاصله نقطه تا مبدأ را با فرمول فیثاغورس محاسبه می‌کند.","برای کلاس‌های ساده با نمونه‌های بسیار زیاد، slots ممکن است حافظه را کاهش دهد؛ اثر آن را باید اندازه‌گیری کرد."],"practice":"متدی به نام move بنویس که هر دو مختصات را به اندازه‌های ورودی جابه‌جا کند."},
-{id:105,"cat":"ثبت رویداد","title":"ثبت پیام‌ها با logging","level":"متوسط","goal":"استفاده از سطوح استاندارد ثبت رویداد به جای print برای گزارش برنامه.","code":"import logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(levelname)s: %(message)s\"\n)\nlogger = logging.getLogger(\"study_app\")\nlogger.info(\"برنامه آغاز شد\")\nlogger.warning(\"فهرست تمرین هنوز خالی است\")\ntry:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    logger.exception(\"محاسبه به دلیل تقسیم بر صفر انجام نشد\")","output":"پیام INFO و WARNING و گزارش خطا همراه اطلاعات استثنا در خروجی ثبت می‌شود.","lines":["logging کتابخانه استاندارد ثبت رویدادهاست.","basicConfig سطح و قالب پیام‌ها را تنظیم می‌کند.","INFO برای رویدادهای عادی و WARNING برای وضعیت‌های نیازمند توجه است.","getLogger یک ثبت‌کننده با نام مشخص می‌سازد.","logger.exception داخل except اطلاعات استثنا را نیز ثبت می‌کند.","در برنامه‌های بزرگ بهتر است تنظیمات logging در یک نقطه مرکزی انجام شود."],"practice":"یک پیام debug اضافه کن و سطح ثبت را به DEBUG تغییر بده تا آن پیام نیز نمایش داده شود."}
-,{"id":106,"cat":"الگوریتم‌ها","title":"جست‌وجوی خطی در فهرست","level":"مبتدی تا متوسط","goal":"پیداکردن جایگاه یک مقدار با بررسی اعضا از ابتدا تا انتها.","code":"numbers = [4, 9, 2, 7, 5]\ntarget = 7\nposition = -1\n\nfor index, value in enumerate(numbers):\n    if value == target:\n        position = index\n        break\n\nprint(position)","output":"3","lines":["فهرست numbers داده‌هایی را نگه می‌دارد که قرار است جست‌وجو شوند.","target مقدار مورد جست‌وجو است.","position با مقدار ۱- آغاز می‌شود تا نبودن مقدار را نشان دهد.","enumerate هم‌زمان اندیس و مقدار هر عضو را می‌دهد.","اگر مقدار برابر هدف باشد، اندیس ذخیره می‌شود.","break پس از یافتن نخستین نتیجه حلقه را متوقف می‌کند."],"practice":"اگر مقدار پیدا نشد، پیام «یافت نشد» نمایش بده."},
-{"id":107,"cat":"الگوریتم‌ها","title":"مرتب‌سازی ساده با Bubble Sort","level":"متوسط","goal":"درک روش مقایسه و جابه‌جایی اعضای مجاور برای مرتب‌سازی.","code":"numbers = [5, 1, 4, 2, 8]\n\nfor end in range(len(numbers) - 1, 0, -1):\n    for index in range(end):\n        if numbers[index] > numbers[index + 1]:\n            numbers[index], numbers[index + 1] = numbers[index + 1], numbers[index]\n\nprint(numbers)","output":"[1, 2, 4, 5, 8]","lines":["فهرست اولیه نامرتب است.","حلقه بیرونی محدوده بررسی را در هر دور کوچک‌تر می‌کند.","حلقه داخلی اعضای کنار هم را مقایسه می‌کند.","اگر عضو چپ بزرگ‌تر باشد، دو عضو با انتساب هم‌زمان جابه‌جا می‌شوند.","پس از چند دور، فهرست به ترتیب صعودی درمی‌آید.","این روش برای آموزش مناسب است؛ برای داده‌های واقعی معمولاً از sorted یا list.sort استفاده می‌کنیم."],"practice":"فهرستی از نام‌ها بساز و با sorted آن‌ها را الفبایی مرتب کن."},
-{"id":108,"cat":"توابع پیشرفته","title":"تابع بازگشتی فاکتوریل","level":"متوسط","goal":"شناخت بازگشت تابع و شرط توقف آن.","code":"def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))","output":"120","lines":["تابع factorial یک عدد دریافت می‌کند.","عدد منفی با ValueError رد می‌شود؛ فاکتوریل برای اعداد صحیح نامنفی تعریف می‌شود.","شرط number in (0, 1) حالت پایه و نقطه توقف بازگشت است.","در حالت‌های دیگر تابع خودش را با عدد یک واحد کوچک‌تر فراخوانی می‌کند.","نتیجه‌ها هنگام بازگشت در هم ضرب می‌شوند؛ برای ورودی‌های بسیار بزرگ باید محدودیت عمق بازگشت را در نظر گرفت."],"practice":"تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."},
-{"id":109,"cat":"ساختار داده","title":"عملیات مجموعه‌ها","level":"مبتدی تا متوسط","goal":"حذف تکرارها و مقایسه اعضای دو مجموعه.","code":"group_a = {\"Python\", \"SQL\", \"HTML\"}\ngroup_b = {\"Python\", \"CSS\", \"JavaScript\"}\n\nprint(group_a & group_b)\nprint(group_a | group_b)\nprint(group_a - group_b)","output":"اشتراک: {'Python'}\nاجتماع: همه مهارت‌ها بدون تکرار\nتفاضل: اعضای فقط مجموعه اول","lines":["set مجموعه‌ای از اعضای یکتا می‌سازد و ترتیب ثابت برای نمایش تضمین نمی‌کند.","علامت & اشتراک دو مجموعه را پیدا می‌کند.","علامت | اجتماع دو مجموعه را بدون تکرار می‌سازد.","علامت - اعضای موجود در مجموعه اول و غایب از مجموعه دوم را برمی‌گرداند.","ترتیب نمایش اعضای set ممکن است متفاوت باشد."],"practice":"دو مجموعه از درس‌های دو ترم بساز و درس‌های مشترک را پیدا کن."},
-{"id":110,"cat":"داده و CSV","title":"نوشتن داده در فایل CSV","level":"متوسط","goal":"ذخیره اطلاعات جدولی در قالب CSV با کتابخانه استاندارد.","code":"import csv\n\nrows = [\n    [\"name\", \"score\"],\n    [\"Sara\", 18.5],\n    [\"Ali\", 16]\n]\n\nwith open(\"scores.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as file:\n    writer = csv.writer(file)\n    writer.writerows(rows)\n\nprint(\"فایل ذخیره شد\")","output":"فایل scores.csv در پوشه اجرای برنامه ساخته می‌شود.","lines":["csv برای خواندن و نوشتن فایل‌های جدولی کاربرد دارد.","rows فهرستی از ردیف‌هاست؛ ردیف اول عنوان ستون‌هاست.","open فایل را در حالت نوشتن باز می‌کند؛ اگر فایل موجود باشد محتوای قبلی جایگزین می‌شود.","newline خالی از ایجاد سطرهای خالی اضافی در بعضی محیط‌ها جلوگیری می‌کند.","encoding utf-8 برای ذخیره درست متن فارسی و دیگر نویسه‌ها مناسب است.","writerows همه ردیف‌ها را در فایل می‌نویسد."],"practice":"سه دانشجو با نام و نمره بساز و آن‌ها را در CSV ذخیره کن."},
-{"id":111,"cat":"پایگاه داده","title":"ذخیره و خواندن داده با SQLite","level":"متوسط","goal":"ساخت جدول کوچک و استفاده از پرس‌وجوی پارامتری.","code":"import sqlite3\n\nwith sqlite3.connect(\"study.db\") as connection:\n    connection.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS topics (\n            id INTEGER PRIMARY KEY,\n            title TEXT NOT NULL\n        )\n    \"\"\")\n    connection.execute(\n        \"INSERT INTO topics (title) VALUES (?)\",\n        (\"Python\",)\n    )\n    rows = connection.execute(\n        \"SELECT id, title FROM topics ORDER BY id\"\n    ).fetchall()\n\nprint(rows)","output":"مانند [(1, 'Python')]؛ در هر اجرا یک ردیف جدید افزوده می‌شود.","lines":["sqlite3 کتابخانه داخلی پایتون برای کار با پایگاه داده SQLite است.","connect فایل پایگاه داده را باز می‌کند یا در صورت نبودن می‌سازد.","CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.","علامت سؤال جایگاه پارامتر پرس‌وجو است؛ مقدار جداگانه فرستاده می‌شود تا داده با دستور SQL اشتباه نشود.","SELECT ردیف‌ها را می‌خواند و fetchall همه نتیجه‌ها را در فهرست برمی‌گرداند.","برای جلوگیری از داده تکراری می‌توان قید UNIQUE یا بررسی مناسب اضافه کرد."],"practice":"عنوان موضوع را از input بگیر و با همین روش پارامتری ذخیره کن."},
-{"id":112,"cat":"رابط گرافیکی","title":"پنجره ساده با Tkinter","level":"مبتدی تا متوسط","goal":"ساخت نخستین رابط گرافیکی و واکنش به کلیک دکمه.","code":"import tkinter as tk\n\nwindow = tk.Tk()\nwindow.title(\"برنامه تمرینی\")\nwindow.geometry(\"320x180\")\n\nmessage = tk.Label(window, text=\"به برنامه خوش آمدی\")\nmessage.pack(pady=15)\n\ndef change_message():\n    message.config(text=\"دکمه کلیک شد!\")\n\nbutton = tk.Button(window, text=\"کلیک کن\", command=change_message)\nbutton.pack()\n\nwindow.mainloop()","output":"یک پنجره باز می‌شود؛ با کلیک روی دکمه، متن برچسب تغییر می‌کند.","lines":["tkinter ابزار رابط گرافیکی همراه پایتون است.","Tk یک پنجره اصلی ایجاد می‌کند.","title عنوان پنجره و geometry اندازه اولیه آن را تعیین می‌کند.","Label برای نمایش متن است.","تابع change_message هنگام کلیک فراخوانی می‌شود.","config متن Label را تغییر می‌دهد.","Button دکمه‌ای می‌سازد که command آن به تابع متصل است.","mainloop حلقه رویدادها را فعال نگه می‌دارد تا پنجره پاسخ‌گو باشد."],"practice":"یک دکمه دوم اضافه کن که متن اولیه را دوباره نمایش دهد."},
-{"id":113,"cat":"تاریخ و زمان","title":"نمایش تاریخ و ساعت","level":"مبتدی","goal":"گرفتن تاریخ و زمان جاری و قالب‌بندی آن.","code":"from datetime import datetime\n\nnow = datetime.now()\nprint(now.strftime(\"%Y-%m-%d\"))\nprint(now.strftime(\"%H:%M:%S\"))","output":"نمونه قالب خروجی:\n2026-12-23\n14:30:05","lines":["datetime ابزار استاندارد پایتون برای تاریخ و زمان است.","datetime.now زمان محلی سیستم را می‌گیرد.","strftime مقدار زمان را با قالب دلخواه به متن تبدیل می‌کند.","%Y سال چهاررقمی، %m ماه، %d روز، %H ساعت، %M دقیقه و %S ثانیه است.","زمان سیستم ممکن است با منطقه زمانی یا تنظیمات دستگاه تفاوت داشته باشد."],"practice":"روز، ماه و سال را در یک جمله فارسی نمایش بده."},
-{"id":114,"cat":"توابع","title":"استفاده از zip برای ترکیب فهرست‌ها","level":"مبتدی تا متوسط","goal":"پیمایش هم‌زمان چند فهرست و ساخت جفت‌های مرتبط.","code":"names = [\"Sara\", \"Ali\", \"Mina\"]\nscores = [18, 16, 19]\n\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")","output":"Sara: 18\nAli: 16\nMina: 19","lines":["names فهرست نام‌هاست.","scores فهرست نمره‌های متناظر است.","zip اعضای هم‌جایگاه فهرست‌ها را در کنار هم قرار می‌دهد.","در هر دور حلقه، یک نام و نمره در دو متغیر جداگانه قرار می‌گیرند.","zip به طور معمول تا پایان کوتاه‌ترین ورودی پیش می‌رود؛ پس طول فهرست‌ها را در صورت نیاز بررسی کن."],"practice":"فهرست درس‌ها و نمره‌ها را با zip ترکیب و چاپ کن."},
-{"id":115,"cat":"الگوریتم‌ها","title":"جست‌وجوی دودویی","level":"متوسط","goal":"یافتن سریع یک مقدار در فهرست مرتب با نصف‌کردن بازه جست‌وجو.","code":"def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n\n    return -1\n\nnumbers = [2, 4, 6, 8, 10, 12, 14]\nprint(binary_search(numbers, 10))","output":"4","lines":["این الگوریتم فقط روی فهرست مرتب‌شده درست کار می‌کند.","left و right مرزهای بازه جست‌وجو هستند.","middle اندیس میانی بازه را با تقسیم صحیح محاسبه می‌کند.","اگر عضو میانی هدف باشد، اندیس آن برگردانده می‌شود.","اگر مقدار میانی کوچک‌تر از هدف باشد، نیمه چپ حذف می‌شود.","در غیر این صورت نیمه راست حذف می‌شود.","اگر بازه خالی شود، مقدار ۱- یعنی پیدا نشدن هدف برگردانده می‌شود؛ زمان اجرای آن در حالت معمول O(log n) است."],"practice":"تابع را برای عددی که در فهرست وجود ندارد آزمایش کن و نتیجه را توضیح بده."},
-{"id":106,"cat":"فهرست‌ها","title":"برش‌زدن فهرست با slicing","level":"مبتدی","goal":"دریافت بخشی از فهرست با تعیین شروع و پایان.","code":"colors = [\"red\", \"green\", \"blue\", \"yellow\"]\nprint(colors[1:3])","output":"['green', 'blue']","lines":["اندیس‌ها از صفر شروع می‌شوند.","در [1:3] اندیس ۱ شامل و اندیس ۳ خارج از نتیجه است.","بنابراین عضوهای دوم و سوم برگردانده می‌شوند.","برش‌زدن فهرست اصلی را تغییر نمی‌دهد."],"practice":"از فهرست پنج‌عضوی سه عضو میانی را چاپ کن."},
-{"id":107,"cat":"فهرست‌ها","title":"حذف عضو با remove","level":"مبتدی","goal":"حذف یک مقدار مشخص از فهرست.","code":"tasks = [\"read\", \"study\", \"play\"]\ntasks.remove(\"study\")\nprint(tasks)","output":"['read', 'play']","lines":["remove نخستین عضو برابر با مقدار خواسته‌شده را حذف می‌کند.","فهرست اصلی تغییر می‌کند.","اگر مقدار وجود نداشته باشد ValueError رخ می‌دهد.","print فهرست تازه را نشان می‌دهد."],"practice":"یک میوه را از فهرست میوه‌ها حذف کن."},
-{"id":108,"cat":"فهرست‌ها","title":"حذف عضو و دریافت آن با pop","level":"مبتدی","goal":"حذف عضو و نگهداری مقدار حذف‌شده.","code":"numbers = [10, 20, 30]\nremoved = numbers.pop()\nprint(removed)\nprint(numbers)","output":"30\n[10, 20]","lines":["pop بدون آرگومان آخرین عضو را حذف می‌کند.","مقدار حذف‌شده در removed ذخیره می‌شود.","فهرست اصلی پس از اجرا دو عضو دارد.","با pop(0) می‌توان عضو نخست را حذف کرد."],"practice":"عضو نخست را با pop(0) حذف و چاپ کن."},
-{"id":109,"cat":"فهرست‌ها","title":"مرتب‌سازی فهرست با sort","level":"مبتدی","goal":"مرتب‌کردن اعضای فهرست به‌صورت صعودی.","code":"scores = [72, 95, 61, 88]\nscores.sort()\nprint(scores)","output":"[61, 72, 88, 95]","lines":["sort خود فهرست را تغییر می‌دهد.","به‌صورت پیش‌فرض ترتیب صعودی است.","برای ترتیب نزولی از reverse=True استفاده کن.","این متد فهرست تازه‌ای برنمی‌گرداند."],"practice":"چهار نمره را به ترتیب نزولی مرتب کن."},
-{"id":110,"cat":"فهرست‌ها","title":"مرتب‌سازی بدون تغییر فهرست اصلی","level":"مبتدی","goal":"استفاده از sorted برای ساخت فهرست تازه.","code":"values = [8, 3, 6, 1]\nordered = sorted(values)\nprint(ordered)\nprint(values)","output":"[1, 3, 6, 8]\n[8, 3, 6, 1]","lines":["sorted یک فهرست مرتب‌شدهٔ جدید می‌سازد.","نتیجه در ordered ذخیره می‌شود.","فهرست values تغییر نمی‌کند.","می‌توان reverse=True را نیز به sorted داد."],"practice":"فهرست نمره‌ها را با sorted مرتب کن و اصل آن را هم چاپ کن."},
-{"id":111,"cat":"فهرست‌ها","title":"شماره‌گذاری اعضا با enumerate","level":"مبتدی","goal":"دریافت هم‌زمان شماره و مقدار هر عضو.","code":"subjects = [\"Math\", \"Python\", \"English\"]\nfor index, subject in enumerate(subjects, start=1):\n    print(index, subject)","output":"1 Math\n2 Python\n3 English","lines":["enumerate شماره و مقدار هر عضو را می‌دهد.","start=1 شماره‌گذاری را از یک آغاز می‌کند.","index شماره و subject مقدار عضو است.","این روش برای فهرست‌های شماره‌دار کاربرد دارد."],"practice":"نام پنج کتاب را با شماره از یک چاپ کن."},
-{"id":112,"cat":"فهرست‌ها","title":"پیمایش دو فهرست با zip","level":"متوسط","goal":"خواندن اعضای هم‌موقعیت از دو فهرست.","code":"names = [\"Mina\", \"Omid\"]\nscores = [90, 84]\nfor name, score in zip(names, scores):\n    print(name, score)","output":"Mina 90\nOmid 84","lines":["zip اعضای هم‌موقعیت دو فهرست را جفت می‌کند.","در هر دور یک نام و نمره دریافت می‌شود.","تعداد جفت‌ها به کوتاه‌ترین ورودی محدود است.","برای داده‌های مرتبط مانند نام و نمره مفید است."],"practice":"دو فهرست شهرها و جمعیت‌ها بساز و با zip چاپ کن."},
-{"id":113,"cat":"فهرست‌ها","title":"ساخت فهرست با list comprehension","level":"متوسط","goal":"ساخت فهرست جدید از روی یک دنباله.","code":"numbers = [1, 2, 3, 4]\nsquares = [number ** 2 for number in numbers]\nprint(squares)","output":"[1, 4, 9, 16]","lines":["number ** 2 توان دوم عدد را محاسبه می‌کند.","for اعضای numbers را یکی‌یکی می‌خواند.","نتیجهٔ هر بار در فهرست تازه قرار می‌گیرد.","این ساختار را list comprehension می‌نامند."],"practice":"مکعب عددهای ۱ تا ۵ را با comprehension بساز."},
-{"id":114,"cat":"فهرست‌ها","title":"فیلتر فهرست با شرط","level":"متوسط","goal":"انتخاب اعضایی که شرط مشخصی دارند.","code":"numbers = [3, 8, 11, 14, 17, 20]\nevens = [n for n in numbers if n % 2 == 0]\nprint(evens)","output":"[8, 14, 20]","lines":["n % 2 باقی‌ماندهٔ تقسیم بر دو را می‌دهد.","شرط if فقط عددهای زوج را انتخاب می‌کند.","نتیجه در فهرست evens ذخیره می‌شود.","فهرست ورودی تغییر نمی‌کند."],"practice":"از عددهای ۱ تا ۳۰ فقط عددهای بزرگ‌تر از ۱۵ را انتخاب کن."},
-{"id":115,"cat":"مجموعه‌ها","title":"حذف مقدارهای تکراری با set","level":"متوسط","goal":"نگهداری مقدارهای یکتا بدون تکرار.","code":"cities = [\"Herat\", \"Kabul\", \"Herat\", \"Mazar\"]\nunique_cities = set(cities)\nprint(unique_cities)","output":"مجموعه شامل Herat، Kabul و Mazar؛ ترتیب نمایش ممکن است متفاوت باشد.","lines":["set مقدارهای تکراری را حذف می‌کند.","مجموعه اندیس‌گذاری ترتیبی مانند فهرست ندارد.","مجموعه برای نگهداری داده‌های یکتا مناسب است.","ترتیب نمایش اعضا تضمین‌شده نیست."],"practice":"فهرست نمره‌های تکراری بساز و تعداد مقدارهای یکتا را محاسبه کن."}
-];
-(()=>{
+  {
+    "id": 1,
+    "cat": "مبانی",
+    "title": "نمایش پیام",
+    "level": "مبتدی",
+    "goal": "آشنایی با print برای نمایش متن در خروجی.",
+    "code": "print(\"سلام، پایتون!\")",
+    "output": "سلام، پایتون!",
+    "lines": [
+      "print نام تابعی است که مقدار را در خروجی نشان می‌دهد.",
+      "متن داخل کوتیشن یک رشته (str) است.",
+      "پرانتزها آرگومان تابع را مشخص می‌کنند."
+    ],
+    "practice": "پیام را به نام خودت و یک جمله خوشامدگویی تغییر بده."
+  },
+  {
+    "id": 2,
+    "cat": "مبانی",
+    "title": "ذخیره نام در متغیر",
+    "level": "مبتدی",
+    "goal": "نگهداری یک مقدار متنی برای استفاده دوباره.",
+    "code": "student_name = \"Sara\"\nprint(student_name)",
+    "output": "Sara",
+    "lines": [
+      "student_name نام متغیر است؛ نام‌ها بهتر است معنی‌دار باشند.",
+      "علامت = مقدار سمت راست را در متغیر سمت چپ ذخیره می‌کند.",
+      "print مقدار فعلی متغیر را نمایش می‌دهد."
+    ],
+    "practice": "نام متغیر را به city تغییر بده و نام یک شهر را ذخیره کن."
+  },
+  {
+    "id": 3,
+    "cat": "مبانی",
+    "title": "چند نوع داده",
+    "level": "مبتدی",
+    "goal": "شناخت عدد صحیح، اعشاری، متن و مقدار منطقی.",
+    "code": "age = 18\nheight = 1.72\nname = \"Ali\"\nis_student = True\nprint(type(age), type(height), type(name), type(is_student))",
+    "output": "<class 'int'> <class 'float'> <class 'str'> <class 'bool'>",
+    "lines": [
+      "age یک عدد صحیح (int) است.",
+      "height عدد اعشاری (float) است.",
+      "name یک رشته متنی (str) است.",
+      "True یک مقدار منطقی (bool) است؛ فقط True و False داریم.",
+      "type() نوع داده هر مقدار را برمی‌گرداند."
+    ],
+    "practice": "برای یک کتاب، عنوان، قیمت، تعداد صفحه و موجودبودن را با نوع مناسب تعریف کن."
+  },
+  {
+    "id": 4,
+    "cat": "ورودی و خروجی",
+    "title": "گرفتن نام از کاربر",
+    "level": "مبتدی",
+    "goal": "دریافت اطلاعات با input و نمایش پاسخ.",
+    "code": "name = input(\"نامت چیست؟ \")\nprint(\"خوش آمدی\", name)",
+    "output": "اگر ورودی Karim باشد: خوش آمدی Karim",
+    "lines": [
+      "input پیام راهنما را نمایش می‌دهد و منتظر تایپ کاربر می‌ماند.",
+      "مقدار واردشده به شکل رشته برگردانده می‌شود.",
+      "مقدار دریافتی در name ذخیره می‌شود.",
+      "print چند مقدار را با فاصله نمایش می‌دهد."
+    ],
+    "practice": "سن را نیز بگیر و همراه نام نمایش بده."
+  },
+  {
+    "id": 5,
+    "cat": "ورودی و خروجی",
+    "title": "تبدیل ورودی به عدد",
+    "level": "مبتدی",
+    "goal": "تبدیل رشته دریافتی به عدد صحیح.",
+    "code": "age_text = input(\"سن: \")\nage = int(age_text)\nprint(age + 1)",
+    "output": "برای ورودی 17 خروجی 18 است.",
+    "lines": [
+      "input همیشه متن برمی‌گرداند؛ حتی اگر کاربر عدد بنویسد.",
+      "int() رشته عددی را به عدد صحیح تبدیل می‌کند.",
+      "پس از تبدیل، می‌توان محاسبات عددی انجام داد.",
+      "اگر ورودی عدد معتبر نباشد، ValueError رخ می‌دهد."
+    ],
+    "practice": "قیمت یک کالا را بگیر و مالیات فرضی ۱۰ درصد را محاسبه کن."
+  },
+  {
+    "id": 6,
+    "cat": "محاسبات",
+    "title": "چهار عمل اصلی",
+    "level": "مبتدی",
+    "goal": "استفاده از جمع، تفریق، ضرب و تقسیم.",
+    "code": "a = 12\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)",
+    "output": "16\n8\n48\n3.0",
+    "lines": [
+      "دو متغیر عددی تعریف می‌شوند.",
+      "+ جمع دو مقدار را انجام می‌دهد.",
+      "- تفریق مقدار دوم از اول را انجام می‌دهد.",
+      "* ضرب را انجام می‌دهد.",
+      "/ تقسیم معمولی انجام می‌دهد و نتیجه آن float است."
+    ],
+    "practice": "برای دو عدد دیگر همین چهار عمل را انجام بده."
+  },
+  {
+    "id": 7,
+    "cat": "محاسبات",
+    "title": "باقی‌مانده تقسیم",
+    "level": "مبتدی",
+    "goal": "یادگیری عملگر % برای تشخیص زوج و فرد.",
+    "code": "number = 17\nremainder = number % 2\nprint(remainder)",
+    "output": "1",
+    "lines": [
+      "number عدد مورد بررسی است.",
+      "% باقی‌مانده تقسیم عدد اول بر دوم را محاسبه می‌کند.",
+      "اگر باقی‌مانده تقسیم بر ۲ صفر باشد عدد زوج است؛ در غیر این صورت فرد است.",
+      "print باقی‌مانده را نشان می‌دهد."
+    ],
+    "practice": "بررسی کن عدد 24 زوج است یا فرد و نتیجه را چاپ کن."
+  },
+  {
+    "id": 8,
+    "cat": "شرط‌ها",
+    "title": "شرط ساده if",
+    "level": "مبتدی",
+    "goal": "اجرای دستور فقط در صورت درست بودن شرط.",
+    "code": "temperature = 28\nif temperature > 25:\n    print(\"هوا گرم است\")",
+    "output": "هوا گرم است",
+    "lines": [
+      "متغیر دما مقدار ۲۸ را نگه می‌دارد.",
+      "if شرط را بررسی می‌کند.",
+      "> یعنی بزرگ‌تر از؛ شرط ۲۸ > ۲۵ درست است.",
+      "خط داخل if با چهار فاصله تورفتگی دارد و فقط در صورت درست بودن شرط اجرا می‌شود."
+    ],
+    "practice": "اگر موجودی حساب بیشتر از ۱۰۰ باشد پیام «کافی است» نمایش بده."
+  },
+  {
+    "id": 9,
+    "cat": "شرط‌ها",
+    "title": "if و else",
+    "level": "مبتدی",
+    "goal": "انتخاب یکی از دو مسیر بر اساس شرط.",
+    "code": "score = 63\nif score >= 50:\n    print(\"قبول\")\nelse:\n    print(\"نیاز به تمرین\")",
+    "output": "قبول",
+    "lines": [
+      "score نمره را نگه می‌دارد.",
+      ">= یعنی بزرگ‌تر یا مساوی.",
+      "اگر شرط درست باشد بلوک if اجرا می‌شود.",
+      "else مسیر جایگزین است و وقتی شرط نادرست باشد اجرا می‌شود."
+    ],
+    "practice": "شرطی بنویس که دمای زیر صفر را «یخبندان» اعلام کند."
+  },
+  {
+    "id": 10,
+    "cat": "شرط‌ها",
+    "title": "چند حالت با elif",
+    "level": "مبتدی",
+    "goal": "دسته‌بندی مقدار در چند بازه.",
+    "code": "score = 82\nif score >= 90:\n    level = \"عالی\"\nelif score >= 70:\n    level = \"خوب\"\nelse:\n    level = \"نیازمند تلاش\"\nprint(level)",
+    "output": "خوب",
+    "lines": [
+      "ابتدا نمره ذخیره می‌شود.",
+      "if نخستین شرط را بررسی می‌کند.",
+      "elif فقط وقتی شرط‌های قبلی درست نبوده‌اند بررسی می‌شود.",
+      "else وقتی هیچ شرط قبلی درست نباشد اجرا می‌شود.",
+      "در پایان مقدار دسته‌بندی‌شده چاپ می‌شود."
+    ],
+    "practice": "سه سطح برای نمره‌های ۸۰، ۶۰ و کمتر از ۶۰ تعریف کن."
+  },
+  {
+    "id": 11,
+    "cat": "حلقه‌ها",
+    "title": "تکرار با for و range",
+    "level": "مبتدی",
+    "goal": "اجرای یک دستور برای چند عدد.",
+    "code": "for number in range(1, 6):\n    print(number)",
+    "output": "1\n2\n3\n4\n5",
+    "lines": [
+      "for حلقه‌ای برای پیمایش مقدارها می‌سازد.",
+      "number در هر دور مقدار بعدی را می‌گیرد.",
+      "range(1, 6) عددهای ۱ تا ۵ را تولید می‌کند؛ عدد ۶ شامل نیست.",
+      "دستور print در هر دور یک‌بار اجرا می‌شود."
+    ],
+    "practice": "عددهای ۲ تا ۲۰ را با فاصله ۲ چاپ کن."
+  },
+  {
+    "id": 12,
+    "cat": "حلقه‌ها",
+    "title": "جمع عددها با حلقه",
+    "level": "مبتدی",
+    "goal": "ساخت مجموع تدریجی با یک متغیر.",
+    "code": "total = 0\nfor number in range(1, 5):\n    total = total + number\nprint(total)",
+    "output": "10",
+    "lines": [
+      "total از صفر آغاز می‌شود تا جمع قبلی را نگه دارد.",
+      "حلقه عددهای ۱، ۲، ۳ و ۴ را تولید می‌کند.",
+      "در هر دور، عدد فعلی به مجموع قبلی افزوده می‌شود.",
+      "پس از پایان حلقه، مجموع برابر ۱۰ است."
+    ],
+    "practice": "مجموع عددهای ۱ تا ۱۰ را حساب کن."
+  },
+  {
+    "id": 13,
+    "cat": "حلقه‌ها",
+    "title": "حلقه while",
+    "level": "مبتدی",
+    "goal": "تکرار تا زمانی که شرط درست است.",
+    "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
+    "output": "1\n2\n3",
+    "lines": [
+      "count شمارنده را از ۱ شروع می‌کند.",
+      "while تا وقتی count <= 3 درست باشد ادامه می‌یابد.",
+      "عدد فعلی چاپ می‌شود.",
+      "count += 1 معادل count = count + 1 است و شمارنده را افزایش می‌دهد؛ این کار از حلقه بی‌پایان جلوگیری می‌کند."
+    ],
+    "practice": "از ۵ تا ۱ به شکل معکوس شمارش کن."
+  },
+  {
+    "id": 14,
+    "cat": "رشته‌ها",
+    "title": "حروف بزرگ و کوچک",
+    "level": "مبتدی",
+    "goal": "تبدیل شکل حروف با متدهای رشته.",
+    "code": "word = \"Python\"\nprint(word.upper())\nprint(word.lower())",
+    "output": "PYTHON\npython",
+    "lines": [
+      "word رشته Python را نگه می‌دارد.",
+      "upper() یک نسخه با حروف بزرگ برمی‌گرداند.",
+      "lower() یک نسخه با حروف کوچک برمی‌گرداند.",
+      "این متدها رشته اصلی را تغییر نمی‌دهند؛ نتیجه جدید برمی‌گردانند."
+    ],
+    "practice": "نام شهر را با title() به شکل عنوانی نمایش بده."
+  },
+  {
+    "id": 15,
+    "cat": "رشته‌ها",
+    "title": "طول یک متن",
+    "level": "مبتدی",
+    "goal": "شمارش تعداد نویسه‌های یک رشته.",
+    "code": "message = \"Hello\"\nsize = len(message)\nprint(size)",
+    "output": "5",
+    "lines": [
+      "message متن مورد بررسی است.",
+      "len() تعداد نویسه‌های رشته را برمی‌گرداند.",
+      "عدد برگشتی در size ذخیره می‌شود.",
+      "فاصله‌ها نیز در شمارش طول رشته حساب می‌شوند."
+    ],
+    "practice": "طول نام خودت را محاسبه کن."
+  },
+  {
+    "id": 16,
+    "cat": "رشته‌ها",
+    "title": "قالب‌بندی با f-string",
+    "level": "مبتدی",
+    "goal": "قرار دادن مقدار متغیر داخل متن.",
+    "code": "name = \"Mina\"\nage = 19\nprint(f\"{name} is {age} years old.\")",
+    "output": "Mina is 19 years old.",
+    "lines": [
+      "نام و سن در دو متغیر جداگانه ذخیره می‌شوند.",
+      "حرف f پیش از کوتیشن، رشته را f-string می‌کند.",
+      "عبارت داخل آکولادها با مقدار متغیر جایگزین می‌شود.",
+      "این روش برای ساخت پیام‌های خوانا کاربرد دارد."
+    ],
+    "practice": "نام یک کتاب و تعداد صفحه‌هایش را در یک f-string نمایش بده."
+  },
+  {
+    "id": 17,
+    "cat": "فهرست‌ها",
+    "title": "ساخت و دسترسی به List",
+    "level": "مبتدی",
+    "goal": "نگهداری چند مقدار مرتب در یک فهرست.",
+    "code": "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nprint(fruits[2])",
+    "output": "apple\norange",
+    "lines": [
+      "کروشه‌ها یک List می‌سازند.",
+      "اعضای فهرست با کاما جدا می‌شوند.",
+      "اندیس‌گذاری از صفر آغاز می‌شود؛ پس fruits[0] عضو اول است.",
+      "fruits[2] عضو سوم را برمی‌گرداند."
+    ],
+    "practice": "فهرست سه مضمون بساز و عضو دوم را چاپ کن."
+  },
+  {
+    "id": 18,
+    "cat": "فهرست‌ها",
+    "title": "افزودن عضو به List",
+    "level": "مبتدی",
+    "goal": "افزودن یک مقدار در پایان فهرست.",
+    "code": "tasks = [\"study\", \"read\"]\ntasks.append(\"practice\")\nprint(tasks)",
+    "output": "['study', 'read', 'practice']",
+    "lines": [
+      "tasks فهرستی از دو کار است.",
+      "append() یک عضو را به انتهای فهرست اضافه می‌کند.",
+      "خود فهرست تغییر می‌کند؛ append فهرست تازه‌ای برنمی‌گرداند.",
+      "print فهرست جدید را نشان می‌دهد."
+    ],
+    "practice": "یک فهرست خرید بساز و دو کالا به آن اضافه کن."
+  },
+  {
+    "id": 19,
+    "cat": "فهرست‌ها",
+    "title": "پیمایش اعضای فهرست",
+    "level": "مبتدی",
+    "goal": "خواندن تک‌تک اعضای یک List.",
+    "code": "subjects = [\"Math\", \"Python\", \"English\"]\nfor subject in subjects:\n    print(subject)",
+    "output": "Math\nPython\nEnglish",
+    "lines": [
+      "فهرست subjects سه مضمون دارد.",
+      "for هر بار یکی از اعضای فهرست را در subject قرار می‌دهد.",
+      "دستور print برای هر عضو اجرا می‌شود.",
+      "برای پیمایش مستقیم فهرست معمولاً نیازی به اندیس نیست."
+    ],
+    "practice": "فهرست پنج نام بساز و همه را با حلقه چاپ کن."
+  },
+  {
+    "id": 20,
+    "cat": "دیکشنری",
+    "title": "ساخت Dictionary",
+    "level": "مبتدی",
+    "goal": "ذخیره داده به شکل کلید و مقدار.",
+    "code": "student = {\"name\": \"Omid\", \"age\": 20}\nprint(student[\"name\"])\nprint(student[\"age\"])",
+    "output": "Omid\n20",
+    "lines": [
+      "آکولاد با جفت‌های کلید و مقدار یک Dictionary می‌سازد.",
+      "name کلید اول و Omid مقدار آن است.",
+      "student['name'] مقدار وابسته به کلید name را می‌خواند.",
+      "کلید age مقدار عددی ۲۰ را نگه می‌دارد."
+    ],
+    "practice": "برای یک لپ‌تاپ، brand و ram و price را در دیکشنری ذخیره کن."
+  },
+  {
+    "id": 21,
+    "cat": "دیکشنری",
+    "title": "افزودن و تغییر مقدار",
+    "level": "مبتدی",
+    "goal": "به‌روزرسانی یک Dictionary با کلید.",
+    "code": "profile = {\"name\": \"Sara\"}\nprofile[\"city\"] = \"Herat\"\nprofile[\"name\"] = \"Sahar\"\nprint(profile)",
+    "output": "{'name': 'Sahar', 'city': 'Herat'}",
+    "lines": [
+      "دیکشنری اولیه فقط کلید name را دارد.",
+      "اگر کلید city وجود نداشته باشد، انتساب مقدار آن را ایجاد می‌کند.",
+      "انتساب به کلید name مقدار قبلی را جایگزین می‌کند.",
+      "print ساختار به‌روزشده را نشان می‌دهد."
+    ],
+    "practice": "کلید رشته تحصیلی را اضافه کن و مقدار شهر را تغییر بده."
+  },
+  {
+    "id": 22,
+    "cat": "توابع",
+    "title": "تعریف تابع ساده",
+    "level": "مبتدی",
+    "goal": "بسته‌بندی دستورها برای استفاده دوباره.",
+    "code": "def greet():\n    print(\"Welcome!\")\n\ngreet()",
+    "output": "Welcome!",
+    "lines": [
+      "def برای تعریف تابع استفاده می‌شود.",
+      "greet نام تابع است و پرانتزها محل پارامترها هستند.",
+      "بدنه تابع با تورفتگی مشخص می‌شود.",
+      "تعریف تابع به‌تنهایی آن را اجرا نمی‌کند؛ greet() تابع را فراخوانی می‌کند."
+    ],
+    "practice": "تابعی به نام show_subject بساز که نام مضمون دلخواه را چاپ کند."
+  },
+  {
+    "id": 23,
+    "cat": "توابع",
+    "title": "تابع با پارامتر",
+    "level": "مبتدی",
+    "goal": "فرستادن داده به تابع هنگام فراخوانی.",
+    "code": "def greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Karim\")",
+    "output": "Hello Karim",
+    "lines": [
+      "تابع greet یک پارامتر به نام name دارد.",
+      "پارامتر متغیری است که هنگام فراخوانی مقدار می‌گیرد.",
+      "در فراخوانی، رشته Karim به تابع فرستاده می‌شود.",
+      "تابع همان مقدار را در پیام چاپ می‌کند."
+    ],
+    "practice": "تابعی بنویس که نام و شهر را بگیرد و یک جمله بسازد."
+  },
+  {
+    "id": 24,
+    "cat": "توابع",
+    "title": "بازگرداندن مقدار با return",
+    "level": "مبتدی",
+    "goal": "دریافت نتیجه محاسبه از تابع.",
+    "code": "def square(number):\n    return number * number\n\nresult = square(5)\nprint(result)",
+    "output": "25",
+    "lines": [
+      "def تابع square را با پارامتر number تعریف می‌کند.",
+      "return حاصل ضرب عدد در خودش را به فراخواننده برمی‌گرداند.",
+      "square(5) تابع را با مقدار ۵ اجرا می‌کند.",
+      "نتیجه بازگشتی در result ذخیره می‌شود و چاپ می‌گردد."
+    ],
+    "practice": "تابعی بنویس که دو عدد را بگیرد و حاصل جمع را برگرداند."
+  },
+  {
+    "id": 25,
+    "cat": "خطا و فایل",
+    "title": "مدیریت خطای تبدیل عدد",
+    "level": "مبتدی تا متوسط",
+    "goal": "جلوگیری از توقف ناگهانی برنامه هنگام ورودی نامعتبر.",
+    "code": "text = \"abc\"\ntry:\n    number = int(text)\nexcept ValueError:\n    print(\"لطفاً عدد معتبر وارد کن\")",
+    "output": "لطفاً عدد معتبر وارد کن",
+    "lines": [
+      "text رشته‌ای است که عدد معتبر نیست.",
+      "try بخش کدی را مشخص می‌کند که ممکن است خطا بدهد.",
+      "int(text) تلاش می‌کند رشته را به عدد صحیح تبدیل کند.",
+      "چون abc عدد نیست، ValueError رخ می‌دهد.",
+      "except ValueError خطای مشخص را می‌گیرد و پیام مناسب نمایش می‌دهد."
+    ],
+    "practice": "ورودی کاربر را با input بگیر و تبدیل به عدد را داخل try قرار بده."
+  },
+  {
+    "id": 26,
+    "cat": "ماژول‌ها",
+    "title": "ساخت ماژول و واردکردن تابع",
+    "level": "متوسط",
+    "goal": "جداکردن یک تابع در فایل مستقل و استفاده از آن در برنامه اصلی.",
+    "code": "def greet(name):\n    return f\"سلام {name}\"\n\n# در main.py:\n# from greetings import greet\n# print(greet(\"سارا\"))",
+    "output": "سلام سارا",
+    "lines": [
+      "فایل greetings.py می‌تواند تابع greet را نگه دارد.",
+      "def تابعی با پارامتر name تعریف می‌کند.",
+      "return نتیجه را به برنامه فراخواننده برمی‌گرداند.",
+      "در فایل دیگر، دستور from greetings import greet تابع را وارد می‌کند؛ دو فایل باید در مسیر قابل دسترس باشند."
+    ],
+    "practice": "فایل math_tools.py بساز و تابعی برای محاسبه مربع عدد در آن قرار بده."
+  },
+  {
+    "id": 27,
+    "cat": "کلاس و شیء",
+    "title": "ساخت کلاس Task",
+    "level": "متوسط",
+    "goal": "تعریف یک نوع داده با ویژگی و رفتار مشخص.",
+    "code": "class Task:\n    def __init__(self, title):\n        self.title = title\n        self.done = False\n\n    def complete(self):\n        self.done = True\n\ntask = Task(\"مطالعه پایتون\")\ntask.complete()\nprint(task.title, task.done)",
+    "output": "مطالعه پایتون True",
+    "lines": [
+      "class یک الگو برای ساخت اشیا تعریف می‌کند.",
+      "__init__ هنگام ساخت شیء اجرا می‌شود.",
+      "self به همان شیء ساخته‌شده اشاره می‌کند.",
+      "title و done ویژگی‌های هر کار هستند.",
+      "complete وضعیت کار را به انجام‌شده تغییر می‌دهد."
+    ],
+    "practice": "متدی به نام reopen بساز که وضعیت کار را دوباره False کند."
+  },
+  {
+    "id": 28,
+    "cat": "آزمون و تست",
+    "title": "نوشتن تست با unittest",
+    "level": "متوسط",
+    "goal": "بررسی خودکار خروجی تابع با مقدار مورد انتظار.",
+    "code": "import unittest\n\ndef add(a, b):\n    return a + b\n\nclass AddTests(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "output": "Ran 1 test ... OK",
+    "lines": [
+      "unittest ابزار استاندارد تست در پایتون است.",
+      "تابع add دو مقدار را جمع می‌کند.",
+      "کلاس تست از unittest.TestCase ارث می‌برد.",
+      "نام متد تست با test_ آغاز می‌شود.",
+      "assertEqual نتیجه تابع را با مقدار مورد انتظار مقایسه می‌کند.",
+      "unittest.main تست‌ها را اجرا می‌کند."
+    ],
+    "practice": "یک تست اضافه کن که جمع عدد منفی و مثبت را بررسی کند."
+  },
+  {
+    "id": 29,
+    "cat": "گزارش‌گیری",
+    "title": "ثبت رویداد با logging",
+    "level": "متوسط",
+    "goal": "ثبت پیام‌های برنامه در فایل گزارش برای بررسی بعدی.",
+    "code": "import logging\n\nlogging.basicConfig(\n    filename=\"app.log\",\n    level=logging.INFO,\n    format=\"%(levelname)s: %(message)s\"\n)\n\nlogging.info(\"برنامه آغاز شد\")\nlogging.warning(\"یک ورودی نیاز به بررسی دارد\")",
+    "output": "در فایل app.log دو رویداد ثبت می‌شود.",
+    "lines": [
+      "logging کتابخانه استاندارد ثبت رویدادهاست.",
+      "basicConfig محل و سطح ثبت پیام‌ها را تعیین می‌کند.",
+      "filename نام فایل گزارش است.",
+      "INFO برای رویدادهای عادی و WARNING برای وضعیت‌های نیازمند توجه است.",
+      "پیام‌ها به‌جای نمایش صرف در صفحه، در فایل گزارش ذخیره می‌شوند."
+    ],
+    "practice": "در یک تابع محاسبه میانگین، شروع و پایان موفق محاسبه را ثبت کن."
+  },
+  {
+    "id": 30,
+    "cat": "فایل و JSON",
+    "title": "خواندن تنظیمات با مقدار پیش‌فرض",
+    "level": "متوسط",
+    "goal": "خواندن تنظیمات JSON و استفاده از مقدارهای پیش‌فرض در صورت نبود فایل.",
+    "code": "import json\nfrom pathlib import Path\n\nconfig_file = Path(\"config.json\")\ndefaults = {\"language\": \"fa\", \"items\": 10}\n\nif config_file.exists():\n    settings = json.loads(config_file.read_text(encoding=\"utf-8\"))\nelse:\n    settings = defaults.copy()\n\nprint(settings[\"language\"])",
+    "output": "اگر فایل وجود نداشته باشد: fa",
+    "lines": [
+      "Path مسیر فایل تنظیمات را نگه می‌دارد.",
+      "exists بررسی می‌کند فایل وجود دارد یا نه.",
+      "read_text محتوای فایل را با UTF-8 می‌خواند.",
+      "json.loads متن JSON را به ساختار پایتون تبدیل می‌کند.",
+      "copy یک دیکشنری مستقل از مقدارهای پیش‌فرض می‌سازد."
+    ],
+    "practice": "اگر کلید language در فایل نبود، مقدار fa را به تنظیمات اضافه کن."
+  },
+  {
+    "id": 31,
+    "cat": "فایل و پوشه",
+    "title": "پیمایش فایل‌های متنی با pathlib",
+    "level": "متوسط",
+    "goal": "یافتن فایل‌های txt در پوشه انتخاب‌شده و خواندن امن آن‌ها.",
+    "code": "from pathlib import Path\n\nfolder = Path(\"notes\")\nfor file_path in folder.glob(\"*.txt\"):\n    try:\n        content = file_path.read_text(encoding=\"utf-8\")\n        print(file_path.name, len(content))\n    except (OSError, UnicodeDecodeError) as error:\n        print(\"خواندن فایل ناموفق بود:\", error)",
+    "output": "برای هر فایل متنی، نام و تعداد نویسه‌ها نمایش داده می‌شود.",
+    "lines": [
+      "Path یک مسیر قابل مدیریت می‌سازد.",
+      "glob با الگوی *.txt فایل‌های متنی را پیدا می‌کند.",
+      "read_text محتوای هر فایل را می‌خواند.",
+      "try/except خطاهای دسترسی یا رمزگذاری را مدیریت می‌کند.",
+      "len تعداد نویسه‌های متن را برمی‌گرداند."
+    ],
+    "practice": "فقط فایل‌هایی را نمایش بده که عبارت Python در متن آن‌ها وجود دارد."
+  },
+  {
+    "id": 32,
+    "cat": "داده و CSV",
+    "title": "اعتبارسنجی ردیف‌های CSV",
+    "level": "متوسط",
+    "goal": "خواندن داده جدولی و جداکردن ردیف‌های معتبر از نامعتبر.",
+    "code": "import csv\n\nvalid = []\nwith open(\"grades.csv\", newline=\"\", encoding=\"utf-8\") as file:\n    for row in csv.DictReader(file):\n        try:\n            score = float(row[\"score\"])\n            if 0 <= score <= 20:\n                valid.append((row[\"name\"], score))\n        except (ValueError, KeyError):\n            print(\"ردیف نامعتبر:\", row)\n\nprint(\"تعداد معتبر:\", len(valid))",
+    "output": "تعداد معتبر: تعداد ردیف‌های دارای نمره عددی بین صفر و بیست",
+    "lines": [
+      "csv.DictReader هر ردیف را به صورت دیکشنری می‌خواند.",
+      "float مقدار نمره را به عدد اعشاری تبدیل می‌کند.",
+      "شرط بازه نمره را بررسی می‌کند.",
+      "ردیف معتبر به فهرست اضافه می‌شود.",
+      "ValueError یا KeyError برای داده نامعتبر مدیریت می‌شود."
+    ],
+    "practice": "میانگین نمره‌های معتبر را حساب و نمایش بده."
+  },
+  {
+    "id": 33,
+    "cat": "توابع و خطاها",
+    "title": "اعتبارسنجی نمره در تابع",
+    "level": "متوسط",
+    "goal": "ساخت تابع قابل استفاده مجدد برای بررسی محدوده عدد.",
+    "code": "def validate_score(value):\n    score = float(value)\n    if not 0 <= score <= 20:\n        raise ValueError(\"نمره باید بین صفر و بیست باشد.\")\n    return score\n\ntry:\n    print(validate_score(\"18.5\"))\nexcept ValueError as error:\n    print(\"خطا:\", error)",
+    "output": "18.5",
+    "lines": [
+      "تابع validate_score یک مقدار دریافت می‌کند.",
+      "float مقدار متنی عددی را به عدد تبدیل می‌کند.",
+      "شرط زنجیره‌ای بررسی می‌کند عدد در بازه صفر تا بیست باشد.",
+      "raise خطای مشخصی ایجاد می‌کند اگر مقدار خارج از بازه باشد.",
+      "return مقدار معتبر را برمی‌گرداند."
+    ],
+    "practice": "تابع مشابهی برای اعتبارسنجی سن بین صفر تا ۱۲۰ بساز."
+  },
+  {
+    "id": 34,
+    "cat": "تاریخ و گزارش",
+    "title": "ساخت گزارش متنی",
+    "level": "متوسط",
+    "goal": "ترکیب داده‌ها و ذخیره گزارش خوانا در فایل.",
+    "code": "from pathlib import Path\nfrom datetime import datetime\n\nstudents = [(\"سارا\", 19), (\"علی\", 15)]\naverage = sum(score for name, score in students) / len(students)\nreport = [\n    \"گزارش نمره‌ها\",\n    datetime.now().strftime(\"%Y-%m-%d %H:%M\"),\n    *(f\"{name}: {score}\" for name, score in students),\n    f\"میانگین: {average:.2f}\"\n]\nPath(\"report.txt\").write_text(\"\\n\".join(report), encoding=\"utf-8\")",
+    "output": "گزارش در فایل report.txt ذخیره می‌شود.",
+    "lines": [
+      "datetime.now زمان فعلی را می‌گیرد.",
+      "strftime زمان را به متن با قالب مشخص تبدیل می‌کند.",
+      "عبارت مولد، نام و نمره هر دانشجو را به خط گزارش تبدیل می‌کند.",
+      "average میانگین نمره‌ها را محاسبه می‌کند.",
+      "join خط‌ها را به یک متن پیوسته تبدیل می‌کند.",
+      "write_text گزارش را با UTF-8 ذخیره می‌کند."
+    ],
+    "practice": "بالاترین نمره را نیز به گزارش اضافه کن."
+  },
+  {
+    "id": 35,
+    "cat": "ساختار برنامه",
+    "title": "جداکردن منطق برنامه از رابط کاربر",
+    "level": "متوسط",
+    "goal": "قرار دادن توابع اصلی در یک فایل و استفاده از آن‌ها در فایل برنامه.",
+    "code": "# gradebook.py\ndef class_average(scores):\n    if not scores:\n        raise ValueError(\"فهرست خالی است\")\n    return sum(scores) / len(scores)\n\n# app.py\n# from gradebook import class_average\n# print(class_average([12, 16, 20]))",
+    "output": "16.0",
+    "lines": [
+      "فایل gradebook.py منطق محاسبه را نگه می‌دارد.",
+      "تابع از تقسیم بر فهرست خالی جلوگیری می‌کند.",
+      "sum مجموع نمره‌ها و len تعداد آن‌ها را می‌دهد.",
+      "در app.py تابع از ماژول وارد می‌شود.",
+      "این جداسازی تست، توسعه و نگهداری برنامه را آسان‌تر می‌کند."
+    ],
+    "practice": "تابع result_label را به gradebook.py اضافه کن و در app.py فراخوانی کن."
+  },
+  {
+    "id": 36,
+    "cat": "برنامه‌نویسی شیءگرا",
+    "title": "پروژه کتاب با کلاس",
+    "level": "متوسط",
+    "goal": "ساخت شیء کتاب و تغییر وضعیت خوانده‌شدن آن.",
+    "code": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n        self.is_read = False\n\n    def mark_as_read(self):\n        self.is_read = True\n\nbook = Book(\"Python\", \"Sample Author\")\nbook.mark_as_read()\nprint(book.title, book.is_read)",
+    "output": "Python True",
+    "lines": [
+      "class Book الگوی ساخت اشیای کتاب را تعریف می‌کند.",
+      "__init__ هنگام ساخته‌شدن شیء اجرا می‌شود.",
+      "self.title و self.author ویژگی‌های هر کتاب هستند.",
+      "is_read در آغاز False است.",
+      "متد mark_as_read وضعیت همان شیء را تغییر می‌دهد."
+    ],
+    "practice": "متدی اضافه کن که نام نویسنده و وضعیت کتاب را در یک جمله برگرداند."
+  },
+  {
+    "id": 37,
+    "cat": "برنامه‌نویسی شیءگرا",
+    "title": "حساب تمرینی با اعتبارسنجی",
+    "level": "متوسط",
+    "goal": "تمرین کپسوله‌سازی و کنترل مقدارهای ورودی در یک کلاس آموزشی.",
+    "code": "class PracticeAccount:\n    def __init__(self, balance=0):\n        if balance < 0:\n            raise ValueError(\"موجودی منفی مجاز نیست\")\n        self._balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"مبلغ باید مثبت باشد\")\n        self._balance += amount\n\n    @property\n    def balance(self):\n        return self._balance\n\naccount = PracticeAccount(100)\naccount.deposit(25)\nprint(account.balance)",
+    "output": "125",
+    "lines": [
+      "این کلاس فقط یک شبیه‌سازی آموزشی است.",
+      "__init__ مقدار آغازین را بررسی می‌کند.",
+      "_balance با قرارداد نام‌گذاری به‌عنوان ویژگی داخلی مشخص شده است.",
+      "deposit مبلغ مثبت را به موجودی تمرینی می‌افزاید.",
+      "property امکان خواندن کنترل‌شده موجودی را می‌دهد."
+    ],
+    "practice": "متد برداشت تمرینی بساز که برداشت بیشتر از موجودی را رد کند."
+  },
+  {
+    "id": 38,
+    "cat": "وراثت و چندریختی",
+    "title": "شکل‌ها با وراثت",
+    "level": "متوسط",
+    "goal": "استفاده از کلاس پایه و بازنویسی متد در کلاس‌های فرزند.",
+    "code": "class Shape:\n    def area(self):\n        raise NotImplementedError\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\nshape = Rectangle(4, 3)\nprint(shape.area())",
+    "output": "12",
+    "lines": [
+      "Shape کلاس پایه است.",
+      "area در کلاس پایه قرارداد محاسبه مساحت را مشخص می‌کند.",
+      "Rectangle از Shape ارث می‌برد.",
+      "سازنده طول و عرض را در ویژگی‌ها ذخیره می‌کند.",
+      "Rectangle متد area را با فرمول مستطیل پیاده‌سازی می‌کند."
+    ],
+    "practice": "کلاس Circle را با شعاع و مساحت تقریبی pi*r*r اضافه کن."
+  },
+  {
+    "id": 39,
+    "cat": "وراثت و چندریختی",
+    "title": "پرداخت کارمند با چندریختی",
+    "level": "متوسط",
+    "goal": "فراخوانی یک نام متد با رفتار متفاوت در کلاس‌های مختلف.",
+    "code": "class Employee:\n    def payment(self):\n        raise NotImplementedError\n\nclass MonthlyEmployee(Employee):\n    def __init__(self, salary):\n        self.salary = salary\n\n    def payment(self):\n        return self.salary\n\nclass HourlyEmployee(Employee):\n    def __init__(self, hours, rate):\n        self.hours = hours\n        self.rate = rate\n\n    def payment(self):\n        return self.hours * self.rate\n\nworkers = [MonthlyEmployee(1200), HourlyEmployee(10, 15)]\nfor worker in workers:\n    print(worker.payment())",
+    "output": "1200\n150",
+    "lines": [
+      "Employee کلاس پایه برای انواع کارمند است.",
+      "MonthlyEmployee پرداخت ثابت ماهانه را برمی‌گرداند.",
+      "HourlyEmployee پرداخت را از ساعت ضربدر نرخ محاسبه می‌کند.",
+      "هر دو کلاس متد payment دارند اما پیاده‌سازی متفاوت است.",
+      "حلقه بدون دانستن نوع دقیق شیء همان متد را فراخوانی می‌کند."
+    ],
+    "practice": "کلاس کارمند پروژه‌ای بساز که مبلغ هر پروژه را برگرداند."
+  },
+  {
+    "id": 40,
+    "cat": "کلاس و فهرست‌ها",
+    "title": "سبد خرید شیءگرا",
+    "level": "متوسط",
+    "goal": "نگهداری چند کالا و محاسبه مجموع قیمت با کلاس‌ها.",
+    "code": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price):\n        if price < 0:\n            raise ValueError(\"قیمت نامعتبر است\")\n        self.items.append({\"name\": name, \"price\": price})\n\n    def total(self):\n        return sum(item[\"price\"] for item in self.items)\n\ncart = Cart()\ncart.add(\"Notebook\", 30)\ncart.add(\"Pen\", 5)\nprint(cart.total())",
+    "output": "35",
+    "lines": [
+      "Cart یک سبد خرید می‌سازد.",
+      "items فهرست کالاهای سبد است.",
+      "add پیش از افزودن، قیمت منفی را رد می‌کند.",
+      "هر کالا به شکل دیکشنری نام و قیمت دارد.",
+      "total با عبارت مولد قیمت‌ها را جمع می‌کند."
+    ],
+    "practice": "متدی بساز که تعداد کالاها را برگرداند."
+  },
+  {
+    "id": 41,
+    "cat": "کلاس و آزمون",
+    "title": "آزمون چندگزینه‌ای با کلاس",
+    "level": "متوسط",
+    "goal": "مدل‌سازی پرسش و پاسخ و محاسبه امتیاز.",
+    "code": "class Question:\n    def __init__(self, text, answer):\n        self.text = text\n        self.answer = answer\n\nquestions = [\n    Question(\"2 + 2 چند است؟\", \"4\"),\n    Question(\"نام زبان ما چیست؟\", \"Python\")\n]\nscore = 0\nfor question in questions:\n    print(question.text)\n    user_answer = input(\"پاسخ: \").strip()\n    if user_answer.lower() == question.answer.lower():\n        score += 1\nprint(\"امتیاز:\", score, \"از\", len(questions))",
+    "output": "خروجی به پاسخ‌هایی که کاربر وارد می‌کند بستگی دارد.",
+    "lines": [
+      "Question داده‌های هر پرسش را کنار هم نگه می‌دارد.",
+      "فهرست questions دو شیء پرسش دارد.",
+      "score امتیاز را از صفر آغاز می‌کند.",
+      "حلقه هر پرسش را نمایش می‌دهد و پاسخ می‌گیرد.",
+      "lower مقایسه متن را نسبت به بزرگی حروف بی‌تفاوت می‌کند."
+    ],
+    "practice": "برای هر پرسش یک توضیح پاسخ درست نیز ذخیره کن."
+  },
+  {
+    "id": 42,
+    "cat": "فایل و JSON",
+    "title": "ذخیره کارها با کلاس و JSON",
+    "level": "متوسط",
+    "goal": "تبدیل فهرست اشیا به داده JSON و ذخیره محلی.",
+    "code": "import json\nfrom pathlib import Path\n\nclass Task:\n    def __init__(self, title, done=False):\n        self.title = title\n        self.done = done\n\ntasks = [Task(\"تمرین پایتون\"), Task(\"مرور درس\", True)]\ndata = [{\"title\": task.title, \"done\": task.done} for task in tasks]\nPath(\"tasks.json\").write_text(\n    json.dumps(data, ensure_ascii=False, indent=2),\n    encoding=\"utf-8\"\n)\nprint(\"تعداد کارها:\", len(data))",
+    "output": "تعداد کارها: 2",
+    "lines": [
+      "json برای تبدیل داده پایتون به قالب JSON استفاده می‌شود.",
+      "Task ساختار هر کار را تعریف می‌کند.",
+      "فهرست tasks دو شیء کار دارد.",
+      "عبارت مولد ویژگی‌های هر شیء را به دیکشنری تبدیل می‌کند.",
+      "ensure_ascii=False حروف فارسی را خوانا نگه می‌دارد.",
+      "write_text داده را در فایل محلی ذخیره می‌کند."
+    ],
+    "practice": "فایل tasks.json را بخوان و کارهای انجام‌شده را جداگانه نمایش بده."
+  },
+  {
+    "id": 43,
+    "cat": "کلاس و مدیریت داده",
+    "title": "مدیریت موجودی کالا",
+    "level": "متوسط",
+    "goal": "مدیریت نام کالا و تعداد موجودی با متدهای کلاس.",
+    "code": "class Product:\n    def __init__(self, name, quantity):\n        if quantity < 0:\n            raise ValueError(\"تعداد منفی مجاز نیست\")\n        self.name = name\n        self.quantity = quantity\n\n    def add_stock(self, amount):\n        if amount <= 0:\n            raise ValueError(\"مقدار باید مثبت باشد\")\n        self.quantity += amount\n\n    def describe(self):\n        return f\"{self.name}: {self.quantity} عدد\"\n\nitem = Product(\"Notebook\", 8)\nitem.add_stock(4)\nprint(item.describe())",
+    "output": "Notebook: 12 عدد",
+    "lines": [
+      "Product الگوی ساخت کالا است.",
+      "سازنده تعداد آغازین منفی را نمی‌پذیرد.",
+      "add_stock مقدار مثبت را به موجودی می‌افزاید.",
+      "describe یک گزارش متنی از کالا برمی‌گرداند.",
+      "شیء item وضعیت مستقل یک کالا را نگه می‌دارد."
+    ],
+    "practice": "متد کاهش موجودی اضافه کن که اجازه ندهد تعداد منفی شود."
+  },
+  {
+    "id": 44,
+    "cat": "کلاس و پیگیری",
+    "title": "پیگیری زمان مطالعه",
+    "level": "متوسط",
+    "goal": "جمع‌کردن دقیقه‌های مطالعه و محاسبه ساعت.",
+    "code": "class StudyTracker:\n    def __init__(self, subject):\n        self.subject = subject\n        self.minutes = 0\n\n    def add_session(self, minutes):\n        if minutes <= 0:\n            raise ValueError(\"زمان باید مثبت باشد\")\n        self.minutes += minutes\n\n    def summary(self):\n        hours = self.minutes / 60\n        return f\"{self.subject}: {self.minutes} دقیقه ({hours:.1f} ساعت)\"\n\ntracker = StudyTracker(\"Python\")\ntracker.add_session(45)\ntracker.add_session(30)\nprint(tracker.summary())",
+    "output": "Python: 75 دقیقه (1.2 ساعت)",
+    "lines": [
+      "StudyTracker موضوع مطالعه و زمان کل را نگه می‌دارد.",
+      "minutes از صفر شروع می‌شود.",
+      "add_session مدت معتبر را به مجموع اضافه می‌کند.",
+      "summary دقیقه را به ساعت تبدیل می‌کند.",
+      "f-string گزارش خوانا می‌سازد."
+    ],
+    "practice": "فهرستی از جلسه‌ها و میانگین مدت هر جلسه را نیز نگهداری کن."
+  },
+  {
+    "id": 45,
+    "cat": "کلاس و سفارش",
+    "title": "مدیریت سفارش آموزشی",
+    "level": "متوسط",
+    "goal": "ساخت شیء سفارش و تغییر وضعیت آن با متد.",
+    "code": "class Order:\n    def __init__(self, order_id, total):\n        if total < 0:\n            raise ValueError(\"مبلغ نامعتبر است\")\n        self.order_id = order_id\n        self.total = total\n        self.status = \"ثبت‌شده\"\n\n    def mark_completed(self):\n        self.status = \"تکمیل‌شده\"\n\n    def summary(self):\n        return f\"سفارش {self.order_id}: {self.status}، مبلغ {self.total}\"\n\norder = Order(101, 250)\norder.mark_completed()\nprint(order.summary())",
+    "output": "سفارش 101: تکمیل‌شده، مبلغ 250",
+    "lines": [
+      "Order الگوی ساخت سفارش را تعریف می‌کند.",
+      "سازنده شناسه، مبلغ و وضعیت اولیه را تنظیم می‌کند.",
+      "مبلغ منفی با ValueError رد می‌شود.",
+      "mark_completed وضعیت سفارش را تغییر می‌دهد.",
+      "summary اطلاعات سفارش را به شکل متن برمی‌گرداند."
+    ],
+    "practice": "متد لغو سفارش بساز و نگذار سفارش تکمیل‌شده دوباره لغو شود."
+  },
+  {
+    "id": 46,
+    "cat": "رابط گرافیکی",
+    "title": "پنجرهٔ نخستین برنامه",
+    "level": "مبتدی",
+    "goal": "ساخت پنجرهٔ Tkinter و عنوان",
+    "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"اولین برنامه\")\nroot.geometry(\"420x260\")\ntk.Label(root, text=\"سلام! به پایتون خوش آمدی\", font=(\"Arial\", 16)).pack(pady=35)\nroot.mainloop()",
+    "output": "پنجره‌ای با عنوان و پیام خوشامدگویی باز می‌شود.",
+    "lines": [
+      "Tk پنجره را می‌سازد؛ title عنوان را تنظیم می‌کند.",
+      "geometry اندازهٔ اولیه را تعیین می‌کند.",
+      "Label متن را نمایش می‌دهد و pack آن را می‌چیند.",
+      "mainloop رویدادهای پنجره را فعال نگه می‌دارد."
+    ],
+    "practice": "رنگ پس‌زمینه و اندازهٔ پنجره را تغییر بده."
+  },
+  {
+    "id": 47,
+    "cat": "رابط گرافیکی",
+    "title": "دکمهٔ تغییر پیام",
+    "level": "متوسط",
+    "goal": "اتصال کلیک به تابع",
+    "code": "import tkinter as tk\n\ndef change_message():\n    label.config(text=\"دکمه کلیک شد!\")\n\nroot = tk.Tk()\nroot.title(\"رویداد دکمه\")\nlabel = tk.Label(root, text=\"هنوز کلیک نکرده‌ای\")\nlabel.pack(pady=15)\ntk.Button(root, text=\"کلیک کن\", command=change_message).pack()\nroot.mainloop()",
+    "output": "با کلیک روی دکمه، متن برچسب تغییر می‌کند.",
+    "lines": [
+      "تابع change_message رفتار کلیک را تعریف می‌کند.",
+      "config متن Label را تغییر می‌دهد.",
+      "command تابع را هنگام کلیک اجرا می‌کند."
+    ],
+    "practice": "یک دکمهٔ بازنشانی اضافه کن."
+  },
+  {
+    "id": 48,
+    "cat": "رابط گرافیکی",
+    "title": "دریافت نام در فرم",
+    "level": "متوسط",
+    "goal": "خواندن ورودی با Entry",
+    "code": "import tkinter as tk\n\ndef greet():\n    name = name_entry.get().strip()\n    result.config(text=f\"سلام {name}!\" if name else \"لطفاً نام را وارد کن.\")\n\nroot = tk.Tk()\nroot.title(\"فرم نام\")\nname_entry = tk.Entry(root, width=28)\nname_entry.pack(pady=10)\ntk.Button(root, text=\"نمایش پیام\", command=greet).pack()\nresult = tk.Label(root, text=\"\")\nresult.pack(pady=10)\nroot.mainloop()",
+    "output": "با واردکردن نام، پیام خوشامد نمایش داده می‌شود.",
+    "lines": [
+      "Entry کادر ورودی است.",
+      "get متن را می‌خواند و strip فاصله‌های کناری را حذف می‌کند.",
+      "شرط، ورودی خالی را مدیریت می‌کند."
+    ],
+    "practice": "یک کادر جداگانه برای شهر اضافه کن."
+  },
+  {
+    "id": 49,
+    "cat": "رابط گرافیکی",
+    "title": "شمارندهٔ کلیک",
+    "level": "متوسط",
+    "goal": "به‌روزرسانی مقدار در رابط",
+    "code": "import tkinter as tk\n\ncount = 0\n\ndef increase():\n    global count\n    count += 1\n    counter_label.config(text=f\"تعداد کلیک: {count}\")\n\nroot = tk.Tk()\nroot.title(\"شمارنده\")\ncounter_label = tk.Label(root, text=\"تعداد کلیک: 0\")\ncounter_label.pack(pady=12)\ntk.Button(root, text=\"افزایش\", command=increase).pack()\nroot.mainloop()",
+    "output": "هر کلیک شمارنده را یک واحد افزایش می‌دهد.",
+    "lines": [
+      "count مقدار را نگه می‌دارد.",
+      "global اجازه می‌دهد تابع متغیر بیرونی را تغییر دهد.",
+      "config مقدار تازه را نمایش می‌دهد."
+    ],
+    "practice": "دکمهٔ بازنشانی شمارنده بساز."
+  },
+  {
+    "id": 50,
+    "cat": "رابط گرافیکی",
+    "title": "تبدیل دما در پنجره",
+    "level": "متوسط",
+    "goal": "ورودی عددی و مدیریت خطا",
+    "code": "import tkinter as tk\n\ndef convert():\n    try:\n        celsius = float(entry.get())\n        fahrenheit = celsius * 9 / 5 + 32\n        result.config(text=f\"فارنهایت: {fahrenheit:.1f}\")\n    except ValueError:\n        result.config(text=\"یک عدد معتبر وارد کن.\")\n\nroot = tk.Tk()\nroot.title(\"تبدیل دما\")\nentry = tk.Entry(root)\nentry.pack(pady=8)\ntk.Button(root, text=\"تبدیل\", command=convert).pack()\nresult = tk.Label(root, text=\"نتیجه\")\nresult.pack(pady=8)\nroot.mainloop()",
+    "output": "برای ورودی 25 نتیجهٔ 77.0 فارنهایت نمایش داده می‌شود.",
+    "lines": [
+      "float متن را به عدد اعشاری تبدیل می‌کند.",
+      "فرمول تبدیل سلسیوس به فارنهایت اجرا می‌شود.",
+      "ValueError ورودی نامعتبر را مدیریت می‌کند."
+    ],
+    "practice": "واحد سلسیوس را کنار ورودی بنویس."
+  },
+  {
+    "id": 51,
+    "cat": "رابط گرافیکی",
+    "title": "فهرست کارهای روزانه",
+    "level": "متوسط",
+    "goal": "افزودن آیتم به Listbox",
+    "code": "import tkinter as tk\n\ndef add_task():\n    task = task_entry.get().strip()\n    if task:\n        task_list.insert(tk.END, task)\n        task_entry.delete(0, tk.END)\n\nroot = tk.Tk()\nroot.title(\"فهرست کارها\")\ntask_entry = tk.Entry(root, width=30)\ntask_entry.pack(pady=8)\ntk.Button(root, text=\"افزودن کار\", command=add_task).pack()\ntask_list = tk.Listbox(root, width=38, height=8)\ntask_list.pack(pady=8)\nroot.mainloop()",
+    "output": "متن ورودی به انتهای فهرست اضافه می‌شود.",
+    "lines": [
+      "Listbox فهرست دیداری است.",
+      "insert(tk.END, task) آیتم را به انتها می‌افزاید.",
+      "delete کادر ورودی را پاک می‌کند."
+    ],
+    "practice": "برای هر کار قابلیت علامت‌گذاری انجام‌شده بساز."
+  },
+  {
+    "id": 52,
+    "cat": "رابط گرافیکی",
+    "title": "حذف مورد انتخاب‌شده",
+    "level": "متوسط",
+    "goal": "کار با انتخاب در Listbox",
+    "code": "import tkinter as tk\n\ndef remove_selected():\n    selection = items.curselection()\n    if selection:\n        items.delete(selection[0])\n\nroot = tk.Tk()\nroot.title(\"مدیریت فهرست\")\nitems = tk.Listbox(root, width=32)\nfor value in [\"کتاب\", \"دفتر\", \"قلم\"]:\n    items.insert(tk.END, value)\nitems.pack(pady=10)\ntk.Button(root, text=\"حذف انتخاب\", command=remove_selected).pack()\nroot.mainloop()",
+    "output": "با انتخاب یک مورد و کلیک، همان مورد حذف می‌شود.",
+    "lines": [
+      "curselection اندیس انتخاب را برمی‌گرداند.",
+      "شرط بررسی می‌کند انتخابی وجود داشته باشد.",
+      "delete عضو انتخاب‌شده را حذف می‌کند."
+    ],
+    "practice": "پیش از حذف، عنوان مورد را در Label نمایش بده."
+  },
+  {
+    "id": 53,
+    "cat": "رابط گرافیکی",
+    "title": "ذخیره یادداشت متنی",
+    "level": "متوسط",
+    "goal": "ذخیرهٔ متن با pathlib",
+    "code": "from pathlib import Path\nimport tkinter as tk\n\nFILE_PATH = Path(\"my_note.txt\")\n\ndef save_note():\n    content = note.get(\"1.0\", tk.END).strip()\n    FILE_PATH.write_text(content, encoding=\"utf-8\")\n    status.config(text=\"یادداشت ذخیره شد.\")\n\nroot = tk.Tk()\nroot.title(\"یادداشت محلی\")\nnote = tk.Text(root, width=42, height=10)\nnote.pack(padx=10, pady=10)\ntk.Button(root, text=\"ذخیره یادداشت\", command=save_note).pack()\nstatus = tk.Label(root, text=\"\")\nstatus.pack(pady=6)\nroot.mainloop()",
+    "output": "متن در فایل my_note.txt در پوشهٔ اجرای برنامه ذخیره می‌شود.",
+    "lines": [
+      "Path مسیر فایل را نگه می‌دارد.",
+      "Text کادر چندخطی است و get متن را می‌خواند.",
+      "write_text متن را با UTF-8 ذخیره می‌کند."
+    ],
+    "practice": "دکمهٔ بازکردن و نمایش یادداشت ذخیره‌شده اضافه کن."
+  },
+  {
+    "id": 54,
+    "cat": "رابط گرافیکی",
+    "title": "ماشین‌حساب گرافیکی",
+    "level": "متوسط",
+    "goal": "فرم محاسبه و اعتبارسنجی",
+    "code": "import tkinter as tk\n\ndef calculate():\n    try:\n        first = float(first_entry.get())\n        second = float(second_entry.get())\n        operation = operation_var.get()\n        if operation == \"+\":\n            answer = first + second\n        elif operation == \"-\":\n            answer = first - second\n        elif operation == \"*\":\n            answer = first * second\n        else:\n            if second == 0:\n                raise ZeroDivisionError\n            answer = first / second\n        result.config(text=f\"نتیجه: {answer:g}\")\n    except ValueError:\n        result.config(text=\"هر دو ورودی باید عدد باشند.\")\n    except ZeroDivisionError:\n        result.config(text=\"تقسیم بر صفر مجاز نیست.\")\n\nroot = tk.Tk()\nroot.title(\"ماشین حساب\")\nfirst_entry = tk.Entry(root)\nsecond_entry = tk.Entry(root)\nfirst_entry.pack(pady=4)\nsecond_entry.pack(pady=4)\noperation_var = tk.StringVar(value=\"+\")\ntk.OptionMenu(root, operation_var, \"+\", \"-\", \"*\", \"/\").pack()\ntk.Button(root, text=\"محاسبه\", command=calculate).pack(pady=6)\nresult = tk.Label(root, text=\"نتیجه\")\nresult.pack()\nroot.mainloop()",
+    "output": "برای ورودی‌های 12 و 4 و عملگر +، نتیجه 16 است.",
+    "lines": [
+      "StringVar عملگر را نگه می‌دارد.",
+      "OptionMenu گزینه‌ها را نمایش می‌دهد.",
+      "شرط‌ها عملیات را انتخاب می‌کنند.",
+      "ValueError و ZeroDivisionError جداگانه مدیریت می‌شوند."
+    ],
+    "practice": "دکمهٔ پاک‌کردن ورودی‌ها اضافه کن."
+  },
+  {
+    "id": 55,
+    "cat": "رابط گرافیکی",
+    "title": "فرم ثبت دانشجو",
+    "level": "متوسط",
+    "goal": "ترکیب ورودی و انتخاب گزینه",
+    "code": "import tkinter as tk\n\ndef show_student():\n    name = name_entry.get().strip()\n    course = course_var.get()\n    if not name:\n        output.config(text=\"نام را وارد کن.\")\n        return\n    output.config(text=f\"نام: {name}\\nرشته: {course}\")\n\nroot = tk.Tk()\nroot.title(\"ثبت اطلاعات آموزشی\")\nname_entry = tk.Entry(root, width=28)\nname_entry.pack(pady=6)\ncourse_var = tk.StringVar(value=\"مهندسی نرم‌افزار\")\ntk.OptionMenu(root, course_var, \"مهندسی نرم‌افزار\", \"علوم کامپیوتر\", \"ریاضی\").pack()\ntk.Button(root, text=\"نمایش اطلاعات\", command=show_student).pack(pady=8)\noutput = tk.Label(root, text=\"\", justify=\"left\")\noutput.pack(pady=8)\nroot.mainloop()",
+    "output": "با واردکردن نام، نام و رشتهٔ انتخاب‌شده نمایش داده می‌شود.",
+    "lines": [
+      "StringVar مقدار انتخابی را نگه می‌دارد.",
+      "OptionMenu گزینه‌ها را می‌سازد.",
+      "return تابع را در صورت نام خالی متوقف می‌کند.",
+      "Label خروجی را نشان می‌دهد."
+    ],
+    "practice": "اطلاعات فرم را در فایل CSV ذخیره کن."
+  },
+  {
+    "id": 56,
+    "cat": "فهرست‌ها",
+    "title": "ساخت فهرست با List Comprehension",
+    "level": "متوسط",
+    "goal": "ساخت فهرست تازه از روی یک بازه با یک عبارت کوتاه و خوانا.",
+    "code": "squares = [number ** 2 for number in range(1, 6)]\nprint(squares)",
+    "output": "[1, 4, 9, 16, 25]",
+    "lines": [
+      "عبارت داخل کروشه یک فهرست تازه می‌سازد.",
+      "number در هر دور یکی از عددهای بازه را می‌گیرد.",
+      "** 2 توان دوم عدد را محاسبه می‌کند.",
+      "range(1, 6) عددهای ۱ تا ۵ را تولید می‌کند.",
+      "نتیجه هر دور به فهرست squares افزوده می‌شود."
+    ],
+    "practice": "فهرستی از مکعب عددهای ۱ تا ۸ بساز."
+  },
+  {
+    "id": 57,
+    "cat": "حلقه‌ها",
+    "title": "استفاده از enumerate برای شماره‌گذاری",
+    "level": "متوسط",
+    "goal": "دریافت هم‌زمان شماره و مقدار هنگام پیمایش فهرست.",
+    "code": "subjects = [\"Python\", \"Math\", \"English\"]\nfor index, subject in enumerate(subjects, start=1):\n    print(index, subject)",
+    "output": "1 Python\n2 Math\n3 English",
+    "lines": [
+      "subjects فهرستی از سه مضمون است.",
+      "enumerate شماره و مقدار هر عضو را هم‌زمان تولید می‌کند.",
+      "start=1 شماره‌گذاری را از یک آغاز می‌کند.",
+      "index شماره فعلی و subject متن مضمون را نگه می‌دارد.",
+      "print هر شماره و مضمون را نمایش می‌دهد."
+    ],
+    "practice": "فهرست پنج نام را با شماره‌گذاری از ۱ چاپ کن."
+  },
+  {
+    "id": 58,
+    "cat": "حلقه‌ها",
+    "title": "ترکیب دو فهرست با zip",
+    "level": "متوسط",
+    "goal": "پیمایش هم‌زمان اعضای دو فهرست هم‌اندازه.",
+    "code": "names = [\"Amin\", \"Sara\", \"Omid\"]\nscores = [18, 20, 16]\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")",
+    "output": "Amin: 18\nSara: 20\nOmid: 16",
+    "lines": [
+      "فهرست names نام‌ها را نگه می‌دارد.",
+      "فهرست scores نمره‌های متناظر را نگه می‌دارد.",
+      "zip اعضای هم‌موقعیت دو فهرست را جفت می‌کند.",
+      "در هر دور، یک نام و نمره در متغیرها قرار می‌گیرد.",
+      "f-string خروجی خوانا می‌سازد."
+    ],
+    "practice": "دو فهرست از نام کالاها و قیمت‌ها بساز و آن‌ها را کنار هم چاپ کن."
+  },
+  {
+    "id": 60,
+    "cat": "دیکشنری",
+    "title": "خواندن امن مقدار با get",
+    "level": "متوسط",
+    "goal": "جلوگیری از خطای KeyError هنگام نبودن یک کلید در دیکشنری.",
+    "code": "student = {\"name\": \"Mina\", \"score\": 19}\ncity = student.get(\"city\", \"ثبت نشده\")\nprint(city)",
+    "output": "ثبت نشده",
+    "lines": [
+      "student یک دیکشنری با نام و نمره است.",
+      "get مقدار مربوط به کلید city را جست‌وجو می‌کند.",
+      "چون city وجود ندارد، مقدار پیش‌فرض ثبت نشده برگردانده می‌شود.",
+      "این روش برای کلیدهای اختیاری از KeyError جلوگیری می‌کند."
+    ],
+    "practice": "با get مقدار اختیاری phone را با پیش‌فرض «بدون شماره» بخوان."
+  },
+  {
+    "id": 61,
+    "cat": "مرتب‌سازی",
+    "title": "مرتب‌سازی داده با sorted و key",
+    "level": "متوسط",
+    "goal": "مرتب‌سازی فهرست دیکشنری‌ها بر اساس یک ویژگی مشخص.",
+    "code": "students = [\n    {\"name\": \"Ali\", \"score\": 15},\n    {\"name\": \"Sara\", \"score\": 19},\n    {\"name\": \"Omid\", \"score\": 17}\n]\nordered = sorted(students, key=lambda item: item[\"score\"], reverse=True)\nfor student in ordered:\n    print(student[\"name\"], student[\"score\"])",
+    "output": "Sara 19\nOmid 17\nAli 15",
+    "lines": [
+      "students فهرستی از دیکشنری‌های دانشجویان است.",
+      "sorted فهرست تازه‌ای بر اساس معیار انتخاب‌شده می‌سازد.",
+      "lambda یک تابع کوتاه می‌سازد که نمره هر دانشجو را برمی‌گرداند.",
+      "reverse=True ترتیب را از بزرگ به کوچک می‌کند.",
+      "حلقه نتیجه مرتب‌شده را نمایش می‌دهد."
+    ],
+    "practice": "فهرست کالاها را بر اساس قیمت از ارزان به گران مرتب کن."
+  },
+  {
+    "id": 62,
+    "cat": "فایل و پوشه",
+    "title": "ساخت پوشه و فایل با pathlib",
+    "level": "متوسط",
+    "goal": "ساخت پوشه در صورت نبودن و ایجاد یک فایل متنی در آن.",
+    "code": "from pathlib import Path\n\nfolder = Path(\"study_notes\")\nfolder.mkdir(exist_ok=True)\nfile_path = folder / \"lesson.txt\"\nfile_path.write_text(\"یادداشت درس پایتون\", encoding=\"utf-8\")\nprint(file_path.exists())",
+    "output": "True",
+    "lines": [
+      "Path مسیر پوشه را به شکل شیء مسیر نگه می‌دارد.",
+      "mkdir پوشه را ایجاد می‌کند.",
+      "exist_ok=True اجازه می‌دهد اگر پوشه از قبل وجود داشت خطا ندهد.",
+      "عملگر / نام فایل را به مسیر پوشه اضافه می‌کند.",
+      "write_text متن را با رمزگذاری UTF-8 ذخیره می‌کند.",
+      "exists وجود فایل را بررسی می‌کند."
+    ],
+    "practice": "فایل دوم به نام تمرین.txt بساز و یک جمله داخل آن ذخیره کن."
+  },
+  {
+    "id": 63,
+    "cat": "JSON",
+    "title": "ذخیره و بازیابی اطلاعات JSON",
+    "level": "متوسط",
+    "goal": "تبدیل دیکشنری پایتون به فایل JSON و خواندن دوباره آن.",
+    "code": "import json\nfrom pathlib import Path\n\nsettings = {\"language\": \"fa\", \"font_size\": 16}\npath = Path(\"settings.json\")\npath.write_text(json.dumps(settings, ensure_ascii=False, indent=2), encoding=\"utf-8\")\nloaded = json.loads(path.read_text(encoding=\"utf-8\"))\nprint(loaded[\"language\"])",
+    "output": "fa",
+    "lines": [
+      "json کتابخانه استاندارد کار با قالب JSON است.",
+      "settings یک دیکشنری پایتون است.",
+      "dumps دیکشنری را به متن JSON تبدیل می‌کند.",
+      "ensure_ascii=False متن فارسی را خوانا نگه می‌دارد.",
+      "write_text متن را در فایل ذخیره می‌کند.",
+      "read_text فایل را می‌خواند و loads آن را به دیکشنری تبدیل می‌کند."
+    ],
+    "practice": "نام و رنگ دلخواه را در فایل profile.json ذخیره کن و دوباره بخوان."
+  },
+  {
+    "id": 64,
+    "cat": "توابع",
+    "title": "پارامتر پیش‌فرض در تابع",
+    "level": "متوسط",
+    "goal": "تعیین مقدار پیش‌فرض برای پارامتری که هنگام فراخوانی ممکن است داده نشود.",
+    "code": "def welcome(name, language=\"fa\"):\n    if language == \"fa\":\n        return f\"سلام {name}\"\n    return f\"Hello {name}\"\n\nprint(welcome(\"سارا\"))\nprint(welcome(\"Ali\", \"en\"))",
+    "output": "سلام سارا\nHello Ali",
+    "lines": [
+      "تابع welcome دو پارامتر می‌گیرد.",
+      "name باید هنگام فراخوانی داده شود.",
+      "language مقدار پیش‌فرض fa دارد.",
+      "اگر زبان fa باشد پیام فارسی برگردانده می‌شود.",
+      "در غیر این صورت پیام انگلیسی برگردانده می‌شود.",
+      "فراخوانی دوم مقدار en را به‌صورت صریح می‌فرستد."
+    ],
+    "practice": "تابعی بساز که نام کالا و تعداد آن را بگیرد؛ تعداد پیش‌فرض ۱ باشد."
+  },
+  {
+    "id": 65,
+    "cat": "آزمون و تست",
+    "title": "بررسی چند حالت با unittest",
+    "level": "متوسط",
+    "goal": "نوشتن چند آزمون برای تابعی که میانگین دو عدد را محاسبه می‌کند.",
+    "code": "import unittest\n\ndef average(a, b):\n    return (a + b) / 2\n\nclass AverageTests(unittest.TestCase):\n    def test_two_positive_numbers(self):\n        self.assertEqual(average(10, 20), 15)\n\n    def test_negative_and_positive(self):\n        self.assertEqual(average(-2, 2), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "output": "Ran 2 tests ... OK",
+    "lines": [
+      "unittest ابزار استاندارد پایتون برای آزمون خودکار است.",
+      "average میانگین دو عدد را برمی‌گرداند.",
+      "کلاس AverageTests مجموعه آزمون‌ها را نگه می‌دارد.",
+      "نام هر تابع آزمون با test_ آغاز می‌شود.",
+      "assertEqual مقدار واقعی را با مقدار مورد انتظار مقایسه می‌کند.",
+      "بخش پایانی آزمون‌ها را هنگام اجرای مستقیم فایل راه‌اندازی می‌کند."
+    ],
+    "practice": "یک آزمون برای دو عدد اعشاری به کلاس اضافه کن."
+  },
+  {
+    "id": 66,
+    "cat": "پایگاه داده",
+    "title": "ساخت جدول و ثبت داده در SQLite",
+    "level": "متوسط",
+    "goal": "ساخت پایگاه داده موقت، ایجاد جدول و ثبت رکورد با پارامتر امن.",
+    "code": "import sqlite3\n\nconnection = sqlite3.connect(\":memory:\")\ncursor = connection.cursor()\ncursor.execute(\"CREATE TABLE students (name TEXT, score INTEGER)\")\ncursor.execute(\"INSERT INTO students VALUES (?, ?)\", (\"Sara\", 19))\nconnection.commit()\nfor row in cursor.execute(\"SELECT name, score FROM students\"):\n    print(row)\nconnection.close()",
+    "output": "('Sara', 19)",
+    "lines": [
+      "sqlite3 کتابخانه استاندارد پایتون برای SQLite است.",
+      "اتصال :memory: پایگاه داده موقت در حافظه می‌سازد و فایلی روی دیسک ایجاد نمی‌کند.",
+      "cursor ابزار اجرای دستورهای SQL است.",
+      "CREATE TABLE جدولی با دو ستون می‌سازد.",
+      "علامت‌های ? جای‌نگهدار پارامترها هستند و داده‌ها جداگانه فرستاده می‌شوند.",
+      "SELECT داده‌های جدول را می‌خواند و حلقه نتیجه را نمایش می‌دهد.",
+      "در پایان اتصال بسته می‌شود."
+    ],
+    "practice": "جدولی به نام books با ستون title و pages بساز و دو کتاب آزمایشی ثبت کن."
+  },
+  {
+    "id": 67,
+    "cat": "تاریخ و زمان",
+    "title": "نمایش تاریخ و ساعت فعلی",
+    "level": "متوسط",
+    "goal": "دریافت تاریخ و ساعت سیستم و قالب‌بندی آن برای نمایش.",
+    "code": "from datetime import datetime\n\nnow = datetime.now()\nprint(now.strftime(\"%Y-%m-%d\"))\nprint(now.strftime(\"%H:%M\"))",
+    "output": "نمونه: 2026-12-23\nنمونه: 14:35",
+    "lines": [
+      "datetime ابزارهای استاندارد تاریخ و زمان را فراهم می‌کند.",
+      "datetime.now() تاریخ و ساعت محلی سیستم را می‌خواند.",
+      "strftime تاریخ یا زمان را به متن با قالب دلخواه تبدیل می‌کند.",
+      "%Y سال چهاررقمی، %m ماه، %d روز، %H ساعت و %M دقیقه است.",
+      "خروجی دقیق به زمان اجرای برنامه بستگی دارد."
+    ],
+    "practice": "تاریخ را به شکل روز/ماه/سال چاپ کن."
+  },
+  {
+    "id": 68,
+    "cat": "پردازش داده",
+    "title": "شمارش فراوانی با Counter",
+    "level": "متوسط",
+    "goal": "شمارش تعداد تکرار هر مقدار در مجموعه داده.",
+    "code": "from collections import Counter\n\nwords = [\"python\", \"ai\", \"python\", \"data\", \"ai\", \"python\"]\ncounts = Counter(words)\nprint(counts[\"python\"])\nprint(counts.most_common(2))",
+    "output": "3\n[('python', 3), ('ai', 2)]",
+    "lines": [
+      "Counter از collections برای شمارش مقدارهای تکراری استفاده می‌شود.",
+      "words فهرست داده‌های نمونه است.",
+      "Counter(words) تعداد تکرار هر واژه را محاسبه می‌کند.",
+      "counts[\"python\"] تعداد تکرار python را برمی‌گرداند.",
+      "most_common(2) دو مقدار پرتکرار را همراه تعدادشان می‌دهد."
+    ],
+    "practice": "تعداد تکرار حروف یک کلمه را با Counter محاسبه کن."
+  },
+  {
+    "id": 69,
+    "cat": "توابع",
+    "title": "آشنایی با بازگشت تابع (Recursion)",
+    "level": "متوسط",
+    "goal": "حل مسئله با تابعی که نسخه کوچک‌تر همان مسئله را فراخوانی می‌کند.",
+    "code": "def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))",
+    "output": "120",
+    "lines": [
+      "factorial تابعی برای محاسبه فاکتوریل عدد نامنفی است.",
+      "شرط اول ورودی منفی را نامعتبر اعلام می‌کند.",
+      "شرط number in (0, 1) حالت پایه است و از ادامه فراخوانی جلوگیری می‌کند.",
+      "در حالت دیگر، تابع عدد را در فاکتوریل عدد قبلی ضرب می‌کند.",
+      "factorial(5) برابر ۵×۴×۳×۲×۱ یعنی ۱۲۰ است."
+    ],
+    "practice": "تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."
+  },
+  {
+    "id": 70,
+    "cat": "الگوریتم‌ها",
+    "title": "جست‌وجوی خطی در فهرست",
+    "level": "متوسط",
+    "goal": "پیداکردن جایگاه مقدار با بررسی اعضا از ابتدا تا انتها.",
+    "code": "numbers = [12, 7, 25, 9, 18]\ntarget = 25\nfound_index = -1\n\nfor index, value in enumerate(numbers):\n    if value == target:\n        found_index = index\n        break\n\nprint(found_index)",
+    "output": "2",
+    "lines": [
+      "numbers فهرستی از عددهاست.",
+      "target مقداری است که می‌خواهیم پیدا کنیم.",
+      "found_index با مقدار ۱- آغاز می‌شود تا نبودن مقدار را نشان دهد.",
+      "enumerate هم‌زمان اندیس و مقدار هر عضو را تولید می‌کند.",
+      "اگر مقدار برابر هدف باشد، اندیس ذخیره می‌شود.",
+      "break پس از یافتن مقدار حلقه را متوقف می‌کند؛ اندیس‌ها از صفر آغاز می‌شوند."
+    ],
+    "practice": "اگر عدد پیدا نشد پیام «پیدا نشد» نمایش بده."
+  },
+  {
+    "id": 71,
+    "cat": "الگوریتم‌ها",
+    "title": "جست‌وجوی دودویی در فهرست مرتب",
+    "level": "متوسط تا پیشرفته",
+    "goal": "یافتن مقدار در فهرست مرتب با نصف‌کردن محدوده جست‌وجو.",
+    "code": "numbers = [3, 7, 11, 15, 19, 23, 27]\ntarget = 19\nleft, right = 0, len(numbers) - 1\nfound_index = -1\n\nwhile left <= right:\n    middle = (left + right) // 2\n    if numbers[middle] == target:\n        found_index = middle\n        break\n    if numbers[middle] < target:\n        left = middle + 1\n    else:\n        right = middle - 1\n\nprint(found_index)",
+    "output": "4",
+    "lines": [
+      "جست‌وجوی دودویی فقط برای داده‌های مرتب‌شده مناسب است.",
+      "left و right ابتدا و انتهای محدوده جست‌وجو را مشخص می‌کنند.",
+      "middle اندیس وسط محدوده است؛ // تقسیم صحیح انجام می‌دهد.",
+      "اگر عضو وسط هدف باشد، اندیس پیدا شده است.",
+      "اگر مقدار وسط کوچک‌تر از هدف باشد، نیمه چپ کنار گذاشته می‌شود.",
+      "در غیر این صورت نیمه راست کنار گذاشته می‌شود.",
+      "با هر مرحله محدوده کوچک‌تر می‌شود."
+    ],
+    "practice": "هدف را به ۷ تغییر بده و سپس حالتی را آزمایش کن که عدد در فهرست نیست."
+  },
+  {
+    "id": 72,
+    "cat": "توابع",
+    "title": "بررسی گروهی شرط‌ها با any و all",
+    "level": "متوسط",
+    "goal": "بررسی اینکه دست‌کم یک شرط یا همه شرط‌ها درست هستند.",
+    "code": "scores = [18, 14, 9, 17]\npassed_all = all(score >= 10 for score in scores)\nany_excellent = any(score >= 18 for score in scores)\nprint(passed_all)\nprint(any_excellent)",
+    "output": "False\nTrue",
+    "lines": [
+      "scores فهرستی از نمره‌های نمونه است.",
+      "all زمانی True می‌دهد که همه مقدارها شرط را داشته باشند.",
+      "عبارت score >= 10 برای هر نمره بررسی می‌شود.",
+      "any زمانی True می‌دهد که دست‌کم یک مقدار شرط را داشته باشد.",
+      "در این نمونه همه نمره‌ها حداقل ۱۰ نیستند، اما یک نمره ۱۸ یا بیشتر وجود دارد."
+    ],
+    "practice": "بررسی کن آیا همه عددهای یک فهرست مثبت هستند و آیا دست‌کم یک عدد زوج وجود دارد."
+  },
+  {
+    "id": 73,
+    "cat": "مدیریت خطا",
+    "title": "استفاده از else و finally در try",
+    "level": "متوسط",
+    "goal": "اجرای بخش موفقیت و بخش پایانی در مدیریت خطا.",
+    "code": "text = \"42\"\ntry:\n    number = int(text)\nexcept ValueError:\n    print(\"ورودی عددی نیست\")\nelse:\n    print(\"عدد معتبر:\", number)\nfinally:\n    print(\"پایان بررسی\")",
+    "output": "عدد معتبر: 42\nپایان بررسی",
+    "lines": [
+      "try کدی را دربرمی‌گیرد که ممکن است خطا ایجاد کند.",
+      "int(text) متن عددی را به عدد صحیح تبدیل می‌کند.",
+      "except ValueError خطای تبدیل نامعتبر را مدیریت می‌کند.",
+      "else وقتی اجرا می‌شود که در بخش try خطایی رخ نداده باشد.",
+      "finally در پایان اجرا می‌شود؛ چه خطا رخ بدهد و چه ندهد."
+    ],
+    "practice": "مقدار text را به «hello» تغییر بده و تفاوت خروجی را توضیح بده."
+  },
+  {
+    "id": 74,
+    "cat": "فایل و داده",
+    "title": "خواندن ردیف‌های CSV با DictReader",
+    "level": "متوسط",
+    "goal": "خواندن فایل CSV به شکل دیکشنری با نام ستون‌ها.",
+    "code": "import csv\nfrom io import StringIO\n\ncsv_text = \"name,score\\nSara,19\\nOmid,17\\n\"\nfile_like = StringIO(csv_text)\nreader = csv.DictReader(file_like)\nfor row in reader:\n    print(row[\"name\"], row[\"score\"])",
+    "output": "Sara 19\nOmid 17",
+    "lines": [
+      "csv ابزار استاندارد خواندن و نوشتن فایل‌های CSV است.",
+      "StringIO یک متن را مانند فایل در اختیار برنامه قرار می‌دهد؛ فایل واقعی لازم نیست.",
+      "DictReader ردیف‌ها را به شکل دیکشنری می‌خواند.",
+      "سطر اول نام ستون‌ها را تعیین می‌کند.",
+      "row[\"name\"] و row[\"score\"] مقدارها را با نام ستون می‌خوانند."
+    ],
+    "practice": "ستون city را به داده نمونه اضافه کن و آن را نیز چاپ کن."
+  },
+  {
+    "id": 75,
+    "cat": "تحلیل داده",
+    "title": "محاسبه میانگین و میانه",
+    "level": "متوسط",
+    "goal": "استفاده از statistics برای محاسبه شاخص‌های ساده آماری.",
+    "code": "from statistics import mean, median\n\nscores = [12, 15, 18, 19, 16]\nprint(mean(scores))\nprint(median(scores))",
+    "output": "16\n16",
+    "lines": [
+      "statistics ماژول استاندارد پایتون برای آمارهای پایه است.",
+      "mean میانگین حسابی مقدارها را محاسبه می‌کند.",
+      "median مقدار میانی داده‌های مرتب‌شده را برمی‌گرداند.",
+      "در این فهرست هر دو نتیجه برابر ۱۶ هستند.",
+      "برای تعداد زوج داده‌ها، median میانگین دو مقدار میانی را می‌دهد."
+    ],
+    "practice": "عدد ۲۰ را به فهرست اضافه کن و میانگین و میانه تازه را محاسبه کن."
+  },
+  {
+    "id": 76,
+    "cat": "پایگاه داده",
+    "title": "ساخت پایگاه داده SQLite",
+    "level": "متوسط",
+    "goal": "ایجاد جدول و ثبت چند رکورد در پایگاه داده محلی.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\"school.db\") as connection:\n    connection.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS students (\n            id INTEGER PRIMARY KEY,\n            name TEXT NOT NULL,\n            score REAL NOT NULL\n        )\n    \"\"\")\n    connection.execute(\n        \"INSERT INTO students (name, score) VALUES (?, ?)\",\n        (\"سارا\", 18.5)\n    )\n    connection.commit()\n    rows = connection.execute(\n        \"SELECT name, score FROM students\"\n    ).fetchall()\n    print(rows)",
+    "output": "[('سارا', 18.5)] (با فرض خالی بودن جدول در آغاز)",
+    "lines": [
+      "sqlite3 کتابخانه استاندارد کار با پایگاه داده SQLite است.",
+      "connect فایل پایگاه داده را باز می‌کند یا اگر وجود نداشته باشد می‌سازد.",
+      "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.",
+      "علامت‌های ? جای امن مقدارها در دستور SQL هستند؛ مقدارها جداگانه فرستاده می‌شوند.",
+      "SELECT داده‌ها را می‌خواند و fetchall همه ردیف‌های نتیجه را می‌گیرد.",
+      "ساختار with اتصال را پس از پایان بلوک مدیریت می‌کند."
+    ],
+    "practice": "یک ستون city اضافه کن و نام و شهر دو دانشجو را ذخیره و بخوان."
+  },
+  {
+    "id": 77,
+    "cat": "تاریخ و زمان",
+    "title": "محاسبه فاصله دو تاریخ",
+    "level": "متوسط",
+    "goal": "تبدیل متن تاریخ به تاریخ واقعی و محاسبه اختلاف روزها.",
+    "code": "from datetime import date\n\nstart = date.fromisoformat(\"2026-01-01\")\nend = date.fromisoformat(\"2026-01-15\")\ndifference = end - start\nprint(difference.days)",
+    "output": "14",
+    "lines": [
+      "date کلاس تاریخ بدون ساعت است.",
+      "fromisoformat متن استاندارد سال-ماه-روز را به تاریخ تبدیل می‌کند.",
+      "تفریق دو تاریخ یک timedelta می‌سازد.",
+      "ویژگی days تعداد روزهای فاصله را نشان می‌دهد."
+    ],
+    "practice": "تاریخ دیگری انتخاب کن و فاصله آن تا اول ماه را حساب کن."
+  },
+  {
+    "id": 78,
+    "cat": "پردازش داده",
+    "title": "شمارش تکرار با Counter",
+    "level": "متوسط",
+    "goal": "یافتن تعداد تکرار هر مقدار در یک مجموعه داده.",
+    "code": "from collections import Counter\n\nwords = [\"python\", \"ai\", \"python\", \"data\", \"ai\", \"python\"]\ncounts = Counter(words)\nprint(counts[\"python\"])\nprint(counts.most_common(2))",
+    "output": "3\n[('python', 3), ('ai', 2)]",
+    "lines": [
+      "Counter از collections برای شمارش تکرارها استفاده می‌شود.",
+      "فهرست words داده‌های ورودی است.",
+      "Counter(words) تعداد هر عضو را محاسبه می‌کند.",
+      "counts['python'] تعداد تکرار واژه python را می‌دهد.",
+      "most_common(2) دو مقدار پرتکرار را برمی‌گرداند."
+    ],
+    "practice": "تعداد تکرار حروف یک کلمه را با Counter محاسبه کن."
+  },
+  {
+    "id": 79,
+    "cat": "الگوریتم‌ها",
+    "title": "بازگشت تابعی برای فاکتوریل",
+    "level": "متوسط",
+    "goal": "درک فراخوانی تابع توسط خودش و شرط توقف.",
+    "code": "def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))",
+    "output": "120",
+    "lines": [
+      "تابع factorial عدد ورودی را دریافت می‌کند.",
+      "ورودی منفی با ValueError رد می‌شود.",
+      "۰ و ۱ حالت پایه هستند و نتیجه آن‌ها ۱ است.",
+      "برای عددهای بزرگ‌تر، تابع خودش را با یک عدد کوچک‌تر فراخوانی می‌کند.",
+      "هر فراخوانی در پایان نتیجه‌ها را در هم ضرب می‌کند."
+    ],
+    "practice": "تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."
+  },
+  {
+    "id": 80,
+    "cat": "الگوریتم‌ها",
+    "title": "جست‌وجوی دودویی",
+    "level": "متوسط",
+    "goal": "یافتن یک مقدار در فهرست مرتب با نصف‌کردن محدوده جست‌وجو.",
+    "code": "def binary_search(items, target):\n    left, right = 0, len(items) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n    return -1\n\nnumbers = [2, 5, 8, 12, 16, 23, 38]\nprint(binary_search(numbers, 16))",
+    "output": "4 (اندیس عضو ۱۶)",
+    "lines": [
+      "فهرست ورودی باید از قبل مرتب شده باشد.",
+      "left و right ابتدا ابتدا و انتهای محدوده را مشخص می‌کنند.",
+      "middle اندیس میانی محدوده است.",
+      "اگر مقدار میانی کوچک‌تر از هدف باشد، نیمه چپ کنار گذاشته می‌شود.",
+      "در غیر این صورت نیمه راست کنار گذاشته می‌شود.",
+      "اگر مقدار پیدا نشود، تابع ۱- برمی‌گرداند."
+    ],
+    "practice": "جست‌وجو را برای عدد ۷ انجام بده و نتیجه پیدا نشدن را بررسی کن."
+  },
+  {
+    "id": 81,
+    "cat": "الگوریتم‌ها",
+    "title": "جست‌وجوی خطی",
+    "level": "مبتدی تا متوسط",
+    "goal": "بررسی اعضای فهرست به ترتیب تا یافتن مقدار موردنظر.",
+    "code": "def linear_search(items, target):\n    for index, value in enumerate(items):\n        if value == target:\n            return index\n    return -1\n\ncolors = [\"red\", \"green\", \"blue\"]\nprint(linear_search(colors, \"green\"))",
+    "output": "1",
+    "lines": [
+      "تابع فهرست و مقدار هدف را می‌گیرد.",
+      "enumerate هم اندیس و هم مقدار هر عضو را تولید می‌کند.",
+      "شرط بررسی می‌کند مقدار فعلی با هدف برابر است یا نه.",
+      "با پیدا شدن مقدار، اندیس آن فوراً برگردانده می‌شود.",
+      "اگر حلقه تمام شود و چیزی پیدا نشود، ۱- برمی‌گردد."
+    ],
+    "practice": "تابع را با یک مقدار موجود و یک مقدار ناموجود آزمایش کن."
+  },
+  {
+    "id": 82,
+    "cat": "شرط‌ها",
+    "title": "بررسی گروهی با any و all",
+    "level": "متوسط",
+    "goal": "بررسی اینکه دست‌کم یک یا همه اعضای یک مجموعه شرطی را دارند.",
+    "code": "scores = [14, 17, 19]\nall_passed = all(score >= 10 for score in scores)\nsome_excellent = any(score >= 18 for score in scores)\nprint(all_passed)\nprint(some_excellent)",
+    "output": "True\nTrue",
+    "lines": [
+      "all زمانی True می‌دهد که همه مقدارها شرط را داشته باشند.",
+      "عبارت score >= 10 برای تک‌تک نمره‌ها بررسی می‌شود.",
+      "any زمانی True می‌دهد که حداقل یک مقدار شرط را داشته باشد.",
+      "این توابع برای بررسی مجموعه‌ای از داده‌ها بسیار مفیدند."
+    ],
+    "practice": "بررسی کن آیا دست‌کم یک نمره کمتر از ۱۰ وجود دارد."
+  },
+  {
+    "id": 83,
+    "cat": "مدیریت خطا",
+    "title": "استفاده از else و finally در try",
+    "level": "متوسط",
+    "goal": "اجرای بخش موفقیت و بخش پایانی در مدیریت خطا.",
+    "code": "text = \"42\"\ntry:\n    number = int(text)\nexcept ValueError:\n    print(\"ورودی عددی نیست\")\nelse:\n    print(\"عدد معتبر:\", number)\nfinally:\n    print(\"پایان بررسی\")",
+    "output": "عدد معتبر: 42\nپایان بررسی",
+    "lines": [
+      "try کدی را در بر می‌گیرد که احتمال خطا دارد.",
+      "except فقط هنگام رخ دادن ValueError اجرا می‌شود.",
+      "else زمانی اجرا می‌شود که در try خطایی رخ نداده باشد.",
+      "finally در هر دو حالت موفق یا دارای خطا اجرا می‌شود."
+    ],
+    "practice": "مقدار text را به abc تغییر بده و تفاوت خروجی را ببین."
+  },
+  {
+    "id": 84,
+    "cat": "داده و CSV",
+    "title": "خواندن CSV با DictReader",
+    "level": "متوسط",
+    "goal": "خواندن فایل جدولی با نام ستون‌ها و محاسبه یک مقدار.",
+    "code": "import csv\n\nwith open(\"scores.csv\", newline=\"\", encoding=\"utf-8\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row[\"name\"], row[\"score\"])",
+    "output": "برای نمونه فایل با ستون‌های name,score هر ردیف به صورت نام و نمره نمایش داده می‌شود.",
+    "lines": [
+      "csv.DictReader ردیف نخست را به عنوان نام ستون‌ها در نظر می‌گیرد.",
+      "open فایل را با رمزگذاری UTF-8 باز می‌کند.",
+      "newline خالی برای خواندن درست خط‌های CSV توصیه می‌شود.",
+      "هر row یک دیکشنری است؛ نام ستون کلید آن است.",
+      "with فایل را پس از پایان بلوک به‌درستی می‌بندد."
+    ],
+    "practice": "فایل scores.csv نمونه‌ای با دو ستون name و score بساز و فقط نمره‌های بالاتر از ۱۵ را چاپ کن."
+  },
+  {
+    "id": 85,
+    "cat": "آمار",
+    "title": "میانگین و میانه با statistics",
+    "level": "متوسط",
+    "goal": "محاسبه شاخص‌های آماری پایه با کتابخانه استاندارد.",
+    "code": "import statistics\n\nscores = [12, 15, 18, 20, 15]\nprint(statistics.mean(scores))\nprint(statistics.median(scores))",
+    "output": "16\n15",
+    "lines": [
+      "statistics کتابخانه استاندارد آمار در پایتون است.",
+      "mean میانگین حسابی داده‌ها را محاسبه می‌کند.",
+      "median مقدار میانی داده‌های مرتب‌شده را برمی‌گرداند.",
+      "برای این فهرست میانگین ۱۶ و میانه ۱۵ است."
+    ],
+    "practice": "یک فهرست از هفت عدد بساز و میانگین و میانه آن را مقایسه کن."
+  },
+  {
+    "id": 86,
+    "cat": "توابع پیشرفته",
+    "title": "مرتب‌سازی با lambda",
+    "level": "متوسط",
+    "goal": "مرتب‌کردن داده‌های پیچیده بر اساس یک ویژگی.",
+    "code": "students = [(\"سارا\", 18), (\"علی\", 15), (\"مینا\", 20)]\nsorted_students = sorted(students, key=lambda student: student[1])\nfor name, score in sorted_students:\n    print(name, score)",
+    "output": "علی 15\nسارا 18\nمینا 20",
+    "lines": [
+      "sorted یک فهرست مرتب‌شده جدید می‌سازد و فهرست اصلی را تغییر نمی‌دهد.",
+      "key مشخص می‌کند مرتب‌سازی بر اساس کدام بخش هر عضو انجام شود.",
+      "lambda یک تابع کوتاه و بدون نام می‌سازد.",
+      "student[1] نمره عضو را انتخاب می‌کند.",
+      "حلقه نتیجه مرتب‌شده را چاپ می‌کند."
+    ],
+    "practice": "مرتب‌سازی را از بیشترین نمره به کمترین تغییر بده."
+  },
+  {
+    "id": 87,
+    "cat": "توابع پیشرفته",
+    "title": "ساخت Generator با yield",
+    "level": "پیشرفته",
+    "goal": "تولید مقدارها یکی‌یکی به‌جای ساخت یک فهرست کامل در حافظه.",
+    "code": "def count_up_to(limit):\n    number = 1\n    while number <= limit:\n        yield number\n        number += 1\n\nfor value in count_up_to(3):\n    print(value)",
+    "output": "1\n2\n3",
+    "lines": [
+      "تابعی که yield دارد یک generator می‌سازد.",
+      "yield مقدار فعلی را تحویل می‌دهد و وضعیت تابع را برای ادامه نگه می‌دارد.",
+      "با درخواست مقدار بعدی، اجرای تابع از همان نقطه ادامه می‌یابد.",
+      "این روش برای پیمایش جریان‌های بزرگ داده مفید است."
+    ],
+    "practice": "ژنراتوری بساز که عددهای زوج تا یک حد مشخص را تولید کند."
+  },
+  {
+    "id": 88,
+    "cat": "توابع پیشرفته",
+    "title": "ساخت Decorator ساده",
+    "level": "پیشرفته",
+    "goal": "افزودن رفتاری به تابع بدون تغییر مستقیم کد اصلی آن.",
+    "code": "from functools import wraps\n\ndef announce(function):\n    @wraps(function)\n    def wrapper(*args, **kwargs):\n        print(\"شروع تابع\")\n        result = function(*args, **kwargs)\n        print(\"پایان تابع\")\n        return result\n    return wrapper\n\n@announce\ndef greet(name):\n    return f\"سلام {name}\"\n\nprint(greet(\"سارا\"))",
+    "output": "شروع تابع\nپایان تابع\nسلام سارا",
+    "lines": [
+      "announce تابع اصلی را به عنوان ورودی می‌گیرد.",
+      "wrapper اجرای تابع اصلی را در بر می‌گیرد.",
+      "*args و **kwargs آرگومان‌های موقعیتی و نام‌دار را دریافت می‌کنند.",
+      "wraps اطلاعات اصلی تابع مانند نام و توضیح آن را حفظ می‌کند.",
+      "علامت @announce دکوراتور را به تابع greet اعمال می‌کند."
+    ],
+    "practice": "دکوراتوری بساز که پیش از اجرای تابع، نام آن را چاپ کند."
+  },
+  {
+    "id": 89,
+    "cat": "برنامه‌نویسی شیءگرا",
+    "title": "استفاده از dataclass",
+    "level": "متوسط",
+    "goal": "ساخت کلاس داده‌ای با کد کمتر و مقداردهی اولیه خودکار.",
+    "code": "from dataclasses import dataclass\n\n@dataclass\nclass Book:\n    title: str\n    pages: int\n\nbook = Book(\"Python Basics\", 240)\nprint(book.title)\nprint(book)",
+    "output": "Python Basics\nBook(title='Python Basics', pages=240)",
+    "lines": [
+      "dataclass از کتابخانه استاندارد dataclasses وارد می‌شود.",
+      "دکوراتور @dataclass متدهایی مانند __init__ و __repr__ را خودکار می‌سازد.",
+      "عنوان و تعداد صفحه با type hint مشخص شده‌اند.",
+      "ساخت Book مقدارها را در ویژگی‌های شیء قرار می‌دهد.",
+      "print نمایش خوانایی از شیء ارائه می‌کند."
+    ],
+    "practice": "یک dataclass به نام Student با name و score بساز."
+  },
+  {
+    "id": 90,
+    "cat": "برنامه‌نویسی شیءگرا",
+    "title": "تعریف وضعیت‌ها با Enum",
+    "level": "متوسط",
+    "goal": "نمایش مجموعه‌ای محدود و مشخص از حالت‌ها.",
+    "code": "from enum import Enum\n\nclass OrderStatus(Enum):\n    PENDING = \"در انتظار\"\n    PAID = \"پرداخت‌شده\"\n    SENT = \"ارسال‌شده\"\n\nstatus = OrderStatus.PAID\nprint(status.value)\nprint(status == OrderStatus.PAID)",
+    "output": "پرداخت‌شده\nTrue",
+    "lines": [
+      "Enum برای تعریف مجموعه‌ای از مقدارهای ثابت و نام‌دار است.",
+      "هر عضو Enum یک نام و یک مقدار دارد.",
+      "OrderStatus.PAID عضو مشخصی از این مجموعه است.",
+      "ویژگی value متن وابسته به عضو را برمی‌گرداند.",
+      "مقایسه اعضای Enum از مقایسه رشته‌های پراکنده مطمئن‌تر است."
+    ],
+    "practice": "یک Enum برای وضعیت کارهای روزانه با سه حالت تعریف کن."
+  },
+  {
+    "id": 91,
+    "cat": "پردازش متن",
+    "title": "جست‌وجوی الگو با Regular Expression",
+    "level": "متوسط",
+    "goal": "استخراج الگوهای متنی ساده با ماژول re.",
+    "code": "import re\n\ntext = \"اتصل بنا: 0791234567\"\nmatch = re.search(r\"07\\d{8}\", text)\nif match:\n    print(match.group())\nelse:\n    print(\"الگویی پیدا نشد\")",
+    "output": "0791234567",
+    "lines": [
+      "re کتابخانه استاندارد عبارت‌های منظم است.",
+      "search اولین بخش متن منطبق با الگو را پیدا می‌کند.",
+      "در الگو، 07 دو رقم آغازین را مشخص می‌کند.",
+      "\\d یک رقم و {8} دقیقاً هشت رقم دیگر را مشخص می‌کند.",
+      "group متن پیدا‌شده را برمی‌گرداند."
+    ],
+    "practice": "الگویی بنویس که یک کد پنج‌رقمی را از متن پیدا کند."
+  },
+  {
+    "id": 92,
+    "cat": "نوع‌گذاری",
+    "title": "نوشتن Type Hint برای تابع",
+    "level": "متوسط",
+    "goal": "خواناترکردن قرارداد ورودی و خروجی تابع با نوع‌گذاری.",
+    "code": "def calculate_average(scores: list[float]) -> float:\n    if not scores:\n        raise ValueError(\"فهرست نمره‌ها خالی است\")\n    return sum(scores) / len(scores)\n\nprint(calculate_average([12.0, 16.0, 20.0]))",
+    "output": "16.0",
+    "lines": [
+      "scores: list[float] نشان می‌دهد انتظار می‌رود ورودی فهرستی از عددهای اعشاری باشد.",
+      "-> float نوع مورد انتظار خروجی را مشخص می‌کند.",
+      "Type Hint به‌تنهایی ورودی را در زمان اجرا کنترل نمی‌کند.",
+      "شرط فهرست خالی از تقسیم بر صفر جلوگیری می‌کند.",
+      "sum و len برای محاسبه میانگین استفاده می‌شوند."
+    ],
+    "practice": "برای تابعی که دو عدد می‌گیرد و حاصل‌ضرب را برمی‌گرداند Type Hint بنویس."
+  },
+  {
+    "id": 93,
+    "cat": "ساختار داده",
+    "title": "گروه‌بندی داده با defaultdict",
+    "level": "متوسط",
+    "goal": "گروه‌بندی رکوردها بدون بررسی دستی وجود کلید.",
+    "code": "from collections import defaultdict\n\nrecords = [(\"سارا\", \"برنامه‌نویسی\"), (\"علی\", \"شبکه\"), (\"مینا\", \"برنامه‌نویسی\")]\ngroups = defaultdict(list)\nfor name, field in records:\n    groups[field].append(name)\n\nfor field, names in groups.items():\n    print(field, names)",
+    "output": "برنامه‌نویسی ['سارا', 'مینا']\nشبکه ['علی']",
+    "lines": [
+      "defaultdict از collections وارد می‌شود.",
+      "list تعیین می‌کند مقدار پیش‌فرض هر کلید یک فهرست خالی باشد.",
+      "هنگام دسترسی به کلید تازه، فهرست خالی خودکار ساخته می‌شود.",
+      "append نام را به گروه مربوط اضافه می‌کند.",
+      "items جفت کلید و مقدارهای دیکشنری را پیمایش می‌کند."
+    ],
+    "practice": "رکوردهای چند شهر را بر اساس شهر گروه‌بندی کن."
+  },
+  {
+    "id": 94,
+    "cat": "ابزار خط فرمان",
+    "title": "دریافت ورودی با argparse",
+    "level": "متوسط",
+    "goal": "ساخت برنامه خط فرمان با آرگومان نام‌دار.",
+    "code": "import argparse\n\nparser = argparse.ArgumentParser(description=\"برنامه خوشامدگویی\")\nparser.add_argument(\"--name\", default=\"دوست\", help=\"نام کاربر\")\nargs = parser.parse_args()\nprint(f\"سلام {args.name}\")",
+    "output": "با اجرای python app.py --name سارا : سلام سارا",
+    "lines": [
+      "argparse کتابخانه استاندارد ساخت رابط خط فرمان است.",
+      "ArgumentParser توضیح برنامه را تعریف می‌کند.",
+      "add_argument آرگومان --name را معرفی می‌کند.",
+      "default مقدار پیش‌فرض را تعیین می‌کند اگر آرگومان داده نشود.",
+      "parse_args آرگومان‌های خط فرمان را می‌خواند."
+    ],
+    "practice": "آرگومان --language با مقدار پیش‌فرض fa اضافه کن و آن را چاپ کن."
+  },
+  {
+    "id": 95,
+    "cat": "فایل و پوشه",
+    "title": "پیداکردن فایل‌ها با rglob",
+    "level": "متوسط",
+    "goal": "جست‌وجوی بازگشتی فایل‌ها در پوشه‌ها بدون تغییر محتوای آن‌ها.",
+    "code": "from pathlib import Path\n\nroot = Path(\"project_notes\")\nif root.exists():\n    for path in root.rglob(\"*.txt\"):\n        if path.is_file():\n            print(path)\nelse:\n    print(\"پوشه پیدا نشد\")",
+    "output": "مسیر نسبی هر فایل txt در پوشه و زیرپوشه‌ها چاپ می‌شود.",
+    "lines": [
+      "Path مسیر پوشه مورد بررسی را می‌سازد.",
+      "exists بررسی می‌کند مسیر وجود دارد یا نه.",
+      "rglob به‌صورت بازگشتی فایل‌های منطبق با الگو را در زیرپوشه‌ها پیدا می‌کند.",
+      "is_file فقط فایل‌ها را از نتیجه جدا می‌کند.",
+      "این مثال فقط مسیرها را می‌خواند و هیچ فایلی را تغییر نمی‌دهد."
+    ],
+    "practice": "الگو را به *.md تغییر بده تا فایل‌های Markdown پیدا شوند."
+  },
+  {
+    "id": 96,
+    "cat": "هم‌روندی",
+    "title": "اجرای کار با Thread",
+    "level": "متوسط",
+    "goal": "آشنایی با نخ‌ها برای کارهای هم‌زمانِ ورودی و خروجی؛ ترتیب چاپ را با join مدیریت کنیم.",
+    "code": "from threading import Thread\nfrom time import sleep\n\ndef download_simulation(name):\n    print(f\"شروع کار: {name}\")\n    sleep(0.2)\n    print(f\"پایان کار: {name}\")\n\nworkers = [\n    Thread(target=download_simulation, args=(\"فایل A\",)),\n    Thread(target=download_simulation, args=(\"فایل B\",)),\n]\nfor worker in workers:\n    worker.start()\nfor worker in workers:\n    worker.join()\nprint(\"همه کارها تمام شد\")",
+    "output": "ترتیب شروع و پایان دو کار ممکن است متفاوت باشد؛ اما پیام آخر پس از پایان هر دو نخ چاپ می‌شود.",
+    "lines": [
+      "Thread ابزار ساخت یک نخ اجرایی تازه است.",
+      "تابع download_simulation کار هر نخ را تعریف می‌کند.",
+      "args آرگومان‌های تابع را به صورت یک tuple می‌فرستد؛ ویرگول تک‌عضوی مهم است.",
+      "start اجرای نخ را آغاز می‌کند.",
+      "join برنامه اصلی را تا پایان هر نخ منتظر نگه می‌دارد.",
+      "این نمونه فقط تأخیر کوتاه را شبیه‌سازی می‌کند و فایل یا شبکه‌ای را دست‌کاری نمی‌کند."
+    ],
+    "practice": "یک نخ سوم با نام فایل C اضافه کن و بررسی کن پیام پایانی همچنان بعد از پایان همه نخ‌ها می‌آید."
+  },
+  {
+    "id": 97,
+    "cat": "پردازش موازی",
+    "title": "محاسبه با ProcessPoolExecutor",
+    "level": "پیشرفته",
+    "goal": "تقسیم محاسبات مستقل میان فرایندها با الگوی استاندارد کتابخانه concurrent.futures.",
+    "code": "from concurrent.futures import ProcessPoolExecutor\n\ndef square(number):\n    return number * number\n\nif __name__ == \"__main__\":\n    numbers = [2, 3, 4, 5]\n    with ProcessPoolExecutor(max_workers=2) as pool:\n        results = list(pool.map(square, numbers))\n    print(results)",
+    "output": "[4, 9, 16, 25]",
+    "lines": [
+      "ProcessPoolExecutor مجموعه‌ای از فرایندهای کاری را مدیریت می‌کند.",
+      "تابع square باید در سطح اصلی ماژول تعریف شود تا فرایندها بتوانند آن را پیدا کنند.",
+      "بلوک if __name__ == '__main__' در ویندوز اهمیت ویژه دارد و از اجرای ناخواسته هنگام ایجاد فرایند جلوگیری می‌کند.",
+      "max_workers تعداد فرایندهای هم‌زمان را محدود می‌کند.",
+      "map تابع را روی هر عضو numbers اجرا می‌کند و نتایج به ترتیب ورودی برمی‌گردند.",
+      "برای کارهای بسیار کوچک، هزینه ایجاد فرایند ممکن است از سود موازی‌سازی بیشتر باشد."
+    ],
+    "practice": "مربع عددهای ۱ تا ۸ را محاسبه کن و max_workers را به ۳ تغییر بده."
+  },
+  {
+    "id": 98,
+    "cat": "آزمون‌نویسی",
+    "title": "نوشتن آزمون با unittest",
+    "level": "متوسط",
+    "goal": "تبدیل انتظارهای برنامه به آزمون‌های خودکار و قابل تکرار.",
+    "code": "import unittest\n\ndef calculate_total(prices):\n    return sum(prices)\n\nclass TotalTests(unittest.TestCase):\n    def test_normal_values(self):\n        self.assertEqual(calculate_total([10, 20, 5]), 35)\n\n    def test_empty_list(self):\n        self.assertEqual(calculate_total([]), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "output": "اگر هر دو آزمون موفق باشند، unittest نتیجه OK را نمایش می‌دهد.",
+    "lines": [
+      "unittest کتابخانه استاندارد آزمون‌نویسی پایتون است.",
+      "calculate_total تابعی است که قرار است آزمایش شود.",
+      "کلاس آزمون از unittest.TestCase ارث‌بری می‌کند.",
+      "نام متدهای آزمون با test_ شروع می‌شود تا چارچوب آن‌ها را شناسایی کند.",
+      "assertEqual نتیجه واقعی را با مقدار مورد انتظار مقایسه می‌کند.",
+      "unittest.main آزمون‌ها را اجرا می‌کند."
+    ],
+    "practice": "یک آزمون سوم برای فهرست [1, 1, 1] با نتیجه مورد انتظار ۳ اضافه کن."
+  },
+  {
+    "id": 99,
+    "cat": "داده و JSON",
+    "title": "خواندن JSON تو‌در‌تو",
+    "level": "متوسط",
+    "goal": "دسترسی امن به ساختارهای چندلایه با dict.get.",
+    "code": "import json\n\ntext = '''{\n  \"student\": {\n    \"name\": \"Mina\",\n    \"scores\": [18, 17, 20]\n  }\n}'''\ndata = json.loads(text)\nstudent = data.get(\"student\", {})\nscores = student.get(\"scores\", [])\naverage = sum(scores) / len(scores) if scores else 0\nprint(student.get(\"name\", \"بدون نام\"))\nprint(round(average, 2))",
+    "output": "Mina\n18.33",
+    "lines": [
+      "json.loads متن JSON را به دیکشنری و فهرست پایتون تبدیل می‌کند.",
+      "سه کوتیشن متن چندخطی را نگه می‌دارد.",
+      "get با کلید student مقدار تو‌در‌تو را می‌گیرد و در نبود کلید دیکشنری خالی می‌دهد.",
+      "scores فهرستی از نمره‌هاست.",
+      "عبارت شرطی از تقسیم بر صفر در صورت خالی بودن فهرست جلوگیری می‌کند.",
+      "round نتیجه را تا دو رقم اعشار گرد می‌کند."
+    ],
+    "practice": "یک فیلد city به ساختار JSON اضافه کن و آن را با get نمایش بده."
+  },
+  {
+    "id": 100,
+    "cat": "مدیریت منابع",
+    "title": "ساخت Context Manager",
+    "level": "پیشرفته",
+    "goal": "مدیریت آغاز و پایان یک منبع با دستور with و پروتکل context manager.",
+    "code": "class ManagedMessage:\n    def __enter__(self):\n        print(\"ورود به بخش مدیریت‌شده\")\n        return self\n\n    def __exit__(self, exc_type, exc_value, traceback):\n        print(\"خروج و آزادسازی منابع\")\n        return False\n\nwith ManagedMessage() as resource:\n    print(\"اجرای کار\")",
+    "output": "ورود به بخش مدیریت‌شده\nاجرای کار\nخروج و آزادسازی منابع",
+    "lines": [
+      "__enter__ هنگام ورود به بلوک with اجرا می‌شود.",
+      "return self شیء را به متغیر resource می‌دهد.",
+      "__exit__ هنگام خروج از بلوک اجرا می‌شود؛ حتی اگر درون بلوک خطایی رخ دهد.",
+      "سه پارامتر __exit__ اطلاعات خطای احتمالی را دریافت می‌کنند.",
+      "بازگرداندن False یعنی خطای احتمالی پنهان نشود.",
+      "در پروژه واقعی این الگو برای مدیریت منابعی مانند فایل یا اتصال پایگاه داده مفید است."
+    ],
+    "practice": "در __enter__ یک پیام آغاز و در __exit__ پیام پایان متفاوت چاپ کن."
+  },
+  {
+    "id": 101,
+    "cat": "بهینه‌سازی",
+    "title": "ذخیره نتیجه با lru_cache",
+    "level": "متوسط",
+    "goal": "استفاده از حافظه نهان برای جلوگیری از محاسبه تکراری تابع‌های خالص.",
+    "code": "from functools import lru_cache\n\n@lru_cache(maxsize=128)\ndef fibonacci(number):\n    if number < 2:\n        return number\n    return fibonacci(number - 1) + fibonacci(number - 2)\n\nprint(fibonacci(10))\nprint(fibonacci.cache_info())",
+    "output": "55\nاطلاعاتی شامل تعداد hit و miss و اندازه فعلی cache نمایش داده می‌شود.",
+    "lines": [
+      "lru_cache یک دکوراتور آماده برای نگهداری نتیجه فراخوانی‌های قبلی است.",
+      "maxsize=128 حداکثر تعداد نتیجه‌های ذخیره‌شده را تعیین می‌کند.",
+      "حالت پایه بازگشت برای عددهای کمتر از ۲ است.",
+      "فراخوانی‌های بازگشتی نتیجه‌های میانی را نیز در cache ذخیره می‌کنند.",
+      "cache_info آمار استفاده از حافظه نهان را نشان می‌دهد.",
+      "این روش برای تابع‌های قطعی و آرگومان‌های قابل هش مناسب است."
+    ],
+    "practice": "fibonacci(20) را اجرا کن و آمار cache را پیش و پس از آن مقایسه کن."
+  },
+  {
+    "id": 102,
+    "cat": "پایگاه داده",
+    "title": "کوئری امن SQLite با پارامتر",
+    "level": "متوسط",
+    "goal": "جداکردن داده ورودی از متن SQL با placeholder به جای چسباندن رشته‌ها.",
+    "code": "import sqlite3\n\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE books (title TEXT, year INTEGER)\")\nconnection.execute(\n    \"INSERT INTO books (title, year) VALUES (?, ?)\",\n    (\"Python Basics\", 2025)\n)\nrows = connection.execute(\n    \"SELECT title, year FROM books WHERE year >= ?\",\n    (2020,)\n).fetchall()\nprint(rows)\nconnection.close()",
+    "output": "[('Python Basics', 2025)]",
+    "lines": [
+      "sqlite3 ابزار اتصال به پایگاه داده SQLite است.",
+      "نام :memory: یک پایگاه داده موقت در حافظه می‌سازد.",
+      "execute دستور SQL را اجرا می‌کند.",
+      "علامت سؤال placeholder پارامتر است؛ مقدارها جداگانه فرستاده می‌شوند.",
+      "این روش از ترکیب مستقیم ورودی با متن SQL جلوگیری می‌کند.",
+      "fetchall همه ردیف‌های نتیجه را به شکل فهرست برمی‌گرداند.",
+      "در پایان اتصال بسته می‌شود."
+    ],
+    "practice": "یک کتاب دیگر با سال ۲۰۱۹ اضافه کن و شرط جست‌وجو را به سال‌های ۲۰۱۸ به بعد تغییر بده."
+  },
+  {
+    "id": 103,
+    "cat": "فایل و CSV",
+    "title": "خواندن CSV با DictReader",
+    "level": "متوسط",
+    "goal": "خواندن داده جدولی با نام ستون‌ها به جای شماره اندیس.",
+    "code": "import csv\nfrom io import StringIO\n\ncsv_text = \"name,score\\nMina,18\\nOmid,16\\n\"\nfile_like = StringIO(csv_text)\nreader = csv.DictReader(file_like)\nfor row in reader:\n    print(f\"{row['name']}: {row['score']}\")",
+    "output": "Mina: 18\nOmid: 16",
+    "lines": [
+      "csv ابزار استاندارد کار با فایل‌های CSV است.",
+      "StringIO متن را مانند یک فایل قابل خواندن در اختیار برنامه می‌گذارد.",
+      "DictReader سطر نخست را نام ستون‌ها در نظر می‌گیرد.",
+      "هر row یک دیکشنری است؛ نام ستون کلید آن می‌شود.",
+      "f-string مقدارهای هر ردیف را در پیام قرار می‌دهد.",
+      "در این تمرین فایل واقعی ساخته نمی‌شود."
+    ],
+    "practice": "ستون city را به داده اضافه کن و نام شهر را نیز در خروجی چاپ کن."
+  },
+  {
+    "id": 104,
+    "cat": "ساختار داده",
+    "title": "ساخت کلاس کم‌حافظه با slots",
+    "level": "پیشرفته",
+    "goal": "آشنایی با __slots__ برای محدودکردن ویژگی‌های نمونه در کلاس‌های ساده.",
+    "code": "class Point:\n    __slots__ = (\"x\", \"y\")\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def distance_from_origin(self):\n        return (self.x ** 2 + self.y ** 2) ** 0.5\n\npoint = Point(3, 4)\nprint(point.distance_from_origin())",
+    "output": "5.0",
+    "lines": [
+      "__slots__ نام ویژگی‌هایی را مشخص می‌کند که نمونه اجازه نگهداری آن‌ها را دارد.",
+      "در این کلاس فقط x و y تعریف شده‌اند.",
+      "__init__ مقدارهای اولیه مختصات را ذخیره می‌کند.",
+      "متد distance_from_origin فاصله نقطه تا مبدأ را با فرمول فیثاغورس محاسبه می‌کند.",
+      "برای کلاس‌های ساده با نمونه‌های بسیار زیاد، slots ممکن است حافظه را کاهش دهد؛ اثر آن را باید اندازه‌گیری کرد."
+    ],
+    "practice": "متدی به نام move بنویس که هر دو مختصات را به اندازه‌های ورودی جابه‌جا کند."
+  },
+  {
+    "id": 105,
+    "cat": "ثبت رویداد",
+    "title": "ثبت پیام‌ها با logging",
+    "level": "متوسط",
+    "goal": "استفاده از سطوح استاندارد ثبت رویداد به جای print برای گزارش برنامه.",
+    "code": "import logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(levelname)s: %(message)s\"\n)\nlogger = logging.getLogger(\"study_app\")\nlogger.info(\"برنامه آغاز شد\")\nlogger.warning(\"فهرست تمرین هنوز خالی است\")\ntry:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    logger.exception(\"محاسبه به دلیل تقسیم بر صفر انجام نشد\")",
+    "output": "پیام INFO و WARNING و گزارش خطا همراه اطلاعات استثنا در خروجی ثبت می‌شود.",
+    "lines": [
+      "logging کتابخانه استاندارد ثبت رویدادهاست.",
+      "basicConfig سطح و قالب پیام‌ها را تنظیم می‌کند.",
+      "INFO برای رویدادهای عادی و WARNING برای وضعیت‌های نیازمند توجه است.",
+      "getLogger یک ثبت‌کننده با نام مشخص می‌سازد.",
+      "logger.exception داخل except اطلاعات استثنا را نیز ثبت می‌کند.",
+      "در برنامه‌های بزرگ بهتر است تنظیمات logging در یک نقطه مرکزی انجام شود."
+    ],
+    "practice": "یک پیام debug اضافه کن و سطح ثبت را به DEBUG تغییر بده تا آن پیام نیز نمایش داده شود."
+  },
+  {
+    "id": 106,
+    "cat": "الگوریتم‌ها",
+    "title": "جست‌وجوی خطی در فهرست",
+    "level": "مبتدی تا متوسط",
+    "goal": "پیداکردن جایگاه یک مقدار با بررسی اعضا از ابتدا تا انتها.",
+    "code": "numbers = [4, 9, 2, 7, 5]\ntarget = 7\nposition = -1\n\nfor index, value in enumerate(numbers):\n    if value == target:\n        position = index\n        break\n\nprint(position)",
+    "output": "3",
+    "lines": [
+      "فهرست numbers داده‌هایی را نگه می‌دارد که قرار است جست‌وجو شوند.",
+      "target مقدار مورد جست‌وجو است.",
+      "position با مقدار ۱- آغاز می‌شود تا نبودن مقدار را نشان دهد.",
+      "enumerate هم‌زمان اندیس و مقدار هر عضو را می‌دهد.",
+      "اگر مقدار برابر هدف باشد، اندیس ذخیره می‌شود.",
+      "break پس از یافتن نخستین نتیجه حلقه را متوقف می‌کند."
+    ],
+    "practice": "اگر مقدار پیدا نشد، پیام «یافت نشد» نمایش بده."
+  },
+  {
+    "id": 107,
+    "cat": "الگوریتم‌ها",
+    "title": "مرتب‌سازی ساده با Bubble Sort",
+    "level": "متوسط",
+    "goal": "درک روش مقایسه و جابه‌جایی اعضای مجاور برای مرتب‌سازی.",
+    "code": "numbers = [5, 1, 4, 2, 8]\n\nfor end in range(len(numbers) - 1, 0, -1):\n    for index in range(end):\n        if numbers[index] > numbers[index + 1]:\n            numbers[index], numbers[index + 1] = numbers[index + 1], numbers[index]\n\nprint(numbers)",
+    "output": "[1, 2, 4, 5, 8]",
+    "lines": [
+      "فهرست اولیه نامرتب است.",
+      "حلقه بیرونی محدوده بررسی را در هر دور کوچک‌تر می‌کند.",
+      "حلقه داخلی اعضای کنار هم را مقایسه می‌کند.",
+      "اگر عضو چپ بزرگ‌تر باشد، دو عضو با انتساب هم‌زمان جابه‌جا می‌شوند.",
+      "پس از چند دور، فهرست به ترتیب صعودی درمی‌آید.",
+      "این روش برای آموزش مناسب است؛ برای داده‌های واقعی معمولاً از sorted یا list.sort استفاده می‌کنیم."
+    ],
+    "practice": "فهرستی از نام‌ها بساز و با sorted آن‌ها را الفبایی مرتب کن."
+  },
+  {
+    "id": 108,
+    "cat": "توابع پیشرفته",
+    "title": "تابع بازگشتی فاکتوریل",
+    "level": "متوسط",
+    "goal": "شناخت بازگشت تابع و شرط توقف آن.",
+    "code": "def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))",
+    "output": "120",
+    "lines": [
+      "تابع factorial یک عدد دریافت می‌کند.",
+      "عدد منفی با ValueError رد می‌شود؛ فاکتوریل برای اعداد صحیح نامنفی تعریف می‌شود.",
+      "شرط number in (0, 1) حالت پایه و نقطه توقف بازگشت است.",
+      "در حالت‌های دیگر تابع خودش را با عدد یک واحد کوچک‌تر فراخوانی می‌کند.",
+      "نتیجه‌ها هنگام بازگشت در هم ضرب می‌شوند؛ برای ورودی‌های بسیار بزرگ باید محدودیت عمق بازگشت را در نظر گرفت."
+    ],
+    "practice": "تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."
+  },
+  {
+    "id": 109,
+    "cat": "ساختار داده",
+    "title": "عملیات مجموعه‌ها",
+    "level": "مبتدی تا متوسط",
+    "goal": "حذف تکرارها و مقایسه اعضای دو مجموعه.",
+    "code": "group_a = {\"Python\", \"SQL\", \"HTML\"}\ngroup_b = {\"Python\", \"CSS\", \"JavaScript\"}\n\nprint(group_a & group_b)\nprint(group_a | group_b)\nprint(group_a - group_b)",
+    "output": "اشتراک: {'Python'}\nاجتماع: همه مهارت‌ها بدون تکرار\nتفاضل: اعضای فقط مجموعه اول",
+    "lines": [
+      "set مجموعه‌ای از اعضای یکتا می‌سازد و ترتیب ثابت برای نمایش تضمین نمی‌کند.",
+      "علامت & اشتراک دو مجموعه را پیدا می‌کند.",
+      "علامت | اجتماع دو مجموعه را بدون تکرار می‌سازد.",
+      "علامت - اعضای موجود در مجموعه اول و غایب از مجموعه دوم را برمی‌گرداند.",
+      "ترتیب نمایش اعضای set ممکن است متفاوت باشد."
+    ],
+    "practice": "دو مجموعه از درس‌های دو ترم بساز و درس‌های مشترک را پیدا کن."
+  },
+  {
+    "id": 110,
+    "cat": "داده و CSV",
+    "title": "نوشتن داده در فایل CSV",
+    "level": "متوسط",
+    "goal": "ذخیره اطلاعات جدولی در قالب CSV با کتابخانه استاندارد.",
+    "code": "import csv\n\nrows = [\n    [\"name\", \"score\"],\n    [\"Sara\", 18.5],\n    [\"Ali\", 16]\n]\n\nwith open(\"scores.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as file:\n    writer = csv.writer(file)\n    writer.writerows(rows)\n\nprint(\"فایل ذخیره شد\")",
+    "output": "فایل scores.csv در پوشه اجرای برنامه ساخته می‌شود.",
+    "lines": [
+      "csv برای خواندن و نوشتن فایل‌های جدولی کاربرد دارد.",
+      "rows فهرستی از ردیف‌هاست؛ ردیف اول عنوان ستون‌هاست.",
+      "open فایل را در حالت نوشتن باز می‌کند؛ اگر فایل موجود باشد محتوای قبلی جایگزین می‌شود.",
+      "newline خالی از ایجاد سطرهای خالی اضافی در بعضی محیط‌ها جلوگیری می‌کند.",
+      "encoding utf-8 برای ذخیره درست متن فارسی و دیگر نویسه‌ها مناسب است.",
+      "writerows همه ردیف‌ها را در فایل می‌نویسد."
+    ],
+    "practice": "سه دانشجو با نام و نمره بساز و آن‌ها را در CSV ذخیره کن."
+  },
+  {
+    "id": 111,
+    "cat": "پایگاه داده",
+    "title": "ذخیره و خواندن داده با SQLite",
+    "level": "متوسط",
+    "goal": "ساخت جدول کوچک و استفاده از پرس‌وجوی پارامتری.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\"study.db\") as connection:\n    connection.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS topics (\n            id INTEGER PRIMARY KEY,\n            title TEXT NOT NULL\n        )\n    \"\"\")\n    connection.execute(\n        \"INSERT INTO topics (title) VALUES (?)\",\n        (\"Python\",)\n    )\n    rows = connection.execute(\n        \"SELECT id, title FROM topics ORDER BY id\"\n    ).fetchall()\n\nprint(rows)",
+    "output": "مانند [(1, 'Python')]؛ در هر اجرا یک ردیف جدید افزوده می‌شود.",
+    "lines": [
+      "sqlite3 کتابخانه داخلی پایتون برای کار با پایگاه داده SQLite است.",
+      "connect فایل پایگاه داده را باز می‌کند یا در صورت نبودن می‌سازد.",
+      "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.",
+      "علامت سؤال جایگاه پارامتر پرس‌وجو است؛ مقدار جداگانه فرستاده می‌شود تا داده با دستور SQL اشتباه نشود.",
+      "SELECT ردیف‌ها را می‌خواند و fetchall همه نتیجه‌ها را در فهرست برمی‌گرداند.",
+      "برای جلوگیری از داده تکراری می‌توان قید UNIQUE یا بررسی مناسب اضافه کرد."
+    ],
+    "practice": "عنوان موضوع را از input بگیر و با همین روش پارامتری ذخیره کن."
+  },
+  {
+    "id": 112,
+    "cat": "رابط گرافیکی",
+    "title": "پنجره ساده با Tkinter",
+    "level": "مبتدی تا متوسط",
+    "goal": "ساخت نخستین رابط گرافیکی و واکنش به کلیک دکمه.",
+    "code": "import tkinter as tk\n\nwindow = tk.Tk()\nwindow.title(\"برنامه تمرینی\")\nwindow.geometry(\"320x180\")\n\nmessage = tk.Label(window, text=\"به برنامه خوش آمدی\")\nmessage.pack(pady=15)\n\ndef change_message():\n    message.config(text=\"دکمه کلیک شد!\")\n\nbutton = tk.Button(window, text=\"کلیک کن\", command=change_message)\nbutton.pack()\n\nwindow.mainloop()",
+    "output": "یک پنجره باز می‌شود؛ با کلیک روی دکمه، متن برچسب تغییر می‌کند.",
+    "lines": [
+      "tkinter ابزار رابط گرافیکی همراه پایتون است.",
+      "Tk یک پنجره اصلی ایجاد می‌کند.",
+      "title عنوان پنجره و geometry اندازه اولیه آن را تعیین می‌کند.",
+      "Label برای نمایش متن است.",
+      "تابع change_message هنگام کلیک فراخوانی می‌شود.",
+      "config متن Label را تغییر می‌دهد.",
+      "Button دکمه‌ای می‌سازد که command آن به تابع متصل است.",
+      "mainloop حلقه رویدادها را فعال نگه می‌دارد تا پنجره پاسخ‌گو باشد."
+    ],
+    "practice": "یک دکمه دوم اضافه کن که متن اولیه را دوباره نمایش دهد."
+  },
+  {
+    "id": 113,
+    "cat": "تاریخ و زمان",
+    "title": "نمایش تاریخ و ساعت",
+    "level": "مبتدی",
+    "goal": "گرفتن تاریخ و زمان جاری و قالب‌بندی آن.",
+    "code": "from datetime import datetime\n\nnow = datetime.now()\nprint(now.strftime(\"%Y-%m-%d\"))\nprint(now.strftime(\"%H:%M:%S\"))",
+    "output": "نمونه قالب خروجی:\n2026-12-23\n14:30:05",
+    "lines": [
+      "datetime ابزار استاندارد پایتون برای تاریخ و زمان است.",
+      "datetime.now زمان محلی سیستم را می‌گیرد.",
+      "strftime مقدار زمان را با قالب دلخواه به متن تبدیل می‌کند.",
+      "%Y سال چهاررقمی، %m ماه، %d روز، %H ساعت، %M دقیقه و %S ثانیه است.",
+      "زمان سیستم ممکن است با منطقه زمانی یا تنظیمات دستگاه تفاوت داشته باشد."
+    ],
+    "practice": "روز، ماه و سال را در یک جمله فارسی نمایش بده."
+  },
+  {
+    "id": 114,
+    "cat": "توابع",
+    "title": "استفاده از zip برای ترکیب فهرست‌ها",
+    "level": "مبتدی تا متوسط",
+    "goal": "پیمایش هم‌زمان چند فهرست و ساخت جفت‌های مرتبط.",
+    "code": "names = [\"Sara\", \"Ali\", \"Mina\"]\nscores = [18, 16, 19]\n\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")",
+    "output": "Sara: 18\nAli: 16\nMina: 19",
+    "lines": [
+      "names فهرست نام‌هاست.",
+      "scores فهرست نمره‌های متناظر است.",
+      "zip اعضای هم‌جایگاه فهرست‌ها را در کنار هم قرار می‌دهد.",
+      "در هر دور حلقه، یک نام و نمره در دو متغیر جداگانه قرار می‌گیرند.",
+      "zip به طور معمول تا پایان کوتاه‌ترین ورودی پیش می‌رود؛ پس طول فهرست‌ها را در صورت نیاز بررسی کن."
+    ],
+    "practice": "فهرست درس‌ها و نمره‌ها را با zip ترکیب و چاپ کن."
+  },
+  {
+    "id": 115,
+    "cat": "الگوریتم‌ها",
+    "title": "جست‌وجوی دودویی",
+    "level": "متوسط",
+    "goal": "یافتن سریع یک مقدار در فهرست مرتب با نصف‌کردن بازه جست‌وجو.",
+    "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n\n    return -1\n\nnumbers = [2, 4, 6, 8, 10, 12, 14]\nprint(binary_search(numbers, 10))",
+    "output": "4",
+    "lines": [
+      "این الگوریتم فقط روی فهرست مرتب‌شده درست کار می‌کند.",
+      "left و right مرزهای بازه جست‌وجو هستند.",
+      "middle اندیس میانی بازه را با تقسیم صحیح محاسبه می‌کند.",
+      "اگر عضو میانی هدف باشد، اندیس آن برگردانده می‌شود.",
+      "اگر مقدار میانی کوچک‌تر از هدف باشد، نیمه چپ حذف می‌شود.",
+      "در غیر این صورت نیمه راست حذف می‌شود.",
+      "اگر بازه خالی شود، مقدار ۱- یعنی پیدا نشدن هدف برگردانده می‌شود؛ زمان اجرای آن در حالت معمول O(log n) است."
+    ],
+    "practice": "تابع را برای عددی که در فهرست وجود ندارد آزمایش کن و نتیجه را توضیح بده."
+  }
+](()=>{
  try {
  const list=document.getElementById("codeBankList"),search=document.getElementById("codeBankSearch"),category=document.getElementById("codeBankCategory"),count=document.getElementById("codeBankCount"),nav=document.getElementById("codeBankCategories");
  if(!list||!search||!category||!count)return;
