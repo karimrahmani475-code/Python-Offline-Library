@@ -91,3 +91,57 @@ python -m pip install -r requirements.txt
 
 ## قانون مهم
 ماژول‌های داخلی مانند `sqlite3`، `csv`، `json`، `io` و `pathlib` را با pip نصب نکن. برای هر درس، در ابتدای مثال نام بسته‌های موردنیاز و دستور نصب آن‌ها مشخص خواهد شد.
+
+## بسته‌های احراز هویت و مدیریت کاربران
+
+### pwdlib با Argon2 — هش امن رمز عبور
+کاربرد: هش‌کردن رمز عبور هنگام ثبت‌نام و بررسی رمز هنگام ورود. رمز خام را در پایگاه داده ذخیره نکن.
+
+نصب:
+```powershell
+python -m pip install "pwdlib[argon2]"
+```
+
+نمونه import:
+```python
+from pwdlib import PasswordHash
+hasher = PasswordHash.recommended()
+hashed_password = hasher.hash("example-password")
+is_valid = hasher.verify("example-password", hashed_password)
+```
+
+### PyJWT — ساخت و بررسی JSON Web Token
+کاربرد: امضای توکن ورود، تعیین زمان انقضا و بررسی توکن درخواست‌ها.
+
+نصب:
+```powershell
+python -m pip install PyJWT
+```
+
+نمونه import:
+```python
+import jwt
+```
+
+### email-validator — اعتبارسنجی ایمیل در Pydantic
+کاربرد: پشتیبانی از نوع `EmailStr` برای بررسی قالب ایمیل.
+
+نصب:
+```powershell
+python -m pip install email-validator
+```
+
+نمونه import:
+```python
+from pydantic import EmailStr
+```
+
+### نصب بسته‌های موردنیاز مثال‌های ۲۲۶ تا ۲۳۰
+```powershell
+python -m pip install fastapi uvicorn "pwdlib[argon2]" PyJWT email-validator
+```
+
+در این مثال‌ها از SQLite و ماژول‌های `datetime`، `os` و `sqlite3` داخلی Python نیز استفاده می‌شود؛ نصب جداگانه لازم ندارند.
+
+**نکته امنیتی:** کلید `JWT_SECRET_KEY` را در متغیر محیطی نگهداری کن و هرگز آن را در مخزن عمومی یا کد منبع ثبت نکن. برای پروژه واقعی از کلید تصادفی قوی، HTTPS، محدودیت تلاش ورود و سیاست انقضای توکن استفاده کن.
+
