@@ -1951,55 +1951,67 @@ const PYTHON_CODE_BANK = [
 {"id":139,"cat":"اعداد و ریاضی","title":"تقسیم صحیح با //","level":"مبتدی","goal":"گرفتن خارج‌قسمت صحیح تقسیم.","code":"total = 17\npeople = 5\nprint(total // people)","output":"3","lines":["// تقسیم صحیح را انجام می‌دهد.","۱۷ تقسیم بر ۵ برابر ۳٫۴ است.","نتیجه // بخش صحیح رو به پایین است.","باقی‌مانده را با % می‌توان به دست آورد."],"practice":"تعداد بسته‌های کامل پنج‌تایی از ۲۷ شیء را محاسبه کن."},
 {"id":140,"cat":"اعداد و ریاضی","title":"محاسبه باقی‌مانده با %","level":"مبتدی","goal":"یافتن باقی‌مانده تقسیم.","code":"print(17 % 5)\nprint(20 % 4)","output":"2\n0","lines":["% باقی‌مانده تقسیم را برمی‌گرداند.","۱۷ تقسیم بر ۵ باقی‌مانده ۲ دارد.","۲۰ بر ۴ بخش‌پذیر است.","برای تشخیص زوج یا فرد بودن مفید است."],"practice":"با % مشخص کن عدد ۳۷ زوج است یا فرد."}
 ];
+
 (()=>{
  try {
  const list=document.getElementById("codeBankList"),search=document.getElementById("codeBankSearch"),category=document.getElementById("codeBankCategory"),count=document.getElementById("codeBankCount"),nav=document.getElementById("codeBankCategories");
  if(!list||!search||!category||!count)return;
  const categoryMap={
-  "مبانی":"مبانی پایتون",
-  "ورودی و خروجی":"ورودی، خروجی و محاسبات","محاسبات":"ورودی، خروجی و محاسبات",
+  "مبانی":"مبانی پایتون","ورودی و خروجی":"ورودی و محاسبات","محاسبات":"ورودی و محاسبات","اعداد و ریاضی":"ورودی و محاسبات","ریاضی":"ورودی و محاسبات",
   "شرط‌ها":"شرط‌ها و حلقه‌ها","حلقه‌ها":"شرط‌ها و حلقه‌ها",
   "رشته‌ها":"رشته‌ها و پردازش متن","پردازش متن":"رشته‌ها و پردازش متن",
-  "فهرست‌ها":"ساختارهای داده","دیکشنری":"ساختارهای داده","ساختار داده":"ساختارهای داده",
+  "فهرست‌ها":"ساختارهای داده","دیکشنری":"ساختارهای داده","ساختار داده":"ساختارهای داده","تاپل‌ها":"ساختارهای داده","مرتب‌سازی":"ساختارهای داده",
   "توابع":"توابع و ماژول‌ها","توابع پیشرفته":"توابع و ماژول‌ها","ماژول‌ها":"توابع و ماژول‌ها","نوع‌گذاری":"توابع و ماژول‌ها",
-  "خطا و فایل":"فایل‌ها و پوشه‌ها","فایل و JSON":"فایل‌ها و پوشه‌ها","فایل و پوشه":"فایل‌ها و پوشه‌ها","داده و CSV":"فایل‌ها و پوشه‌ها",
-  "توابع و خطاها":"خطاها، آزمون و گزارش‌گیری","مدیریت خطا":"خطاها، آزمون و گزارش‌گیری","گزارش‌گیری":"خطاها، آزمون و گزارش‌گیری","آزمون و تست":"خطاها، آزمون و گزارش‌گیری",
-  "کلاس و شیء":"برنامه‌نویسی شیءگرا","برنامه‌نویسی شیءگرا":"برنامه‌نویسی شیءگرا",
-  "الگوریتم‌ها":"الگوریتم‌ها و حل مسئله",
-  "رابط گرافیکی":"رابط گرافیکی (GUI)",
-  "پایگاه داده":"پایگاه داده‌ها",
-  "ابزار خط فرمان":"ابزارهای خط فرمان",
-  "تاریخ و گزارش":"تحلیل داده و آمار","تاریخ و زمان":"تحلیل داده و آمار","پردازش داده":"تحلیل داده و آمار","آمار":"تحلیل داده و آمار",
-  "ساختار برنامه":"ساختار برنامه و مهندسی نرم‌افزار"
+  "خطا و فایل":"فایل‌ها و داده‌ها","فایل و JSON":"فایل‌ها و داده‌ها","فایل و پوشه":"فایل‌ها و داده‌ها","داده و CSV":"فایل‌ها و داده‌ها","فایل و CSV":"فایل‌ها و داده‌ها","فایل و داده":"فایل‌ها و داده‌ها","JSON":"فایل‌ها و داده‌ها","داده و JSON":"فایل‌ها و داده‌ها",
+  "توابع و خطاها":"تست و مدیریت خطا","مدیریت خطا":"تست و مدیریت خطا","گزارش‌گیری":"تست و مدیریت خطا","آزمون و تست":"تست و مدیریت خطا","آزمون‌نویسی":"تست و مدیریت خطا","ثبت رویداد":"تست و مدیریت خطا",
+  "کلاس و شیء":"برنامه‌نویسی شیءگرا","برنامه‌نویسی شیءگرا":"برنامه‌نویسی شیءگرا","وراثت و چندریختی":"برنامه‌نویسی شیءگرا","کلاس و فهرست‌ها":"برنامه‌نویسی شیءگرا","کلاس و آزمون":"برنامه‌نویسی شیءگرا","کلاس و مدیریت داده":"برنامه‌نویسی شیءگرا","کلاس و پیگیری":"برنامه‌نویسی شیءگرا","کلاس و سفارش":"برنامه‌نویسی شیءگرا",
+  "الگوریتم‌ها":"الگوریتم و حل مسئله",
+  "رابط گرافیکی":"رابط گرافیکی",
+  "پایگاه داده":"کار با پایگاه داده",
+  "ابزار خط فرمان":"ابزارهای برنامه‌نویسی",
+  "ساختار برنامه":"ساختار و معماری نرم‌افزار",
+  "تاریخ و گزارش":"تحلیل داده","تاریخ و زمان":"تحلیل داده","پردازش داده":"تحلیل داده","تحلیل داده":"تحلیل داده","آمار":"تحلیل داده",
+  "هم‌روندی":"برنامه‌نویسی پیشرفته","پردازش موازی":"برنامه‌نویسی پیشرفته","مدیریت منابع":"برنامه‌نویسی پیشرفته","بهینه‌سازی":"برنامه‌نویسی پیشرفته"
  };
  const roadmap=[
-  "مبانی پایتون","ورودی، خروجی و محاسبات","شرط‌ها و حلقه‌ها","رشته‌ها و پردازش متن","ساختارهای داده",
-  "توابع و ماژول‌ها","فایل‌ها و پوشه‌ها","خطاها، آزمون و گزارش‌گیری","برنامه‌نویسی شیءگرا","الگوریتم‌ها و حل مسئله",
-  "رابط گرافیکی (GUI)","پایگاه داده‌ها","وب و API","اتوماسیون و کار با Office","شبکه و ابزارهای سیستمی",
-  "تحلیل داده و آمار","مصورسازی داده","یادگیری ماشین","هوش مصنوعی و پردازش زبان","پروژه‌های حرفه‌ای"
+  "مبانی پایتون","ورودی و محاسبات","شرط‌ها و حلقه‌ها","رشته‌ها و پردازش متن","ساختارهای داده","توابع و ماژول‌ها",
+  "فایل‌ها و داده‌ها","الگوریتم و حل مسئله","تست و مدیریت خطا","برنامه‌نویسی شیءگرا","رابط گرافیکی","ابزارهای برنامه‌نویسی",
+  "کار با پایگاه داده","کار با API","بک‌اند و ساخت وب‌سرویس","ساختار و معماری نرم‌افزار","برنامه‌نویسی پیشرفته","تحلیل داده","هوش مصنوعی و یادگیری ماشین","پروژه‌های حرفه‌ای"
  ];
+ const stageOrder=["مبتدی","متوسط","حرفه‌ای"];
+ const normalizeLevel=x=>x.level==="مبتدی تا متوسط"?"متوسط":x.level==="متوسط تا پیشرفته"?"حرفه‌ای":x.level==="پیشرفته"?"حرفه‌ای":stageOrder.includes(x.level)?x.level:"متوسط";
  const groupOf=x=>categoryMap[x.cat]||"پروژه‌های حرفه‌ای";
  const counts={};PYTHON_CODE_BANK.forEach(x=>{const g=groupOf(x);counts[g]=(counts[g]||0)+1;});
- category.innerHTML='<option value="all">همهٔ دسته‌ها (۱۰٬۰۰۰ هدف)</option>'+roadmap.map(g=>'<option value="'+g+'"'+(counts[g]?'':' disabled')+'>'+g+' — '+(counts[g]||'به‌زودی')+'</option>').join("");
+ const levelCounts={};PYTHON_CODE_BANK.forEach(x=>{const l=normalizeLevel(x);levelCounts[l]=(levelCounts[l]||0)+1;});
+ let activeLevel="all";
+ const toolbar=document.querySelector(".codebank-toolbar");
+ if(toolbar&&!document.getElementById("codeBankLevel")){
+  const select=document.createElement("select");select.id="codeBankLevel";select.setAttribute("aria-label","سطح مهارت");
+  select.innerHTML='<option value="all">همهٔ سطح‌ها</option>'+stageOrder.map(x=>'<option value="'+x+'">'+x+' — '+(levelCounts[x]||0)+'</option>').join("");
+  toolbar.insertBefore(select,category);
+ }
+ const levelSelect=document.getElementById("codeBankLevel");
+ category.innerHTML='<option value="all">همهٔ موضوع‌ها</option>'+roadmap.map(g=>'<option value="'+g+'"'+(counts[g]?'':' disabled')+'>'+g+' — '+(counts[g]||'به‌زودی')+'</option>').join("");
  if(nav){
-  nav.innerHTML=roadmap.map((g,index)=>'<button type="button" class="codebank-category-tile'+(counts[g]?'':' is-coming')+'" data-code-category="'+g+'" '+(counts[g]?'':'disabled')+'><span class="codebank-category-number">'+String(index+1).padStart(2,"0")+'</span><strong>'+g+'</strong><small>'+(counts[g]||'در برنامهٔ توسعه')+(counts[g]?' نمونه':'')+'</small></button>').join("");
-  nav.addEventListener("click",e=>{const btn=e.target.closest("[data-code-category]");if(!btn)return;category.value=btn.dataset.codeCategory;render();document.getElementById("codeBankList").scrollIntoView({behavior:"smooth",block:"start"});});
+  nav.innerHTML='<div class="codebank-stage-heading"><strong>۱. سطح یادگیری</strong><span>از پایه تا حرفه‌ای</span></div>'+stageOrder.map((l,i)=>'<button type="button" class="codebank-category-tile codebank-level-tile" data-code-level="'+l+'"><span class="codebank-category-number">۰'+(i+1)+'</span><strong>'+l+'</strong><small>'+(levelCounts[l]||0)+' نمونه</small></button>').join("")+'<div class="codebank-stage-heading"><strong>۲. موضوع تخصصی</strong><span>مسیرهای موضوعی بانک کد</span></div>'+roadmap.map((g,index)=>'<button type="button" class="codebank-category-tile'+(counts[g]?'':' is-coming')+'" data-code-category="'+g+'" '+(counts[g]?'':'disabled')+'><span class="codebank-category-number">'+String(index+1).padStart(2,"0")+'</span><strong>'+g+'</strong><small>'+(counts[g]||'به‌زودی')+(counts[g]?' نمونه':'')+'</small></button>').join("");
+  nav.addEventListener("click",e=>{const level=e.target.closest("[data-code-level]"),topic=e.target.closest("[data-code-category]");if(level){activeLevel=level.dataset.codeLevel;levelSelect.value=activeLevel;nav.querySelectorAll("[data-code-level]").forEach(b=>b.classList.toggle("is-selected",b===level));render();list.scrollIntoView({behavior:"smooth",block:"start"});}else if(topic){category.value=topic.dataset.codeCategory;render();list.scrollIntoView({behavior:"smooth",block:"start"});}});
  }
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function render(){
-  const q=search.value.trim().toLocaleLowerCase(),cat=category.value;
-  const items=PYTHON_CODE_BANK.filter(x=>(cat==="all"||groupOf(x)===cat)&&[x.title,x.goal,x.cat,groupOf(x),x.level].join(" ").toLocaleLowerCase().includes(q)).sort((a,b)=>groupOf(a).localeCompare(groupOf(b),"fa")||a.id-b.id);
+  const q=search.value.trim().toLocaleLowerCase(),cat=category.value,level=levelSelect?levelSelect.value:activeLevel;
+  const items=PYTHON_CODE_BANK.filter(x=>(cat==="all"||groupOf(x)===cat)&&(level==="all"||normalizeLevel(x)===level)&&[x.title,x.goal,x.cat,groupOf(x),x.level].join(" ").toLocaleLowerCase().includes(q)).sort((a,b)=>stageOrder.indexOf(normalizeLevel(a))-stageOrder.indexOf(normalizeLevel(b))||groupOf(a).localeCompare(groupOf(b),"fa")||a.id-b.id);
   count.textContent=items.length+" از "+PYTHON_CODE_BANK.length+" نمونه";
-  if(!items.length){list.innerHTML='<div class="codebank-empty">نمونه‌ای با این جست‌وجو پیدا نشد. واژهٔ دیگری امتحان کن.</div>';return;}
-  let lastGroup="";
+  if(!items.length){list.innerHTML='<div class="codebank-empty">هنوز نمونه‌ای در این سطح و موضوع منتشر نشده است. این بخش در برنامهٔ توسعه قرار دارد.</div>';return;}
+  let lastStage="",lastGroup="";
   list.innerHTML=items.map(x=>{
-   const group=groupOf(x);
-   const heading=group!==lastGroup?'<div class="codebank-group-heading"><h2>'+esc(group)+'</h2><span>'+items.filter(y=>groupOf(y)===group).length+' نمونه</span></div>':"";
-   lastGroup=group;
-   return heading+'<article class="codebank-card"><div class="codebank-meta"><span class="tag">'+esc(group)+'</span><span class="tag tag-soft">'+esc(x.level)+'</span><span class="muted">کد شماره '+String(x.id).padStart(4,"0")+'</span></div><h3>'+esc(x.title)+'</h3><p><b>هدف:</b> '+esc(x.goal)+'</p><pre><code>'+esc(x.code)+'</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol>'+x.lines.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol><h4>خروجی نمونه</h4><pre>'+esc(x.output)+'</pre><h4>تمرین مستقل</h4><p>'+esc(x.practice)+'</p></details><div class="codebank-actions"><button type="button" data-load-code="'+x.id+'">بازکردن در محیط تمرین</button><button type="button" data-copy-code="'+x.id+'">کپی کد</button></div></article>';
+   const stage=normalizeLevel(x),group=groupOf(x);
+   let heading="";
+   if(stage!==lastStage){heading+='<div class="codebank-group-heading"><h2>سطح '+esc(stage)+'</h2><span>'+items.filter(y=>normalizeLevel(y)===stage).length+' نمونه</span></div>';lastStage=stage;lastGroup="";}
+   if(group!==lastGroup){heading+='<div class="codebank-group-heading"><h3>'+esc(group)+'</h3><span>'+items.filter(y=>normalizeLevel(y)===stage&&groupOf(y)===group).length+' نمونه</span></div>';lastGroup=group;}
+   return heading+'<article class="codebank-card"><div class="codebank-meta"><span class="tag">'+esc(group)+'</span><span class="tag tag-soft">'+esc(stage)+'</span><span class="muted">کد شماره '+String(x.id).padStart(4,"0")+'</span></div><h3>'+esc(x.title)+'</h3><p><b>هدف:</b> '+esc(x.goal)+'</p><pre><code>'+esc(x.code)+'</code></pre><details><summary>توضیح خط‌به‌خط و خروجی را ببین</summary><h4>تشریح کد</h4><ol>'+x.lines.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol><h4>خروجی نمونه</h4><pre>'+esc(x.output)+'</pre><h4>تمرین مستقل</h4><p>'+esc(x.practice)+'</p></details><div class="codebank-actions"><button type="button" data-load-code="'+x.id+'">بازکردن در محیط تمرین</button><button type="button" data-copy-code="'+x.id+'">کپی کد</button></div></article>';
   }).join("");
  }
- search.addEventListener("input",render);category.addEventListener("change",render);
+ search.addEventListener("input",render);category.addEventListener("change",render);if(levelSelect)levelSelect.addEventListener("change",render);
  list.addEventListener("click",async e=>{
   const load=e.target.closest("[data-load-code]"),copy=e.target.closest("[data-copy-code]");const button=load||copy;if(!button)return;
   const id=Number(button.dataset.loadCode||button.dataset.copyCode),item=PYTHON_CODE_BANK.find(x=>x.id===id);if(!item)return;
