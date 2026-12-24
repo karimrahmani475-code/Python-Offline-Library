@@ -31,6 +31,7 @@
         <a class="nav-link" href="#ai-path" data-page="ai-path"><span>✦</span> مسیر هوش مصنوعی</a>
         <a class="nav-link" href="#practice" data-page="practice"><span>⌨</span> محیط تمرین</a>
         <a class="nav-link" href="#codebank" data-page="codebank"><span>⌘</span> بانک کدها</a>
+        <a class="nav-link" href="#libraries" data-page="libraries"><span>⬇</span> نصب کتابخانه‌ها</a>
         <a class="nav-link" href="#projects" data-page="projects"><span>▣</span> پروژه‌ها</a>
         <a class="nav-link" href="#book" data-page="book"><span>▥</span> کتاب قابل چاپ</a>
         <a class="nav-link" href="#progress" data-page="progress"><span>◷</span> پیشرفت من</a>
@@ -861,6 +862,51 @@ root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و �
         </section>
       </section>
 
+      <section class="page" id="page-libraries">
+        <div class="page-intro"><span class="eyebrow">مدیریت بسته‌های پایتون</span><h1>مرکز نصب کتابخانه‌ها</h1><p>کتابخانه موردنیاز درس‌ها و پروژه‌ها را پیدا کن، دستور نصب را کپی کن و در ترمینال محیط مجازی پروژه اجرا کن.</p></div>
+        <div class="library-install-hero">
+          <div><span class="eyebrow">پیشنهاد پیش از نصب</span><h2>برای هر پروژه یک محیط مجازی بساز</h2><p>این کار از تداخل نسخه کتابخانه‌ها جلوگیری می‌کند. دستورها را در PowerShell و داخل پوشه پروژه اجرا کن.</p></div>
+          <span class="library-install-mark">Py<br>+</span>
+        </div>
+        <div class="library-command-panel">
+          <div class="library-command-heading"><div><h3>۱. آماده‌سازی محیط مجازی در Windows</h3><p>ساخت، فعال‌سازی و به‌روزرسانی ابزار نصب</p></div><button class="secondary-button" type="button" data-copy-command="python -m venv .venv&#10;.venv\\Scripts\\Activate.ps1&#10;python -m pip install --upgrade pip">کپی همه دستورها</button></div>
+          <pre class="library-command"><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip</code></pre>
+          <p class="library-note">اگر PowerShell فعال‌سازی را مسدود کرد، فقط برای همین نشست می‌توانی از دستور <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code> استفاده کنی؛ سپس دوباره دستور فعال‌سازی را اجرا کن.</p>
+        </div>
+        <div class="library-install-toolbar">
+          <input id="libraryPackageSearch" type="search" placeholder="جست‌وجوی نام یا کاربرد کتابخانه…" aria-label="جست‌وجوی کتابخانه">
+          <select id="libraryPackageCategory" aria-label="دسته‌بندی کتابخانه"><option value="all">همه دسته‌ها</option><option value="basics">ابزارهای پایه</option><option value="data">داده و نمودار</option><option value="web">وب و API</option><option value="database">پایگاه داده</option><option value="testing">آزمون و کیفیت</option><option value="ai">هوش مصنوعی</option></select>
+          <span class="tag" id="libraryPackageCount">کتابخانه‌ها</span>
+        </div>
+        <div class="library-package-grid" id="libraryPackageList" aria-live="polite"></div>
+        <div class="library-command-panel library-quick-panel">
+          <div class="library-command-heading"><div><h3>۲. دستورهای مدیریت بسته‌ها</h3><p>بررسی، ذخیره و نصب فهرست وابستگی‌های پروژه</p></div></div>
+          <div class="library-quick-commands">
+            <button type="button" data-copy-command="python -m pip list"><b>فهرست بسته‌های نصب‌شده</b><code>python -m pip list</code></button>
+            <button type="button" data-copy-command="python -m pip show numpy"><b>بررسی جزئیات یک بسته</b><code>python -m pip show numpy</code></button>
+            <button type="button" data-copy-command="python -m pip freeze > requirements.txt"><b>ذخیره وابستگی‌های پروژه</b><code>python -m pip freeze &gt; requirements.txt</code></button>
+            <button type="button" data-copy-command="python -m pip install -r requirements.txt"><b>نصب وابستگی‌های پروژه</b><code>python -m pip install -r requirements.txt</code></button>
+          </div>
+        </div>
+        <div class="library-command-panel">
+          <h3>۳. نصب آفلاین با فایل‌های Wheel</h3>
+          <p>اگر اینترنت محدود است، می‌توانی فایل‌های wheel سازگار با نسخه Python و سیستم‌عامل را از قبل دریافت و به دستگاه منتقل کنی.</p>
+          <pre class="library-command"><code>python -m pip install --no-index --find-links ./wheels -r requirements.txt</code></pre>
+          <p class="library-note">پوشه wheels باید از قبل شامل فایل‌های لازم و سازگار باشد. برای بسته‌های دارای وابستگی، همه فایل‌های موردنیاز باید موجود باشند.</p>
+        </div>
+        <div class="library-command-panel">
+          <h3>راهنمای انتخاب و نصب امن</h3>
+          <ul class="library-safety-list">
+            <li>همه کتابخانه‌ها را یک‌جا نصب نکن؛ فقط بسته موردنیاز همان درس یا پروژه را بگیر.</li>
+            <li>قبل از نصب، محیط مجازی را فعال کن و از <code>python -m pip</code> استفاده کن تا بسته در همان Python نصب شود.</li>
+            <li>بسته‌های سنگین یادگیری عمیق ممکن است چند گیگابایت دانلود داشته باشند؛ پیش از نصب حجم و نسخه سازگار را بررسی کن.</li>
+            <li>برای پروژه‌های مهم نسخه‌ها را در <code>requirements.txt</code> ثبت و در محیط جداگانه آزمایش کن.</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="page" id="page-projects">
         <div class="page-intro"><span class="eyebrow">یادگیری عملی · از مبتدی تا پیشرفته</span><h1>مسیر پروژه‌های واقعی</h1><p>پروژه‌ها مرحله‌به‌مرحله ساخته می‌شوند. هر پروژه شامل طراحی، الگوریتم، کد کامل، تشریح خط‌به‌خط، تست، رفع خطا و توسعه نسخه بعدی خواهد بود. پروژه‌های پیشرفته AI و امنیت سایبری پس از یادگیری پیش‌نیازها انجام می‌شوند.</p></div>
         <div class="codebank-banner"><div><strong>هدف بزرگ کتابخانه: ۱۰٬۰۰۰ پروژهٔ پایتون</strong><p>۲۰ قفسهٔ تخصصی، از مبانی تا نرم‌افزار حرفه‌ای و هوش مصنوعی. هر پروژه با کد کامل و توضیح خط‌به‌خط منتشر می‌شود؛ فقط پروژه‌های تکمیل‌شده شمرده خواهند شد.</p><a href="PROJECTS_10000_ROADMAP_FA.md" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">مطالعهٔ نقشهٔ راه ۱۰٬۰۰۰ پروژه</a></div><span class="codebank-target">10K</span></div>
@@ -1018,6 +1064,7 @@ root.mainloop()</code></pre><details><summary>توضیح خط‌به‌خط و �
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="assets/app.js?v=20261223-10"></script>
+  <script src="assets/libraries.js?v=20261225-1"></script>
   <script src="assets/code-bank.js?v=20261223-17"></script>
   <script src="assets/practice-tasks.js?v=20261223-10"></script>
   <script src="assets/python-runner.js?v=20261223-10"></script>
