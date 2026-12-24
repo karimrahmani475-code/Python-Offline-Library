@@ -716,3 +716,32 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* Python package installer page */
+.library-install-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:12px 0 18px;padding:24px 28px;border-radius:18px;background:linear-gradient(115deg,#13243a,#234d63);color:#fff;overflow:hidden}
+.library-install-hero h2{font-size:19px;margin:7px 0}.library-install-hero p{font-size:12px;line-height:2;color:#d8e5ee;max-width:680px;margin:0}
+.library-install-mark{width:76px;height:76px;flex:none;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:25px;font-weight:900;line-height:1.1;text-align:center;color:#b8f2dd;transform:rotate(-7deg)}
+.library-command-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px 21px;margin:15px 0;box-shadow:0 5px 18px rgba(24,42,65,.035)}
+.library-command-panel h3{font-size:15px;margin:0 0 9px}.library-command-panel>p{font-size:12px;line-height:2;color:var(--muted)}
+.library-command-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}.library-command-heading h3{margin:0 0 5px}.library-command-heading p{margin:0;color:var(--muted);font-size:11px}
+.library-command{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#111c2d;color:#e8edfa;border-radius:10px;padding:14px 16px;margin:13px 0;font:12px/1.9 Consolas,monospace}
+.library-note{font-size:11px!important;color:#78622c!important;background:#fff9e9;border:1px solid #f2e5bf;border-radius:9px;padding:9px 12px}
+.library-note code,.library-safety-list code{direction:ltr;unicode-bidi:embed;font-family:Consolas,monospace}
+.library-install-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 14px}
+.library-install-toolbar input,.library-install-toolbar select{min-width:190px;flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);outline:none}
+.library-install-toolbar input:focus,.library-install-toolbar select:focus{border-color:#8c80dc}
+.library-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.library-package-card{display:flex;flex-direction:column;gap:9px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(24,42,65,.025)}
+.library-package-top{display:flex;justify-content:space-between;align-items:center}.library-package-dot{color:#38a783;font-size:10px}
+.library-package-card h3{font-size:15px;margin:2px 0 0;direction:ltr;text-align:right}
+.library-package-card p{font-size:11px;line-height:1.9;color:var(--muted);margin:0;min-height:42px}
+.library-package-card small{font-size:10px;color:#6b5bd0}
+.library-package-command{display:block;direction:ltr;text-align:left;white-space:normal;overflow-wrap:anywhere;background:#f3f5f9;color:#34435a;border-radius:8px;padding:9px;font:10px/1.7 Consolas,monospace;margin-top:auto}
+.library-copy-button{width:100%;margin-top:2px;cursor:pointer}
+.library-quick-commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.library-quick-commands button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:right;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfe;cursor:pointer;color:var(--text)}
+.library-quick-commands button b{font-size:11px}.library-quick-commands button code{direction:ltr;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:10px;color:#6b5bd0}
+.library-safety-list{padding-right:20px;margin:8px 0}.library-safety-list li{font-size:12px;line-height:2.1;color:var(--muted);padding:2px 0}
+.library-empty{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:13px;color:var(--muted);background:#fff}
+@media(max-width:900px){.library-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.library-install-hero{padding:18px;align-items:flex-start}.library-install-mark{width:56px;height:56px;border-radius:16px;font-size:19px}.library-command-panel{padding:15px}.library-command-heading{align-items:flex-start;flex-direction:column}.library-package-grid{grid-template-columns:1fr}.library-package-card p{min-height:0}.library-quick-commands{grid-template-columns:1fr}.library-install-toolbar input,.library-install-toolbar select{min-width:100%}}
