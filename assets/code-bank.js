@@ -1924,7 +1924,8 @@ const PYTHON_CODE_BANK = [
     ],
     "practice": "تابع را برای عددی که در فهرست وجود ندارد آزمایش کن و نتیجه را توضیح بده."
   }
-](()=>{
+];
+(()=>{
  try {
  const list=document.getElementById("codeBankList"),search=document.getElementById("codeBankSearch"),category=document.getElementById("codeBankCategory"),count=document.getElementById("codeBankCount"),nav=document.getElementById("codeBankCategories");
  if(!list||!search||!category||!count)return;
