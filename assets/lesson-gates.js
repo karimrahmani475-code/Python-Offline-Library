@@ -211,6 +211,23 @@
       };
     }
 
+    // Replace the lesson's original completion handler so a passed quiz
+    // remains usable after the page is refreshed or the lesson is reopened.
+    completeButton.onclick = function () {
+      const checks = Array.from(panel.querySelectorAll('input[type="checkbox"]'));
+      const allDone = checks.length === items.length && checks.every(input => input.checked);
+      if (!quizPassed || !allDone) {
+        refresh();
+        return;
+      }
+      if (!state.done.includes(lessonNumber)) state.done.push(lessonNumber);
+      state.unlocked = Math.max(state.unlocked, Math.min(TOTAL_LESSONS, lessonNumber + 1));
+      save();
+      renderLessons();
+      toast("درس " + fa(lessonNumber) + " تکمیل شد.");
+      showPage("courses");
+    };
+
     refresh();
   }
 
