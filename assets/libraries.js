@@ -1,0 +1,113 @@
+(() => {
+  "use strict";
+
+  const packages = [
+    {name:"requests",label:"Requests",category:"basics",group:"ابزارهای پایه",description:"ارسال درخواست HTTP و کار با APIها.",command:"python -m pip install requests",use:"دریافت داده از وب‌سرویس‌ها"},
+    {name:"python-dotenv",label:"python-dotenv",category:"basics",group:"ابزارهای پایه",description:"خواندن تنظیمات محیطی از فایل .env در توسعه.",command:"python -m pip install python-dotenv",use:"مدیریت تنظیمات پروژه"},
+    {name:"rich",label:"Rich",category:"basics",group:"ابزارهای پایه",description:"نمایش خروجی رنگی، جدول و گزارش در ترمینال.",command:"python -m pip install rich",use:"ساخت ابزارهای خط فرمان"},
+    {name:"numpy",label:"NumPy",category:"data",group:"داده و نمودار",description:"آرایه‌ها و محاسبات عددی سریع.",command:"python -m pip install numpy",use:"پایه محاسبات علمی و هوش مصنوعی"},
+    {name:"pandas",label:"Pandas",category:"data",group:"داده و نمودار",description:"خواندن، پاک‌سازی و تحلیل داده‌های جدولی.",command:"python -m pip install pandas",use:"تحلیل CSV و Excel"},
+    {name:"matplotlib",label:"Matplotlib",category:"data",group:"داده و نمودار",description:"رسم نمودارهای دوبعدی و تصویری‌سازی داده.",command:"python -m pip install matplotlib",use:"نمودار و گزارش"},
+    {name:"seaborn",label:"Seaborn",category:"data",group:"داده و نمودار",description:"رسم نمودارهای آماری با رابط ساده‌تر.",command:"python -m pip install seaborn",use:"تحلیل اکتشافی داده"},
+    {name:"scikit-learn",label:"Scikit-learn",category:"ai",group:"هوش مصنوعی",description:"الگوریتم‌های یادگیری ماشین کلاسیک.",command:"python -m pip install scikit-learn",use:"طبقه‌بندی، رگرسیون و خوشه‌بندی"},
+    {name:"jupyterlab",label:"JupyterLab",category:"data",group:"داده و نمودار",description:"محیط تعاملی برای یادداشت و اجرای کد پایتون.",command:"python -m pip install jupyterlab",use:"آموزش و آزمایش داده"},
+    {name:"django",label:"Django",category:"web",group:"وب و API",description:"چارچوب کامل برای ساخت وب‌سایت و بک‌اند.",command:"python -m pip install django",use:"ساخت وب‌اپلیکیشن"},
+    {name:"djangorestframework",label:"Django REST Framework",category:"web",group:"وب و API",description:"ساخت APIهای REST در پروژه Django.",command:"python -m pip install djangorestframework",use:"بک‌اند و API"},
+    {name:"django-filter",label:"django-filter",category:"web",group:"وب و API",description:"فیلترکردن داده‌ها در endpointهای Django REST.",command:"python -m pip install django-filter",use:"جست‌وجو و فیلتر API"},
+    {name:"fastapi",label:"FastAPI",category:"web",group:"وب و API",description:"ساخت API مدرن با پشتیبانی از type hints.",command:"python -m pip install fastapi",use:"ساخت سرویس‌های API"},
+    {name:"uvicorn",label:"Uvicorn",category:"web",group:"وب و API",description:"سرور ASGI برای اجرای برنامه‌های FastAPI.",command:"python -m pip install uvicorn",use:"اجرای برنامه FastAPI"},
+    {name:"flask",label:"Flask",category:"web",group:"وب و API",description:"چارچوب سبک برای وب‌اپلیکیشن‌های کوچک.",command:"python -m pip install flask",use:"نمونه‌سازی و وب‌اپلیکیشن"},
+    {name:"sqlalchemy",label:"SQLAlchemy",category:"database",group:"پایگاه داده",description:"ابزار SQL و ORM برای کار با پایگاه داده.",command:"python -m pip install sqlalchemy",use:"ارتباط با پایگاه داده"},
+    {name:"pillow",label:"Pillow",category:"basics",group:"ابزارهای پایه",description:"بازکردن، ویرایش و ذخیره تصاویر.",command:"python -m pip install pillow",use:"پردازش تصویر و Django ImageField"},
+    {name:"openpyxl",label:"OpenPyXL",category:"database",group:"پایگاه داده",description:"خواندن و ساخت فایل‌های Excel با پسوند xlsx.",command:"python -m pip install openpyxl",use:"گزارش‌گیری Excel"},
+    {name:"pytest",label:"pytest",category:"testing",group:"آزمون و کیفیت",description:"نوشتن و اجرای آزمون‌های خودکار پایتون.",command:"python -m pip install pytest",use:"تست واحد و کنترل کیفیت"},
+    {name:"celery[redis]",label:"Celery + Redis",category:"web",group:"وب و API",description:"اجرای وظایف پس‌زمینه با broker مبتنی بر Redis.",command:"python -m pip install \"celery[redis]\"",use:"صف وظایف و پردازش پس‌زمینه"},
+    {name:"opencv-python",label:"OpenCV",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و ویدئو؛ نصب آن نسبتاً حجیم است.",command:"python -m pip install opencv-python",use:"بینایی ماشین"}
+  ];
+
+  const categoryNames = {
+    all:"همه دسته‌ها", basics:"ابزارهای پایه", data:"داده و نمودار",
+    web:"وب و API", database:"پایگاه داده", testing:"آزمون و کیفیت", ai:"هوش مصنوعی"
+  };
+
+  const list = document.getElementById("libraryPackageList");
+  const search = document.getElementById("libraryPackageSearch");
+  const category = document.getElementById("libraryPackageCategory");
+  const count = document.getElementById("libraryPackageCount");
+  if (!list || !search || !category || !count) return;
+
+  const fa = value => new Intl.NumberFormat("fa-IR").format(value);
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+
+  function render() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const selected = category.value;
+    const filtered = packages.filter(pkg => {
+      const matchesCategory = selected === "all" || pkg.category === selected;
+      const haystack = [pkg.name,pkg.label,pkg.description,pkg.use,pkg.group].join(" ").toLocaleLowerCase();
+      return matchesCategory && haystack.includes(query);
+    });
+    count.textContent = fa(filtered.length) + " کتابخانه";
+    if (!filtered.length) {
+      list.innerHTML = '<div class="library-empty">کتابخانه‌ای با این عبارت پیدا نشد. عبارت دیگری جست‌وجو کن.</div>';
+      return;
+    }
+    list.innerHTML = filtered.map(pkg => `
+      <article class="library-package-card">
+        <div class="library-package-top"><span class="tag">${escapeHTML(pkg.group)}</span><span class="library-package-dot">●</span></div>
+        <h3>${escapeHTML(pkg.label)}</h3>
+        <p>${escapeHTML(pkg.description)}</p>
+        <small>${escapeHTML(pkg.use)}</small>
+        <code class="library-package-command">${escapeHTML(pkg.command)}</code>
+        <button class="primary-button library-copy-button" type="button" data-copy-command="${escapeHTML(pkg.command)}">کپی دستور نصب</button>
+      </article>`).join("");
+  }
+
+  async function copyText(value) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        area.remove();
+        if (!ok) throw new Error("copy failed");
+      }
+      return true;
+    } catch {
+      window.prompt("دستور را کپی کن:", value);
+      return false;
+    }
+  }
+
+  document.addEventListener("click", async event => {
+    const button = event.target.closest("[data-copy-command]");
+    if (!button || !button.closest("#page-libraries")) return;
+    const command = button.getAttribute("data-copy-command") || "";
+    await copyText(command);
+    const original = button.dataset.originalText || button.textContent.trim();
+    button.dataset.originalText = original;
+    button.textContent = "دستور آماده شد ✓";
+    if (typeof window.toast === "function") window.toast("دستور نصب کپی شد؛ آن را در ترمینال اجرا کن.");
+    else {
+      const toast = document.getElementById("toast");
+      if (toast) {
+        toast.textContent = "دستور آماده کپی است؛ آن را در ترمینال اجرا کن.";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+    }
+    setTimeout(() => { button.textContent = original; }, 1800);
+  });
+
+  search.addEventListener("input", render);
+  category.addEventListener("change", render);
+  render();
+})();
