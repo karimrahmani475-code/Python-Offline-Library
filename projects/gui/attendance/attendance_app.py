@@ -98,6 +98,21 @@ class AttendanceApp(tk.Tk):
                     FOREIGN KEY(employee_id) REFERENCES employees(id)
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS payroll (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    employee_id INTEGER NOT NULL,
+                    period TEXT NOT NULL,
+                    base_salary REAL NOT NULL DEFAULT 0,
+                    overtime_amount REAL NOT NULL DEFAULT 0,
+                    deductions REAL NOT NULL DEFAULT 0,
+                    advance REAL NOT NULL DEFAULT 0,
+                    notes TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY(employee_id) REFERENCES employees(id),
+                    UNIQUE(employee_id, period)
+                )
+            """)
 
     # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
     def _build_interface(self):
@@ -146,6 +161,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="گزارش روزانه / ماهانه", command=self.show_report).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت مرخصی", command=self.manage_leaves).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت کارمندان", command=self.manage_employees).pack(side="left", padx=4)
+        ttk.Button(action_row, text="حقوق و معاش", command=self.manage_payroll).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -683,6 +699,205 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions, text="ذخیره گزارش CSV", command=save_report).pack(side="right", padx=4)
         ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
         load_report()
+
+    # مدیریت پرداخت ماهانه کارمند؛ یک ردیف برای هر کارمند در هر ماه.
+    def manage_payroll(self):
+        employee_code = self._selected_employee()
+        if employee_code is None:
+            return
+        with self._connect() as db:
+            employee = db.execute(
+                "SELECT id, employee_code, full_name FROM employees WHERE employee_code = ?",
+                (employee_code,)
+            ).fetchone()
+        if employee is None:
+            messagebox.showerror("کارمند پیدا نشد", "اطلاعات کارمند انتخاب‌شده موجود نیست.")
+            return
+
+        dialog = tk.Toplevel(self)
+        dialog.title(f"حقوق و معاش | {employee['full_name']}")
+        dialog.geometry("980x650")
+        dialog.minsize(800, 540)
+        dialog.transient(self)
+
+        form = ttk.LabelFrame(dialog, text="ثبت یا ویرایش پرداخت ماهانه (افغانی)", padding=12)
+        form.pack(fill="x", padx=12, pady=10)
+        period_var = tk.StringVar(value=date.today().strftime("%Y-%m"))
+        base_var = tk.StringVar(value="0")
+        overtime_var = tk.StringVar(value="0")
+        deductions_var = tk.StringVar(value="0")
+        advance_var = tk.StringVar(value="0")
+        notes_var = tk.StringVar()
+        fields = (
+            ("ماه (YYYY-MM)", period_var), ("معاش پایه", base_var),
+            ("اضافه‌کاری", overtime_var), ("کسورات", deductions_var),
+            ("پیش‌پرداخت", advance_var)
+        )
+        for index, (label, variable) in enumerate(fields):
+            row, col = divmod(index, 3)
+            ttk.Label(form, text=label).grid(row=row * 2, column=col, padx=6, pady=(4, 0), sticky="e")
+            ttk.Entry(form, textvariable=variable, justify="center", width=18).grid(
+                row=row * 2 + 1, column=col, padx=6, pady=(2, 6), sticky="ew"
+            )
+            form.columnconfigure(col, weight=1)
+        ttk.Label(form, text="یادداشت (اختیاری)").grid(row=4, column=0, padx=6, sticky="e")
+        ttk.Entry(form, textvariable=notes_var, justify="right").grid(
+            row=4, column=1, columnspan=2, padx=6, pady=5, sticky="ew"
+        )
+        net_var = tk.StringVar(value="خالص قابل پرداخت: 0 افغانی")
+        ttk.Label(form, textvariable=net_var, foreground="#17324d").grid(
+            row=5, column=0, columnspan=3, padx=6, pady=6, sticky="e"
+        )
+
+        def calculate_preview(*_args):
+            try:
+                base = float(base_var.get().strip() or 0)
+                overtime = float(overtime_var.get().strip() or 0)
+                deductions = float(deductions_var.get().strip() or 0)
+                advance = float(advance_var.get().strip() or 0)
+                values = (base, overtime, deductions, advance)
+                if any(value < 0 for value in values):
+                    raise ValueError
+                net = base + overtime - deductions - advance
+                if net < 0:
+                    net_var.set("خالص قابل پرداخت نمی‌تواند منفی باشد.")
+                else:
+                    net_var.set(f"خالص قابل پرداخت: {net:,.2f} افغانی")
+            except ValueError:
+                net_var.set("مقدارها باید عددی و غیرمنفی باشند.")
+
+        for variable in (base_var, overtime_var, deductions_var, advance_var):
+            variable.trace_add("write", calculate_preview)
+
+        columns = ("period", "base", "overtime", "deductions", "advance", "net")
+        table_box = ttk.LabelFrame(dialog, text="سوابق پرداخت این کارمند", padding=8)
+        table_box.pack(fill="both", expand=True, padx=12, pady=(0, 8))
+        table = ttk.Treeview(table_box, columns=columns, show="headings", height=9)
+        headings = ("ماه", "معاش پایه", "اضافه‌کاری", "کسورات", "پیش‌پرداخت", "خالص پرداخت")
+        widths = (100, 125, 125, 110, 120, 135)
+        for col, label, width in zip(columns, headings, widths):
+            table.heading(col, text=label, anchor="center")
+            table.column(col, width=width, minwidth=75, anchor="center")
+        scroll = ttk.Scrollbar(table_box, orient="vertical", command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        table.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        def refresh_payroll():
+            for item in table.get_children():
+                table.delete(item)
+            with self._connect() as db:
+                rows = db.execute("""
+                    SELECT id, period, base_salary, overtime_amount, deductions, advance
+                    FROM payroll WHERE employee_id = ? ORDER BY period DESC
+                """, (employee["id"],)).fetchall()
+            for row in rows:
+                net = row["base_salary"] + row["overtime_amount"] - row["deductions"] - row["advance"]
+                table.insert("", "end", iid=str(row["id"]), values=(
+                    row["period"], f"{row['base_salary']:,.2f}", f"{row['overtime_amount']:,.2f}",
+                    f"{row['deductions']:,.2f}", f"{row['advance']:,.2f}", f"{net:,.2f}"
+                ))
+
+        def load_payment(_event=None):
+            selection = table.selection()
+            if not selection:
+                return
+            with self._connect() as db:
+                row = db.execute(
+                    "SELECT period, base_salary, overtime_amount, deductions, advance, notes "
+                    "FROM payroll WHERE id = ? AND employee_id = ?",
+                    (int(selection[0]), employee["id"])
+                ).fetchone()
+            if row:
+                period_var.set(row["period"])
+                base_var.set(str(row["base_salary"]))
+                overtime_var.set(str(row["overtime_amount"]))
+                deductions_var.set(str(row["deductions"]))
+                advance_var.set(str(row["advance"]))
+                notes_var.set(row["notes"])
+                calculate_preview()
+
+        def save_payment():
+            try:
+                period = period_var.get().strip()
+                datetime.strptime(period, "%Y-%m")
+                base = float(base_var.get().strip())
+                overtime = float(overtime_var.get().strip())
+                deductions = float(deductions_var.get().strip())
+                advance = float(advance_var.get().strip())
+                if any(value < 0 for value in (base, overtime, deductions, advance)):
+                    raise ValueError("مبلغ‌ها نباید منفی باشند.")
+                net = base + overtime - deductions - advance
+                if net < 0:
+                    raise ValueError("مجموع کسورات و پیش‌پرداخت از مجموع معاش و اضافه‌کاری بیشتر است.")
+            except ValueError as exc:
+                messagebox.showerror(
+                    "اطلاعات نامعتبر",
+                    f"ماه را با قالب YYYY-MM و مبلغ‌ها را به‌صورت عدد غیرمنفی وارد کن.\n{exc}",
+                    parent=dialog
+                )
+                return
+            with self._connect() as db:
+                db.execute("""
+                    INSERT INTO payroll
+                    (employee_id, period, base_salary, overtime_amount, deductions, advance, notes, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(employee_id, period) DO UPDATE SET
+                        base_salary = excluded.base_salary,
+                        overtime_amount = excluded.overtime_amount,
+                        deductions = excluded.deductions,
+                        advance = excluded.advance,
+                        notes = excluded.notes,
+                        created_at = excluded.created_at
+                """, (
+                    employee["id"], period, base, overtime, deductions, advance,
+                    notes_var.get().strip(), datetime.now().isoformat(timespec="seconds")
+                ))
+            refresh_payroll()
+            messagebox.showinfo("ذخیره شد", "اطلاعات پرداخت این ماه ذخیره شد.", parent=dialog)
+
+        def export_payroll():
+            with self._connect() as db:
+                rows = db.execute("""
+                    SELECT period, base_salary, overtime_amount, deductions, advance, notes
+                    FROM payroll WHERE employee_id = ? ORDER BY period
+                """, (employee["id"],)).fetchall()
+            if not rows:
+                messagebox.showwarning("گزارش خالی", "برای این کارمند پرداختی ثبت نشده است.", parent=dialog)
+                return
+            path = filedialog.asksaveasfilename(
+                parent=dialog, title="ذخیره گزارش حقوق و معاش",
+                defaultextension=".csv", filetypes=[("CSV", "*.csv")]
+            )
+            if not path:
+                return
+            with open(path, "w", newline="", encoding="utf-8-sig") as file:
+                writer = csv.writer(file)
+                writer.writerow([
+                    "ماه", "کد کارمند", "نام", "معاش پایه", "اضافه‌کاری",
+                    "کسورات", "پیش‌پرداخت", "خالص پرداخت", "یادداشت"
+                ])
+                for row in rows:
+                    net = row["base_salary"] + row["overtime_amount"] - row["deductions"] - row["advance"]
+                    writer.writerow([
+                        row["period"], employee["employee_code"], employee["full_name"],
+                        row["base_salary"], row["overtime_amount"], row["deductions"],
+                        row["advance"], net, row["notes"]
+                    ])
+            messagebox.showinfo("گزارش آماده شد", f"گزارش ذخیره شد:\n{path}", parent=dialog)
+
+        table.bind("<<TreeviewSelect>>", load_payment)
+        actions = ttk.Frame(dialog, padding=(12, 0, 12, 12))
+        actions.pack(fill="x")
+        ttk.Button(actions, text="ذخیره پرداخت ماه", command=save_payment).pack(side="right", padx=4)
+        ttk.Button(actions, text="پاک‌کردن فرم", command=lambda: [
+            period_var.set(date.today().strftime("%Y-%m")), base_var.set("0"),
+            overtime_var.set("0"), deductions_var.set("0"), advance_var.set("0"), notes_var.set("")
+        ]).pack(side="right", padx=4)
+        ttk.Button(actions, text="خروجی CSV", command=export_payroll).pack(side="right", padx=4)
+        ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
+        refresh_payroll()
+        calculate_preview()
 
     # پنجره ثبت، مشاهده و حذف مرخصی؛ داده‌ها در جدول مستقل SQLite نگهداری می‌شوند.
     def manage_leaves(self):
