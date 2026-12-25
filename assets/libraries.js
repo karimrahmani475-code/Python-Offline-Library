@@ -26,7 +26,9 @@
     {name:"tkinter",label:"Tkinter",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"ساخت پنجره، فرم، دکمه و جدول؛ همراه نصب استاندارد Python در Windows.",command:"",use:"رابط گرافیکی سیستم حاضری"},
     {name:"sqlite3",label:"SQLite3",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"پایگاه داده سبک و محلی؛ بخشی از کتابخانه استاندارد Python.",command:"",use:"ذخیره کارمندان و حاضری"},
     {name:"csv",label:"CSV",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"خواندن و نوشتن گزارش‌های جدولی؛ بدون نصب جداگانه.",command:"",use:"خروجی گزارش حاضری"},
-    {name:"datetime",label:"Datetime",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"},\n    {name:"opencv-contrib-python",label:"OpenCV Contrib",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و الگوریتم LBPH برای نمونه آزمایشی تطبیق چهره؛ بسته نسبتاً حجیم.",command:"python -m pip install opencv-contrib-python",use:"دوربین و تطبیق یک‌به‌یک چهره"},\n    {name:"numpy",label:"NumPy",category:"ai",group:"هوش مصنوعی",description:"آرایه‌های عددی موردنیاز پردازش تصویر؛ در نصب OpenCV معمولاً به‌عنوان وابستگی نصب می‌شود.",command:"python -m pip install numpy",use:"پردازش نمونه‌های تصویری"}
+    {name:"datetime",label:"Datetime",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"},
+    {name:"opencv-contrib-python",label:"OpenCV Contrib",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و الگوریتم LBPH برای نمونه آزمایشی تطبیق چهره؛ بسته نسبتاً حجیم.",command:"python -m pip install opencv-contrib-python",use:"دوربین و تطبیق یک‌به‌یک چهره"},
+    {name:"numpy",label:"NumPy",category:"ai",group:"هوش مصنوعی",description:"آرایه‌های عددی موردنیاز پردازش تصویر؛ در نصب OpenCV معمولاً به‌عنوان وابستگی نصب می‌شود.",command:"python -m pip install numpy",use:"پردازش نمونه‌های تصویری"}
   ];
 
   const categoryNames = {
