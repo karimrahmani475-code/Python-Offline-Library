@@ -189,6 +189,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="حقوق و معاش", command=self.manage_payroll).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت مالی", command=self.manage_finance).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت انبار", command=self.manage_inventory).pack(side="left", padx=4)
+        ttk.Button(action_row, text="مشتریان و سفارش‌ها", command=self.manage_customers_orders).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -1363,6 +1364,212 @@ class AttendanceApp(tk.Tk):
         search_var.trace_add("write",lambda *_:refresh())
         refresh()
 
+
+    # مدیریت مستقل مشتریان، سفارش‌های ساخت و دریافت اقساط/پرداخت‌ها.
+    def manage_customers_orders(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("مدیریت مشتریان و سفارش‌های شرکت")
+        dialog.geometry("1160x760")
+        dialog.minsize(920, 620)
+        dialog.transient(self)
+
+        customer_box = ttk.LabelFrame(dialog, text="ثبت مشتری جدید", padding=10)
+        customer_box.pack(fill="x", padx=12, pady=10)
+        code_var, name_var = tk.StringVar(), tk.StringVar()
+        phone_var, address_var = tk.StringVar(), tk.StringVar()
+        for col, (label, var) in enumerate((("کد مشتری", code_var), ("نام مشتری", name_var),
+                ("شماره تماس", phone_var), ("آدرس", address_var))):
+            cell=ttk.Frame(customer_box); cell.grid(row=0,column=col,padx=5,sticky="ew")
+            ttk.Label(cell,text=label).pack(anchor="e")
+            ttk.Entry(cell,textvariable=var,justify="right",width=20).pack(fill="x",pady=4)
+            customer_box.columnconfigure(col,weight=1)
+
+        order_box=ttk.LabelFrame(dialog,text="ثبت سفارش جدید (مبالغ به افغانی)",padding=10)
+        order_box.pack(fill="x",padx=12,pady=(0,8))
+        customer_var, order_code_var = tk.StringVar(), tk.StringVar()
+        product_var=tk.StringVar(value="دروازه")
+        description_var=tk.StringVar()
+        quantity_var=tk.StringVar(value="1")
+        price_var, advance_var = tk.StringVar(value="0"), tk.StringVar(value="0")
+        order_date_var=tk.StringVar(value=date.today().isoformat())
+        due_date_var=tk.StringVar()
+        order_fields=(("مشتری",customer_var),("کد سفارش",order_code_var),("نوع محصول",product_var),
+            ("شرح سفارش",description_var),("تعداد",quantity_var),("قیمت واحد",price_var),
+            ("پیش‌پرداخت",advance_var),("تاریخ سفارش",order_date_var),("تاریخ تحویل",due_date_var))
+        customer_combo=None
+        for col,(label,var) in enumerate(order_fields):
+            cell=ttk.Frame(order_box); cell.grid(row=col//5,column=col%5,padx=5,pady=3,sticky="ew")
+            ttk.Label(cell,text=label).pack(anchor="e")
+            if col==0:
+                customer_combo=ttk.Combobox(cell,textvariable=var,state="readonly",width=19)
+                customer_combo.pack(fill="x",pady=3)
+            elif col==2:
+                ttk.Combobox(cell,textvariable=var,values=("دروازه","پنجره","PVC","سایر"),
+                    state="readonly",width=17).pack(fill="x",pady=3)
+            else:
+                ttk.Entry(cell,textvariable=var,justify="right",width=18).pack(fill="x",pady=3)
+            order_box.columnconfigure(col%5,weight=1)
+
+        list_box=ttk.LabelFrame(dialog,text="سفارش‌ها و وضعیت پرداخت",padding=8)
+        list_box.pack(fill="both",expand=True,padx=12,pady=8)
+        search_var=tk.StringVar()
+        searchrow=ttk.Frame(list_box); searchrow.pack(fill="x",pady=(0,6))
+        ttk.Label(searchrow,text="جست‌وجو بر اساس کد سفارش یا مشتری").pack(side="right",padx=5)
+        ttk.Entry(searchrow,textvariable=search_var,justify="right",width=30).pack(side="right")
+        columns=("code","customer","product","quantity","total","paid","remaining","status","due")
+        tree=ttk.Treeview(list_box,columns=columns,show="headings",height=10)
+        for col,title,width in zip(columns,("کد سفارش","مشتری","محصول","تعداد","مجموع","پرداخت‌شده",
+            "باقی‌مانده","وضعیت","تحویل"),(95,150,100,65,100,100,100,100,100)):
+            tree.heading(col,text=title,anchor="center"); tree.column(col,width=width,anchor="center")
+        scroll=ttk.Scrollbar(list_box,orient="vertical",command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set); tree.pack(side="left",fill="both",expand=True); scroll.pack(side="right",fill="y")
+        status_var=tk.StringVar(value="در انتظار")
+        ttk.Label(dialog,text="وضعیت سفارش انتخاب‌شده:").pack(anchor="e",padx=16)
+        ttk.Combobox(dialog,textvariable=status_var,values=("در انتظار","در حال ساخت","آماده تحویل","تحویل‌شده","لغوشده"),
+            state="readonly",width=18).pack(anchor="e",padx=16,pady=3)
+        payment_row=ttk.Frame(dialog); payment_row.pack(fill="x",padx=12,pady=5)
+        payment_var=tk.StringVar()
+        ttk.Label(payment_row,text="مبلغ پرداخت جدید (افغانی)").pack(side="right",padx=5)
+        ttk.Entry(payment_row,textvariable=payment_var,justify="center",width=16).pack(side="right",padx=5)
+        payment_note_var=tk.StringVar()
+        ttk.Label(payment_row,text="یادداشت پرداخت").pack(side="right",padx=5)
+        ttk.Entry(payment_row,textvariable=payment_note_var,justify="right",width=25).pack(side="right",padx=5)
+
+        customer_map={}
+        def refresh_customers():
+            with self._connect() as db:
+                rows=db.execute("SELECT id,customer_code,full_name FROM customers ORDER BY full_name").fetchall()
+            customer_map.clear()
+            choices=[]
+            for row in rows:
+                label=f'{row["customer_code"]} | {row["full_name"]}'
+                choices.append(label); customer_map[label]=row["id"]
+            customer_combo["values"]=choices
+            if customer_var.get() not in choices: customer_var.set(choices[0] if choices else "")
+
+        def refresh_orders():
+            with self._connect() as db:
+                rows=db.execute("""SELECT o.id,o.order_code,c.full_name,o.product_type,o.quantity,o.total_amount,
+                    o.status,o.due_date,o.advance_amount+COALESCE((SELECT SUM(p.amount) FROM order_payments p
+                    WHERE p.order_id=o.id),0) AS paid
+                    FROM orders o JOIN customers c ON c.id=o.customer_id ORDER BY o.id DESC""").fetchall()
+            for node in tree.get_children(): tree.delete(node)
+            query=search_var.get().strip().casefold()
+            for row in rows:
+                if query and query not in row["order_code"].casefold() and query not in row["full_name"].casefold():
+                    continue
+                remaining=float(row["total_amount"])-float(row["paid"])
+                tree.insert("","end",iid=str(row["id"]),values=(row["order_code"],row["full_name"],
+                    row["product_type"],f'{row["quantity"]:g}',f'{row["total_amount"]:,.2f}',
+                    f'{row["paid"]:,.2f}',f'{remaining:,.2f}',row["status"],row["due_date"] or "—"))
+
+        def add_customer():
+            code,customer_name=code_var.get().strip(),name_var.get().strip()
+            if not code or not customer_name:
+                messagebox.showwarning("اطلاعات ناقص","کد و نام مشتری الزامی است.",parent=dialog); return
+            try:
+                with self._connect() as db:
+                    db.execute("""INSERT INTO customers(customer_code,full_name,phone,address,created_at)
+                        VALUES(?,?,?,?,?)""",(code,customer_name,phone_var.get().strip(),address_var.get().strip(),
+                        datetime.now().isoformat(timespec="seconds")))
+            except sqlite3.IntegrityError:
+                messagebox.showerror("کد تکراری","این کد مشتری قبلاً ثبت شده است.",parent=dialog); return
+            code_var.set(""); name_var.set(""); phone_var.set(""); address_var.set("")
+            refresh_customers()
+
+        def add_order():
+            customer_id=customer_map.get(customer_var.get())
+            if customer_id is None:
+                messagebox.showwarning("انتخاب مشتری","ابتدا یک مشتری ثبت و انتخاب کن.",parent=dialog); return
+            order_code=order_code_var.get().strip()
+            description=description_var.get().strip()
+            try:
+                quantity=float(quantity_var.get().strip().replace(",",""))
+                price=float(price_var.get().strip().replace(",",""))
+                advance=float(advance_var.get().strip().replace(",",""))
+                order_day=date.fromisoformat(order_date_var.get().strip()).isoformat()
+                due_day=due_date_var.get().strip()
+                if due_day: due_day=date.fromisoformat(due_day).isoformat()
+                if quantity<=0 or price<0 or advance<0: raise ValueError("تعداد باید مثبت و قیمت و پیش‌پرداخت منفی نباشند.")
+                total=quantity*price
+                if advance>total: raise ValueError("پیش‌پرداخت نمی‌تواند از مجموع سفارش بیشتر باشد.")
+                if not order_code: raise ValueError("کد سفارش الزامی است.")
+            except ValueError as err:
+                messagebox.showerror("اطلاعات نامعتبر",str(err),parent=dialog); return
+            try:
+                with self._connect() as db:
+                    db.execute("""INSERT INTO orders(order_code,customer_id,product_type,description,quantity,
+                        unit_price,total_amount,advance_amount,status,order_date,due_date,created_at)
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",(order_code,customer_id,product_var.get(),description,
+                        quantity,price,total,advance,"در انتظار",order_day,due_day,
+                        datetime.now().isoformat(timespec="seconds")))
+            except sqlite3.IntegrityError:
+                messagebox.showerror("کد تکراری","این کد سفارش قبلاً ثبت شده است.",parent=dialog); return
+            order_code_var.set(""); description_var.set(""); quantity_var.set("1"); price_var.set("0"); advance_var.set("0")
+            refresh_orders()
+
+        def selected_order():
+            selected=tree.selection()
+            if not selected:
+                messagebox.showwarning("انتخاب سفارش","ابتدا یک سفارش را از جدول انتخاب کن.",parent=dialog); return None
+            return int(selected[0])
+
+        def change_status():
+            order_id=selected_order()
+            if order_id is None: return
+            with self._connect() as db:
+                db.execute("UPDATE orders SET status=? WHERE id=?",(status_var.get(),order_id))
+            refresh_orders()
+
+        def add_payment():
+            order_id=selected_order()
+            if order_id is None: return
+            try:
+                amount=float(payment_var.get().strip().replace(",",""))
+                if amount<=0: raise ValueError("مبلغ پرداخت باید بیشتر از صفر باشد.")
+            except ValueError as err:
+                messagebox.showerror("مبلغ نامعتبر",str(err),parent=dialog); return
+            with self._connect() as db:
+                order=db.execute("""SELECT total_amount,advance_amount+COALESCE(
+                    (SELECT SUM(amount) FROM order_payments WHERE order_id=orders.id),0) paid
+                    FROM orders WHERE id=?""",(order_id,)).fetchone()
+                remaining=float(order["total_amount"])-float(order["paid"])
+                if amount>remaining:
+                    messagebox.showerror("مبلغ بیش از باقی‌مانده",f"باقی‌مانده سفارش {remaining:,.2f} افغانی است.",parent=dialog); return
+                db.execute("""INSERT INTO order_payments(order_id,payment_date,amount,notes,created_at)
+                    VALUES(?,?,?,?,?)""",(order_id,date.today().isoformat(),amount,payment_note_var.get().strip(),
+                    datetime.now().isoformat(timespec="seconds")))
+            payment_var.set(""); payment_note_var.set(""); refresh_orders()
+
+        def export_orders():
+            path=filedialog.asksaveasfilename(title="ذخیره گزارش سفارش‌ها",defaultextension=".csv",
+                filetypes=[("CSV","*.csv")],parent=dialog)
+            if not path: return
+            with self._connect() as db:
+                rows=db.execute("""SELECT o.order_code,c.customer_code,c.full_name,o.product_type,o.description,
+                    o.quantity,o.unit_price,o.total_amount,o.advance_amount+COALESCE(
+                    (SELECT SUM(p.amount) FROM order_payments p WHERE p.order_id=o.id),0) paid,
+                    o.status,o.order_date,o.due_date FROM orders o JOIN customers c ON c.id=o.customer_id
+                    ORDER BY o.id DESC""").fetchall()
+            with open(path,"w",newline="",encoding="utf-8-sig") as output:
+                writer=csv.writer(output); writer.writerow(["کد سفارش","کد مشتری","مشتری","محصول","شرح",
+                    "تعداد","قیمت واحد","مجموع","پرداخت‌شده","باقی‌مانده","وضعیت","تاریخ سفارش","تاریخ تحویل"])
+                for row in rows: writer.writerow([row["order_code"],row["customer_code"],row["full_name"],
+                    row["product_type"],row["description"],row["quantity"],row["unit_price"],row["total_amount"],
+                    row["paid"],row["total_amount"]-row["paid"],row["status"],row["order_date"],row["due_date"]])
+            messagebox.showinfo("گزارش آماده",f"گزارش سفارش‌ها ذخیره شد:\n{path}",parent=dialog)
+
+        actions=ttk.Frame(dialog); actions.pack(fill="x",padx=12,pady=10)
+        ttk.Button(actions,text="ثبت مشتری",command=add_customer).pack(side="right",padx=4)
+        ttk.Button(actions,text="ثبت سفارش",command=add_order).pack(side="right",padx=4)
+        ttk.Button(actions,text="ثبت پرداخت",command=add_payment).pack(side="right",padx=4)
+        ttk.Button(actions,text="تغییر وضعیت سفارش",command=change_status).pack(side="right",padx=4)
+        ttk.Button(actions,text="به‌روزرسانی",command=refresh_orders).pack(side="right",padx=4)
+        ttk.Button(actions,text="خروجی CSV",command=export_orders).pack(side="left",padx=4)
+        ttk.Button(actions,text="بستن",command=dialog.destroy).pack(side="left",padx=4)
+        search_var.trace_add("write",lambda *_:refresh_orders())
+        refresh_customers(); refresh_orders()
+
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
         path = filedialog.asksaveasfilename(
@@ -1379,7 +1586,42 @@ class AttendanceApp(tk.Tk):
                 FROM attendance a
                 JOIN employees e ON e.id = a.employee_id
                 ORDER BY a.work_date DESC, e.full_name
-            """).fetchall()
+            """)
+
+            db.execute("""CREATE TABLE IF NOT EXISTS customers (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                customer_code TEXT NOT NULL UNIQUE,
+                full_name TEXT NOT NULL,
+                phone TEXT NOT NULL DEFAULT '',
+                address TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS orders (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_code TEXT NOT NULL UNIQUE,
+                customer_id INTEGER NOT NULL,
+                product_type TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT '',
+                quantity REAL NOT NULL CHECK(quantity > 0),
+                unit_price REAL NOT NULL CHECK(unit_price >= 0),
+                total_amount REAL NOT NULL CHECK(total_amount >= 0),
+                advance_amount REAL NOT NULL DEFAULT 0 CHECK(advance_amount >= 0),
+                status TEXT NOT NULL DEFAULT 'در انتظار',
+                order_date TEXT NOT NULL,
+                due_date TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY(customer_id) REFERENCES customers(id)
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS order_payments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id INTEGER NOT NULL,
+                payment_date TEXT NOT NULL,
+                amount REAL NOT NULL CHECK(amount > 0),
+                notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY(order_id) REFERENCES orders(id)
+            )""")
+.fetchall()
         with open(path, "w", newline="", encoding="utf-8-sig") as file:
             writer = csv.writer(file)
             writer.writerow(["کد کارمند", "نام", "بخش", "تاریخ", "ورود", "خروج"])
