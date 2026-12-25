@@ -34,6 +34,10 @@
     {name:"joblib",label:"Joblib",category:"ai",group:"هوش مصنوعی",description:"ذخیره و بارگذاری مدل‌ها و اشیای Python؛ فایل مدل ناشناس را بارگذاری نکن.",command:"python -m pip install joblib",use:"ذخیره مدل‌های scikit-learn"},
     {name:"torch",label:"PyTorch",category:"ai",group:"هوش مصنوعی",description:"چارچوب یادگیری عمیق برای tensor، شبکه عصبی و آموزش مدل؛ بسته بسیار حجیم است، پیش از نصب نسخه CPU/GPU و حجم دانلود را بررسی کن.",command:"python -m pip install torch",use:"یادگیری عمیق و شبکه عصبی"},
     {name:"transformers",label:"Hugging Face Transformers",category:"ai",group:"هوش مصنوعی",description:"کار با مدل‌های ازپیش‌آموزش‌دیده متن و چندرسانه‌ای؛ وزن مدل‌ها جداگانه دانلود می‌شوند و ممکن است چند گیگابایت باشند.",command:"python -m pip install transformers",use:"NLP، مدل زبانی و هوش مصنوعی مولد"},
+
+    {name:"python-multipart",label:"python-multipart",category:"web",group:"وب و API",description:"پشتیبانی از دریافت فرم و آپلود فایل در FastAPI.",command:"python -m pip install python-multipart",use:"بارگذاری فایل در API"},
+    {name:"alembic",label:"Alembic",category:"database",group:"پایگاه داده",description:"مدیریت نسخه و تغییر ساختار پایگاه داده با migration؛ معمولاً همراه SQLAlchemy استفاده می‌شود.",command:"python -m pip install alembic",use:"تغییر امن ساختار دیتابیس"},
+    {name:"mediapipe",label:"MediaPipe",category:"ai",group:"هوش مصنوعی",description:"تشخیص نقاط کلیدی دست، چهره و بدن؛ سازگاری نسخه Python و سیستم‌عامل را پیش از نصب بررسی کن.",command:"python -m pip install mediapipe",use:"بینایی ماشین و نقاط کلیدی"},
   ];
 
   const categoryNames = {
