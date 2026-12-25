@@ -1,0 +1,307 @@
+"""
+سیستم حاضری دیجیتالی کارمندان
+نسخه آموزشی دسکتاپ با Tkinter و SQLite
+اجرا: python attendance_app.py
+"""
+
+import csv
+import sqlite3
+import tkinter as tk
+from datetime import datetime, date
+from pathlib import Path
+from tkinter import ttk, messagebox, filedialog
+
+APP_DIR = Path(__file__).resolve().parent
+DATA_DIR = APP_DIR / "data"
+DATA_DIR.mkdir(exist_ok=True)
+DB_PATH = DATA_DIR / "attendance.db"
+
+
+class AttendanceApp(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("سیستم حاضری دیجیتالی کارمندان")
+        self.geometry("1120x720")
+        self.minsize(900, 600)
+        self.configure(bg="#f3f6fb")
+        self._configure_style()
+        self._create_database()
+        self._build_interface()
+        self.refresh_employees()
+        self.refresh_attendance()
+
+    def _configure_style(self):
+        style = ttk.Style(self)
+        try:
+            style.theme_use("clam")
+        except tk.TclError:
+            pass
+        style.configure("Treeview", rowheight=30, font=("Tahoma", 9))
+        style.configure("Treeview.Heading", font=("Tahoma", 9, "bold"))
+        style.configure("TButton", font=("Tahoma", 9), padding=7)
+        style.configure("TLabel", font=("Tahoma", 9))
+        style.configure("Title.TLabel", font=("Tahoma", 18, "bold"), foreground="#17324d")
+        style.configure("Card.TLabelframe", padding=12)
+        style.configure("Card.TLabelframe.Label", font=("Tahoma", 10, "bold"))
+
+    def _connect(self):
+        connection = sqlite3.connect(DB_PATH)
+        connection.row_factory = sqlite3.Row
+        return connection
+
+    def _create_database(self):
+        with self._connect() as db:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS employees (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    employee_code TEXT NOT NULL UNIQUE,
+                    full_name TEXT NOT NULL,
+                    department TEXT NOT NULL,
+                    active INTEGER NOT NULL DEFAULT 1
+                )
+            """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS attendance (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    employee_id INTEGER NOT NULL,
+                    work_date TEXT NOT NULL,
+                    check_in TEXT,
+                    check_out TEXT,
+                    FOREIGN KEY(employee_id) REFERENCES employees(id),
+                    UNIQUE(employee_id, work_date)
+                )
+            """)
+
+    def _build_interface(self):
+        header = tk.Frame(self, bg="#17324d", padx=22, pady=18)
+        header.pack(fill="x")
+        tk.Label(
+            header, text="سیستم حاضری دیجیتالی",
+            bg="#17324d", fg="white", font=("Tahoma", 18, "bold")
+        ).pack(anchor="e")
+        tk.Label(
+            header, text="مدیریت کارمندان • ثبت ورود و خروج • گزارش روزانه",
+            bg="#17324d", fg="#d8e7f5", font=("Tahoma", 9)
+        ).pack(anchor="e", pady=(5, 0))
+
+        body = ttk.Frame(self, padding=14)
+        body.pack(fill="both", expand=True)
+
+        employee_box = ttk.LabelFrame(body, text="ثبت کارمند جدید", style="Card.TLabelframe")
+        employee_box.pack(fill="x", pady=(0, 12))
+
+        self.code_var = tk.StringVar()
+        self.name_var = tk.StringVar()
+        self.department_var = tk.StringVar()
+
+        fields = ttk.Frame(employee_box)
+        fields.pack(fill="x")
+        self._add_field(fields, "کد کارمند", self.code_var, 0)
+        self._add_field(fields, "نام کامل", self.name_var, 1)
+        self._add_field(fields, "بخش / اداره", self.department_var, 2)
+        ttk.Button(fields, text="افزودن کارمند", command=self.add_employee).grid(
+            row=0, column=3, padx=6, pady=4, sticky="ew"
+        )
+        for col in range(4):
+            fields.columnconfigure(col, weight=1)
+
+        action_row = ttk.Frame(body)
+        action_row.pack(fill="x", pady=(0, 10))
+        ttk.Button(action_row, text="ثبت ورود", command=self.mark_check_in).pack(side="right", padx=4)
+        ttk.Button(action_row, text="ثبت خروج", command=self.mark_check_out).pack(side="right", padx=4)
+        ttk.Button(action_row, text="به‌روزرسانی", command=self.refresh_all).pack(side="right", padx=4)
+        ttk.Button(action_row, text="خروجی CSV", command=self.export_csv).pack(side="left", padx=4)
+
+        split = ttk.Panedwindow(body, orient="horizontal")
+        split.pack(fill="both", expand=True)
+
+        employee_panel = ttk.LabelFrame(split, text="فهرست کارمندان", style="Card.TLabelframe")
+        attendance_panel = ttk.LabelFrame(split, text="حاضری امروز", style="Card.TLabelframe")
+        split.add(employee_panel, weight=1)
+        split.add(attendance_panel, weight=2)
+
+        self.employee_tree = self._make_tree(
+            employee_panel,
+            ("code", "name", "department"),
+            ("کد", "نام کارمند", "بخش"),
+            (90, 170, 120)
+        )
+        self.attendance_tree = self._make_tree(
+            attendance_panel,
+            ("code", "name", "check_in", "check_out", "status"),
+            ("کد", "نام", "زمان ورود", "زمان خروج", "وضعیت"),
+            (75, 145, 100, 100, 90)
+        )
+
+        footer = ttk.Label(
+            body,
+            text=f"تاریخ امروز: {date.today().isoformat()}  |  اطلاعات به‌صورت محلی در SQLite ذخیره می‌شود.",
+            foreground="#60758a"
+        )
+        footer.pack(anchor="e", pady=(9, 0))
+
+    def _add_field(self, parent, label, variable, column):
+        frame = ttk.Frame(parent)
+        frame.grid(row=0, column=column, padx=5, sticky="ew")
+        ttk.Label(frame, text=label).pack(anchor="e")
+        ttk.Entry(frame, textvariable=variable, justify="right").pack(fill="x", pady=(4, 0))
+
+    def _make_tree(self, parent, columns, headings, widths):
+        wrapper = ttk.Frame(parent)
+        wrapper.pack(fill="both", expand=True)
+        tree = ttk.Treeview(wrapper, columns=columns, show="headings", height=12)
+        for col, heading, width in zip(columns, headings, widths):
+            tree.heading(col, text=heading, anchor="center")
+            tree.column(col, width=width, minwidth=60, anchor="center")
+        y_scroll = ttk.Scrollbar(wrapper, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=y_scroll.set)
+        tree.pack(side="left", fill="both", expand=True)
+        y_scroll.pack(side="right", fill="y")
+        return tree
+
+    def add_employee(self):
+        code = self.code_var.get().strip()
+        name = self.name_var.get().strip()
+        department = self.department_var.get().strip()
+        if not code or not name or not department:
+            messagebox.showwarning("اطلاعات ناقص", "کد، نام و بخش کارمند را وارد کن.")
+            return
+        try:
+            with self._connect() as db:
+                db.execute(
+                    "INSERT INTO employees (employee_code, full_name, department) VALUES (?, ?, ?)",
+                    (code, name, department)
+                )
+        except sqlite3.IntegrityError:
+            messagebox.showerror("کد تکراری", "این کد کارمند قبلاً ثبت شده است.")
+            return
+        self.code_var.set("")
+        self.name_var.set("")
+        self.department_var.set("")
+        self.refresh_employees()
+        messagebox.showinfo("ثبت شد", "کارمند با موفقیت اضافه شد.")
+
+    def _selected_employee(self):
+        selected = self.employee_tree.selection()
+        if not selected:
+            messagebox.showwarning("انتخاب کارمند", "ابتدا یک کارمند را از فهرست انتخاب کن.")
+            return None
+        values = self.employee_tree.item(selected[0], "values")
+        return values[0]
+
+    def _mark_attendance(self, action):
+        code = self._selected_employee()
+        if code is None:
+            return
+        now = datetime.now()
+        today = now.date().isoformat()
+        clock = now.strftime("%H:%M:%S")
+
+        with self._connect() as db:
+            employee = db.execute(
+                "SELECT id FROM employees WHERE employee_code = ? AND active = 1",
+                (code,)
+            ).fetchone()
+            if employee is None:
+                messagebox.showerror("کارمند پیدا نشد", "این کارمند فعال نیست یا وجود ندارد.")
+                return
+
+            record = db.execute(
+                "SELECT id, check_in, check_out FROM attendance WHERE employee_id = ? AND work_date = ?",
+                (employee["id"], today)
+            ).fetchone()
+
+            if action == "in":
+                if record and record["check_in"]:
+                    messagebox.showwarning("ورود تکراری", "ورود امروز قبلاً ثبت شده است.")
+                    return
+                if record:
+                    db.execute("UPDATE attendance SET check_in = ? WHERE id = ?", (clock, record["id"]))
+                else:
+                    db.execute(
+                        "INSERT INTO attendance (employee_id, work_date, check_in) VALUES (?, ?, ?)",
+                        (employee["id"], today, clock)
+                    )
+                message = f"زمان ورود {clock} ثبت شد."
+            else:
+                if not record or not record["check_in"]:
+                    messagebox.showwarning("ورود ثبت نشده", "ابتدا باید ورود این کارمند ثبت شود.")
+                    return
+                if record["check_out"]:
+                    messagebox.showwarning("خروج تکراری", "خروج امروز قبلاً ثبت شده است.")
+                    return
+                db.execute("UPDATE attendance SET check_out = ? WHERE id = ?", (clock, record["id"]))
+                message = f"زمان خروج {clock} ثبت شد."
+
+        self.refresh_attendance()
+        messagebox.showinfo("ثبت حاضری", message)
+
+    def mark_check_in(self):
+        self._mark_attendance("in")
+
+    def mark_check_out(self):
+        self._mark_attendance("out")
+
+    def refresh_employees(self):
+        for item in self.employee_tree.get_children():
+            self.employee_tree.delete(item)
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT employee_code, full_name, department FROM employees WHERE active = 1 ORDER BY full_name"
+            ).fetchall()
+        for row in rows:
+            self.employee_tree.insert("", "end", values=(row["employee_code"], row["full_name"], row["department"]))
+
+    def refresh_attendance(self):
+        for item in self.attendance_tree.get_children():
+            self.attendance_tree.delete(item)
+        today = date.today().isoformat()
+        with self._connect() as db:
+            rows = db.execute("""
+                SELECT e.employee_code, e.full_name, a.check_in, a.check_out
+                FROM attendance a
+                JOIN employees e ON e.id = a.employee_id
+                WHERE a.work_date = ?
+                ORDER BY e.full_name
+            """, (today,)).fetchall()
+        for row in rows:
+            status = "حاضر" if row["check_in"] else "ثبت نشده"
+            self.attendance_tree.insert(
+                "", "end",
+                values=(row["employee_code"], row["full_name"], row["check_in"] or "—",
+                        row["check_out"] or "—", status)
+            )
+
+    def refresh_all(self):
+        self.refresh_employees()
+        self.refresh_attendance()
+
+    def export_csv(self):
+        path = filedialog.asksaveasfilename(
+            title="ذخیره گزارش حاضری",
+            defaultextension=".csv",
+            filetypes=[("CSV", "*.csv")]
+        )
+        if not path:
+            return
+        with self._connect() as db:
+            rows = db.execute("""
+                SELECT e.employee_code, e.full_name, e.department,
+                       a.work_date, a.check_in, a.check_out
+                FROM attendance a
+                JOIN employees e ON e.id = a.employee_id
+                ORDER BY a.work_date DESC, e.full_name
+            """).fetchall()
+        with open(path, "w", newline="", encoding="utf-8-sig") as file:
+            writer = csv.writer(file)
+            writer.writerow(["کد کارمند", "نام", "بخش", "تاریخ", "ورود", "خروج"])
+            for row in rows:
+                writer.writerow([
+                    row["employee_code"], row["full_name"], row["department"],
+                    row["work_date"], row["check_in"] or "", row["check_out"] or ""
+                ])
+        messagebox.showinfo("گزارش آماده شد", f"گزارش در این مسیر ذخیره شد:\n{path}")
+
+
+if __name__ == "__main__":
+    AttendanceApp().mainloop()
