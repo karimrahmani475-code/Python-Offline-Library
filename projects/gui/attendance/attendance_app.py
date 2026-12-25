@@ -396,7 +396,7 @@ class AttendanceApp(tk.Tk):
                 if start_date > end_date:
                     raise ValueError("تاریخ آغاز نباید بعد از تاریخ پایان باشد.")
             except ValueError as exc:
-                messagebox.showerror("بازه نامعتبر", f"تاریخ‌ها را با قالب YYYY-MM-DD وارد کن.\\n{exc}", parent=dialog)
+                messagebox.showerror("بازه نامعتبر", f"تاریخ‌ها را با قالب YYYY-MM-DD وارد کن.\n{exc}", parent=dialog)
                 return
 
             with self._connect() as db:
@@ -441,7 +441,7 @@ class AttendanceApp(tk.Tk):
                         row["employee_code"], row["full_name"], row["department"],
                         row["work_date"], row["check_in"] or "", row["check_out"] or ""
                     ])
-            messagebox.showinfo("گزارش ذخیره شد", f"فایل CSV ذخیره شد:\\n{path}", parent=dialog)
+            messagebox.showinfo("گزارش ذخیره شد", f"فایل CSV ذخیره شد:\n{path}", parent=dialog)
 
         actions = ttk.Frame(dialog, padding=(14, 0, 14, 14))
         actions.pack(fill="x")
