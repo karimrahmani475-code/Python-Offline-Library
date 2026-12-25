@@ -1236,15 +1236,16 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت پایگاه داده SQLite",
     "level": "متوسط",
     "goal": "ایجاد جدول و ثبت چند رکورد در پایگاه داده محلی.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\"school.db\") as connection:\n    connection.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS students (\n            id INTEGER PRIMARY KEY,\n            name TEXT NOT NULL,\n            score REAL NOT NULL\n        )\n    \"\"\")\n    connection.execute(\n        \"INSERT INTO students (name, score) VALUES (?, ?)\",\n        (\"سارا\", 18.5)\n    )\n    connection.commit()\n    rows = connection.execute(\n        \"SELECT name, score FROM students\"\n    ).fetchall()\n    print(rows)",
+    "code": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\"school.db\")) as connection:\n    with connection:\n        connection.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS students (\n                id INTEGER PRIMARY KEY,\n                name TEXT NOT NULL,\n                score REAL NOT NULL\n            )\n        \"\"\")\n        connection.execute(\n            \"INSERT INTO students (name, score) VALUES (?, ?)\",\n            (\"سارا\", 18.5)\n        )\n        rows = connection.execute(\n            \"SELECT name, score FROM students\"\n        ).fetchall()\n        print(rows)",
     "output": "[('سارا', 18.5)] (با فرض خالی بودن جدول در آغاز)",
     "lines": [
-      "sqlite3 کتابخانه استاندارد کار با پایگاه داده SQLite است.",
-      "connect فایل پایگاه داده را باز می‌کند یا اگر وجود نداشته باشد می‌سازد.",
-      "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.",
-      "علامت‌های ? جای امن مقدارها در دستور SQL هستند؛ مقدارها جداگانه فرستاده می‌شوند.",
-      "SELECT داده‌ها را می‌خواند و fetchall همه ردیف‌های نتیجه را می‌گیرد.",
-      "ساختار with اتصال را پس از پایان بلوک مدیریت می‌کند."
+      "sqlite3 کتابخانه استاندارد کار با SQLite است.",
+      "closing تضمین می‌کند اتصال پس از پایان بلوک بسته شود.",
+      "بلوک داخلی with connection تراکنش را مدیریت می‌کند و در صورت خطا rollback انجام می‌دهد.",
+      "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن می‌سازد.",
+      "علامت‌های ? جای‌نگهدار پارامترها هستند و داده‌ها جداگانه فرستاده می‌شوند.",
+      "SELECT داده‌ها را می‌خواند و fetchall همه ردیف‌ها را می‌گیرد.",
+      "در اجرای دوباره، اگر جدول خالی نباشد، ممکن است ردیف‌های قبلی نیز در خروجی دیده شوند."
     ],
     "practice": "یک ستون city اضافه کن و نام و شهر دو دانشجو را ذخیره و بخوان."
   },
@@ -1267,54 +1268,56 @@ const PYTHON_CODE_BANK = [
   {
     "id": 78,
     "cat": "پردازش داده",
-    "title": "شمارش تکرار با Counter",
+    "title": "شمارش واژه‌ها با defaultdict",
     "level": "متوسط",
     "goal": "یافتن تعداد تکرار هر مقدار در یک مجموعه داده.",
-    "code": "from collections import Counter\n\nwords = [\"python\", \"ai\", \"python\", \"data\", \"ai\", \"python\"]\ncounts = Counter(words)\nprint(counts[\"python\"])\nprint(counts.most_common(2))",
-    "output": "3\n[('python', 3), ('ai', 2)]",
+    "code": "from collections import defaultdict\n\ntext = \"Python is useful and Python is readable\"\ncounts = defaultdict(int)\nfor word in text.lower().split():\n    counts[word] += 1\nprint(dict(counts))",
+    "output": "{'python': 2, 'is': 2, 'useful': 1, 'and': 1, 'readable': 1}",
     "lines": [
-      "Counter از collections برای شمارش تکرارها استفاده می‌شود.",
-      "فهرست words داده‌های ورودی است.",
-      "Counter(words) تعداد هر عضو را محاسبه می‌کند.",
-      "counts['python'] تعداد تکرار واژه python را می‌دهد.",
-      "most_common(2) دو مقدار پرتکرار را برمی‌گرداند."
+      "defaultdict از collections دیکشنری‌ای می‌سازد که برای کلید تازه مقدار پیش‌فرض تولید می‌کند.",
+      "int مقدار پیش‌فرض صفر را فراهم می‌کند.",
+      "حلقه واژه‌های متن را پیمایش می‌کند.",
+      "lower مقایسه را نسبت به بزرگی حروف بی‌تفاوت می‌کند.",
+      "در هر بار مشاهده، شمارنده همان واژه یک واحد افزایش می‌یابد.",
+      "dict(counts) نتیجه را به دیکشنری معمولی تبدیل می‌کند."
     ],
-    "practice": "تعداد تکرار حروف یک کلمه را با Counter محاسبه کن."
+    "practice": "از defaultdict برای شمارش تعداد هر حرف در یک کلمه استفاده کن."
   },
   {
     "id": 79,
     "cat": "الگوریتم‌ها",
-    "title": "بازگشت تابعی برای فاکتوریل",
+    "title": "محاسبه مجموع با بازگشت تابع",
     "level": "متوسط",
     "goal": "درک فراخوانی تابع توسط خودش و شرط توقف.",
-    "code": "def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))",
-    "output": "120",
+    "code": "def sum_to(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number == 0:\n        return 0\n    return number + sum_to(number - 1)\n\nprint(sum_to(5))",
+    "output": "15",
     "lines": [
-      "تابع factorial عدد ورودی را دریافت می‌کند.",
+      "تابع sum_to مجموع عددهای صفر تا number را محاسبه می‌کند.",
       "ورودی منفی با ValueError رد می‌شود.",
-      "۰ و ۱ حالت پایه هستند و نتیجه آن‌ها ۱ است.",
-      "برای عددهای بزرگ‌تر، تابع خودش را با یک عدد کوچک‌تر فراخوانی می‌کند.",
-      "هر فراخوانی در پایان نتیجه‌ها را در هم ضرب می‌کند."
+      "صفر حالت پایه است و نتیجه صفر برمی‌گرداند.",
+      "در حالت بازگشتی، عدد فعلی با مجموع عددهای کوچک‌تر جمع می‌شود.",
+      "sum_to(5) برابر ۵+۴+۳+۲+۱+۰ یعنی ۱۵ است."
     ],
-    "practice": "تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."
+    "practice": "تابع بازگشتی بنویس که حاصل‌ضرب عددهای ۱ تا n را محاسبه کند."
   },
   {
     "id": 80,
     "cat": "الگوریتم‌ها",
-    "title": "جست‌وجوی دودویی",
+    "title": "جست‌وجوی دودویی بازگشتی",
     "level": "متوسط",
     "goal": "یافتن یک مقدار در فهرست مرتب با نصف‌کردن محدوده جست‌وجو.",
-    "code": "def binary_search(items, target):\n    left, right = 0, len(items) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n    return -1\n\nnumbers = [2, 5, 8, 12, 16, 23, 38]\nprint(binary_search(numbers, 16))",
+    "code": "def binary_search_recursive(items, target, left=0, right=None):\n    if right is None:\n        right = len(items) - 1\n    if left > right:\n        return -1\n    middle = (left + right) // 2\n    if items[middle] == target:\n        return middle\n    if items[middle] < target:\n        return binary_search_recursive(items, target, middle + 1, right)\n    return binary_search_recursive(items, target, left, middle - 1)\n\nnumbers = [2, 5, 8, 12, 16, 23, 38]\nprint(binary_search_recursive(numbers, 16))",
     "output": "4 (اندیس عضو ۱۶)",
     "lines": [
       "فهرست ورودی باید از قبل مرتب شده باشد.",
-      "left و right ابتدا ابتدا و انتهای محدوده را مشخص می‌کنند.",
-      "middle اندیس میانی محدوده است.",
-      "اگر مقدار میانی کوچک‌تر از هدف باشد، نیمه چپ کنار گذاشته می‌شود.",
-      "در غیر این صورت نیمه راست کنار گذاشته می‌شود.",
-      "اگر مقدار پیدا نشود، تابع ۱- برمی‌گرداند."
+      "اگر right تعیین نشده باشد، انتهای فهرست به‌عنوان محدوده آغازین انتخاب می‌شود.",
+      "اگر left از right بزرگ‌تر شود، مقدار هدف پیدا نشده و ۱- برمی‌گردد.",
+      "در هر مرحله اندیس میانی محاسبه می‌شود.",
+      "اگر مقدار میانی کوچک‌تر از هدف باشد، تابع فقط نیمه راست را بررسی می‌کند.",
+      "در غیر این صورت، تابع نیمه چپ را بررسی می‌کند.",
+      "این نسخه از فراخوانی بازگشتی استفاده می‌کند و با هر مرحله محدوده را کوچک‌تر می‌سازد."
     ],
-    "practice": "جست‌وجو را برای عدد ۷ انجام بده و نتیجه پیدا نشدن را بررسی کن."
+    "practice": "جست‌وجو را برای عدد ۷ و عددی خارج از فهرست انجام بده."
   },
   {
     "id": 81,
