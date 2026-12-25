@@ -28,6 +28,12 @@
     {name:"csv",label:"CSV",category:"data",group:"داده و فایل",description:"خواندن و نوشتن گزارش‌های جدولی؛ بدون نصب جداگانه.",command:"",use:"خروجی گزارش حاضری"},
     {name:"datetime",label:"Datetime",category:"basics",group:"ابزارهای پایه",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"},
     {name:"opencv-contrib-python",label:"OpenCV Contrib",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و الگوریتم LBPH برای نمونه آزمایشی تطبیق چهره؛ بسته نسبتاً حجیم.",command:"python -m pip install opencv-contrib-python",use:"دوربین و تطبیق یک‌به‌یک چهره"},
+
+    {name:"pydantic",label:"Pydantic",category:"web",group:"وب و API",description:"اعتبارسنجی و تبدیل داده با مدل‌های نوع‌دار؛ در FastAPI بسیار پرکاربرد است.",command:"python -m pip install pydantic",use:"اعتبارسنجی ورودی و خروجی API"},
+    {name:"httpx",label:"HTTPX",category:"web",group:"وب و API",description:"ارسال درخواست HTTP همگام و ناهمگام و آزمایش endpointها.",command:"python -m pip install httpx",use:"ارتباط API و تست برنامه‌های FastAPI"},
+    {name:"joblib",label:"Joblib",category:"ai",group:"هوش مصنوعی",description:"ذخیره و بارگذاری مدل‌ها و اشیای Python؛ فایل مدل ناشناس را بارگذاری نکن.",command:"python -m pip install joblib",use:"ذخیره مدل‌های scikit-learn"},
+    {name:"torch",label:"PyTorch",category:"ai",group:"هوش مصنوعی",description:"چارچوب یادگیری عمیق برای tensor، شبکه عصبی و آموزش مدل؛ بسته بسیار حجیم است، پیش از نصب نسخه CPU/GPU و حجم دانلود را بررسی کن.",command:"python -m pip install torch",use:"یادگیری عمیق و شبکه عصبی"},
+    {name:"transformers",label:"Hugging Face Transformers",category:"ai",group:"هوش مصنوعی",description:"کار با مدل‌های ازپیش‌آموزش‌دیده متن و چندرسانه‌ای؛ وزن مدل‌ها جداگانه دانلود می‌شوند و ممکن است چند گیگابایت باشند.",command:"python -m pip install transformers",use:"NLP، مدل زبانی و هوش مصنوعی مولد"},
   ];
 
   const categoryNames = {
