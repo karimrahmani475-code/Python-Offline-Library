@@ -71,6 +71,30 @@ print(second_book.describe())
 
 ---
 
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE Book class and its methods
+CREATE two Book objects
+DISPLAY first book
+MARK first book as read
+DISPLAY both books
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف کلاس Book]
+ B --> C[ساخت دو شیء]
+ C --> D[نمایش کتاب اول]
+ D --> E[تغییر وضعیت خواندن]
+ E --> F[نمایش دو کتاب]
+ F --> G([پایان])
+```
+
+---
+
 # ۰۳۲ ـ حساب تمرینی با کنترل موجودی
 
 **فایل:** `practice_account.py`  
@@ -125,6 +149,49 @@ account.show()
 
 ---
 
+### خروجی نمونه
+```text
+افزایش موجودی انجام شد.
+کاهش موجودی انجام شد.
+صاحب حساب: کاربر نمونه
+موجودی تمرینی: 120.00
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+CREATE account with non-negative balance
+INPUT deposit and validate positive amount
+INCREASE balance
+INPUT withdrawal
+IF amount is positive and affordable
+    DECREASE balance
+ELSE
+    DISPLAY warning
+DISPLAY owner and balance
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت حساب تمرینی]
+ B --> C[دریافت مبلغ واریز]
+ C --> D{مبلغ مثبت است؟}
+ D -- بله --> E[افزایش موجودی]
+ D -- خیر --> F[نمایش هشدار]
+ E --> G[دریافت مبلغ برداشت]
+ F --> G
+ G --> H{مبلغ معتبر و کافی است؟}
+ H -- بله --> I[کاهش موجودی]
+ H -- خیر --> J[نمایش هشدار]
+ I --> K[نمایش موجودی]
+ J --> K
+ K --> L([پایان])
+```
+
+---
+
 # ۰۳۳ ـ شکل‌ها و وراثت
 
 **فایل:** `shapes.py`  
@@ -170,6 +237,38 @@ for shape in shapes:
 - حلقه با هر دو نوع شیء به شکل یکسان کار می‌کند؛ این نمونه‌ای از چندریختی است.
 
 **تمرین:** کلاس `Triangle` را اضافه کن که قاعده و ارتفاع بگیرد و مساحت را محاسبه کند.
+
+---
+
+### خروجی نمونه
+```text
+مساحت: 20.00
+مساحت: 28.27
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE Shape base class
+DEFINE Rectangle and Circle subclasses
+VALIDATE dimensions
+CREATE shape objects
+FOR each shape: CALL area and DISPLAY result
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف کلاس پایه و فرزند]
+ B --> C[ساخت مستطیل و دایره]
+ C --> D[پیمایش شکل‌ها]
+ D --> E[فراخوانی area]
+ E --> F[نمایش مساحت]
+ F --> G{شکل دیگری هست؟}
+ G -- بله --> D
+ G -- خیر --> H([پایان])
+```
 
 ---
 
@@ -225,6 +324,38 @@ for person in team:
 
 ---
 
+### خروجی نمونه
+```text
+آرمان : 1200
+مینا : 800
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE Employee base class
+DEFINE HourlyEmployee and SalariedEmployee
+OVERRIDE monthly_pay in each subclass
+CREATE employee objects
+FOR each employee: DISPLAY name and monthly pay
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف کلاس پایه]
+ B --> C[تعریف کلاس‌های فرزند]
+ C --> D[ساخت فهرست کارکنان]
+ D --> E[فراخوانی monthly_pay]
+ E --> F[نمایش نام و مبلغ]
+ F --> G{کارمند دیگری هست؟}
+ G -- بله --> E
+ G -- خیر --> H([پایان])
+```
+
+---
+
 # ۰۳۵ ـ سبد خرید شیءگرا
 
 **فایل:** `shopping_cart.py`  
@@ -274,6 +405,39 @@ cart.show()
 - `sum` مجموع قیمت ضرب‌در تعداد را محاسبه می‌کند.
 
 **تمرین:** متد `remove_product` را با دریافت نام محصول اضافه کن.
+
+---
+
+### خروجی نمونه
+```text
+دفتر × 2 = 50.00
+قلم × 3 = 24.00
+مجموع: 74.00
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE Product and Cart classes
+CREATE empty cart
+ADD products with quantities
+FOR each item: calculate and display subtotal
+CALCULATE and DISPLAY total
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف Product و Cart]
+ B --> C[ساخت سبد خالی]
+ C --> D[افزودن محصولات]
+ D --> E[محاسبه قیمت هر قلم]
+ E --> F{قلم دیگری هست؟}
+ F -- بله --> E
+ F -- خیر --> G[نمایش مجموع]
+ G --> H([پایان])
+```
 
 ---
 
@@ -330,6 +494,50 @@ Quiz(questions).run()
 کلاس `Question` اطلاعات و رفتار هر سؤال را نگه می‌دارد. کلاس `Quiz` مجموعه‌ای از سؤال‌ها را مدیریت می‌کند. این جداسازی باعث می‌شود بتوانی آزمون‌های مختلف را با همان کلاس‌ها بسازی.
 
 **تمرین:** تعداد سؤال‌ها و درصد موفقیت را در پایان نمایش بده.
+
+---
+
+### خروجی نمونه
+```text
+نوع دادهٔ متنی چیست؟
+1. int
+2. str
+3. bool
+پاسخ: 2
+درست!
+...
+نتیجه: 2 از 2
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE Question and Quiz classes
+CREATE question objects
+FOR each question
+    DISPLAY prompt and options
+    INPUT answer
+    CHECK answer and update score
+END FOR
+DISPLAY final score
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت سؤال‌ها]
+ B --> C[نمایش سؤال]
+ C --> D[دریافت پاسخ]
+ D --> E{پاسخ درست است؟}
+ E -- بله --> F[افزایش نمره]
+ E -- خیر --> G[بدون تغییر نمره]
+ F --> H{سؤال دیگری هست؟}
+ G --> H
+ H -- بله --> C
+ H -- خیر --> I[نمایش نتیجه]
+ I --> J([پایان])
+```
 
 ---
 
@@ -409,6 +617,37 @@ manager.show()
 
 ---
 
+### خروجی نمونه
+```text
+1 تمرین کلاس و شیء - در انتظار
+```
+پس از اجرا، فایل tasks_oop.json در پوشه پروژه ساخته می‌شود.
+
+### الگوریتم و English Pseudocode
+```text
+START
+CREATE Task and TaskManager classes
+LOAD JSON records if file exists
+CONVERT records to Task objects
+ADD a task and SAVE JSON
+DISPLAY task list
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت TaskManager]
+ B --> C[بارگذاری JSON]
+ C --> D[تبدیل رکوردها به شیء]
+ D --> E[افزودن کار]
+ E --> F[ذخیره JSON]
+ F --> G[نمایش فهرست]
+ G --> H([پایان])
+```
+
+---
+
 # ۰۳۸ ـ مدیریت موجودی با کلاس‌ها
 
 **فایل:** `stock_oop.py`  
@@ -469,6 +708,39 @@ warehouse.show_all()
 
 ---
 
+### خروجی نمونه
+```text
+P01 دفتر 17
+P02 قلم 50
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE Item and Warehouse classes
+CREATE warehouse and add unique items
+FIND item by code
+IF item exists: validate and change quantity
+DISPLAY inventory
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت انبار]
+ B --> C[افزودن کالاها]
+ C --> D[جست‌وجو با کد]
+ D --> E{کالا پیدا شد؟}
+ E -- بله --> F[تغییر تعداد با کنترل موجودی]
+ E -- خیر --> G[رد تغییر]
+ F --> H[نمایش موجودی]
+ G --> H
+ H --> I([پایان])
+```
+
+---
+
 # ۰۳۹ ـ کلاس تاریخچهٔ مطالعه
 
 **فایل:** `study_tracker.py`  
@@ -521,6 +793,40 @@ tracker.report()
 
 ---
 
+### خروجی نمونه
+```text
+Python: 45 دقیقه
+الگوریتم: 30 دقیقه
+مجموع دقیقه‌ها: 75
+تعداد جلسه‌های ساخته‌شده: 2
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE StudySession and StudyTracker
+CREATE two study sessions
+ADD sessions to tracker
+DISPLAY each session
+CALCULATE total minutes
+DISPLAY total and class counter
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف کلاس جلسه و پیگیری]
+ B --> C[ساخت جلسه‌ها]
+ C --> D[افزودن به فهرست]
+ D --> E[نمایش جلسه‌ها]
+ E --> F[محاسبه مجموع زمان]
+ F --> G[نمایش گزارش]
+ G --> H([پایان])
+```
+
+---
+
 # ۰۴۰ ـ سیستم ثبت و پیگیری سفارش تمرینی
 
 **فایل:** `orders.py`  
@@ -540,7 +846,13 @@ class OrderItem:
 
 
 class Order:
-    VALID_STATUSES = {"ثبت‌شده", "در حال آماده‌سازی", "تکمیل‌شده"}
+    VALID_STATUSES = {"ثبت‌شده", "در حال آماده‌سازی", "تکمیل‌شده", "لغوشده"}
+    ALLOWED_TRANSITIONS = {
+        "ثبت‌شده": {"در حال آماده‌سازی", "لغوشده"},
+        "در حال آماده‌سازی": {"تکمیل‌شده", "لغوشده"},
+        "تکمیل‌شده": set(),
+        "لغوشده": set()
+    }
 
     def __init__(self, order_id):
         self.order_id = order_id
@@ -559,8 +871,12 @@ class Order:
     def set_status(self, new_status):
         if new_status not in self.VALID_STATUSES:
             print("وضعیت ناشناخته است.")
-            return
+            return False
+        if new_status not in self.ALLOWED_TRANSITIONS[self.status]:
+            print("تغییر وضعیت از این مرحله مجاز نیست.")
+            return False
         self.status = new_status
+        return True
 
     def show(self):
         print("سفارش:", self.order_id)
@@ -585,6 +901,45 @@ order.show()
 - شناسهٔ سفارش ساختگی است و این پروژه به سامانهٔ واقعی فروش متصل نیست.
 
 **تمرین:** امکان لغو سفارش را با قانون مشخص اضافه کن؛ سفارش تکمیل‌شده نباید لغو شود.
+
+---
+
+### خروجی نمونه
+```text
+سفارش: DEMO-001
+دفتر × 2: 50.00
+قلم × 3: 24.00
+مجموع: 74.00
+وضعیت: ثبت‌شده
+وضعیت: در حال آماده‌سازی
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE OrderItem and Order classes
+CREATE order in registered state
+ADD items while status allows
+CALCULATE and DISPLAY total
+VALIDATE status transition
+IF allowed: UPDATE status
+ELSE: DISPLAY error
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت سفارش]
+ B --> C[افزودن اقلام]
+ C --> D[محاسبه مجموع]
+ D --> E[درخواست تغییر وضعیت]
+ E --> F{انتقال مجاز است؟}
+ F -- بله --> G[ثبت وضعیت تازه]
+ F -- خیر --> H[نمایش خطا]
+ G --> I([پایان])
+ H --> I
+```
 
 ---
 
