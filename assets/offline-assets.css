@@ -524,7 +524,6 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
 
 /* Projects page: final scoped layout and visibility recovery */
 #page-projects.page.active {
-  display: block !important;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -532,12 +531,7 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
   min-width: 0;
   min-height: 60vh;
   height: auto;
-  overflow: visible !important;
-  visibility: visible !important;
-  opacity: 1;
-  contain: none;
-  clip: auto;
-  clip-path: none;
+  overflow: visible;
 }
 #page-projects.page.active > * {
   visibility: visible;
@@ -651,26 +645,6 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
   #page-projects .project-art { min-height: 88px; }
   #page-projects .project-body { padding: 16px; }
 }
-/* Keep the fixed RTL sidebar separate from the Projects content column. */
-@media (min-width: 761px) {
-  .main-area:has(#page-projects.page.active) {
-    margin-right: var(--library-sidebar, 290px);
-    min-width: 0;
-  }
-}
-@media (max-width: 760px) {
-  .main-area:has(#page-projects.page.active) {
-    margin-right: 0;
-    width: 100%;
-  }
-}
-
-
-/* تضمین نمایش فقط صفحه انتخاب‌شده؛ مانع سرایت محتوای پروژه‌ها به صفحات دیگر */
-.main-area > .page { display:none !important; visibility:hidden; }
-.main-area > .page.active {
-  display:block !important; visibility:visible !important; pointer-events:auto;
-}
 #page-backend .backend-hero {
   display:flex;align-items:center;justify-content:space-between;gap:22px;
   padding:26px 30px;margin:10px 0 24px;border-radius:18px;
@@ -690,14 +664,14 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
 @media(max-width:600px){#page-backend .backend-module-grid{grid-template-columns:1fr}#page-backend .backend-hero{padding:20px;align-items:flex-start}#page-backend .backend-mark{font-size:25px}}
 
 
-/* جداسازی قطعی صفحات اصلی؛ تنها صفحه فعال قابل نمایش و تعامل است. */
-.main-area > section.page[hidden],
-.main-area > section.page:not(.active) {
+/* Single source of truth for page visibility; synchronized with showPage() in app.js. */
+.main-area > .page[hidden],
+.main-area > .page:not(.active) {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
-.main-area > section.page.active {
+.main-area > .page.active:not([hidden]) {
   display: block !important;
   visibility: visible !important;
   pointer-events: auto !important;
