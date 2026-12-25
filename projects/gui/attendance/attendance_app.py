@@ -6,6 +6,7 @@
 
 import csv
 import sqlite3
+from contextlib import contextmanager
 import tkinter as tk
 from datetime import datetime, date
 from pathlib import Path
@@ -44,10 +45,19 @@ class AttendanceApp(tk.Tk):
         style.configure("Card.TLabelframe", padding=12)
         style.configure("Card.TLabelframe.Label", font=("Tahoma", 10, "bold"))
 
+    @contextmanager
     def _connect(self):
         connection = sqlite3.connect(DB_PATH)
         connection.row_factory = sqlite3.Row
-        return connection
+        connection.execute("PRAGMA foreign_keys = ON")
+        try:
+            yield connection
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
 
     def _create_database(self):
         with self._connect() as db:
