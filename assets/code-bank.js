@@ -1793,19 +1793,20 @@ const PYTHON_CODE_BANK = [
   {
     "id": 108,
     "cat": "توابع پیشرفته",
-    "title": "تابع بازگشتی فاکتوریل",
+    "title": "محاسبه فاکتوریل با حلقه",
     "level": "متوسط",
     "goal": "شناخت بازگشت تابع و شرط توقف آن.",
-    "code": "def factorial(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    if number in (0, 1):\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))",
+    "code": "def factorial_iterative(number):\n    if number < 0:\n        raise ValueError(\"عدد باید نامنفی باشد\")\n    result = 1\n    for factor in range(2, number + 1):\n        result *= factor\n    return result\n\nprint(factorial_iterative(5))",
     "output": "120",
     "lines": [
-      "تابع factorial یک عدد دریافت می‌کند.",
-      "عدد منفی با ValueError رد می‌شود؛ فاکتوریل برای اعداد صحیح نامنفی تعریف می‌شود.",
-      "شرط number in (0, 1) حالت پایه و نقطه توقف بازگشت است.",
-      "در حالت‌های دیگر تابع خودش را با عدد یک واحد کوچک‌تر فراخوانی می‌کند.",
-      "نتیجه‌ها هنگام بازگشت در هم ضرب می‌شوند؛ برای ورودی‌های بسیار بزرگ باید محدودیت عمق بازگشت را در نظر گرفت."
+      "تابع factorial_iterative عدد صحیح نامنفی را دریافت می‌کند.",
+      "ورودی منفی با ValueError رد می‌شود.",
+      "result از ۱ آغاز می‌شود؛ این مقدار برای فاکتوریل صفر و یک نیز درست است.",
+      "حلقه از ۲ تا خود عدد حرکت می‌کند و هر عامل را در نتیجه ضرب می‌کند.",
+      "برای ۵ حاصل ۵×۴×۳×۲ برابر ۱۲۰ است.",
+      "این روش برخلاف نسخه بازگشتی، از فراخوانی مجدد تابع استفاده نمی‌کند."
     ],
-    "practice": "تابع بازگشتی بنویس که مجموع عددهای ۱ تا n را محاسبه کند."
+    "practice": "تابع را برای صفر، یک و پنج آزمایش کن و نتیجه‌ها را مقایسه کن."
   },
   {
     "id": 109,
@@ -1848,15 +1849,16 @@ const PYTHON_CODE_BANK = [
     "title": "ذخیره و خواندن داده با SQLite",
     "level": "متوسط",
     "goal": "ساخت جدول کوچک و استفاده از پرس‌وجوی پارامتری.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\"study.db\") as connection:\n    connection.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS topics (\n            id INTEGER PRIMARY KEY,\n            title TEXT NOT NULL\n        )\n    \"\"\")\n    connection.execute(\n        \"INSERT INTO topics (title) VALUES (?)\",\n        (\"Python\",)\n    )\n    rows = connection.execute(\n        \"SELECT id, title FROM topics ORDER BY id\"\n    ).fetchall()\n\nprint(rows)",
+    "code": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\"study.db\")) as connection:\n    with connection:\n        connection.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS topics (\n                id INTEGER PRIMARY KEY,\n                title TEXT NOT NULL\n            )\n        \"\"\")\n        connection.execute(\n            \"INSERT INTO topics (title) VALUES (?)\",\n            (\"Python\",)\n        )\n        rows = connection.execute(\n            \"SELECT id, title FROM topics ORDER BY id\"\n        ).fetchall()\n        print(rows)",
     "output": "مانند [(1, 'Python')]؛ در هر اجرا یک ردیف جدید افزوده می‌شود.",
     "lines": [
-      "sqlite3 کتابخانه داخلی پایتون برای کار با پایگاه داده SQLite است.",
-      "connect فایل پایگاه داده را باز می‌کند یا در صورت نبودن می‌سازد.",
+      "sqlite3 کتابخانه داخلی پایتون برای کار با SQLite است.",
+      "closing تضمین می‌کند اتصال پس از پایان بلوک بسته شود.",
+      "بلوک داخلی with connection تراکنش را مدیریت می‌کند و در صورت خطا rollback انجام می‌دهد.",
       "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.",
-      "علامت سؤال جایگاه پارامتر پرس‌وجو است؛ مقدار جداگانه فرستاده می‌شود تا داده با دستور SQL اشتباه نشود.",
-      "SELECT ردیف‌ها را می‌خواند و fetchall همه نتیجه‌ها را در فهرست برمی‌گرداند.",
-      "برای جلوگیری از داده تکراری می‌توان قید UNIQUE یا بررسی مناسب اضافه کرد."
+      "علامت سؤال جایگاه پارامتر SQL است و مقدار جداگانه فرستاده می‌شود.",
+      "SELECT ردیف‌ها را می‌خواند و fetchall همه نتیجه‌ها را برمی‌گرداند.",
+      "در اجرای دوباره، ردیف جدید اضافه می‌شود؛ برای جلوگیری از تکرار باید قید یا بررسی یکتایی تعریف کرد."
     ],
     "practice": "عنوان موضوع را از input بگیر و با همین روش پارامتری ذخیره کن."
   },
@@ -1917,21 +1919,20 @@ const PYTHON_CODE_BANK = [
   {
     "id": 115,
     "cat": "الگوریتم‌ها",
-    "title": "پیاده‌سازی تابع جست‌وجوی دودویی",
+    "title": "جست‌وجوی دودویی با bisect",
     "level": "متوسط",
     "goal": "یافتن سریع یک مقدار در فهرست مرتب با نصف‌کردن بازه جست‌وجو.",
-    "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n\n    return -1\n\nnumbers = [2, 4, 6, 8, 10, 12, 14]\nprint(binary_search(numbers, 10))",
+    "code": "from bisect import bisect_left\n\nnumbers = [2, 4, 6, 8, 10, 12, 14]\ntarget = 10\nindex = bisect_left(numbers, target)\n\nif index < len(numbers) and numbers[index] == target:\n    print(index)\nelse:\n    print(-1)",
     "output": "4",
     "lines": [
-      "این الگوریتم فقط روی فهرست مرتب‌شده درست کار می‌کند.",
-      "left و right مرزهای بازه جست‌وجو هستند.",
-      "middle اندیس میانی بازه را با تقسیم صحیح محاسبه می‌کند.",
-      "اگر عضو میانی هدف باشد، اندیس آن برگردانده می‌شود.",
-      "اگر مقدار میانی کوچک‌تر از هدف باشد، نیمه چپ حذف می‌شود.",
-      "در غیر این صورت نیمه راست حذف می‌شود.",
-      "اگر بازه خالی شود، مقدار ۱- یعنی پیدا نشدن هدف برگردانده می‌شود؛ زمان اجرای آن در حالت معمول O(log n) است."
+      "bisect_left از کتابخانه استاندارد bisect برای یافتن محل درج در فهرست مرتب‌شده استفاده می‌کند.",
+      "فهرست باید از قبل مرتب باشد.",
+      "bisect_left جایگاهی را پیدا می‌کند که target می‌تواند بدون برهم‌زدن ترتیب در آن قرار گیرد.",
+      "بررسی index < len(numbers) مانع دسترسی خارج از محدوده می‌شود.",
+      "مقایسه نهایی مشخص می‌کند مقدار واقعاً وجود دارد یا فقط محل درج آن پیدا شده است.",
+      "در صورت نبودن مقدار، برنامه ۱- چاپ می‌کند."
     ],
-    "practice": "تابع را برای عددی که در فهرست وجود ندارد آزمایش کن و نتیجه را توضیح بده."
+    "practice": "target را به ۹ تغییر بده و بررسی کن چرا محل درج با پیدا شدن مقدار یکسان نیست."
   },
   {
     "id": 116,
