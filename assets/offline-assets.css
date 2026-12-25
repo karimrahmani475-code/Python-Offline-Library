@@ -742,3 +742,12 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
 #page-attendance .attendance-code-content{margin:0;padding:18px;max-height:650px;overflow:auto;color:#e4edf7;background:#101827;text-align:left;direction:ltr;white-space:pre;tab-size:4;line-height:1.75;font:13px/1.75 Consolas,"Cascadia Code",monospace}
 #page-attendance .attendance-code-content code{font:inherit}
 @media(max-width:600px){#page-attendance .attendance-code-toolbar{align-items:flex-start;flex-direction:column}#page-attendance .attendance-code-content{max-height:520px;font-size:12px}}
+
+
+/* جست‌وجوی آفلاین و محدود به فایل‌های پروژه حاضری */
+#page-attendance .attendance-file-search{display:grid;gap:8px;margin:18px 0 12px;padding:16px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--soft,#f7f8fc)}
+#page-attendance .attendance-file-search label{font-weight:800;color:var(--ink,#182b42)}
+#page-attendance .attendance-file-search input{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line,#dce2ea);border-radius:10px;background:var(--panel,#fff);color:var(--ink,#182b42);font:inherit;outline-offset:2px}
+#page-attendance .attendance-file-search input:focus{border-color:#6558bd;box-shadow:0 0 0 3px #6558bd20}
+#page-attendance .attendance-file-search small{color:var(--muted,#68778a);line-height:1.8}
+#page-attendance .attendance-action-card[hidden]{display:none!important}
