@@ -23,12 +23,22 @@
 ### کد کامل
 ```python
 import sqlite3
+from contextlib import contextmanager
 
 DB_NAME = "contacts.db"
 
 
+@contextmanager
 def connect():
-    return sqlite3.connect(DB_NAME)
+    db = sqlite3.connect(DB_NAME)
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
 
 
 def create_table():
@@ -124,6 +134,47 @@ if __name__ == "__main__":
 
 ---
 
+### خروجی نمونه
+```text
+1 افزودن | 2 نمایش | 3 جست‌وجو | 0 خروج
+انتخاب: 1
+نام: Mina
+شمارهٔ نمونه: 0700000000
+مخاطب ذخیره شد.
+انتخاب: 2
+101 | Mina | 0700000000
+```
+شناسه ممکن است در پایگاه داده قبلی متفاوت باشد.
+
+### الگوریتم و English Pseudocode
+```text
+START
+CONNECT to SQLite and create table
+REPEAT: show menu and read choice
+IF add: validate fields and INSERT with parameters
+IF list: SELECT and display contacts
+IF search: SELECT matching names
+IF exit: stop loop
+CLOSE connection
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[اتصال و ساخت جدول]
+ B --> C[نمایش منو]
+ C --> D{انتخاب}
+ D -- افزودن --> E[اعتبارسنجی و درج]
+ D -- نمایش --> F[خواندن مخاطبان]
+ D -- جست‌وجو --> G[جست‌وجوی نام]
+ E --> C
+ F --> C
+ G --> C
+ D -- خروج --> H([پایان])
+```
+
+
 # پروژهٔ ۰۲۲: مدیریت کتابخانهٔ کوچک
 
 **هدف:** تمرین چند جدول ساده و وضعیت امانت کتاب.  
@@ -133,12 +184,26 @@ if __name__ == "__main__":
 ### کد کامل
 ```python
 import sqlite3
+from contextlib import contextmanager
 
 DB = "library.db"
 
 
+@contextmanager
+def database():
+    db = sqlite3.connect(DB)
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def setup():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         db.execute("""
             CREATE TABLE IF NOT EXISTS books (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -155,7 +220,7 @@ def add_book():
     if not title or not author:
         print("هر دو بخش لازم است.")
         return
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         db.execute(
             "INSERT INTO books (title, author) VALUES (?, ?)",
             (title, author)
@@ -164,7 +229,7 @@ def add_book():
 
 
 def list_books():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         books = db.execute(
             "SELECT id, title, author, borrowed FROM books ORDER BY id"
         ).fetchall()
@@ -182,7 +247,7 @@ def change_status(borrowed):
         print("شناسه باید عدد باشد.")
         return
 
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         cursor = db.execute(
             "UPDATE books SET borrowed = ? WHERE id = ?",
             (borrowed, book_id)
@@ -221,6 +286,50 @@ if __name__ == "__main__":
 
 ---
 
+### خروجی نمونه
+```text
+عنوان کتاب: Python Basics
+نویسنده: نویسنده نمونه
+کتاب ثبت شد.
+1 - Python Basics / نویسنده نمونه [موجود]
+شناسهٔ کتاب: 1
+وضعیت تغییر کرد.
+1 - Python Basics / نویسنده نمونه [امانت داده شده]
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+CONNECT and create books table
+REPEAT: display menu and read choice
+IF add: validate title and author; INSERT book
+IF list: SELECT books and show availability
+IF borrow or return: UPDATE status by id and check row count
+IF exit: stop loop
+CLOSE connection
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[اتصال و ساخت جدول]
+ B --> C[نمایش منو]
+ C --> D{انتخاب}
+ D -- افزودن --> E[ثبت کتاب]
+ D -- فهرست --> F[نمایش کتاب‌ها]
+ D -- امانت یا بازگشت --> G[تغییر وضعیت]
+ G --> H{شناسه پیدا شد؟}
+ H -- بله --> I[نمایش موفقیت]
+ H -- خیر --> J[نمایش شناسه ناموجود]
+ E --> C
+ F --> C
+ I --> C
+ J --> C
+ D -- خروج --> K([پایان])
+```
+
+
 # پروژهٔ ۰۲۳: مدیریت موجودی فروشگاه
 
 **هدف:** افزودن کالا، مشاهدهٔ موجودی و ثبت تغییر تعداد.  
@@ -229,12 +338,26 @@ if __name__ == "__main__":
 ### کد کامل
 ```python
 import sqlite3
+from contextlib import contextmanager
 
 DB = "inventory.db"
 
 
+@contextmanager
+def database():
+    db = sqlite3.connect(DB)
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def setup():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         db.execute("""
             CREATE TABLE IF NOT EXISTS products (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -257,7 +380,7 @@ def add_product():
         return
 
     try:
-        with sqlite3.connect(DB) as db:
+        with database() as db:
             db.execute(
                 "INSERT INTO products(name, quantity, price) VALUES (?, ?, ?)",
                 (name, quantity, price)
@@ -268,7 +391,7 @@ def add_product():
 
 
 def show_products():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         rows = db.execute(
             "SELECT id, name, quantity, price FROM products ORDER BY name"
         ).fetchall()
@@ -286,8 +409,8 @@ def update_quantity():
         print("فقط عدد وارد کنید.")
         return
 
-    with sqlite3.connect(DB) as db:
-        db.execute(
+    with database() as db:
+        cursor = db.execute(
             """UPDATE products
                SET quantity = quantity + ?
                WHERE id = ? AND quantity + ? >= 0""",
@@ -300,6 +423,8 @@ def update_quantity():
 
     if row is None:
         print("کالا پیدا نشد.")
+    elif cursor.rowcount == 0:
+        print("تغییر پذیرفته نشد؛ موجودی نباید منفی شود.")
     else:
         print("تعداد جدید:", row[0])
 
@@ -333,6 +458,51 @@ if __name__ == "__main__":
 **تمرین:** تابعی بنویسید که ارزش کل موجودی را حساب کند: مجموعِ تعداد ضرب‌در قیمت هر کالا.
 
 ---
+
+### خروجی نمونه
+```text
+نام کالا: دفتر
+تعداد: 10
+قیمت نمونه: 25
+کالا ثبت شد.
+شناسه کالا: 1
+تغییر تعداد (مثلاً 5 یا -2): -3
+تعداد جدید: 7
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+CONNECT and create products table with constraints
+REPEAT: read menu choice
+IF add: validate and INSERT product; handle duplicate name
+IF update: apply change only if new quantity >= 0
+CHECK affected row count and display result
+IF list: SELECT and display products
+UNTIL exit
+CLOSE connection
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[اتصال و ساخت جدول]
+ B --> C[انتخاب عملیات]
+ C --> D{عملیات}
+ D -- افزودن --> E[اعتبارسنجی و درج]
+ D -- تغییر --> F[محاسبه موجودی جدید]
+ F --> G{موجودی منفی نمی‌شود؟}
+ G -- بله --> H[ثبت تغییر]
+ G -- خیر --> I[رد تغییر]
+ D -- نمایش --> J[نمایش کالاها]
+ E --> C
+ H --> C
+ I --> C
+ J --> C
+ C --> K([خروج])
+```
+
 
 # پروژهٔ ۰۲۴: ثبت هزینه‌ها با CSV
 
@@ -410,6 +580,46 @@ if __name__ == "__main__":
 **آزمون:** سه هزینه در دو دسته ثبت کنید و گزارش را ببینید. تمرین: گزارش هزینه‌ها را برای هر تاریخ نیز گروه‌بندی کنید.
 
 ---
+
+### خروجی نمونه
+```text
+هزینه ثبت شد.
+مجموع هزینه‌ها: 200.00
+خوراک: 120.00
+رفت‌وآمد: 80.00
+```
+مقادیر به رکوردهای CSV وابسته‌اند.
+
+### الگوریتم و English Pseudocode
+```text
+START
+CREATE CSV header if missing
+REPEAT: read expense fields
+VALIDATE date, category and positive amount
+APPEND valid row
+UNTIL exit
+READ all rows
+CALCULATE total and category totals
+DISPLAY report
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[آماده‌سازی CSV]
+ B --> C[دریافت اطلاعات هزینه]
+ C --> D{ورودی معتبر است؟}
+ D -- خیر --> E[نمایش خطا]
+ D -- بله --> F[ثبت ردیف]
+ E --> G{ادامه؟}
+ F --> G
+ G -- بله --> C
+ G -- خیر --> H[محاسبه گزارش]
+ H --> I[نمایش مجموع‌ها]
+ I --> J([پایان])
+```
+
 
 # پروژهٔ ۰۲۵: برنامهٔ پیگیری کارهای روزانه
 
@@ -493,6 +703,46 @@ if __name__ == "__main__":
 
 ---
 
+### خروجی نمونه
+```text
+1 افزودن | 2 نمایش | 3 انجام‌شده | 0 خروج
+عنوان کار: مرور درس پایتون
+1. ○ مرور درس پایتون
+1. ✓ مرور درس پایتون
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+LOAD tasks from JSON or use empty list
+REPEAT: show menu and read choice
+IF add: append task with done = false and save
+IF list: display numbered tasks
+IF complete: validate number and set done = true
+IF exit: save and stop
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[بارگذاری JSON]
+ B --> C[نمایش منو]
+ C --> D{انتخاب}
+ D -- افزودن --> E[افزودن و ذخیره]
+ D -- نمایش --> F[نمایش فهرست]
+ D -- تکمیل --> G[بررسی شماره]
+ G --> H{شماره معتبر است؟}
+ H -- بله --> I[تغییر وضعیت و ذخیره]
+ H -- خیر --> J[نمایش خطا]
+ E --> C
+ F --> C
+ I --> C
+ J --> C
+ D -- خروج --> K([پایان])
+```
+
+
 # پروژهٔ ۰۲۶: جست‌وجوی فایل‌های یک پوشه
 
 **هدف:** آشنایی با مسیرها و جست‌وجوی کنترل‌شدهٔ فایل‌ها.  
@@ -537,6 +787,46 @@ if __name__ == "__main__":
 **آزمون:** یک پوشهٔ تمرینی بسازید، چند فایل متنی و تصویری داخل آن قرار دهید و فقط `.txt` را جست‌وجو کنید.
 
 ---
+
+### خروجی نمونه
+```text
+مسیر پوشه: practice_files
+پسوند: .txt
+notes.txt
+readme.txt
+تعداد فایل‌ها: 2
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+INPUT folder path and extension
+CHECK path exists and is a directory
+FOR each direct item
+IF item is a file and extension matches: display and count
+DISPLAY total count
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت مسیر و پسوند]
+ B --> C{پوشه معتبر است؟}
+ C -- خیر --> D[نمایش خطا]
+ C -- بله --> E[بررسی فایل‌های پوشه]
+ E --> F{فایل و پسوند مطابق است؟}
+ F -- بله --> G[نمایش نام و افزایش شمارنده]
+ F -- خیر --> H[رد مورد]
+ G --> I[مورد بعد]
+ H --> I
+ I --> J{مورد دیگری هست؟}
+ J -- بله --> E
+ J -- خیر --> K[نمایش تعداد]
+ D --> L([پایان])
+ K --> L
+```
+
 
 # پروژهٔ ۰۲۷: مرتب‌سازی اطلاعات از CSV
 
@@ -597,6 +887,46 @@ if __name__ == "__main__":
 **تمرین:** مرتب‌سازی صعودی را نیز اجرا کنید و تفاوت را توضیح دهید.
 
 ---
+
+### خروجی نمونه
+```text
+فایل مرتب‌شده ساخته شد: sorted_scores.csv
+```
+محتوای فایل خروجی:
+```csv
+name,score
+Mina,20.0
+Sara,18.0
+Omid,15.0
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+CHECK source CSV exists
+READ rows and convert score to number
+IF data invalid: display error and stop
+SORT rows by score descending
+WRITE header and rows to output CSV
+DISPLAY output path
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B{فایل ورودی موجود است؟}
+ B -- خیر --> C[نمایش خطا]
+ B -- بله --> D[خواندن CSV]
+ D --> E{نمره‌ها معتبرند؟}
+ E -- خیر --> C
+ E -- بله --> F[مرتب‌سازی نزولی]
+ F --> G[نوشتن فایل جدید]
+ G --> H[نمایش مسیر]
+ C --> I([پایان])
+ H --> I
+```
+
 
 # پروژهٔ ۰۲۸: تولید گزارش متنی از CSV
 
@@ -675,6 +1005,36 @@ if __name__ == "__main__":
 
 ---
 
+### الگوریتم و English Pseudocode
+```text
+START
+CHECK source exists
+READ and validate CSV rows
+IF no records: display empty message and stop
+CALCULATE average and highest score
+BUILD report lines
+WRITE report.txt
+DISPLAY output path
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B{CSV موجود است؟}
+ B -- خیر --> C[نمایش خطا]
+ B -- بله --> D[خواندن و اعتبارسنجی]
+ D --> E{رکوردی وجود دارد؟}
+ E -- خیر --> F[نمایش نبود داده]
+ E -- بله --> G[محاسبه میانگین و بیشترین نمره]
+ G --> H[ذخیره گزارش]
+ H --> I[نمایش مسیر]
+ C --> J([پایان])
+ F --> J
+ I --> J
+```
+
+
 # پروژهٔ ۰۲۹: تحلیل‌گر متن فارسی و انگلیسی
 
 **هدف:** شمارش واژه‌ها، خط‌ها و فراوانی واژه‌ها.  
@@ -723,6 +1083,46 @@ if __name__ == "__main__":
 
 ---
 
+### خروجی نمونه
+```text
+تعداد خط‌ها: 1
+تعداد واژه‌ها: 11
+پنج واژهٔ پرتکرار:
+python : 1
+is : 1
+useful : 1
+پایتون : 1
+برای : 1
+```
+تعداد نویسه‌ها به متن دقیق فایل بستگی دارد.
+
+### الگوریتم و English Pseudocode
+```text
+START
+IF sample file is missing: create it and stop
+READ text as UTF-8
+EXTRACT words with regular expression
+COUNT words using Counter
+DISPLAY character, line and word counts
+DISPLAY five most common words
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B{فایل موجود است؟}
+ B -- خیر --> C[ساخت فایل نمونه]
+ C --> D[درخواست اجرای دوباره]
+ B -- بله --> E[خواندن متن]
+ E --> F[استخراج واژه‌ها]
+ F --> G[شمارش با Counter]
+ G --> H[نمایش گزارش]
+ D --> I([پایان])
+ H --> I
+```
+
+
 # پروژهٔ ۰۳۰: مدیریت دانشجویان با SQLite
 
 **هدف:** ترکیب توابع، اعتبارسنجی، پایگاه داده و گزارش آماری.  
@@ -731,12 +1131,26 @@ if __name__ == "__main__":
 ### کد کامل
 ```python
 import sqlite3
+from contextlib import contextmanager
 
 DB = "students.db"
 
 
+@contextmanager
+def database():
+    db = sqlite3.connect(DB)
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def setup():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         db.execute("""
             CREATE TABLE IF NOT EXISTS students (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -756,7 +1170,7 @@ def add_student():
         print("نام و نمرهٔ معتبر وارد کنید.")
         return
 
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         db.execute(
             "INSERT INTO students(name, score) VALUES (?, ?)",
             (name, score)
@@ -765,7 +1179,7 @@ def add_student():
 
 
 def show_students():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         rows = db.execute(
             "SELECT id, name, score FROM students ORDER BY score DESC"
         ).fetchall()
@@ -777,7 +1191,7 @@ def show_students():
 
 
 def show_average():
-    with sqlite3.connect(DB) as db:
+    with database() as db:
         result = db.execute(
             "SELECT COUNT(*), AVG(score), MAX(score) FROM students"
         ).fetchone()
@@ -845,3 +1259,47 @@ if __name__ == "__main__":
 - دست‌کم دو تمرین توسعه را خودش انجام دهد.
 
 **یادآوری:** این بسته شامل ۱۰ پروژهٔ آموزشی است؛ عدد ۱۰٬۰۰۰ هدف بلندمدت کتابخانه است و فقط پروژه‌های کامل، آزمایش‌شده و مستندشده در شمارش نهایی حساب می‌شوند.
+
+### خروجی نمونه
+```text
+نام ساختگی دانشجو: Mina
+نمره از 0 تا 100: 88
+رکورد ثبت شد.
+1 | Mina | 88.00
+تعداد: 1
+میانگین: 88.00
+بالاترین نمره: 88.00
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+CONNECT and create students table with score constraint
+REPEAT: display menu and read choice
+IF add: validate and INSERT student
+IF list: SELECT and display records
+IF statistics: calculate count, average and maximum
+IF exit: stop loop
+CLOSE connection
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[اتصال و ساخت جدول]
+ B --> C[نمایش منو]
+ C --> D{انتخاب}
+ D -- افزودن --> E[اعتبارسنجی و ثبت]
+ D -- نمایش --> F[خواندن رکوردها]
+ D -- آمار --> G[محاسبه COUNT AVG MAX]
+ G --> H{رکورد وجود دارد؟}
+ H -- بله --> I[نمایش آمار]
+ H -- خیر --> J[نمایش نبود داده]
+ E --> C
+ F --> C
+ I --> C
+ J --> C
+ D -- خروج --> K([پایان])
+```
+
