@@ -730,3 +730,15 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
 #page-attendance .attendance-feature-grid span{padding:13px;border-radius:12px;background:var(--soft,#f4f5fa);line-height:1.8}
 @media(max-width:900px){#page-attendance .attendance-action-grid,#page-attendance .attendance-dependency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-attendance .attendance-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#page-attendance .attendance-action-grid,#page-attendance .attendance-dependency-grid,#page-attendance .attendance-feature-grid{grid-template-columns:1fr}#page-attendance .attendance-project-hero{padding:18px;align-items:flex-start}#page-attendance .attendance-project-icon{width:58px;height:58px;font-size:32px}}
+
+
+/* نمایش بانک فایل‌های پروژه حاضری درون همان صفحه و بدون درخواست شبکه */
+#page-attendance .attendance-action-card{font:inherit;text-align:right;cursor:pointer}
+#page-attendance .attendance-action-card.is-selected{border-color:#6558bd;background:#f0efff;box-shadow:0 0 0 2px #6558bd22}
+#page-attendance .attendance-code-viewer{margin-top:18px;border:1px solid var(--line,#e5e7eb);border-radius:16px;overflow:hidden;background:#101827}
+#page-attendance .attendance-code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;background:#1b2b40;color:#fff}
+#page-attendance .attendance-code-toolbar>div{display:flex;gap:8px;flex-wrap:wrap}
+#page-attendance .attendance-code-toolbar .secondary-button{min-height:36px;padding:6px 12px}
+#page-attendance .attendance-code-content{margin:0;padding:18px;max-height:650px;overflow:auto;color:#e4edf7;background:#101827;text-align:left;direction:ltr;white-space:pre;tab-size:4;line-height:1.75;font:13px/1.75 Consolas,"Cascadia Code",monospace}
+#page-attendance .attendance-code-content code{font:inherit}
+@media(max-width:600px){#page-attendance .attendance-code-toolbar{align-items:flex-start;flex-direction:column}#page-attendance .attendance-code-content{max-height:520px;font-size:12px}}
