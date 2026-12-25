@@ -1,5 +1,18 @@
 """
-سیستم حاضری دیجیتالی کارمندان
+سیستم حاضری
+
+            db.execute("""CREATE TABLE IF NOT EXISTS order_materials (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                required_quantity REAL NOT NULL CHECK(required_quantity > 0),
+                issued_quantity REAL NOT NULL DEFAULT 0 CHECK(issued_quantity >= 0),
+                created_at TEXT NOT NULL,
+                UNIQUE(order_id, item_id),
+                FOREIGN KEY(order_id) REFERENCES orders(id),
+                FOREIGN KEY(item_id) REFERENCES inventory_items(id)
+            )""")
+ دیجیتالی کارمندان
 نسخه آموزشی دسکتاپ با Tkinter و SQLite
 اجرا: python attendance_app.py
 """
@@ -1563,12 +1576,136 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions,text="ثبت مشتری",command=add_customer).pack(side="right",padx=4)
         ttk.Button(actions,text="ثبت سفارش",command=add_order).pack(side="right",padx=4)
         ttk.Button(actions,text="ثبت پرداخت",command=add_payment).pack(side="right",padx=4)
+        ttk.Button(actions,text="مواد و مصرف انبار",command=lambda: self.manage_order_materials(selected_order(), dialog)).pack(side="right",padx=4)
         ttk.Button(actions,text="تغییر وضعیت سفارش",command=change_status).pack(side="right",padx=4)
         ttk.Button(actions,text="به‌روزرسانی",command=refresh_orders).pack(side="right",padx=4)
         ttk.Button(actions,text="خروجی CSV",command=export_orders).pack(side="left",padx=4)
         ttk.Button(actions,text="بستن",command=dialog.destroy).pack(side="left",padx=4)
         search_var.trace_add("write",lambda *_:refresh_orders())
         refresh_customers(); refresh_orders()
+
+
+    # برنامه‌ریزی مواد هر سفارش و ثبت خروج فقط پس از تأیید صریح کاربر.
+    def manage_order_materials(self, order_id, parent=None):
+        if order_id is None:
+            return
+        with self._connect() as db:
+            order = db.execute("SELECT order_code FROM orders WHERE id=?", (order_id,)).fetchone()
+        if not order:
+            messagebox.showerror("سفارش پیدا نشد", "سفارش انتخاب‌شده دیگر وجود ندارد.", parent=parent)
+            return
+
+        dialog = tk.Toplevel(self)
+        dialog.title(f"مواد و مصرف انبار | سفارش {order['order_code']}")
+        dialog.geometry("980x650")
+        dialog.minsize(780, 520)
+        dialog.transient(parent or self)
+
+        form = ttk.LabelFrame(dialog, text="تعریف مواد موردنیاز سفارش", padding=10)
+        form.pack(fill="x", padx=12, pady=10)
+        item_var, required_var = tk.StringVar(), tk.StringVar()
+        ttk.Label(form, text="کالای انبار").grid(row=0, column=3, padx=5, sticky="e")
+        item_combo = ttk.Combobox(form, textvariable=item_var, state="readonly", width=35)
+        item_combo.grid(row=1, column=3, padx=5, pady=4, sticky="ew")
+        ttk.Label(form, text="مقدار موردنیاز").grid(row=0, column=2, padx=5, sticky="e")
+        ttk.Entry(form, textvariable=required_var, justify="right", width=18).grid(row=1, column=2, padx=5, pady=4)
+        form.columnconfigure(3, weight=1)
+
+        cols=("sku","name","unit","required","issued","remaining","stock")
+        tree=ttk.Treeview(dialog,columns=cols,show="headings",height=13)
+        for col,title,width in zip(cols,("کد کالا","نام کالا","واحد","موردنیاز","مصرف‌شده","باقی‌مانده","موجودی فعلی"),
+                                   (100,190,80,110,110,110,110)):
+            tree.heading(col,text=title,anchor="center"); tree.column(col,width=width,anchor="center")
+        scroll=ttk.Scrollbar(dialog,orient="vertical",command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(side="left",fill="both",expand=True,padx=(12,0),pady=8)
+        scroll.pack(side="left",fill="y",pady=8)
+        item_map={}
+
+        def load_items():
+            with self._connect() as db:
+                rows=db.execute("""SELECT i.id,i.sku,i.item_name,i.unit,
+                    COALESCE(SUM(CASE WHEN m.movement_type='in' THEN m.quantity ELSE -m.quantity END),0) balance
+                    FROM inventory_items i LEFT JOIN inventory_movements m ON m.item_id=i.id
+                    GROUP BY i.id ORDER BY i.item_name""").fetchall()
+            item_map.clear(); choices=[]
+            for row in rows:
+                label=f'{row["sku"]} | {row["item_name"]} ({row["unit"]})'
+                choices.append(label); item_map[label]=row["id"]
+            item_combo["values"]=choices
+            if item_var.get() not in choices: item_var.set(choices[0] if choices else "")
+
+        def refresh():
+            with self._connect() as db:
+                rows=db.execute("""SELECT om.id,i.sku,i.item_name,i.unit,om.required_quantity,om.issued_quantity,
+                    om.required_quantity-om.issued_quantity remaining,
+                    COALESCE((SELECT SUM(CASE WHEN im.movement_type='in' THEN im.quantity ELSE -im.quantity END)
+                    FROM inventory_movements im WHERE im.item_id=i.id),0) balance
+                    FROM order_materials om JOIN inventory_items i ON i.id=om.item_id
+                    WHERE om.order_id=? ORDER BY i.item_name""",(order_id,)).fetchall()
+            for node in tree.get_children(): tree.delete(node)
+            for row in rows:
+                tree.insert("","end",iid=str(row["id"]),values=(row["sku"],row["item_name"],row["unit"],
+                    f'{row["required_quantity"]:g}',f'{row["issued_quantity"]:g}',
+                    f'{row["remaining"]:g}',f'{row["balance"]:g}'))
+
+        def add_requirement():
+            item_id=item_map.get(item_var.get())
+            if item_id is None:
+                messagebox.showwarning("انتخاب کالا","ابتدا کالا را در بخش انبار تعریف کن.",parent=dialog); return
+            try:
+                amount=float(required_var.get().strip().replace(",",""))
+                if amount<=0: raise ValueError("مقدار موردنیاز باید بیشتر از صفر باشد.")
+            except ValueError as err:
+                messagebox.showerror("مقدار نامعتبر",str(err),parent=dialog); return
+            try:
+                with self._connect() as db:
+                    db.execute("""INSERT INTO order_materials(order_id,item_id,required_quantity,issued_quantity,created_at)
+                        VALUES(?,?,?,0,?) ON CONFLICT(order_id,item_id) DO UPDATE SET
+                        required_quantity=order_materials.required_quantity+excluded.required_quantity""",
+                        (order_id,item_id,amount,datetime.now().isoformat(timespec="seconds")))
+            except sqlite3.IntegrityError as err:
+                messagebox.showerror("ثبت ناموفق",str(err),parent=dialog); return
+            required_var.set(""); refresh()
+
+        def issue_selected():
+            selected=tree.selection()
+            if not selected:
+                messagebox.showwarning("انتخاب مواد","یک ردیف از مواد سفارش را انتخاب کن.",parent=dialog); return
+            material_id=int(selected[0])
+            with self._connect() as db:
+                row=db.execute("""SELECT om.item_id,om.required_quantity,om.issued_quantity,
+                    i.sku,i.item_name,
+                    COALESCE((SELECT SUM(CASE WHEN movement_type='in' THEN quantity ELSE -quantity END)
+                    FROM inventory_movements WHERE item_id=i.id),0) balance
+                    FROM order_materials om JOIN inventory_items i ON i.id=om.item_id
+                    WHERE om.id=? AND om.order_id=?""",(material_id,order_id)).fetchone()
+                if not row:
+                    messagebox.showerror("یافت نشد","ردیف مواد پیدا نشد.",parent=dialog); return
+                remaining=float(row["required_quantity"])-float(row["issued_quantity"])
+                if remaining<=0:
+                    messagebox.showinfo("تکمیل شده","تمام مقدار موردنیاز قبلاً از انبار صادر شده است.",parent=dialog); return
+                if remaining>float(row["balance"]):
+                    messagebox.showerror("موجودی ناکافی",
+                        f'برای {row["item_name"]} مقدار {remaining:g} نیاز است، اما موجودی {float(row["balance"]):g} است.',
+                        parent=dialog); return
+                if not messagebox.askyesno("تأیید خروج از انبار",
+                    f'آیا خروج {remaining:g} {row["item_name"]} برای سفارش {order["order_code"]} ثبت شود؟',
+                    parent=dialog):
+                    return
+                db.execute("""INSERT INTO inventory_movements(item_id,movement_type,quantity,movement_date,notes,created_at)
+                    VALUES(?,'out',?,?,?,?)""",(row["item_id"],remaining,date.today().isoformat(),
+                    f'مصرف سفارش {order["order_code"]}',datetime.now().isoformat(timespec="seconds")))
+                db.execute("UPDATE order_materials SET issued_quantity=issued_quantity+? WHERE id=?",
+                    (remaining,material_id))
+            refresh()
+
+        actions=ttk.Frame(dialog); actions.pack(fill="x",padx=12,pady=10)
+        ttk.Button(actions,text="افزودن مقدار موردنیاز",command=add_requirement).pack(side="right",padx=4)
+        ttk.Button(actions,text="ثبت خروج مقدار باقی‌مانده با تأیید",command=issue_selected).pack(side="right",padx=4)
+        ttk.Button(actions,text="به‌روزرسانی",command=refresh).pack(side="right",padx=4)
+        ttk.Button(actions,text="بستن",command=dialog.destroy).pack(side="left",padx=4)
+        load_items(); refresh()
 
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
