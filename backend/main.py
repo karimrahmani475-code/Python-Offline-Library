@@ -94,7 +94,7 @@ def initialize_database() -> None:
             );
             """
         )
-                    # اگر دیتابیس از نسخه قدیمی باشد، ستون عکس را بدون حذف داده‌های قبلی اضافه کن.
+        # اگر دیتابیس از نسخه قدیمی باشد، ستون عکس را بدون حذف داده‌های قبلی اضافه کن.
         columns = {row["name"] for row in db.execute("PRAGMA table_info(students)").fetchall()}
         if "photo_data" not in columns:
             db.execute("ALTER TABLE students ADD COLUMN photo_data TEXT NOT NULL DEFAULT ''")
@@ -176,7 +176,7 @@ def create_student(payload: StudentCreate):
     validate_photo(payload.photo)
 
     with db_connection() as db:
-            # قفل نوشتن را زودتر می‌گیریم تا دو ثبت هم‌زمان شناسه یکسان نسازند.
+        # قفل نوشتن را زودتر می‌گیریم تا دو ثبت هم‌زمان شناسه یکسان نسازند.
         db.execute("BEGIN IMMEDIATE")
         last_id = db.execute("SELECT COALESCE(MAX(id), 100) AS last_id FROM students").fetchone()["last_id"]
         student_id = max(100, int(last_id)) + 1
