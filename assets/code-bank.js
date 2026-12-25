@@ -2888,6 +2888,102 @@ const PYTHON_CODE_BANK = [
       "به جدول‌های employees و attendance نیاز دارد و همه رویدادهای ذخیره‌شده را صادر می‌کند."
     ],
     "practice": "شرط ماه را به پرس‌وجو اضافه کن تا فقط گزارش یک ماه صادر شود."
+  },
+  {
+    "id": 371,
+    "cat": "پروژه‌های کاربردی",
+    "title": "ویرایش اطلاعات کارمند با کد کارمندی",
+    "level": "متوسط",
+    "goal": "انتخاب کارمند با کد یکتا و ویرایش نام، سمت و شماره تماس او در SQLite.",
+    "code": "import sqlite3\n\ndef edit_employee(code, new_name, new_job, new_phone):\n    with sqlite3.connect(\"employees.db\") as db:\n        cursor = db.execute(\"\"\"\n            UPDATE employees\n            SET name = ?, job = ?, phone = ?\n            WHERE code = ?\n        \"\"\", (new_name, new_job, new_phone, code))\n        if cursor.rowcount == 0:\n            print(\"کارمندی با این کد پیدا نشد.\")\n        else:\n            print(\"اطلاعات کارمند به‌روزرسانی شد.\")\n\nedit_employee(\"E101\", \"احمد\", \"حسابدار\", \"0700000000\")",
+    "output": "اگر کد E101 وجود داشته باشد، اطلاعات آن به‌روزرسانی می‌شود؛ در غیر این صورت پیام پیدا نشدن کارمند چاپ می‌شود.",
+    "lines": [
+      "UPDATE برای تغییر رکوردهای موجود استفاده می‌شود.",
+      "SET ستون‌هایی را مشخص می‌کند که مقدارشان تغییر می‌کند.",
+      "WHERE تعیین می‌کند کدام کارمند تغییر کند؛ حذف WHERE ممکن است همه رکوردها را تغییر دهد.",
+      "علامت ? جای‌نگهدار پارامترهای SQL است.",
+      "rowcount تعداد ردیف‌های تغییرکرده را نشان می‌دهد.",
+      "این مثال به جدول employees ساخته‌شده در کد ۳۶۶ نیاز دارد."
+    ],
+    "practice": "یک تابع بساز که فقط شماره تماس کارمند را تغییر دهد."
+  },
+  {
+    "id": 372,
+    "cat": "پروژه‌های کاربردی",
+    "title": "حذف کارمند با تأیید و بررسی وابستگی‌ها",
+    "level": "متوسط",
+    "goal": "حذف کنترل‌شده کارمند از SQLite پس از تأیید کاربر و بررسی وجود اطلاعات مرتبط.",
+    "code": "import sqlite3\n\ndef delete_employee(code, confirmed=False):\n    if not confirmed:\n        print(\"حذف لغو شد؛ ابتدا تأیید لازم است.\")\n        return\n\n    with sqlite3.connect(\"employees.db\") as db:\n        employee = db.execute(\n            \"SELECT name FROM employees WHERE code = ?\", (code,)\n        ).fetchone()\n\n        if employee is None:\n            print(\"کارمند پیدا نشد.\")\n            return\n\n        db.execute(\"DELETE FROM attendance WHERE employee_code = ?\", (code,))\n        db.execute(\"DELETE FROM employees WHERE code = ?\", (code,))\n        print(f\"اطلاعات {employee[0]} حذف شد.\")\n\ndelete_employee(\"E101\", confirmed=False)\n# برای حذف واقعی، پس از تأیید مسئول مجاز:\n# delete_employee(\"E101\", confirmed=True)",
+    "output": "در اجرای فعلی چون confirmed برابر False است، حذف انجام نمی‌شود. برای حذف واقعی باید تأیید صریح داده شود.",
+    "lines": [
+      "تابع delete_employee کد کارمند و وضعیت تأیید را می‌گیرد.",
+      "مقدار پیش‌فرض False است تا حذف ناخواسته رخ ندهد.",
+      "SELECT بررسی می‌کند کارمند وجود دارد یا نه.",
+      "fetchone یک ردیف یا مقدار None برمی‌گرداند.",
+      "ابتدا رکوردهای وابسته حضور و غیاب حذف می‌شوند و سپس کارمند حذف می‌شود.",
+      "DELETE بدون WHERE خطرناک است؛ در این نمونه هر دو دستور شرط WHERE دارند.",
+      "این کد به جدول‌های employees و attendance نیاز دارد؛ در برنامه واقعی حذف سوابق اداری باید مطابق سیاست نگهداری اطلاعات باشد."
+    ],
+    "practice": "یک تابع جدا بساز که پیش از حذف، نام کارمند را برای تأیید نمایش دهد."
+  },
+  {
+    "id": 373,
+    "cat": "پروژه‌های کاربردی",
+    "title": "ساخت جدول و ثبت درخواست مرخصی",
+    "level": "متوسط",
+    "goal": "ایجاد جدول leaves و ثبت کد کارمند، تاریخ آغاز، تاریخ پایان و دلیل درخواست مرخصی.",
+    "code": "import sqlite3\nfrom datetime import date\n\ndef setup_leaves():\n    with sqlite3.connect(\"employees.db\") as db:\n        db.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS leaves (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                employee_code TEXT NOT NULL,\n                start_date TEXT NOT NULL,\n                end_date TEXT NOT NULL,\n                reason TEXT NOT NULL,\n                status TEXT NOT NULL DEFAULT 'در انتظار'\n            )\n        \"\"\")\n\ndef request_leave(code, start, end, reason):\n    try:\n        first = date.fromisoformat(start)\n        last = date.fromisoformat(end)\n    except ValueError:\n        print(\"قالب تاریخ باید مانند 2026-12-25 باشد.\")\n        return\n\n    if last < first or not reason.strip():\n        print(\"بازه تاریخ یا دلیل درخواست معتبر نیست.\")\n        return\n\n    with sqlite3.connect(\"employees.db\") as db:\n        exists = db.execute(\n            \"SELECT 1 FROM employees WHERE code = ?\", (code,)\n        ).fetchone()\n        if not exists:\n            print(\"کد کارمند ثبت نشده است.\")\n            return\n        db.execute(\"\"\"\n            INSERT INTO leaves (employee_code, start_date, end_date, reason)\n            VALUES (?, ?, ?, ?)\n        \"\"\", (code, start, end, reason.strip()))\n    print(\"درخواست مرخصی ثبت شد.\")\n\nsetup_leaves()\nrequest_leave(\"E101\", \"2026-12-28\", \"2026-12-29\", \"کار شخصی\")",
+    "output": "اگر کارمند E101 در جدول وجود داشته باشد و تاریخ‌ها معتبر باشند، درخواست مرخصی با وضعیت «در انتظار» ثبت می‌شود.",
+    "lines": [
+      "date.fromisoformat متن تاریخ استاندارد را به تاریخ قابل مقایسه تبدیل می‌کند.",
+      "ValueError هنگام نامعتبر بودن قالب تاریخ گرفته می‌شود.",
+      "مقایسه last < first ترتیب درست بازه را بررسی می‌کند.",
+      "NOT NULL اجازه ثبت مقدار خالی در ستون‌های ضروری را نمی‌دهد.",
+      "DEFAULT مقدار اولیه وضعیت را «در انتظار» قرار می‌دهد.",
+      "پیش از ثبت درخواست، وجود کارمند بررسی می‌شود.",
+      "این کد به جدول employees از کد ۳۶۶ نیاز دارد."
+    ],
+    "practice": "یک ستون برای نوع مرخصی مانند سالانه یا اضطراری به جدول اضافه کن."
+  },
+  {
+    "id": 374,
+    "cat": "پروژه‌های کاربردی",
+    "title": "بررسی و تأیید یا رد درخواست مرخصی",
+    "level": "متوسط",
+    "goal": "نمایش درخواست‌های در انتظار و تغییر وضعیت یک درخواست به تأیید یا رد.",
+    "code": "import sqlite3\n\ndef show_pending():\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT id, employee_code, start_date, end_date, reason\n            FROM leaves WHERE status = ?\n            ORDER BY start_date\n        \"\"\", (\"در انتظار\",)).fetchall()\n\n    for row in rows:\n        print(row)\n\ndef decide_leave(request_id, decision):\n    if decision not in (\"تأیید\", \"رد\"):\n        print(\"تصمیم باید تأیید یا رد باشد.\")\n        return\n\n    with sqlite3.connect(\"employees.db\") as db:\n        cursor = db.execute(\"\"\"\n            UPDATE leaves SET status = ?\n            WHERE id = ? AND status = ?\n        \"\"\", (decision, request_id, \"در انتظار\"))\n\n        if cursor.rowcount:\n            print(\"وضعیت درخواست تغییر کرد:\", decision)\n        else:\n            print(\"درخواست پیدا نشد یا قبلاً بررسی شده است.\")\n\nshow_pending()\ndecide_leave(1, \"تأیید\")",
+    "output": "ابتدا درخواست‌های در انتظار چاپ می‌شوند. سپس درخواست شماره ۱ در صورت وجود و بررسی‌نشدن، تأیید می‌شود.",
+    "lines": [
+      "show_pending فقط درخواست‌هایی را می‌خواند که وضعیت آن‌ها در انتظار است.",
+      "SELECT ستون‌های لازم برای بررسی را انتخاب می‌کند.",
+      "ORDER BY درخواست‌ها را بر اساس تاریخ آغاز مرتب می‌کند.",
+      "decision فقط دو مقدار مجاز دارد.",
+      "UPDATE وضعیت درخواست را تغییر می‌دهد.",
+      "شرط status = در انتظار مانع تغییر دوباره درخواست بررسی‌شده می‌شود.",
+      "rowcount مشخص می‌کند آیا رکوردی تغییر کرده است.",
+      "این کد به جدول leaves ساخته‌شده در کد ۳۷۳ نیاز دارد."
+    ],
+    "practice": "به جای چاپ نتیجه، نام کارمند را نیز با اتصال جدول employees نمایش بده."
+  },
+  {
+    "id": 375,
+    "cat": "پروژه‌های کاربردی",
+    "title": "گزارش درخواست‌های مرخصی هر کارمند",
+    "level": "متوسط",
+    "goal": "تهیه گزارش تعداد درخواست‌های مرخصی به تفکیک وضعیت برای هر کارمند.",
+    "code": "import sqlite3\n\ndef leave_report():\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name,\n                SUM(CASE WHEN l.status = 'در انتظار' THEN 1 ELSE 0 END),\n                SUM(CASE WHEN l.status = 'تأیید' THEN 1 ELSE 0 END),\n                SUM(CASE WHEN l.status = 'رد' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN leaves AS l ON e.code = l.employee_code\n            GROUP BY e.code, e.name\n            ORDER BY e.name\n        \"\"\").fetchall()\n\n    print(\"کد | نام | در انتظار | تأیید | رد\")\n    for row in rows:\n        print(\" | \".join(str(value or 0) for value in row))\n\nleave_report()",
+    "output": "گزارش، تعداد درخواست‌های در انتظار، تأییدشده و ردشده هر کارمند را در خروجی نمایش می‌دهد.",
+    "lines": [
+      "LEFT JOIN کارمندانی را که درخواست مرخصی ندارند نیز در گزارش نگه می‌دارد.",
+      "CASE WHEN هر وضعیت را جداگانه بررسی می‌کند.",
+      "SUM تعداد درخواست‌های هر وضعیت را جمع می‌کند.",
+      "GROUP BY نتیجه را برای هر کارمند گروه‌بندی می‌کند.",
+      "ORDER BY نام‌ها را مرتب می‌کند.",
+      "str مقدارهای عددی را برای اتصال متنی به رشته تبدیل می‌کند.",
+      "این گزارش تعداد درخواست‌ها را می‌شمارد، نه تعداد روزهای مرخصی.",
+      "این کد به جدول‌های employees و leaves نیاز دارد."
+    ],
+    "practice": "گزارش را به فایل CSV صادر کن و سرستون فارسی برای آن بنویس."
   }
 ];
 
