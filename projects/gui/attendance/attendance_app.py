@@ -1626,6 +1626,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions,text="ثبت پرداخت",command=add_payment).pack(side="right",padx=4)
         ttk.Button(actions,text="مواد و مصرف انبار",command=lambda: self.manage_order_materials(selected_order(), dialog)).pack(side="right",padx=4)
         ttk.Button(actions,text="تولید و اندازه‌گیری",command=lambda: self.manage_order_production(selected_order(), dialog)).pack(side="right",padx=4)
+        ttk.Button(actions,text="گزارش کلی تولید",command=self.manage_production_report).pack(side="right",padx=4)
         ttk.Button(actions,text="تغییر وضعیت سفارش",command=change_status).pack(side="right",padx=4)
         ttk.Button(actions,text="به‌روزرسانی",command=refresh_orders).pack(side="right",padx=4)
         ttk.Button(actions,text="خروجی CSV",command=export_orders).pack(side="left",padx=4)
@@ -1721,6 +1722,105 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions,text="حذف اندازه انتخاب‌شده",command=delete_measurement).pack(side="right",padx=4)
         ttk.Label(dialog,text="وضعیت کلی سفارش خودکار تغییر نمی‌کند؛ آن را جداگانه در بخش سفارش‌ها مدیریت کن.",foreground="#8a4b08").pack(anchor="e",padx=14,pady=5)
         refresh_steps();refresh_measurements()
+
+
+    # گزارش تجمیعی تولید برای همه سفارش‌ها، همراه با خروجی CSV.
+    def manage_production_report(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("گزارش کلی تولید و کارگاه")
+        dialog.geometry("1120x680")
+        dialog.minsize(900, 560)
+        dialog.transient(self)
+        summary_var = tk.StringVar(value="در حال بارگذاری گزارش...")
+        ttk.Label(dialog, textvariable=summary_var, font=("Tahoma", 11, "bold")).pack(anchor="e", padx=14, pady=10)
+        search_var = tk.StringVar()
+        search_row = ttk.Frame(dialog)
+        search_row.pack(fill="x", padx=12, pady=5)
+        ttk.Label(search_row, text="جست‌وجو (کد سفارش، مشتری یا مسئول)").pack(side="right", padx=5)
+        ttk.Entry(search_row, textvariable=search_var, justify="right", width=34).pack(side="right")
+        columns = ("code", "customer", "product", "progress", "completed", "pending", "assignees", "due", "status")
+        tree = ttk.Treeview(dialog, columns=columns, show="headings")
+        headings = ("کد سفارش", "مشتری", "محصول", "پیشرفت", "تکمیل", "باقی‌مانده", "مسئولان", "تحویل مورد انتظار", "وضعیت سفارش")
+        widths = (100, 135, 90, 85, 70, 80, 190, 115, 105)
+        for col, title, width in zip(columns, headings, widths):
+            tree.heading(col, text=title)
+            tree.column(col, width=width, anchor="center")
+        tree.pack(fill="both", expand=True, padx=12, pady=6)
+        scroll = ttk.Scrollbar(dialog, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y", padx=(0, 8), pady=6)
+        report_rows = []
+
+        def refresh_tree():
+            for node in tree.get_children():
+                tree.delete(node)
+            query = search_var.get().strip().casefold()
+            visible = []
+            for row in report_rows:
+                searchable = " ".join((row["code"], row["customer"], row["assignees"])).casefold()
+                if query and query not in searchable:
+                    continue
+                visible.append(row)
+                tree.insert("", "end", iid=str(row["id"]), values=(
+                    row["code"], row["customer"], row["product"], f'{row["progress"]}٪',
+                    row["completed"], row["pending"], row["assignees"] or "—",
+                    row["due"] or "—", row["status"]))
+            total = len(report_rows)
+            complete = sum(1 for row in report_rows if row["progress"] == 100)
+            summary_var.set(f"کل سفارش‌ها: {total} | تکمیل تولید: {complete} | نیازمند ادامه کار: {total-complete} | نمایش فعلی: {len(visible)}")
+
+        def load_report():
+            report_rows.clear()
+            with self._connect() as db:
+                orders = db.execute("""SELECT o.id,o.order_code,c.full_name,o.product_type,o.due_date,o.status
+                    FROM orders o JOIN customers c ON c.id=o.customer_id ORDER BY o.id DESC""").fetchall()
+                for order in orders:
+                    steps = db.execute("SELECT status,assigned_to FROM production_steps WHERE order_id=? ORDER BY id",
+                                       (order["id"],)).fetchall()
+                    total = len(steps)
+                    done = sum(1 for step in steps if step["status"] == "تکمیل‌شده")
+                    assignees = sorted({step["assigned_to"].strip() for step in steps if step["assigned_to"].strip()})
+                    report_rows.append({
+                        "id": order["id"], "code": order["order_code"], "customer": order["full_name"],
+                        "product": order["product_type"], "progress": int(done * 100 / total) if total else 0,
+                        "completed": done, "pending": total-done, "assignees": "، ".join(assignees),
+                        "due": order["due_date"] or "", "status": order["status"]
+                    })
+            refresh_tree()
+
+        def open_selected():
+            selected = tree.selection()
+            if not selected:
+                messagebox.showwarning("انتخاب سفارش", "ابتدا یک سفارش را انتخاب کن.", parent=dialog)
+                return
+            self.manage_order_production(int(selected[0]), dialog)
+
+        def export_report():
+            path = filedialog.asksaveasfilename(title="ذخیره گزارش کلی تولید", defaultextension=".csv",
+                filetypes=[("CSV", "*.csv")], parent=dialog)
+            if not path:
+                return
+            query = search_var.get().strip().casefold()
+            with open(path, "w", newline="", encoding="utf-8-sig") as output:
+                writer = csv.writer(output)
+                writer.writerow(["کد سفارش", "مشتری", "محصول", "پیشرفت درصدی", "مراحل تکمیل‌شده",
+                                 "مراحل باقی‌مانده", "مسئولان", "تاریخ تحویل مورد انتظار", "وضعیت سفارش"])
+                for row in report_rows:
+                    searchable = " ".join((row["code"], row["customer"], row["assignees"])).casefold()
+                    if query and query not in searchable:
+                        continue
+                    writer.writerow([row["code"], row["customer"], row["product"], row["progress"],
+                                     row["completed"], row["pending"], row["assignees"], row["due"], row["status"]])
+            messagebox.showinfo("گزارش آماده", f"گزارش تولید ذخیره شد:\n{path}", parent=dialog)
+
+        actions = ttk.Frame(dialog)
+        actions.pack(fill="x", padx=12, pady=10)
+        ttk.Button(actions, text="بازکردن مراحل سفارش", command=open_selected).pack(side="right", padx=4)
+        ttk.Button(actions, text="به‌روزرسانی", command=load_report).pack(side="right", padx=4)
+        ttk.Button(actions, text="خروجی CSV", command=export_report).pack(side="left", padx=4)
+        ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
+        search_var.trace_add("write", lambda *_: refresh_tree())
+        load_report()
 
 
     # برنامه‌ریزی مواد هر سفارش و ثبت خروج فقط پس از تأیید صریح کاربر.
