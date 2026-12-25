@@ -900,7 +900,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 56,
     "cat": "فهرست‌ها",
-    "title": "ساخت فهرست با List Comprehension",
+    "title": "ساخت فهرست مربع‌ها با List Comprehension",
     "level": "متوسط",
     "goal": "ساخت فهرست تازه از روی یک بازه با یک عبارت کوتاه و خوانا.",
     "code": "squares = [number ** 2 for number in range(1, 6)]\nprint(squares)",
@@ -934,7 +934,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 58,
     "cat": "حلقه‌ها",
-    "title": "ترکیب دو فهرست با zip",
+    "title": "پیمایش هم‌زمان دو فهرست با zip",
     "level": "متوسط",
     "goal": "پیمایش هم‌زمان اعضای دو فهرست هم‌اندازه.",
     "code": "names = [\"Amin\", \"Sara\", \"Omid\"]\nscores = [18, 20, 16]\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")",
@@ -1697,7 +1697,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 103,
     "cat": "فایل و CSV",
-    "title": "خواندن CSV با DictReader",
+    "title": "خواندن CSV متنی با StringIO و DictReader",
     "level": "متوسط",
     "goal": "خواندن داده جدولی با نام ستون‌ها به جای شماره اندیس.",
     "code": "import csv\nfrom io import StringIO\n\ncsv_text = \"name,score\\nMina,18\\nOmid,16\\n\"\nfile_like = StringIO(csv_text)\nreader = csv.DictReader(file_like)\nfor row in reader:\n    print(f\"{row['name']}: {row['score']}\")",
@@ -1750,7 +1750,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 106,
     "cat": "الگوریتم‌ها",
-    "title": "جست‌وجوی خطی در فهرست",
+    "title": "جست‌وجوی خطی با enumerate",
     "level": "مبتدی تا متوسط",
     "goal": "پیداکردن جایگاه یک مقدار با بررسی اعضا از ابتدا تا انتها.",
     "code": "numbers = [4, 9, 2, 7, 5]\ntarget = 7\nposition = -1\n\nfor index, value in enumerate(numbers):\n    if value == target:\n        position = index\n        break\n\nprint(position)",
@@ -1910,7 +1910,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 115,
     "cat": "الگوریتم‌ها",
-    "title": "جست‌وجوی دودویی",
+    "title": "پیاده‌سازی تابع جست‌وجوی دودویی",
     "level": "متوسط",
     "goal": "یافتن سریع یک مقدار در فهرست مرتب با نصف‌کردن بازه جست‌وجو.",
     "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == target:\n            return middle\n        if items[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n\n    return -1\n\nnumbers = [2, 4, 6, 8, 10, 12, 14]\nprint(binary_search(numbers, 10))",
@@ -1944,7 +1944,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 117,
     "cat": "توابع",
-    "title": "پارامتر پیش‌فرض در تابع",
+    "title": "پارامتر پیش‌فرض برای پیام تابع",
     "level": "متوسط",
     "goal": "تعیین مقدار اولیه برای پارامتر تابع.",
     "code": "def greet(name, message=\"خوش آمدی\"):\n    print(message, name)\n\ngreet(\"Mina\")\ngreet(\"Omid\", \"سلام\")",
@@ -8579,7 +8579,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 326,
     "cat": "API",
-    "title": "صفحه‌بندی نتایج API با PageNumberPagination",
+    "title": "صفحه‌بندی قابل تنظیم نتایج API با DRF",
     "level": "حرفه‌ای",
     "goal": "تقسیم فهرست‌های بزرگ API به صفحه‌های کوچک با اندازه قابل کنترل.",
     "code": "# فایل catalog/pagination.py\nfrom rest_framework.pagination import PageNumberPagination\n\nclass CatalogPagination(PageNumberPagination):\n    page_size = 10\n    page_size_query_param = \"page_size\"\n    max_page_size = 50\n\n# فایل catalog/views.py\nfrom rest_framework.generics import ListAPIView\nfrom rest_framework.permissions import AllowAny\nfrom .models import Book\nfrom .serializers import BookSerializer\nfrom .pagination import CatalogPagination\n\nclass BookListView(ListAPIView):\n    queryset = Book.objects.filter(is_active=True).order_by(\"id\")\n    serializer_class = BookSerializer\n    permission_classes = [AllowAny]\n    pagination_class = CatalogPagination\n\n# نمونه درخواست:\n# GET /api/books/?page=2&page_size=20",
@@ -9899,7 +9899,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 389,
     "cat": "توابع پیشرفته",
-    "title": "ساخت Generator با yield",
+    "title": "تولید مرحله‌ای اعداد با Generator",
     "level": "متوسط",
     "goal": "تولید مقدارها به‌صورت مرحله‌ای بدون ساخت فهرست کامل در حافظه.",
     "code": "def count_up_to(limit):\n    number = 1\n    while number <= limit:\n        yield number\n        number += 1\n\nfor value in count_up_to(3):\n    print(value)",
@@ -10015,7 +10015,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 396,
     "cat": "ابزار خط فرمان",
-    "title": "دریافت ورودی با argparse",
+    "title": "دریافت آرگومان اجباری با argparse",
     "level": "متوسط",
     "goal": "ساخت ابزار خط فرمان که یک نام را از آرگومان دریافت کند.",
     "code": "import argparse\n\nparser = argparse.ArgumentParser(description=\"برنامه خوشامدگویی\")\nparser.add_argument(\"name\", help=\"نام فرد\")\nargs = parser.parse_args()\n\nprint(f\"سلام {args.name}!\")",
@@ -10048,7 +10048,7 @@ const PYTHON_CODE_BANK = [
   {
     "id": 398,
     "cat": "تحلیل داده",
-    "title": "محاسبه میانگین و میانه",
+    "title": "محاسبه میانگین و میانه با ماژول statistics",
     "level": "متوسط",
     "goal": "محاسبه دو شاخص آماری پایه با ماژول statistics.",
     "code": "import statistics\n\nscores = [14, 16, 18, 18, 19]\nmean_value = statistics.mean(scores)\nmedian_value = statistics.median(scores)\n\nprint(\"میانگین:\", mean_value)\nprint(\"میانه:\", median_value)",
