@@ -10,15 +10,44 @@ window.ATTENDANCE_PROJECT_FILES = {"attendance_app.py":{"label":"کد اصلی �
   const searchStatus=root.querySelector("#attendanceFileSearchStatus");
   const title=viewer.querySelector("[data-file-title]");
   const code=viewer.querySelector("code");
+  const lineMeta=viewer.querySelector("[data-file-lines]");
+  const sizeMeta=viewer.querySelector("[data-file-size]");
+  const typeMeta=viewer.querySelector("[data-file-type]");
+  const currentSearch=viewer.querySelector("#attendanceCurrentSearch");
+  const currentSearchStatus=viewer.querySelector("[data-current-search-status]");
   const copy=viewer.querySelector("[data-copy-code]");
   const download=viewer.querySelector("[data-download-code]");
   let current="";
+  function escapeHtml(value){
+    return value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[char]));
+  }
+  function renderCode(source){
+    const query=currentSearch?currentSearch.value.trim():"";
+    if(!query){code.textContent=source;return;}
+    const escaped=escapeHtml(source);
+    const safeQuery=query.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\  function openFile(name){
+    const file=window.ATTENDANCE_PROJECT_FILES[name];");
+    const regex=new RegExp(safeQuery,"gi");
+    let count=0;
+    const marked=escaped.replace(regex,match=>{count++;return "<mark>"+match+"</mark>";});
+    code.innerHTML=marked;
+    if(currentSearchStatus)currentSearchStatus.textContent=count
+      ? (count.toLocaleString("fa-IR")+" مورد پیدا شد و برجسته شد.")
+      : "عبارتی در این فایل پیدا نشد.";
+  }
   function openFile(name){
     const file=window.ATTENDANCE_PROJECT_FILES[name];
     if(!file)return;
     current=name;
     title.textContent=file.label+" — "+name;
-    code.textContent=file.content;
+    if(currentSearch){currentSearch.value="";}
+    renderCode(file.content);
+    const lines=file.content.split("\\n").length;
+    const bytes=new TextEncoder().encode(file.content).length;
+    if(lineMeta)lineMeta.textContent="تعداد خط‌ها: "+lines.toLocaleString("fa-IR");
+    if(sizeMeta)sizeMeta.textContent="اندازه: "+(bytes/1024).toFixed(1)+" KB";
+    if(typeMeta)typeMeta.textContent="نوع فایل: "+(name.split(".").pop()||"متن").toUpperCase();
+    if(currentSearchStatus)currentSearchStatus.textContent="برای برجسته‌کردن عبارت، آن را بنویس.";
     buttons.forEach(button=>{
       const active=button.dataset.attendanceFile===name;
       button.classList.toggle("is-selected",active);
@@ -45,6 +74,12 @@ window.ATTENDANCE_PROJECT_FILES = {"attendance_app.py":{"label":"کد اصلی �
       }
       const firstVisible=buttons.find(button=>!button.hidden);
       if(query&&firstVisible)openFile(firstVisible.dataset.attendanceFile);
+    });
+  }
+  if(currentSearch){
+    currentSearch.addEventListener("input",()=>{
+      if(!current)return;
+      renderCode(window.ATTENDANCE_PROJECT_FILES[current].content);
     });
   }
   root.addEventListener("click",event=>{
