@@ -131,6 +131,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="خروج با چهره", command=lambda: self.verify_and_mark("out")).pack(side="right", padx=4)
         ttk.Button(action_row, text="به‌روزرسانی", command=self.refresh_all).pack(side="right", padx=4)
         ttk.Button(action_row, text="خروجی CSV", command=self.export_csv).pack(side="left", padx=4)
+        ttk.Button(action_row, text="گزارش روزانه / ماهانه", command=self.show_report).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -351,6 +352,103 @@ class AttendanceApp(tk.Tk):
     def refresh_all(self):
         self.refresh_employees()
         self.refresh_attendance()
+
+    # نمایش گزارش در بازه زمانی انتخاب‌شده؛ داده‌ها فقط از SQLite محلی خوانده می‌شوند.
+    def show_report(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("گزارش روزانه و ماهانه حاضری")
+        dialog.geometry("980x620")
+        dialog.minsize(760, 480)
+        dialog.transient(self)
+
+        filters = ttk.LabelFrame(dialog, text="بازه گزارش (YYYY-MM-DD)", padding=12)
+        filters.pack(fill="x", padx=14, pady=12)
+        start_var = tk.StringVar(value=date.today().replace(day=1).isoformat())
+        end_var = tk.StringVar(value=date.today().isoformat())
+        ttk.Label(filters, text="از تاریخ").pack(side="right", padx=(6, 3))
+        ttk.Entry(filters, textvariable=start_var, width=14, justify="center").pack(side="right", padx=5)
+        ttk.Label(filters, text="تا تاریخ").pack(side="right", padx=(12, 3))
+        ttk.Entry(filters, textvariable=end_var, width=14, justify="center").pack(side="right", padx=5)
+
+        summary_var = tk.StringVar(value="برای مشاهده گزارش، بازه زمانی را انتخاب کن.")
+        ttk.Label(dialog, textvariable=summary_var, padding=8).pack(fill="x", padx=14)
+
+        columns = ("code", "name", "department", "day", "in", "out")
+        headings = ("کد کارمند", "نام", "بخش", "تاریخ", "ورود", "خروج")
+        table_wrap = ttk.Frame(dialog, padding=(14, 0, 14, 8))
+        table_wrap.pack(fill="both", expand=True)
+        table = ttk.Treeview(table_wrap, columns=columns, show="headings")
+        for column, heading, width in zip(columns, headings, (100, 180, 130, 110, 100, 100)):
+            table.heading(column, text=heading, anchor="center")
+            table.column(column, width=width, minwidth=70, anchor="center")
+        scroll = ttk.Scrollbar(table_wrap, orient="vertical", command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        table.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        report_rows = []
+
+        def load_report():
+            nonlocal report_rows
+            try:
+                start_date = date.fromisoformat(start_var.get().strip())
+                end_date = date.fromisoformat(end_var.get().strip())
+                if start_date > end_date:
+                    raise ValueError("تاریخ آغاز نباید بعد از تاریخ پایان باشد.")
+            except ValueError as exc:
+                messagebox.showerror("بازه نامعتبر", f"تاریخ‌ها را با قالب YYYY-MM-DD وارد کن.\\n{exc}", parent=dialog)
+                return
+
+            with self._connect() as db:
+                report_rows = db.execute("""
+                    SELECT e.employee_code, e.full_name, e.department,
+                           a.work_date, a.check_in, a.check_out
+                    FROM attendance a
+                    JOIN employees e ON e.id = a.employee_id
+                    WHERE a.work_date BETWEEN ? AND ?
+                    ORDER BY a.work_date DESC, e.full_name
+                """, (start_date.isoformat(), end_date.isoformat())).fetchall()
+
+            for item in table.get_children():
+                table.delete(item)
+            for row in report_rows:
+                table.insert("", "end", values=(
+                    row["employee_code"], row["full_name"], row["department"],
+                    row["work_date"], row["check_in"] or "—", row["check_out"] or "—"
+                ))
+
+            check_ins = sum(1 for row in report_rows if row["check_in"])
+            completed = sum(1 for row in report_rows if row["check_in"] and row["check_out"])
+            summary_var.set(
+                f"تعداد رکوردها: {len(report_rows)}  |  ورودهای ثبت‌شده: {check_ins}  |  ورود و خروج کامل: {completed}"
+            )
+
+        def save_report():
+            if not report_rows:
+                messagebox.showwarning("گزارش خالی", "برای این بازه رکوردی وجود ندارد.", parent=dialog)
+                return
+            path = filedialog.asksaveasfilename(
+                parent=dialog, title="ذخیره گزارش بازه انتخاب‌شده",
+                defaultextension=".csv", filetypes=[("CSV", "*.csv")]
+            )
+            if not path:
+                return
+            with open(path, "w", newline="", encoding="utf-8-sig") as file:
+                writer = csv.writer(file)
+                writer.writerow(["کد کارمند", "نام", "بخش", "تاریخ", "ورود", "خروج"])
+                for row in report_rows:
+                    writer.writerow([
+                        row["employee_code"], row["full_name"], row["department"],
+                        row["work_date"], row["check_in"] or "", row["check_out"] or ""
+                    ])
+            messagebox.showinfo("گزارش ذخیره شد", f"فایل CSV ذخیره شد:\\n{path}", parent=dialog)
+
+        actions = ttk.Frame(dialog, padding=(14, 0, 14, 14))
+        actions.pack(fill="x")
+        ttk.Button(actions, text="نمایش گزارش", command=load_report).pack(side="right", padx=4)
+        ttk.Button(actions, text="ذخیره گزارش CSV", command=save_report).pack(side="right", padx=4)
+        ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
+        load_report()
 
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
