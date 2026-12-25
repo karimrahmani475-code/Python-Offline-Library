@@ -49,11 +49,11 @@
 
     <main class="main-area" id="main-content" tabindex="-1">
       <header class="topbar">
-        <button class="icon-button menu-button" id="menuButton" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <button type="button" class="icon-button menu-button" id="menuButton" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">☰</button>
         <div class="breadcrumb">کتابخانه <span>/</span> <b id="crumb">پیشخوان</b></div>
         <div class="top-actions">
           <span class="top-status"><i></i> ذخیره‌سازی محلی</span>
-          <button class="avatar" id="profileButton" title="نام دانشجو">د</button>
+          <button type="button" class="avatar" id="profileButton" title="نام دانشجو" aria-label="پروفایل دانشجو">د</button>
         </div>
       </header>
 
@@ -262,7 +262,7 @@
       </section>
 
       <section class="page" id="page-lesson">
-        <button class="back-link" id="backToCourses">← بازگشت به فهرست درس‌ها</button>
+        <button type="button" class="back-link" id="backToCourses">← بازگشت به فهرست درس‌ها</button>
         <article class="lesson-document" id="lessonContent"></article>
       </section>
 
@@ -274,7 +274,7 @@
 name = "Python"
 print("Hello", name)
 </textarea>
-          <div class="editor-actions"><button class="primary-button" id="runPythonCode">▶ اجرای کد پایتون</button><button class="secondary-button" id="copyCode">کپی کد</button><button class="secondary-button" id="downloadCode">دانلود فایل .py</button><button class="secondary-button" id="loadPersianSample">نمونه کد فارسی</button><button class="secondary-button" id="clearCode">پاک‌کردن</button></div>
+          <div class="editor-actions"><button type="button" class="primary-button" id="runPythonCode">▶ اجرای کد پایتون</button><button type="button" class="secondary-button" id="copyCode">کپی کد</button><button type="button" class="secondary-button" id="downloadCode">دانلود فایل .py</button><button type="button" class="secondary-button" id="loadPersianSample">نمونه کد فارسی</button><button type="button" class="secondary-button" id="clearCode">پاک‌کردن</button></div>
           <section class="python-runner" aria-label="محیط اجرای پایتون">
             <div class="runner-heading"><div><strong>کنسول اجرای پایتون</strong><small>اجرای محلی در مرورگر با Pyodide و WebAssembly</small></div><span id="pythonRuntimeStatus" class="runtime-status">برای آماده‌سازی، بستهٔ محلی لازم است</span></div>
             <label for="pythonInputLines">ورودی‌های برنامه (هر ورودی در یک خط؛ برای دستور input)</label>
@@ -1095,7 +1095,7 @@ python -m pip install --upgrade pip</code></pre>
 
       <section class="page" id="page-book">
         <div class="page-intro"><span class="eyebrow">نسخه مطالعه و چاپ</span><h1>کتاب پایتون از صفر</h1><p>ساختار کتاب و صفحه‌آرایی در حال تکمیل است. نسخه یکپارچه PDF شامل همه ۹۵ درس هنوز آماده نشده است.</p></div>
-        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا آمادگی برای هوش مصنوعی</p><small>کتاب آموزشی · نسخه اول</small></div><div class="book-info"><span class="tag">نسخه چاپی در حال توسعه</span><h2>کتاب آموزشی مستقل</h2><p>درس‌ها با تعریف‌های دقیق، مثال‌های مرحله‌ای، خروجی برنامه، توضیح خط‌به‌خط، الگوریتم و تمرین طراحی می‌شوند. نسخه چاپی با فونت خوانا، حاشیه استاندارد و شماره صفحه آماده خواهد شد.</p><ul><li>صفحه عنوان و مشخصات کتاب</li><li>فهرست مطالب و فصل‌بندی</li><li>کادرهای مثال، نکته و تمرین</li><li>صفحه‌آرایی مخصوص کاغذ A4</li></ul><button class="primary-button" id="printBook">چاپ صفحه معرفی کتاب</button><p class="muted">این دکمه فقط همین صفحه معرفی را چاپ می‌کند؛ همه درس‌ها هنوز در یک فایل PDF گردآوری نشده‌اند.</p></div></div>
+        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا آمادگی برای هوش مصنوعی</p><small>کتاب آموزشی · نسخه اول</small></div><div class="book-info"><span class="tag">نسخه چاپی در حال توسعه</span><h2>کتاب آموزشی مستقل</h2><p>درس‌ها با تعریف‌های دقیق، مثال‌های مرحله‌ای، خروجی برنامه، توضیح خط‌به‌خط، الگوریتم و تمرین طراحی می‌شوند. نسخه چاپی با فونت خوانا، حاشیه استاندارد و شماره صفحه آماده خواهد شد.</p><ul><li>صفحه عنوان و مشخصات کتاب</li><li>فهرست مطالب و فصل‌بندی</li><li>کادرهای مثال، نکته و تمرین</li><li>صفحه‌آرایی مخصوص کاغذ A4</li></ul><button type="button" class="primary-button" id="printBook">چاپ صفحه معرفی کتاب</button><p class="muted">این دکمه فقط همین صفحه معرفی را چاپ می‌کند؛ همه درس‌ها هنوز در یک فایل PDF گردآوری نشده‌اند.</p></div></div>
       </section>
 
       <section class="page" id="page-profile">
@@ -1169,7 +1169,7 @@ python -m pip install --upgrade pip</code></pre>
 
 <section class="page" id="page-progress">
         <div class="page-intro"><span class="eyebrow">گزارش یادگیری</span><h1>پیشرفت من</h1><p>با اجرای سرور محلی، پیشرفت و نمره‌ها در پایگاه داده SQLite همین کمپیوتر نگهداری می‌شوند.</p></div>
-        <div class="panel progress-detail"><div class="progress-line"><span>درس‌های تکمیل‌شده</span><b id="progressText">۰ از ۹۵</b></div><div class="bar"><i id="progressBar"></i></div><p class="muted">برای بازشدن درس بعدی، تمرین و آزمون درس فعلی را با موفقیت تکمیل کن.</p><button class="secondary-button" id="resetProgress">بازنشانی پیشرفت</button></div><section class="panel task-progress-report-panel"><div class="panel-heading"><div><span class="eyebrow">پروژه‌ها و تمرین‌ها</span><h2>گزارش کارهای آموزشی</h2></div><span class="tag">۹۵ درس</span></div><p class="muted">این گزارش از وضعیت چک‌لیست و آزمون‌هایی که در همین مرورگر ثبت شده‌اند ساخته می‌شود.</p><div id="taskProgressReport" aria-live="polite"><p class="muted">گزارش در حال آماده‌سازی است…</p></div></section>
+        <div class="panel progress-detail"><div class="progress-line"><span>درس‌های تکمیل‌شده</span><b id="progressText">۰ از ۹۵</b></div><div class="bar"><i id="progressBar"></i></div><p class="muted">برای بازشدن درس بعدی، تمرین و آزمون درس فعلی را با موفقیت تکمیل کن.</p><button type="button" class="secondary-button" id="resetProgress">بازنشانی پیشرفت</button></div><section class="panel task-progress-report-panel"><div class="panel-heading"><div><span class="eyebrow">پروژه‌ها و تمرین‌ها</span><h2>گزارش کارهای آموزشی</h2></div><span class="tag">۹۵ درس</span></div><p class="muted">این گزارش از وضعیت چک‌لیست و آزمون‌هایی که در همین مرورگر ثبت شده‌اند ساخته می‌شود.</p><div id="taskProgressReport" aria-live="polite"><p class="muted">گزارش در حال آماده‌سازی است…</p></div></section>
       </section>
 
       <footer class="footer"><span>آکادمی پایتون · کتابخانه آموزشی آفلاین</span><span>ساخته‌شده برای یادگیری عمیق و مستقل</span></footer>
