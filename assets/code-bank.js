@@ -3302,8 +3302,8 @@ const PYTHON_CODE_BANK = [
     "title": "دریافت شناسه با Path Parameters در FastAPI",
     "level": "متوسط",
     "goal": "یادگیری پارامتر مسیر برای ساخت endpointهایی که شناسه یک منبع را از URL دریافت می‌کنند.",
-    "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\nproducts = {\n    1: {\"name\": \"Keyboard\", \"price\": 25},\n    2: {\"name\": \"Mouse\", \"price\": 12}\n}\n\n@app.get(\"/products/{product_id}\")\ndef get_product(product_id: int):\n    product = products.get(product_id)\n    if product is None:\n        return {\"error\": \"Product not found\", \"id\": product_id}\n    return {\"id\": product_id, \"product\": product}\n\n# Run: uvicorn main:app --reload\n# Try: http://127.0.0.1:8000/products/1\n# Try: http://127.0.0.1:8000/products/99",
-    "output": "GET /products/1\n{\"id\": 1, \"product\": {\"name\": \"Keyboard\", \"price\": 25}}\n\nGET /products/99\n{\"error\": \"Product not found\", \"id\": 99}",
+    "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\nproducts = {\n    1: {\"name\": \"Keyboard\", \"price\": 25},\n    2: {\"name\": \"Mouse\", \"price\": 12}\n}\n\n@app.get(\"/products/{product_id}\")\ndef get_product(product_id: int):\n    product = products.get(product_id)\n    if product is None:\n        raise HTTPException(status_code=404, detail={\"message\": \"Product not found\", \"id\": product_id})\n    return {\"id\": product_id, \"product\": product}\n\n# Run: uvicorn main:app --reload\n# Try: http://127.0.0.1:8000/products/1\n# Try: http://127.0.0.1:8000/products/99",
+    "output": "GET /products/1 -> 200 OK\n{\"id\": 1, \"product\": {\"name\": \"Keyboard\", \"price\": 25}}\n\nGET /products/99 -> 404 Not Found\n{\"detail\": {\"message\": \"Product not found\", \"id\": 99}}",
     "lines": [
       "FastAPI برای ساخت endpointهای وب استفاده می‌شود.",
       "app یک برنامه FastAPI می‌سازد.",
@@ -3323,7 +3323,8 @@ const PYTHON_CODE_BANK = [
       "نشانی نخست شناسه 1 را می‌فرستد و محصول اول را می‌گیرد.",
       "نشانی دوم شناسه ناموجود 99 را آزمایش می‌کند.",
       "اگر به‌جای عدد در مسیر مقدار غیرعددی بفرستید، FastAPI به‌دلیل نوع int پاسخ اعتبارسنجی 422 می‌دهد.",
-      "برای اجرای نمونه باید fastapi و uvicorn نصب باشند."
+      "برای اجرای نمونه باید fastapi و uvicorn نصب باشند.",
+      "برای شناسه ناموجود، HTTPException با کد 404 ارسال می‌شود؛ این کار باعث می‌شود پاسخ خطا فقط یک دیکشنری عادی با وضعیت 200 نباشد."
     ],
     "practice": "محصول سوم اضافه کن و مسیر را طوری آزمایش کن که شناسه 3 اطلاعات محصول جدید را برگرداند."
   },
@@ -3333,7 +3334,7 @@ const PYTHON_CODE_BANK = [
     "title": "دریافت و اعتبارسنجی Query Parameters در FastAPI",
     "level": "متوسط",
     "goal": "یادگیری پارامترهای پرس‌وجو برای جست‌وجو و محدودکردن نتایج از طریق بخش بعد از علامت سؤال در URL.",
-    "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\nbooks = [\n    {\"id\": 1, \"title\": \"Python Basics\", \"year\": 2022},\n    {\"id\": 2, \"title\": \"Learning APIs\", \"year\": 2024},\n    {\"id\": 3, \"title\": \"Advanced Python\", \"year\": 2025}\n]\n\n@app.get(\"/books\")\ndef list_books(keyword: str = \"\", limit: int = 10):\n    matches = [book for book in books if keyword.casefold() in book[\"title\"].casefold()]\n    return {\"count\": len(matches[:limit]), \"items\": matches[:limit]}\n\n# Run: uvicorn main:app --reload\n# Try: http://127.0.0.1:8000/books?keyword=python&limit=1",
+    "code": "from fastapi import FastAPI, Query\n\napp = FastAPI()\n\nbooks = [\n    {\"id\": 1, \"title\": \"Python Basics\", \"year\": 2022},\n    {\"id\": 2, \"title\": \"Learning APIs\", \"year\": 2024},\n    {\"id\": 3, \"title\": \"Advanced Python\", \"year\": 2025}\n]\n\n@app.get(\"/books\")\ndef list_books(keyword: str = \"\", limit: int = Query(default=10, ge=1, le=50)):\n    matches = [book for book in books if keyword.casefold() in book[\"title\"].casefold()]\n    return {\"count\": len(matches[:limit]), \"items\": matches[:limit]}\n\n# Run: uvicorn main:app --reload\n# Try: http://127.0.0.1:8000/books?keyword=python&limit=1",
     "output": "GET /books?keyword=python&limit=1\n{\"count\": 1, \"items\": [{\"id\": 1, \"title\": \"Python Basics\", \"year\": 2022}]}",
     "lines": [
       "FastAPI کلاس اصلی ساخت API را فراهم می‌کند.",
@@ -3356,9 +3357,10 @@ const PYTHON_CODE_BANK = [
       "Uvicorn سرور توسعه را اجرا می‌کند.",
       "URL نمونه کتاب‌هایی را می‌خواهد که عنوانشان شامل python است و حداکثر یک نتیجه می‌خواهد.",
       "اگر limit عدد صحیح نباشد، FastAPI پاسخ اعتبارسنجی 422 می‌دهد.",
-      "برای اجرای نمونه باید fastapi و uvicorn نصب باشند."
+      "برای اجرای نمونه باید fastapi و uvicorn نصب باشند.",
+      "Query(default=10, ge=1, le=50) مقدار limit را از query string می‌گیرد و آن را بین ۱ تا ۵۰ محدود می‌کند؛ مقدار خارج از بازه پاسخ اعتبارسنجی 422 می‌گیرد."
     ],
-    "practice": "پارامتر min_year از نوع int اضافه کن تا فقط کتاب‌هایی نمایش داده شوند که سال انتشارشان برابر یا بزرگ‌تر از آن مقدار است."
+    "practice": "پارامتر min_year از نوع int با Query اضافه کن تا فقط کتاب‌های سال برابر یا جدیدتر از آن نمایش داده شوند؛ برای limit مقدار صفر را آزمایش کن."
   },
   {
     "id": 174,
