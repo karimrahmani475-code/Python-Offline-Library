@@ -75,6 +75,8 @@ python -m pip install python-multipart
 | scikit-learn | یادگیری ماشین کلاسیک | `python -m pip install scikit-learn` |
 | joblib | ذخیره و بارگذاری مدل‌های scikit-learn | `python -m pip install joblib` |
 | opencv-python | پردازش تصویر و ویدیو | `python -m pip install opencv-python` |
+
+> نکته: opencv-python و opencv-contrib-python جایگزین یکدیگرند؛ هر دو را هم‌زمان در یک محیط Python نصب نکن. اگر به ماژول‌های اضافی نیاز داری، نسخه Contrib را به‌جای نسخه معمولی انتخاب کن.
 | mediapipe | ابزارهای تشخیص نقاط کلیدی تصویر | `python -m pip install mediapipe` |
 | PyTorch | شبکه‌های عصبی و یادگیری عمیق | `python -m pip install torch torchvision` |
 | Transformers | استفاده از مدل‌های آماده هوش مصنوعی | `python -m pip install transformers` |
