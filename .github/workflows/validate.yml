@@ -26,10 +26,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check JavaScript module syntax
+      - name: Check JavaScript syntax
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
           for file in assets/*.js; do
-            node --check --input-type=module < "$file"
+            echo "Checking $file"
+            node --check "$file"
           done
