@@ -772,3 +772,29 @@ body {
 @media(prefers-reduced-motion:reduce){
   .skip-link{transition:none}
 }
+
+/* Sidebar navigation fix: keep every page link reachable on short screens */
+.sidebar{
+  min-height:100vh;
+  min-height:100dvh;
+  overflow:hidden;
+}
+.side-label{flex:0 0 auto}
+.side-nav{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#647b98 transparent;
+  padding:2px 4px 12px 2px;
+}
+.side-nav::-webkit-scrollbar{width:6px}
+.side-nav::-webkit-scrollbar-thumb{background:#647b98;border-radius:10px}
+.side-nav .nav-link{min-height:46px;flex:0 0 auto}
+.sidebar-bottom{flex:0 0 auto;background:linear-gradient(180deg,transparent,#0b1c31 18%);padding-top:14px}
+@media(max-width:760px){
+  .sidebar{height:100vh;height:100dvh;overflow:hidden}
+  .side-nav{padding-bottom:18px}
+}
