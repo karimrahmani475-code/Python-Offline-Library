@@ -9648,7 +9648,7 @@ const PYTHON_CODE_BANK = [
     "title": "ویرایش اطلاعات کارمند با کد کارمندی",
     "level": "متوسط",
     "goal": "انتخاب کارمند با کد یکتا و ویرایش نام، سمت و شماره تماس او در SQLite.",
-    "code": "import sqlite3\n\ndef edit_employee(code, new_name, new_job, new_phone):\n    with sqlite3.connect(\"employees.db\") as db:\n        cursor = db.execute(\"\"\"\n            UPDATE employees\n            SET name = ?, job = ?, phone = ?\n            WHERE code = ?\n        \"\"\", (new_name, new_job, new_phone, code))\n        if cursor.rowcount == 0:\n            print(\"کارمندی با این کد پیدا نشد.\")\n        else:\n            print(\"اطلاعات کارمند به‌روزرسانی شد.\")\n\nedit_employee(\"E101\", \"احمد\", \"حسابدار\", \"0700000000\")",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\ndef edit_employee(code, new_name, new_job, new_phone):\n    with managed_connection(\"employees.db\") as db:\n        cursor = db.execute(\"\"\"\n            UPDATE employees\n            SET name = ?, job = ?, phone = ?\n            WHERE code = ?\n        \"\"\", (new_name, new_job, new_phone, code))\n        if cursor.rowcount == 0:\n            print(\"کارمندی با این کد پیدا نشد.\")\n        else:\n            print(\"اطلاعات کارمند به‌روزرسانی شد.\")\n\nedit_employee(\"E101\", \"احمد\", \"حسابدار\", \"0700000000\")",
     "output": "اگر کد E101 وجود داشته باشد، اطلاعات آن به‌روزرسانی می‌شود؛ در غیر این صورت پیام پیدا نشدن کارمند چاپ می‌شود.",
     "lines": [
       "UPDATE برای تغییر رکوردهای موجود استفاده می‌شود.",
@@ -9656,7 +9656,8 @@ const PYTHON_CODE_BANK = [
       "WHERE تعیین می‌کند کدام کارمند تغییر کند؛ حذف WHERE ممکن است همه رکوردها را تغییر دهد.",
       "علامت ? جای‌نگهدار پارامترهای SQL است.",
       "rowcount تعداد ردیف‌های تغییرکرده را نشان می‌دهد.",
-      "این مثال به جدول employees ساخته‌شده در کد ۳۶۶ نیاز دارد."
+      "این مثال به جدول employees ساخته‌شده در کد ۳۶۶ نیاز دارد.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک تابع بساز که فقط شماره تماس کارمند را تغییر دهد."
   },
@@ -9666,7 +9667,7 @@ const PYTHON_CODE_BANK = [
     "title": "حذف کارمند با تأیید و بررسی وابستگی‌ها",
     "level": "متوسط",
     "goal": "حذف کنترل‌شده کارمند از SQLite پس از تأیید کاربر و بررسی وجود اطلاعات مرتبط.",
-    "code": "import sqlite3\n\ndef delete_employee(code, confirmed=False):\n    if not confirmed:\n        print(\"حذف لغو شد؛ ابتدا تأیید لازم است.\")\n        return\n\n    with sqlite3.connect(\"employees.db\") as db:\n        employee = db.execute(\n            \"SELECT name FROM employees WHERE code = ?\", (code,)\n        ).fetchone()\n\n        if employee is None:\n            print(\"کارمند پیدا نشد.\")\n            return\n\n        db.execute(\"DELETE FROM attendance WHERE employee_code = ?\", (code,))\n        db.execute(\"DELETE FROM employees WHERE code = ?\", (code,))\n        print(f\"اطلاعات {employee[0]} حذف شد.\")\n\ndelete_employee(\"E101\", confirmed=False)\n# برای حذف واقعی، پس از تأیید مسئول مجاز:\n# delete_employee(\"E101\", confirmed=True)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\ndef delete_employee(code, confirmed=False):\n    if not confirmed:\n        print(\"حذف لغو شد؛ ابتدا تأیید لازم است.\")\n        return\n\n    with managed_connection(\"employees.db\") as db:\n        employee = db.execute(\n            \"SELECT name FROM employees WHERE code = ?\", (code,)\n        ).fetchone()\n\n        if employee is None:\n            print(\"کارمند پیدا نشد.\")\n            return\n\n        db.execute(\"DELETE FROM attendance WHERE employee_code = ?\", (code,))\n        db.execute(\"DELETE FROM employees WHERE code = ?\", (code,))\n        print(f\"اطلاعات {employee[0]} حذف شد.\")\n\ndelete_employee(\"E101\", confirmed=False)\n# برای حذف واقعی، پس از تأیید مسئول مجاز:\n# delete_employee(\"E101\", confirmed=True)",
     "output": "در اجرای فعلی چون confirmed برابر False است، حذف انجام نمی‌شود. برای حذف واقعی باید تأیید صریح داده شود.",
     "lines": [
       "تابع delete_employee کد کارمند و وضعیت تأیید را می‌گیرد.",
@@ -9675,7 +9676,8 @@ const PYTHON_CODE_BANK = [
       "fetchone یک ردیف یا مقدار None برمی‌گرداند.",
       "ابتدا رکوردهای وابسته حضور و غیاب حذف می‌شوند و سپس کارمند حذف می‌شود.",
       "DELETE بدون WHERE خطرناک است؛ در این نمونه هر دو دستور شرط WHERE دارند.",
-      "این کد به جدول‌های employees و attendance نیاز دارد؛ در برنامه واقعی حذف سوابق اداری باید مطابق سیاست نگهداری اطلاعات باشد."
+      "این کد به جدول‌های employees و attendance نیاز دارد؛ در برنامه واقعی حذف سوابق اداری باید مطابق سیاست نگهداری اطلاعات باشد.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک تابع جدا بساز که پیش از حذف، نام کارمند را برای تأیید نمایش دهد."
   },
@@ -9685,7 +9687,7 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت جدول و ثبت درخواست مرخصی",
     "level": "متوسط",
     "goal": "ایجاد جدول leaves و ثبت کد کارمند، تاریخ آغاز، تاریخ پایان و دلیل درخواست مرخصی.",
-    "code": "import sqlite3\nfrom datetime import date\n\ndef setup_leaves():\n    with sqlite3.connect(\"employees.db\") as db:\n        db.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS leaves (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                employee_code TEXT NOT NULL,\n                start_date TEXT NOT NULL,\n                end_date TEXT NOT NULL,\n                reason TEXT NOT NULL,\n                status TEXT NOT NULL DEFAULT 'در انتظار'\n            )\n        \"\"\")\n\ndef request_leave(code, start, end, reason):\n    try:\n        first = date.fromisoformat(start)\n        last = date.fromisoformat(end)\n    except ValueError:\n        print(\"قالب تاریخ باید مانند 2026-12-25 باشد.\")\n        return\n\n    if last < first or not reason.strip():\n        print(\"بازه تاریخ یا دلیل درخواست معتبر نیست.\")\n        return\n\n    with sqlite3.connect(\"employees.db\") as db:\n        exists = db.execute(\n            \"SELECT 1 FROM employees WHERE code = ?\", (code,)\n        ).fetchone()\n        if not exists:\n            print(\"کد کارمند ثبت نشده است.\")\n            return\n        db.execute(\"\"\"\n            INSERT INTO leaves (employee_code, start_date, end_date, reason)\n            VALUES (?, ?, ?, ?)\n        \"\"\", (code, start, end, reason.strip()))\n    print(\"درخواست مرخصی ثبت شد.\")\n\nsetup_leaves()\nrequest_leave(\"E101\", \"2026-12-28\", \"2026-12-29\", \"کار شخصی\")",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom datetime import date\n\ndef setup_leaves():\n    with managed_connection(\"employees.db\") as db:\n        db.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS leaves (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                employee_code TEXT NOT NULL,\n                start_date TEXT NOT NULL,\n                end_date TEXT NOT NULL,\n                reason TEXT NOT NULL,\n                status TEXT NOT NULL DEFAULT 'در انتظار'\n            )\n        \"\"\")\n\ndef request_leave(code, start, end, reason):\n    try:\n        first = date.fromisoformat(start)\n        last = date.fromisoformat(end)\n    except ValueError:\n        print(\"قالب تاریخ باید مانند 2026-12-25 باشد.\")\n        return\n\n    if last < first or not reason.strip():\n        print(\"بازه تاریخ یا دلیل درخواست معتبر نیست.\")\n        return\n\n    with managed_connection(\"employees.db\") as db:\n        exists = db.execute(\n            \"SELECT 1 FROM employees WHERE code = ?\", (code,)\n        ).fetchone()\n        if not exists:\n            print(\"کد کارمند ثبت نشده است.\")\n            return\n        db.execute(\"\"\"\n            INSERT INTO leaves (employee_code, start_date, end_date, reason)\n            VALUES (?, ?, ?, ?)\n        \"\"\", (code, start, end, reason.strip()))\n    print(\"درخواست مرخصی ثبت شد.\")\n\nsetup_leaves()\nrequest_leave(\"E101\", \"2026-12-28\", \"2026-12-29\", \"کار شخصی\")",
     "output": "اگر کارمند E101 در جدول وجود داشته باشد و تاریخ‌ها معتبر باشند، درخواست مرخصی با وضعیت «در انتظار» ثبت می‌شود.",
     "lines": [
       "date.fromisoformat متن تاریخ استاندارد را به تاریخ قابل مقایسه تبدیل می‌کند.",
@@ -9694,7 +9696,8 @@ const PYTHON_CODE_BANK = [
       "NOT NULL اجازه ثبت مقدار خالی در ستون‌های ضروری را نمی‌دهد.",
       "DEFAULT مقدار اولیه وضعیت را «در انتظار» قرار می‌دهد.",
       "پیش از ثبت درخواست، وجود کارمند بررسی می‌شود.",
-      "این کد به جدول employees از کد ۳۶۶ نیاز دارد."
+      "این کد به جدول employees از کد ۳۶۶ نیاز دارد.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک ستون برای نوع مرخصی مانند سالانه یا اضطراری به جدول اضافه کن."
   },
@@ -9704,7 +9707,7 @@ const PYTHON_CODE_BANK = [
     "title": "بررسی و تأیید یا رد درخواست مرخصی",
     "level": "متوسط",
     "goal": "نمایش درخواست‌های در انتظار و تغییر وضعیت یک درخواست به تأیید یا رد.",
-    "code": "import sqlite3\n\ndef show_pending():\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT id, employee_code, start_date, end_date, reason\n            FROM leaves WHERE status = ?\n            ORDER BY start_date\n        \"\"\", (\"در انتظار\",)).fetchall()\n\n    for row in rows:\n        print(row)\n\ndef decide_leave(request_id, decision):\n    if decision not in (\"تأیید\", \"رد\"):\n        print(\"تصمیم باید تأیید یا رد باشد.\")\n        return\n\n    with sqlite3.connect(\"employees.db\") as db:\n        cursor = db.execute(\"\"\"\n            UPDATE leaves SET status = ?\n            WHERE id = ? AND status = ?\n        \"\"\", (decision, request_id, \"در انتظار\"))\n\n        if cursor.rowcount:\n            print(\"وضعیت درخواست تغییر کرد:\", decision)\n        else:\n            print(\"درخواست پیدا نشد یا قبلاً بررسی شده است.\")\n\nshow_pending()\ndecide_leave(1, \"تأیید\")",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\ndef show_pending():\n    with managed_connection(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT id, employee_code, start_date, end_date, reason\n            FROM leaves WHERE status = ?\n            ORDER BY start_date\n        \"\"\", (\"در انتظار\",)).fetchall()\n\n    for row in rows:\n        print(row)\n\ndef decide_leave(request_id, decision):\n    if decision not in (\"تأیید\", \"رد\"):\n        print(\"تصمیم باید تأیید یا رد باشد.\")\n        return\n\n    with managed_connection(\"employees.db\") as db:\n        cursor = db.execute(\"\"\"\n            UPDATE leaves SET status = ?\n            WHERE id = ? AND status = ?\n        \"\"\", (decision, request_id, \"در انتظار\"))\n\n        if cursor.rowcount:\n            print(\"وضعیت درخواست تغییر کرد:\", decision)\n        else:\n            print(\"درخواست پیدا نشد یا قبلاً بررسی شده است.\")\n\nshow_pending()\ndecide_leave(1, \"تأیید\")",
     "output": "ابتدا درخواست‌های در انتظار چاپ می‌شوند. سپس درخواست شماره ۱ در صورت وجود و بررسی‌نشدن، تأیید می‌شود.",
     "lines": [
       "show_pending فقط درخواست‌هایی را می‌خواند که وضعیت آن‌ها در انتظار است.",
@@ -9714,7 +9717,8 @@ const PYTHON_CODE_BANK = [
       "UPDATE وضعیت درخواست را تغییر می‌دهد.",
       "شرط status = در انتظار مانع تغییر دوباره درخواست بررسی‌شده می‌شود.",
       "rowcount مشخص می‌کند آیا رکوردی تغییر کرده است.",
-      "این کد به جدول leaves ساخته‌شده در کد ۳۷۳ نیاز دارد."
+      "این کد به جدول leaves ساخته‌شده در کد ۳۷۳ نیاز دارد.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "به جای چاپ نتیجه، نام کارمند را نیز با اتصال جدول employees نمایش بده."
   },
@@ -9724,7 +9728,7 @@ const PYTHON_CODE_BANK = [
     "title": "گزارش درخواست‌های مرخصی هر کارمند",
     "level": "متوسط",
     "goal": "تهیه گزارش تعداد درخواست‌های مرخصی به تفکیک وضعیت برای هر کارمند.",
-    "code": "import sqlite3\n\ndef leave_report():\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name,\n                SUM(CASE WHEN l.status = 'در انتظار' THEN 1 ELSE 0 END),\n                SUM(CASE WHEN l.status = 'تأیید' THEN 1 ELSE 0 END),\n                SUM(CASE WHEN l.status = 'رد' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN leaves AS l ON e.code = l.employee_code\n            GROUP BY e.code, e.name\n            ORDER BY e.name\n        \"\"\").fetchall()\n\n    print(\"کد | نام | در انتظار | تأیید | رد\")\n    for row in rows:\n        print(\" | \".join(str(value or 0) for value in row))\n\nleave_report()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\ndef leave_report():\n    with managed_connection(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name,\n                SUM(CASE WHEN l.status = 'در انتظار' THEN 1 ELSE 0 END),\n                SUM(CASE WHEN l.status = 'تأیید' THEN 1 ELSE 0 END),\n                SUM(CASE WHEN l.status = 'رد' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN leaves AS l ON e.code = l.employee_code\n            GROUP BY e.code, e.name\n            ORDER BY e.name\n        \"\"\").fetchall()\n\n    print(\"کد | نام | در انتظار | تأیید | رد\")\n    for row in rows:\n        print(\" | \".join(str(value or 0) for value in row))\n\nleave_report()",
     "output": "گزارش، تعداد درخواست‌های در انتظار، تأییدشده و ردشده هر کارمند را در خروجی نمایش می‌دهد.",
     "lines": [
       "LEFT JOIN کارمندانی را که درخواست مرخصی ندارند نیز در گزارش نگه می‌دارد.",
@@ -9734,7 +9738,8 @@ const PYTHON_CODE_BANK = [
       "ORDER BY نام‌ها را مرتب می‌کند.",
       "str مقدارهای عددی را برای اتصال متنی به رشته تبدیل می‌کند.",
       "این گزارش تعداد درخواست‌ها را می‌شمارد، نه تعداد روزهای مرخصی.",
-      "این کد به جدول‌های employees و leaves نیاز دارد."
+      "این کد به جدول‌های employees و leaves نیاز دارد.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "گزارش را به فایل CSV صادر کن و سرستون فارسی برای آن بنویس."
   },
@@ -9744,7 +9749,7 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت نسخه پشتیبان از پایگاه داده",
     "level": "متوسط",
     "goal": "کپی‌کردن فایل SQLite در یک پوشه پشتیبان با نام دارای تاریخ و ساعت.",
-    "code": "import sqlite3\nfrom pathlib import Path\nfrom datetime import datetime\n\nsource = Path(\"employees.db\")\nbackup_folder = Path(\"backups\")\nbackup_folder.mkdir(exist_ok=True)\n\nif not source.exists():\n    print(\"فایل پایگاه داده پیدا نشد.\")\nelse:\n    stamp = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n    destination = backup_folder / f\"employees_{stamp}.db\"\n\n    with sqlite3.connect(source) as original:\n        with sqlite3.connect(destination) as backup:\n            original.backup(backup)\n\n    print(\"نسخه پشتیبان ساخته شد:\", destination)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\nfrom datetime import datetime\n\nsource = Path(\"employees.db\")\nbackup_folder = Path(\"backups\")\nbackup_folder.mkdir(exist_ok=True)\n\nif not source.exists():\n    print(\"فایل پایگاه داده پیدا نشد.\")\nelse:\n    stamp = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n    destination = backup_folder / f\"employees_{stamp}.db\"\n\n    with managed_connection(source) as original:\n        with managed_connection(destination) as backup:\n            original.backup(backup)\n\n    print(\"نسخه پشتیبان ساخته شد:\", destination)",
     "output": "اگر employees.db وجود داشته باشد، یک نسخه پشتیبان زمان‌دار در پوشه backups ساخته می‌شود.",
     "lines": [
       "Path برای کار با مسیر فایل‌ها استفاده می‌شود.",
@@ -9752,7 +9757,8 @@ const PYTHON_CODE_BANK = [
       "strftime زمان را به رشته‌ای مناسب نام فایل تبدیل می‌کند.",
       "sqlite3.connect اتصال به پایگاه داده را ایجاد می‌کند.",
       "متد backup روش پشتیبان‌گیری SQLite است و از کپی ساده فایل هنگام فعال بودن پایگاه داده مطمئن‌تر است.",
-      "مسیر مقصد شامل تاریخ و ساعت است تا نسخه‌های قبلی جایگزین نشوند."
+      "مسیر مقصد شامل تاریخ و ساعت است تا نسخه‌های قبلی جایگزین نشوند.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "پس از پشتیبان‌گیری، وجود فایل مقصد را با exists بررسی و اندازه آن را با stat().st_size چاپ کن."
   },
@@ -9762,7 +9768,7 @@ const PYTHON_CODE_BANK = [
     "title": "بازیابی پایگاه داده از نسخه پشتیبان",
     "level": "متوسط",
     "goal": "انتقال داده‌ها از یک فایل پشتیبان معتبر به پایگاه داده اصلی با استفاده از قابلیت backup در SQLite.",
-    "code": "import sqlite3\nfrom pathlib import Path\n\nbackup_file = Path(\"backups/employees_backup.db\")\ndatabase_file = Path(\"employees_restored.db\")\n\nif not backup_file.exists():\n    print(\"فایل پشتیبان پیدا نشد؛ بازیابی انجام نشد.\")\nelse:\n    try:\n        with sqlite3.connect(backup_file) as source:\n            with sqlite3.connect(database_file) as target:\n                source.backup(target)\n        print(\"بازیابی در فایل جداگانه انجام شد:\", database_file)\n    except sqlite3.Error as error:\n        print(\"خطای SQLite:\", error)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\nbackup_file = Path(\"backups/employees_backup.db\")\ndatabase_file = Path(\"employees_restored.db\")\n\nif not backup_file.exists():\n    print(\"فایل پشتیبان پیدا نشد؛ بازیابی انجام نشد.\")\nelse:\n    try:\n        with managed_connection(backup_file) as source:\n            with managed_connection(database_file) as target:\n                source.backup(target)\n        print(\"بازیابی در فایل جداگانه انجام شد:\", database_file)\n    except sqlite3.Error as error:\n        print(\"خطای SQLite:\", error)",
     "output": "اگر فایل پشتیبان معتبر باشد، اطلاعات در employees_restored.db بازیابی می‌شود؛ فایل اصلی دست‌نخورده می‌ماند.",
     "lines": [
       "Path مسیر فایل پشتیبان و مقصد را نگه می‌دارد.",
@@ -9770,7 +9776,8 @@ const PYTHON_CODE_BANK = [
       "در این مثال بازیابی در فایل جداگانه انجام می‌شود تا داده اصلی ناخواسته جایگزین نشود.",
       "source.backup(target) پایگاه داده مبدأ را به مقصد منتقل می‌کند.",
       "sqlite3.Error خطاهای مربوط به SQLite را می‌گیرد.",
-      "نام فایل نمونه را با نام واقعی نسخه پشتیبان خودت جایگزین کن."
+      "نام فایل نمونه را با نام واقعی نسخه پشتیبان خودت جایگزین کن.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "پس از بازیابی، جدول employees را بخوان و تعداد رکوردهای آن را چاپ کن."
   },
@@ -9780,7 +9787,7 @@ const PYTHON_CODE_BANK = [
     "title": "بررسی سلامت پایگاه داده SQLite",
     "level": "متوسط",
     "goal": "اجرای دستور PRAGMA integrity_check برای بررسی سازگاری ساختار داخلی فایل پایگاه داده.",
-    "code": "import sqlite3\nfrom pathlib import Path\n\ndatabase = Path(\"employees.db\")\n\nif not database.exists():\n    print(\"پایگاه داده وجود ندارد.\")\nelse:\n    try:\n        with sqlite3.connect(database) as db:\n            result = db.execute(\"PRAGMA integrity_check\").fetchone()\n        if result and result[0] == \"ok\":\n            print(\"بررسی سلامت موفق بود.\")\n        else:\n            print(\"نتیجه بررسی:\", result)\n    except sqlite3.Error as error:\n        print(\"خطای پایگاه داده:\", error)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\ndatabase = Path(\"employees.db\")\n\nif not database.exists():\n    print(\"پایگاه داده وجود ندارد.\")\nelse:\n    try:\n        with managed_connection(database) as db:\n            result = db.execute(\"PRAGMA integrity_check\").fetchone()\n        if result and result[0] == \"ok\":\n            print(\"بررسی سلامت موفق بود.\")\n        else:\n            print(\"نتیجه بررسی:\", result)\n    except sqlite3.Error as error:\n        print(\"خطای پایگاه داده:\", error)",
     "output": "اگر ساختار پایگاه داده سالم باشد، پیام «بررسی سلامت موفق بود» نمایش داده می‌شود.",
     "lines": [
       "PRAGMA دستور ویژه SQLite برای بررسی یا تنظیم ویژگی‌های پایگاه داده است.",
@@ -9788,7 +9795,8 @@ const PYTHON_CODE_BANK = [
       "fetchone نخستین ردیف نتیجه را می‌خواند.",
       "نتیجه ok نشان‌دهنده موفقیت بررسی است.",
       "این بررسی جایگزین نسخه پشتیبان منظم نیست.",
-      "در صورت مشاهده خطا، پیش از هر تعمیر یا تغییر، از فایل موجود یک نسخه کپی تهیه کن."
+      "در صورت مشاهده خطا، پیش از هر تعمیر یا تغییر، از فایل موجود یک نسخه کپی تهیه کن.",
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "نام فایل پایگاه داده را از ورودی کاربر بگیر و پیش از بررسی وجود آن را کنترل کن."
   },
