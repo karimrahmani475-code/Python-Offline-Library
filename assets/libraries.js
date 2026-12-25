@@ -22,12 +22,16 @@
     {name:"openpyxl",label:"OpenPyXL",category:"database",group:"پایگاه داده",description:"خواندن و ساخت فایل‌های Excel با پسوند xlsx.",command:"python -m pip install openpyxl",use:"گزارش‌گیری Excel"},
     {name:"pytest",label:"pytest",category:"testing",group:"آزمون و کیفیت",description:"نوشتن و اجرای آزمون‌های خودکار پایتون.",command:"python -m pip install pytest",use:"تست واحد و کنترل کیفیت"},
     {name:"celery[redis]",label:"Celery + Redis",category:"web",group:"وب و API",description:"اجرای وظایف پس‌زمینه با broker مبتنی بر Redis.",command:"python -m pip install \"celery[redis]\"",use:"صف وظایف و پردازش پس‌زمینه"},
-    {name:"opencv-python",label:"OpenCV",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و ویدئو؛ نصب آن نسبتاً حجیم است.",command:"python -m pip install opencv-python",use:"بینایی ماشین"}
+    {name:"opencv-python",label:"OpenCV",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و ویدئو؛ نصب آن نسبتاً حجیم است.",command:"python -m pip install opencv-python",use:"بینایی ماشین"},
+    {name:"tkinter",label:"Tkinter",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"ساخت پنجره، فرم، دکمه و جدول؛ همراه نصب استاندارد Python در Windows.",command:"",use:"رابط گرافیکی سیستم حاضری"},
+    {name:"sqlite3",label:"SQLite3",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"پایگاه داده سبک و محلی؛ بخشی از کتابخانه استاندارد Python.",command:"",use:"ذخیره کارمندان و حاضری"},
+    {name:"csv",label:"CSV",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"خواندن و نوشتن گزارش‌های جدولی؛ بدون نصب جداگانه.",command:"",use:"خروجی گزارش حاضری"},
+    {name:"datetime",label:"Datetime",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"}
   ];
 
   const categoryNames = {
     all:"همه دسته‌ها", basics:"ابزارهای پایه", data:"داده و نمودار",
-    web:"وب و API", database:"پایگاه داده", testing:"آزمون و کیفیت", ai:"هوش مصنوعی"
+    web:"وب و API", database:"پایگاه داده", testing:"آزمون و کیفیت", ai:"هوش مصنوعی", desktop:"رابط گرافیکی دسکتاپ"
   };
 
   const list = document.getElementById("libraryPackageList");
@@ -60,8 +64,8 @@
         <h3>${escapeHTML(pkg.label)}</h3>
         <p>${escapeHTML(pkg.description)}</p>
         <small>${escapeHTML(pkg.use)}</small>
-        <code class="library-package-command">${escapeHTML(pkg.command)}</code>
-        <button class="primary-button library-copy-button" type="button" data-copy-command="${escapeHTML(pkg.command)}">کپی دستور نصب</button>
+        <code class="library-package-command">${pkg.command ? escapeHTML(pkg.command) : "همراه Python؛ نصب جداگانه لازم نیست"}</code>
+        ${pkg.command ? `<button class="primary-button library-copy-button" type="button" data-copy-command="${escapeHTML(pkg.command)}">کپی دستور نصب</button>` : '<span class="library-builtin-note">کتابخانه استاندارد Python</span>'}
       </article>`).join("");
   }
 
