@@ -2,7 +2,7 @@
   "use strict";
 
   const packages = [
-    {name:"requests",label:"Requests",category:"basics",group:"ابزارهای پایه",description:"ارسال درخواست HTTP و کار با APIها.",command:"python -m pip install requests",use:"دریافت داده از وب‌سرویس‌ها"},
+    {name:"requests",label:"Requests",category:"web",group:"وب و API",description:"ارسال درخواست HTTP و کار با APIها.",command:"python -m pip install requests",use:"دریافت داده از وب‌سرویس‌ها"},
     {name:"python-dotenv",label:"python-dotenv",category:"basics",group:"ابزارهای پایه",description:"خواندن تنظیمات محیطی از فایل .env در توسعه.",command:"python -m pip install python-dotenv",use:"مدیریت تنظیمات پروژه"},
     {name:"rich",label:"Rich",category:"basics",group:"ابزارهای پایه",description:"نمایش خروجی رنگی، جدول و گزارش در ترمینال.",command:"python -m pip install rich",use:"ساخت ابزارهای خط فرمان"},
     {name:"numpy",label:"NumPy",category:"data",group:"داده و نمودار",description:"آرایه‌ها و محاسبات عددی سریع.",command:"python -m pip install numpy",use:"پایه محاسبات علمی و هوش مصنوعی"},
@@ -18,17 +18,16 @@
     {name:"uvicorn",label:"Uvicorn",category:"web",group:"وب و API",description:"سرور ASGI برای اجرای برنامه‌های FastAPI.",command:"python -m pip install uvicorn",use:"اجرای برنامه FastAPI"},
     {name:"flask",label:"Flask",category:"web",group:"وب و API",description:"چارچوب سبک برای وب‌اپلیکیشن‌های کوچک.",command:"python -m pip install flask",use:"نمونه‌سازی و وب‌اپلیکیشن"},
     {name:"sqlalchemy",label:"SQLAlchemy",category:"database",group:"پایگاه داده",description:"ابزار SQL و ORM برای کار با پایگاه داده.",command:"python -m pip install sqlalchemy",use:"ارتباط با پایگاه داده"},
-    {name:"pillow",label:"Pillow",category:"basics",group:"ابزارهای پایه",description:"بازکردن، ویرایش و ذخیره تصاویر.",command:"python -m pip install pillow",use:"پردازش تصویر و Django ImageField"},
-    {name:"openpyxl",label:"OpenPyXL",category:"database",group:"پایگاه داده",description:"خواندن و ساخت فایل‌های Excel با پسوند xlsx.",command:"python -m pip install openpyxl",use:"گزارش‌گیری Excel"},
+    {name:"pillow",label:"Pillow",category:"data",group:"داده و تصویر",description:"بازکردن، ویرایش و ذخیره تصاویر.",command:"python -m pip install pillow",use:"پردازش تصویر و Django ImageField"},
+    {name:"openpyxl",label:"OpenPyXL",category:"data",group:"داده و فایل",description:"خواندن و ساخت فایل‌های Excel با پسوند xlsx.",command:"python -m pip install openpyxl",use:"گزارش‌گیری Excel"},
     {name:"pytest",label:"pytest",category:"testing",group:"آزمون و کیفیت",description:"نوشتن و اجرای آزمون‌های خودکار پایتون.",command:"python -m pip install pytest",use:"تست واحد و کنترل کیفیت"},
     {name:"celery[redis]",label:"Celery + Redis",category:"web",group:"وب و API",description:"اجرای وظایف پس‌زمینه با broker مبتنی بر Redis.",command:"python -m pip install \"celery[redis]\"",use:"صف وظایف و پردازش پس‌زمینه"},
-    {name:"opencv-python",label:"OpenCV",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و ویدئو؛ نصب آن نسبتاً حجیم است.",command:"python -m pip install opencv-python",use:"بینایی ماشین"},
+    {name:"opencv-python",label:"OpenCV",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و ویدئو؛ با opencv-contrib-python هم‌زمان نصب نکن، یکی را انتخاب کن.",command:"python -m pip install opencv-python",use:"بینایی ماشین"},
     {name:"tkinter",label:"Tkinter",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"ساخت پنجره، فرم، دکمه و جدول؛ همراه نصب استاندارد Python در Windows.",command:"",use:"رابط گرافیکی سیستم حاضری"},
-    {name:"sqlite3",label:"SQLite3",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"پایگاه داده سبک و محلی؛ بخشی از کتابخانه استاندارد Python.",command:"",use:"ذخیره کارمندان و حاضری"},
-    {name:"csv",label:"CSV",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"خواندن و نوشتن گزارش‌های جدولی؛ بدون نصب جداگانه.",command:"",use:"خروجی گزارش حاضری"},
-    {name:"datetime",label:"Datetime",category:"desktop",group:"رابط گرافیکی دسکتاپ",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"},
+    {name:"sqlite3",label:"SQLite3",category:"database",group:"پایگاه داده",description:"پایگاه داده سبک و محلی؛ بخشی از کتابخانه استاندارد Python.",command:"",use:"ذخیره کارمندان و حاضری"},
+    {name:"csv",label:"CSV",category:"data",group:"داده و فایل",description:"خواندن و نوشتن گزارش‌های جدولی؛ بدون نصب جداگانه.",command:"",use:"خروجی گزارش حاضری"},
+    {name:"datetime",label:"Datetime",category:"basics",group:"ابزارهای پایه",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"},
     {name:"opencv-contrib-python",label:"OpenCV Contrib",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و الگوریتم LBPH برای نمونه آزمایشی تطبیق چهره؛ بسته نسبتاً حجیم.",command:"python -m pip install opencv-contrib-python",use:"دوربین و تطبیق یک‌به‌یک چهره"},
-    {name:"numpy",label:"NumPy",category:"ai",group:"هوش مصنوعی",description:"آرایه‌های عددی موردنیاز پردازش تصویر؛ در نصب OpenCV معمولاً به‌عنوان وابستگی نصب می‌شود.",command:"python -m pip install numpy",use:"پردازش نمونه‌های تصویری"}
   ];
 
   const categoryNames = {
