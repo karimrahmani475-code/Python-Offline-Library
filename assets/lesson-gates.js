@@ -1,4 +1,4 @@
-/* Shared completion requirements for all 95 detailed Python lessons.
+/* Shared completion requirements for all 100 detailed Python lessons.
    Project/exercise checkboxes are learner attestations, not automatic code grading. */
 (function () {
   "use strict";
@@ -83,7 +83,7 @@
         attempts++;
       }
     });
-    const total = rows.length || 95;
+    const total = rows.length || 100;
     const averageScore = scoredAttempts ? Math.round(scoreTotal / scoredAttempts) : 0;
     const metrics = [
       ["پروژه اول", p1, total, Math.round(p1 / total * 100)],
