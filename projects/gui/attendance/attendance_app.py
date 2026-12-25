@@ -145,6 +145,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="خروجی CSV", command=self.export_csv).pack(side="left", padx=4)
         ttk.Button(action_row, text="گزارش روزانه / ماهانه", command=self.show_report).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت مرخصی", command=self.manage_leaves).pack(side="left", padx=4)
+        ttk.Button(action_row, text="مدیریت کارمندان", command=self.manage_employees).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -224,6 +225,226 @@ class AttendanceApp(tk.Tk):
             return None
         values = self.employee_tree.item(selected[0], "values")
         return values[0]
+
+    # پنجره مدیریت کارمندان؛ ویرایش و تغییر وضعیت بدون حذف سوابق.
+    def manage_employees(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("مدیریت کارمندان")
+        dialog.geometry("980x650")
+        dialog.minsize(780, 520)
+        dialog.transient(self)
+
+        filters = ttk.LabelFrame(dialog, text="جست‌وجو و فیلتر", padding=10)
+        filters.pack(fill="x", padx=12, pady=10)
+        search_var = tk.StringVar()
+        status_var = tk.StringVar(value="همه")
+        ttk.Label(filters, text="نام، کد یا بخش").pack(side="right", padx=5)
+        search_entry = ttk.Entry(filters, textvariable=search_var, justify="right", width=28)
+        search_entry.pack(side="right", padx=5)
+        ttk.Label(filters, text="وضعیت").pack(side="right", padx=(15, 5))
+        status_box = ttk.Combobox(
+            filters, textvariable=status_var,
+            values=("همه", "فعال", "غیرفعال"), state="readonly", width=12
+        )
+        status_box.pack(side="right", padx=5)
+
+        columns = ("code", "name", "department", "status")
+        table_frame = ttk.LabelFrame(dialog, text="فهرست کارمندان", padding=8)
+        table_frame.pack(fill="both", expand=True, padx=12, pady=(0, 8))
+        tree = ttk.Treeview(table_frame, columns=columns, show="headings", height=10)
+        for column, heading, width in zip(
+            columns, ("کد", "نام کامل", "بخش", "وضعیت"), (130, 260, 220, 100)
+        ):
+            tree.heading(column, text=heading, anchor="center")
+            tree.column(column, width=width, minwidth=70, anchor="center")
+        scroll = ttk.Scrollbar(table_frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        editor = ttk.LabelFrame(dialog, text="ویرایش کارمند انتخاب‌شده", padding=10)
+        editor.pack(fill="x", padx=12, pady=(0, 8))
+        code_var, name_var, department_var = tk.StringVar(), tk.StringVar(), tk.StringVar()
+        for index, (label, variable) in enumerate((
+            ("کد کارمند", code_var), ("نام کامل", name_var), ("بخش / اداره", department_var)
+        )):
+            ttk.Label(editor, text=label).grid(row=0, column=index, padx=5, sticky="e")
+            ttk.Entry(editor, textvariable=variable, justify="right").grid(
+                row=1, column=index, padx=5, pady=4, sticky="ew"
+            )
+            editor.columnconfigure(index, weight=1)
+
+        selected_id = {"value": None}
+        selected_active = {"value": 1}
+
+        def refresh_list():
+            for item in tree.get_children():
+                tree.delete(item)
+            query = search_var.get().strip()
+            status = status_var.get()
+            sql = """
+                SELECT id, employee_code, full_name, department, active
+                FROM employees
+                WHERE (employee_code LIKE ? OR full_name LIKE ? OR department LIKE ?)
+            """
+            params = [f"%{query}%", f"%{query}%", f"%{query}%"]
+            if status == "فعال":
+                sql += " AND active = 1"
+            elif status == "غیرفعال":
+                sql += " AND active = 0"
+            sql += " ORDER BY active DESC, full_name COLLATE NOCASE"
+            with self._connect() as db:
+                rows = db.execute(sql, params).fetchall()
+            for row in rows:
+                tree.insert(
+                    "", "end", iid=str(row["id"]),
+                    values=(row["employee_code"], row["full_name"], row["department"],
+                            "فعال" if row["active"] else "غیرفعال")
+                )
+
+        def load_selected(_event=None):
+            selection = tree.selection()
+            if not selection:
+                selected_id["value"] = None
+                return
+            selected_id["value"] = int(selection[0])
+            with self._connect() as db:
+                row = db.execute(
+                    "SELECT employee_code, full_name, department, active FROM employees WHERE id = ?",
+                    (selected_id["value"],)
+                ).fetchone()
+            if row is None:
+                return
+            code_var.set(row["employee_code"])
+            name_var.set(row["full_name"])
+            department_var.set(row["department"])
+            selected_active["value"] = row["active"]
+
+        def save_changes():
+            employee_id = selected_id["value"]
+            code = code_var.get().strip()
+            name = name_var.get().strip()
+            department = department_var.get().strip()
+            if employee_id is None:
+                messagebox.showwarning("انتخاب کارمند", "ابتدا یک کارمند را انتخاب کن.", parent=dialog)
+                return
+            if not code or not name or not department:
+                messagebox.showwarning("اطلاعات ناقص", "هر سه فیلد باید تکمیل شوند.", parent=dialog)
+                return
+            try:
+                with self._connect() as db:
+                    db.execute("""
+                        UPDATE employees
+                        SET employee_code = ?, full_name = ?, department = ?
+                        WHERE id = ?
+                    """, (code, name, department, employee_id))
+            except sqlite3.IntegrityError:
+                messagebox.showerror("کد تکراری", "این کد برای کارمند دیگری ثبت شده است.", parent=dialog)
+                return
+            refresh_list()
+            tree.selection_set(str(employee_id))
+            tree.focus(str(employee_id))
+            load_selected()
+            self.refresh_all()
+            messagebox.showinfo("ذخیره شد", "اطلاعات کارمند به‌روزرسانی شد.", parent=dialog)
+
+        def toggle_active():
+            employee_id = selected_id["value"]
+            if employee_id is None:
+                messagebox.showwarning("انتخاب کارمند", "ابتدا یک کارمند را انتخاب کن.", parent=dialog)
+                return
+            old_active = selected_active["value"]
+            new_active = 0 if old_active else 1
+            action = "غیرفعال" if new_active == 0 else "فعال"
+            if not messagebox.askyesno(
+                "تغییر وضعیت کارمند",
+                f"وضعیت این کارمند به «{action}» تغییر کند؟\nسوابق قبلی حفظ می‌شوند.",
+                parent=dialog
+            ):
+                return
+            with self._connect() as db:
+                db.execute("UPDATE employees SET active = ? WHERE id = ?", (new_active, employee_id))
+            refresh_list()
+            tree.selection_set(str(employee_id))
+            tree.focus(str(employee_id))
+            load_selected()
+            self.refresh_all()
+            messagebox.showinfo("وضعیت تغییر کرد", f"کارمند اکنون {action} است.", parent=dialog)
+
+        def show_history():
+            employee_id = selected_id["value"]
+            if employee_id is None:
+                messagebox.showwarning("انتخاب کارمند", "ابتدا یک کارمند را انتخاب کن.", parent=dialog)
+                return
+            with self._connect() as db:
+                employee = db.execute(
+                    "SELECT employee_code, full_name FROM employees WHERE id = ?", (employee_id,)
+                ).fetchone()
+                attendance_rows = db.execute("""
+                    SELECT work_date, check_in, check_out FROM attendance
+                    WHERE employee_id = ? ORDER BY work_date DESC
+                """, (employee_id,)).fetchall()
+                leave_rows = db.execute("""
+                    SELECT leave_type, start_date, end_date, reason FROM leaves
+                    WHERE employee_id = ? ORDER BY start_date DESC
+                """, (employee_id,)).fetchall()
+
+            history = tk.Toplevel(dialog)
+            history.title(f"تاریخچه | {employee['full_name']}")
+            history.geometry("850x570")
+            history.transient(dialog)
+            summary = ttk.Label(
+                history,
+                text=f"کارمند: {employee['full_name']}  |  کد: {employee['employee_code']}  |  "
+                     f"حاضری: {len(attendance_rows)}  |  مرخصی: {len(leave_rows)}",
+                padding=10
+            )
+            summary.pack(fill="x")
+            tabs = ttk.Notebook(history)
+            tabs.pack(fill="both", expand=True, padx=10, pady=8)
+            attendance_tab = ttk.Frame(tabs, padding=8)
+            leave_tab = ttk.Frame(tabs, padding=8)
+            tabs.add(attendance_tab, text="سوابق ورود و خروج")
+            tabs.add(leave_tab, text="سوابق مرخصی")
+            attendance_tree = ttk.Treeview(
+                attendance_tab, columns=("day", "in", "out"), show="headings"
+            )
+            for col, label, width in zip(
+                ("day", "in", "out"), ("تاریخ", "ورود", "خروج"), (180, 150, 150)
+            ):
+                attendance_tree.heading(col, text=label, anchor="center")
+                attendance_tree.column(col, width=width, anchor="center")
+            attendance_tree.pack(fill="both", expand=True)
+            for row in attendance_rows:
+                attendance_tree.insert("", "end", values=(
+                    row["work_date"], row["check_in"] or "—", row["check_out"] or "—"
+                ))
+            leave_tree = ttk.Treeview(
+                leave_tab, columns=("type", "start", "end", "reason"), show="headings"
+            )
+            for col, label, width in zip(
+                ("type", "start", "end", "reason"),
+                ("نوع", "از تاریخ", "تا تاریخ", "دلیل"), (130, 130, 130, 300)
+            ):
+                leave_tree.heading(col, text=label, anchor="center")
+                leave_tree.column(col, width=width, anchor="center")
+            leave_tree.pack(fill="both", expand=True)
+            for row in leave_rows:
+                leave_tree.insert("", "end", values=(
+                    row["leave_type"], row["start_date"], row["end_date"], row["reason"] or "—"
+                ))
+
+        tree.bind("<<TreeviewSelect>>", load_selected)
+        search_var.trace_add("write", lambda *_: refresh_list())
+        status_box.bind("<<ComboboxSelected>>", lambda _event: refresh_list())
+        actions = ttk.Frame(dialog, padding=(12, 0, 12, 12))
+        actions.pack(fill="x")
+        ttk.Button(actions, text="ذخیره ویرایش", command=save_changes).pack(side="right", padx=4)
+        ttk.Button(actions, text="فعال / غیرفعال‌سازی", command=toggle_active).pack(side="right", padx=4)
+        ttk.Button(actions, text="مشاهده تاریخچه", command=show_history).pack(side="right", padx=4)
+        ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
+        refresh_list()
+        search_entry.focus_set()
 
     # منطق مشترک ثبت ورود/خروج؛ از ثبت دوباره در همان روز جلوگیری می‌کند.
     def _mark_attendance(self, action):
