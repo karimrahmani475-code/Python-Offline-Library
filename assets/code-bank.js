@@ -408,13 +408,14 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت ماژول و واردکردن تابع",
     "level": "متوسط",
     "goal": "جداکردن یک تابع در فایل مستقل و استفاده از آن در برنامه اصلی.",
-    "code": "def greet(name):\n    return f\"سلام {name}\"\n\n# در main.py:\n# from greetings import greet\n# print(greet(\"سارا\"))",
+    "code": "# File: greetings.py\ndef greet(name):\n    return f\"سلام {name}\"\n\n# File: main.py\nfrom greetings import greet\nprint(greet(\"سارا\"))",
     "output": "سلام سارا",
     "lines": [
-      "فایل greetings.py می‌تواند تابع greet را نگه دارد.",
-      "def تابعی با پارامتر name تعریف می‌کند.",
-      "return نتیجه را به برنامه فراخواننده برمی‌گرداند.",
-      "در فایل دیگر، دستور from greetings import greet تابع را وارد می‌کند؛ دو فایل باید در مسیر قابل دسترس باشند."
+      "ابتدا کد تابع را در فایل greetings.py ذخیره کن.",
+      "تابع greet یک نام می‌گیرد و متن خوشامدگویی را برمی‌گرداند.",
+      "در فایل main.py با from greetings import greet تابع را وارد می‌کنیم.",
+      "دو فایل باید در یک پوشه یا مسیر قابل دسترس Python باشند.",
+      "با اجرای python main.py خروجی سلام سارا نمایش داده می‌شود."
     ],
     "practice": "فایل math_tools.py بساز و تابعی برای محاسبه مربع عدد در آن قرار بده."
   },
@@ -544,15 +545,16 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت گزارش متنی",
     "level": "متوسط",
     "goal": "ترکیب داده‌ها و ذخیره گزارش خوانا در فایل.",
-    "code": "from pathlib import Path\nfrom datetime import datetime\n\nstudents = [(\"سارا\", 19), (\"علی\", 15)]\naverage = sum(score for name, score in students) / len(students)\nreport = [\n    \"گزارش نمره‌ها\",\n    datetime.now().strftime(\"%Y-%m-%d %H:%M\"),\n    *(f\"{name}: {score}\" for name, score in students),\n    f\"میانگین: {average:.2f}\"\n]\nPath(\"report.txt\").write_text(\"\\n\".join(report), encoding=\"utf-8\")",
-    "output": "گزارش در فایل report.txt ذخیره می‌شود.",
+    "code": "from pathlib import Path\nfrom datetime import datetime\n\nstudents = [(\"سارا\", 19), (\"علی\", 15)]\naverage = sum(score for name, score in students) / len(students)\nreport = [\n    \"گزارش نمره‌ها\",\n    datetime.now().strftime(\"%Y-%m-%d %H:%M\"),\n    *(f\"{name}: {score}\" for name, score in students),\n    f\"میانگین: {average:.2f}\"\n]\nPath(\"report.txt\").write_text(\"\\n\".join(report), encoding=\"utf-8\")\nprint(\"گزارش ذخیره شد: report.txt\")",
+    "output": "گزارش ذخیره شد: report.txt",
     "lines": [
       "datetime.now زمان فعلی را می‌گیرد.",
       "strftime زمان را به متن با قالب مشخص تبدیل می‌کند.",
       "عبارت مولد، نام و نمره هر دانشجو را به خط گزارش تبدیل می‌کند.",
       "average میانگین نمره‌ها را محاسبه می‌کند.",
       "join خط‌ها را به یک متن پیوسته تبدیل می‌کند.",
-      "write_text گزارش را با UTF-8 ذخیره می‌کند."
+      "write_text گزارش را با UTF-8 ذخیره می‌کند.",
+      "print پیام ذخیره موفق را در ترمینال نمایش می‌دهد؛ خود متن گزارش در report.txt قرار می‌گیرد."
     ],
     "practice": "بالاترین نمره را نیز به گزارش اضافه کن."
   },
@@ -562,14 +564,14 @@ const PYTHON_CODE_BANK = [
     "title": "جداکردن منطق برنامه از رابط کاربر",
     "level": "متوسط",
     "goal": "قرار دادن توابع اصلی در یک فایل و استفاده از آن‌ها در فایل برنامه.",
-    "code": "# gradebook.py\ndef class_average(scores):\n    if not scores:\n        raise ValueError(\"فهرست خالی است\")\n    return sum(scores) / len(scores)\n\n# app.py\n# from gradebook import class_average\n# print(class_average([12, 16, 20]))",
+    "code": "# File: gradebook.py\ndef class_average(scores):\n    if not scores:\n        raise ValueError(\"فهرست نمره‌ها خالی است\")\n    return sum(scores) / len(scores)\n\n# File: app.py\nfrom gradebook import class_average\nprint(class_average([12, 16, 20]))",
     "output": "16.0",
     "lines": [
-      "فایل gradebook.py منطق محاسبه را نگه می‌دارد.",
+      "تابع class_average در فایل gradebook.py منطق محاسبه را نگه می‌دارد.",
       "تابع از تقسیم بر فهرست خالی جلوگیری می‌کند.",
-      "sum مجموع نمره‌ها و len تعداد آن‌ها را می‌دهد.",
-      "در app.py تابع از ماژول وارد می‌شود.",
-      "این جداسازی تست، توسعه و نگهداری برنامه را آسان‌تر می‌کند."
+      "در فایل app.py تابع با دستور from وارد می‌شود.",
+      "برای ورودی ۱۲، ۱۶ و ۲۰ میانگین ۱۶٫۰ است.",
+      "دو فایل باید در یک پوشه باشند و برنامه با python app.py اجرا شود."
     ],
     "practice": "تابع result_label را به gradebook.py اضافه کن و در app.py فراخوانی کن."
   },
