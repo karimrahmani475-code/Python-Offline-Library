@@ -8167,7 +8167,7 @@ const PYTHON_CODE_BANK = [
     "level": "حرفه‌ای",
     "goal": "ارائه عملیات ایجاد، خواندن، ویرایش و حذف کتاب‌ها با Django REST Framework.",
     "code": "# فایل catalog/serializers.py\nfrom rest_framework import serializers\nfrom .models import Book\n\nclass BookSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = Book\n        fields = [\"id\", \"title\", \"author\", \"published_year\", \"is_available\"]\n\n# فایل catalog/views.py\nfrom rest_framework.viewsets import ModelViewSet\nfrom rest_framework.permissions import IsAuthenticatedOrReadOnly\nfrom .models import Book\nfrom .serializers import BookSerializer\n\nclass BookViewSet(ModelViewSet):\n    queryset = Book.objects.all().order_by(\"title\")\n    serializer_class = BookSerializer\n    permission_classes = [IsAuthenticatedOrReadOnly]\n\n# فایل config/urls.py\nfrom django.urls import path, include\nfrom rest_framework.routers import DefaultRouter\nfrom catalog.views import BookViewSet\n\nrouter = DefaultRouter()\nrouter.register(\"books\", BookViewSet, basename=\"book\")\nurlpatterns = [path(\"api/\", include(router.urls))]",
-    "output": "GET /api/books/       -> 200 OK\nPOST /api/books/      -> 401 Unauthorized (بدون ورود)\nPUT /api/books/1/     -> 401 Unauthorized (بدون ورود)\nDELETE /api/books/1/  -> 401 Unauthorized (بدون ورود)",
+    "output": "GET /api/books/       -> 200 OK\nPOST /api/books/      -> 403 Forbidden (بدون ورود در تنظیمات پیش‌فرض DRF)\nPUT /api/books/1/     -> 401 Unauthorized (بدون ورود)\nDELETE /api/books/1/  -> 401 Unauthorized (بدون ورود)",
     "lines": [
       "ModelViewSet عملیات استاندارد فهرست، جزئیات، ایجاد، ویرایش و حذف را فراهم می‌کند.",
       "ModelSerializer مدل Book را به داده قابل ارسال در API تبدیل می‌کند.",
@@ -8177,7 +8177,8 @@ const PYTHON_CODE_BANK = [
       "IsAuthenticatedOrReadOnly اجازه خواندن عمومی و تغییر داده فقط به کاربر واردشده را می‌دهد.",
       "permission_classes سیاست دسترسی این ViewSet را مشخص می‌کند.",
       "DefaultRouter مسیرهای استاندارد ViewSet را تولید می‌کند.",
-      "برای استفاده واقعی باید احراز هویت مناسب، محدودیت نرخ، بررسی مالکیت رکورد و آزمون مجوزها نیز پیکربندی شوند."
+      "برای استفاده واقعی باید احراز هویت مناسب، محدودیت نرخ، بررسی مالکیت رکورد و آزمون مجوزها نیز پیکربندی شوند.",
+      "در تنظیمات پیش‌فرض DRF، درخواست تغییردهنده بدون احراز هویت معمولاً 403 می‌گیرد؛ کد 401 یا 403 به کلاس‌های authentication و وجود WWW-Authenticate بستگی دارد."
     ],
     "practice": "یک فیلد جدید را به Serializer اضافه کن و با درخواست GET بررسی کن که در خروجی JSON دیده شود."
   },
@@ -8251,7 +8252,7 @@ const PYTHON_CODE_BANK = [
     "title": "نوشتن آزمون API با APITestCase",
     "level": "حرفه‌ای",
     "goal": "آزمودن endpoint فهرست کتاب‌ها و پاسخ موفق API با ابزار آزمون DRF.",
-    "code": "# فایل catalog/tests/test_api.py\nfrom django.urls import reverse\nfrom rest_framework import status\nfrom rest_framework.test import APITestCase\nfrom catalog.models import Book\n\nclass BookApiTests(APITestCase):\n    def setUp(self):\n        Book.objects.create(\n            title=\"Python Basics\",\n            author=\"A. Smith\",\n            published_year=2024,\n            is_available=True,\n        )\n\n    def test_list_books_returns_200(self):\n        response = self.client.get(\"/api/books/\")\n        self.assertEqual(response.status_code, status.HTTP_200_OK)\n        self.assertContains(response, \"Python Basics\")\n\n# اجرا در ترمینال:\n# python manage.py test catalog.tests",
+    "code": "# فایل catalog/tests/test_api.py\nfrom rest_framework import status\nfrom rest_framework.test import APITestCase\nfrom catalog.models import Book\n\nclass BookApiTests(APITestCase):\n    def setUp(self):\n        Book.objects.create(\n            title=\"Python Basics\",\n            author=\"A. Smith\",\n            published_year=2024,\n            is_available=True,\n        )\n\n    def test_list_books_returns_200(self):\n        response = self.client.get(\"/api/books/\")\n        self.assertEqual(response.status_code, status.HTTP_200_OK)\n        self.assertContains(response, \"Python Basics\")\n\n# اجرا در ترمینال:\n# python manage.py test catalog.tests",
     "output": "Found 1 test(s).\nSystem check identified no issues (0 silenced).\n.\n----------------------------------------------------------------------\nRan 1 test in 0.0Xs\n\nOK",
     "lines": [
       "APITestCase کلاس آزمون DRF است و ابزار client برای ارسال درخواست HTTP آزمایشی دارد.",
@@ -8263,7 +8264,8 @@ const PYTHON_CODE_BANK = [
       "assertContains بررسی می‌کند متن مورد انتظار در محتوای پاسخ وجود داشته باشد.",
       "دستور manage.py test آزمون‌های برنامه را اجرا می‌کند و Django پایگاه داده آزمایشی جداگانه می‌سازد.",
       "آزمون نمونه فرض می‌کند مسیر /api/books/ قبلاً در config/urls.py ثبت شده باشد.",
-      "در پروژه واقعی آزمون‌های مجوز، داده نامعتبر، صفحه‌بندی و عملیات ایجاد/ویرایش/حذف را نیز اضافه کن."
+      "در پروژه واقعی آزمون‌های مجوز، داده نامعتبر، صفحه‌بندی و عملیات ایجاد/ویرایش/حذف را نیز اضافه کن.",
+      "اگر آزمون‌ها در پوشه catalog/tests/ نگهداری شوند، فایل __init__.py را نیز بساز تا پوشه به‌عنوان بسته Python شناسایی شود؛ یا آزمون را در catalog/tests.py قرار بده."
     ],
     "practice": "آزمونی بنویس که درخواست به /api/books/ پاسخ 200 بدهد و عنوان کتاب ایجادشده در پاسخ وجود داشته باشد."
   },
