@@ -1707,6 +1707,8 @@ class AttendanceApp(tk.Tk):
                 messagebox.showwarning("انتخاب مواد","یک ردیف از مواد سفارش را انتخاب کن.",parent=dialog); return
             material_id=int(selected[0])
             with self._connect() as db:
+                # قفل نوشتن پیش از خواندن موجودی؛ جلوگیری از صدور هم‌زمان و دوباره.
+                db.execute("BEGIN IMMEDIATE")
                 row=db.execute("""SELECT om.item_id,om.required_quantity,om.issued_quantity,
                     i.sku,i.item_name,
                     COALESCE((SELECT SUM(CASE WHEN movement_type='in' THEN quantity ELSE -quantity END)
@@ -1756,9 +1758,7 @@ class AttendanceApp(tk.Tk):
                 FROM attendance a
                 JOIN employees e ON e.id = a.employee_id
                 ORDER BY a.work_date DESC, e.full_name
-            """)
-
-.fetchall()
+            """).fetchall()
         with open(path, "w", newline="", encoding="utf-8-sig") as file:
             writer = csv.writer(file)
             writer.writerow(["کد کارمند", "نام", "بخش", "تاریخ", "ورود", "خروج"])
