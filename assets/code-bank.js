@@ -2050,13 +2050,15 @@ const PYTHON_CODE_BANK = [
     "title": "خواندن متن از فایل",
     "level": "مبتدی",
     "goal": "خواندن کامل محتوای یک فایل متنی.",
-    "code": "with open(\"note.txt\", \"r\", encoding=\"utf-8\") as file:\n    content = file.read()\nprint(content)",
+    "code": "from pathlib import Path\n\npath = Path(\"note.txt\")\nif not path.exists():\n    path.write_text(\"سلام پایتون\", encoding=\"utf-8\")\n\nwith path.open(\"r\", encoding=\"utf-8\") as file:\n    content = file.read()\nprint(content)",
     "output": "سلام پایتون",
     "lines": [
-      "حالت r فایل را برای خواندن باز می‌کند.",
+      "Path مسیر فایل note.txt را نگه می‌دارد.",
+      "اگر فایل هنوز وجود نداشته باشد، یک متن نمونه در آن نوشته می‌شود تا مثال مستقل اجرا شود.",
+      "open با حالت r فایل را برای خواندن باز می‌کند.",
       "read تمام محتوای فایل را می‌خواند.",
-      "متن در content ذخیره می‌شود.",
-      "فایل پس از پایان بلوک with بسته می‌شود."
+      "بلوک with فایل را پس از پایان کار می‌بندد.",
+      "اگر فایل از قبل وجود داشته باشد، محتوای همان فایل نمایش داده می‌شود."
     ],
     "practice": "فایل diary.txt را باز کن و متن آن را چاپ کن."
   },
