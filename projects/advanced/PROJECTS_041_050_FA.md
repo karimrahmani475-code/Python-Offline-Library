@@ -74,6 +74,31 @@ print("تعداد مخاطبان:", len(contacts))
 
 ---
 
+### الگوریتم و English Pseudocode
+```text
+START
+LOAD contacts from JSON or use empty list
+INPUT name and phone
+VALIDATE both values
+IF valid: append contact and SAVE JSON
+ELSE: DISPLAY validation error
+DISPLAY contact count
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[بارگذاری مخاطبان]
+ B --> C[دریافت نام و شماره]
+ C --> D{هر دو معتبرند؟}
+ D -- بله --> E[افزودن و ذخیره JSON]
+ D -- خیر --> F[نمایش خطا]
+ E --> G([پایان])
+ F --> G
+```
+
+---
+
 ## پروژه ۰۴۲ — مدیریت کارها با کلاس و ماژول
 **موضوع:** کلاس، ماژول و ذخیره‌سازی JSON  
 **هدف:** تقسیم مسئولیت بین مدل داده و رابط خط فرمان.
@@ -139,6 +164,39 @@ for number, task in enumerate(tasks, start=1):
 
 ---
 
+### خروجی نمونه
+```text
+کار تازه: مرور درس OOP
+1 مرور درس OOP - باز
+```
+با اجرای دوباره، کار قبلی نیز از JSON خوانده می‌شود.
+### الگوریتم و English Pseudocode
+```text
+START
+LOAD JSON records or create empty list
+CONVERT records to Task objects
+INPUT new task title
+CREATE and append Task
+SAVE task list as JSON
+DISPLAY numbered tasks and status
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B{فایل JSON موجود است؟}
+ B -- بله --> C[خواندن و ساخت اشیا]
+ B -- خیر --> D[ساخت فهرست خالی]
+ C --> E[دریافت عنوان تازه]
+ D --> E
+ E --> F[ساخت Task و افزودن]
+ F --> G[ذخیره JSON]
+ G --> H[نمایش کارها]
+ H --> I([پایان])
+```
+
+---
+
 ## پروژه ۰۴۳ — آزمون خودکار با unittest
 **موضوع:** تست واحد و طراحی تابع  
 **هدف:** بررسی رفتار کد بدون اجرای دستی هر حالت.
@@ -189,6 +247,34 @@ if __name__ == "__main__":
 
 ---
 
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE functions and unittest cases
+RUN each test method
+COMPARE actual and expected values
+CHECK expected exception
+DISPLAY test summary
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف تابع‌ها و تست‌ها]
+ B --> C[اجرای unittest]
+ C --> D[اجرای هر تست]
+ D --> E{نتیجه درست است؟}
+ E -- بله --> F[ثبت OK]
+ E -- خیر --> G[ثبت شکست]
+ F --> H{تست دیگری هست؟}
+ G --> H
+ H -- بله --> D
+ H -- خیر --> I[نمایش خلاصه]
+ I --> J([پایان])
+```
+
+---
+
 ## پروژه ۰۴۴ — گزارش رویدادها با logging
 **موضوع:** ثبت رویداد و سطح‌بندی پیام‌ها  
 **هدف:** به‌جای پراکندگی `print`، ثبت قابل پیگیری رویدادها.
@@ -224,6 +310,36 @@ except ValueError as error:
 
 **اجرا:** `python main.py` و سپس فایل `app.log` را باز کنید.  
 **تمرین:** ثبت تعداد نمره‌های نامعتبر را به برنامه اضافه کنید. اطلاعات خصوصی را در گزارش‌ها ننویسید.
+
+---
+
+### خروجی نمونه
+```text
+نمره‌ها با فاصله: 10 15 20
+میانگین: 15.0
+```
+رویداد INFO در app.log ثبت می‌شود؛ زمان آن به اجرای واقعی بستگی دارد.
+### الگوریتم و English Pseudocode
+```text
+START
+CONFIGURE logging
+INPUT scores
+TRY conversion and average calculation
+LOG successful calculation
+IF an error occurs: LOG exception and DISPLAY message
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تنظیم logging]
+ B --> C[دریافت نمره‌ها]
+ C --> D{محاسبه موفق است؟}
+ D -- بله --> E[ثبت INFO و نمایش میانگین]
+ D -- خیر --> F[ثبت خطا و نمایش پیام]
+ E --> G([پایان])
+ F --> G
+```
 
 ---
 
@@ -277,6 +393,43 @@ print("تعداد در هر صفحه:", settings["items_per_page"])
 
 ---
 
+### خروجی نمونه
+```text
+زبان: fa
+نام: دانشجو
+تعداد در هر صفحه: 10
+```
+اگر config.json معتبر باشد، مقدارهای آن جایگزین پیش‌فرض می‌شوند.
+### الگوریتم و English Pseudocode
+```text
+START
+DEFINE default settings
+IF config file exists
+    TRY to read JSON object
+    MERGE file values over defaults
+    IF invalid: use defaults
+ELSE
+    USE defaults
+DISPLAY settings
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف پیش‌فرض‌ها]
+ B --> C{فایل تنظیمات موجود است؟}
+ C -- خیر --> F[استفاده از پیش‌فرض]
+ C -- بله --> D[خواندن JSON]
+ D --> E{ساختار معتبر است؟}
+ E -- بله --> G[ترکیب تنظیمات]
+ E -- خیر --> F
+ F --> H[نمایش تنظیمات]
+ G --> H
+ H --> I([پایان])
+```
+
+---
+
 ## پروژه ۰۴۶ — جست‌وجوی فایل‌های متنی در یک پوشهٔ انتخاب‌شده
 **موضوع:** pathlib و پیمایش پوشه  
 **هدف:** یافتن فایل بر اساس پسوند و عبارت جست‌وجو، بدون تغییر فایل‌ها.
@@ -311,6 +464,46 @@ else:
 
 **اجرا:** مسیر یک پوشهٔ آزمایشی شامل چند فایل متنی را وارد کنید.  
 **تمرین:** شمارش تعداد دفعات تکرار عبارت در هر فایل را اضافه کنید.
+
+---
+
+### خروجی نمونه
+```text
+مسیر پوشه: practice_files
+عبارت جست‌وجو: python
+یافت شد: lesson.txt
+تعداد فایل‌های مطابق: 1
+```
+### الگوریتم و English Pseudocode
+```text
+START
+INPUT authorized folder and keyword
+CHECK folder and non-empty keyword
+FOR each direct .txt file
+    READ UTF-8 text safely
+    IF keyword occurs case-insensitively
+        DISPLAY filename and increase count
+DISPLAY match count
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت مسیر و عبارت]
+ B --> C{پوشه و عبارت معتبرند؟}
+ C -- خیر --> D[نمایش خطا]
+ C -- بله --> E[پیمایش فایل‌های txt]
+ E --> F[خواندن فایل]
+ F --> G{عبارت پیدا شد؟}
+ G -- بله --> H[نمایش نام و افزایش شمارنده]
+ G -- خیر --> I[رد فایل]
+ H --> J{فایل دیگری هست؟}
+ I --> J
+ J -- بله --> E
+ J -- خیر --> K[نمایش تعداد]
+ D --> L([پایان])
+ K --> L
+```
 
 ---
 
@@ -360,6 +553,36 @@ print("فایل clean_grades.csv ساخته شد.")
 
 **خروجی نمونه:** ۳ ردیف معتبر، ۱ ردیف ردشده.  
 **تمرین:** میانگین نمره‌های معتبر را محاسبه و در پایان چاپ کنید.
+
+---
+
+### الگوریتم و English Pseudocode
+```text
+START
+READ grades.csv
+FOR each row: convert and validate score
+IF valid: keep cleaned row
+ELSE: increase invalid count
+SORT valid rows by score descending
+WRITE clean_grades.csv
+DISPLAY valid and rejected counts
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[خواندن CSV]
+ B --> C[بررسی هر ردیف]
+ C --> D{نمره معتبر است؟}
+ D -- بله --> E[افزودن ردیف معتبر]
+ D -- خیر --> F[افزایش شمارنده ردشده]
+ E --> G{ردیف دیگری هست؟}
+ F --> G
+ G -- بله --> C
+ G -- خیر --> H[مرتب‌سازی و ذخیره]
+ H --> I[نمایش آمار]
+ I --> J([پایان])
+```
 
 ---
 
@@ -418,6 +641,42 @@ print("تعداد محاسبات ذخیره‌شده:", len(history))
 
 ---
 
+### خروجی نمونه
+```text
+عدد اول: 12
+عملگر (+ - * /): *
+عدد دوم: 3
+نتیجه: 36.0
+تعداد محاسبات ذخیره‌شده: 1
+```
+### الگوریتم و English Pseudocode
+```text
+START
+LOAD calculation history
+INPUT two numbers and operator
+TRY to calculate
+IF successful: append record and SAVE JSON
+ELSE: DISPLAY calculation error
+DISPLAY history count
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[بارگذاری تاریخچه]
+ B --> C[دریافت دو عدد و عملگر]
+ C --> D{محاسبه معتبر است؟}
+ D -- خیر --> E[نمایش خطا]
+ D -- بله --> F[افزودن رکورد]
+ F --> G[ذخیره JSON]
+ G --> H[نمایش نتیجه]
+ E --> I[نمایش تعداد تاریخچه]
+ H --> I
+ I --> J([پایان])
+```
+
+---
+
 ## پروژه ۰۴۹ — تولید گزارش متنی از نتایج آزمون
 **موضوع:** قالب‌بندی متن، توابع و فایل  
 **هدف:** تولید یک گزارش خوانا از داده‌های یک فهرست.
@@ -457,6 +716,48 @@ print("گزارش در class_report.txt ذخیره شد.")
 **توضیح:** عبارت `sum(...)/len(...)` میانگین را محاسبه می‌کند. `enumerate` شمارهٔ هر دانشجو را می‌دهد. قالب `:.2f` عدد اعشاری را با دو رقم اعشار نشان می‌دهد. `join` خط‌ها را به یک متن تبدیل می‌کند.
 
 **تمرین:** بالاترین و پایین‌ترین نمره را نیز به گزارش اضافه کنید.
+
+---
+
+### خروجی نمونه
+```text
+گزارش نتایج آزمون
+زمان تولید: 2026-12-25 10:30
+------------------------------
+1. سارا: 19 از ۲۰
+2. علی: 15 از ۲۰
+3. مینا: 17 از ۲۰
+------------------------------
+میانگین کلاس: 17.00
+گزارش در class_report.txt ذخیره شد.
+```
+زمان تولید در اجرای واقعی متفاوت است.
+### الگوریتم و English Pseudocode
+```text
+START
+PREPARE student records
+IF records are empty: DISPLAY error
+ELSE
+    CALCULATE average
+    BUILD report with timestamp and rows
+    WRITE UTF-8 text file
+    DISPLAY report
+END IF
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[آماده‌سازی رکوردها]
+ B --> C{رکورد وجود دارد؟}
+ C -- خیر --> D[نمایش خطا]
+ C -- بله --> E[محاسبه میانگین]
+ E --> F[ساخت گزارش و زمان]
+ F --> G[ذخیره فایل]
+ G --> H[نمایش گزارش]
+ D --> I([پایان])
+ H --> I
+```
 
 ---
 
@@ -541,6 +842,51 @@ if __name__ == "__main__":
 **توضیح طراحی:** فایل `gradebook.py` منطق اصلی را نگه می‌دارد؛ `app.py` فقط ورودی و خروجی را مدیریت می‌کند؛ فایل تست رفتار توابع را بررسی می‌کند. این جداسازی تغییر و نگهداری برنامه را آسان‌تر می‌سازد.
 
 **تمرین نهایی:** امکان ذخیرهٔ نام دانشجو و نمره در CSV، ثبت رویدادها با logging و ساخت گزارش متنی را اضافه کنید.
+
+---
+
+### خروجی نمونه
+```text
+....
+Ran 4 tests
+OK
+
+برای اجرای برنامه:
+نمره: 18
+نمره: 15
+نمره: تمام
+میانگین کلاس: 16.50
+وضعیت: قبول
+```
+### الگوریتم و English Pseudocode
+```text
+START
+IMPORT gradebook functions
+READ scores until finish word
+IGNORE invalid numeric input with a message
+RUN unit tests separately
+VALIDATE scores and calculate average
+DISPLAY average and result label
+HANDLE empty or invalid list
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[واردکردن نمره‌ها]
+ B --> C{پایان ورود؟}
+ C -- خیر --> D{ورودی عددی است؟}
+ D -- بله --> E[افزودن نمره]
+ D -- خیر --> F[نمایش پیام]
+ E --> B
+ F --> B
+ C -- بله --> G{فهرست خالی نیست؟}
+ G -- خیر --> H[نمایش خطا]
+ G -- بله --> I[اعتبارسنجی و میانگین]
+ I --> J[نمایش نتیجه]
+ H --> K([پایان])
+ J --> K
+```
 
 ---
 
