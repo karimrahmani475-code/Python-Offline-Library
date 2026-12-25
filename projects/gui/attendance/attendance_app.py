@@ -86,6 +86,18 @@ class AttendanceApp(tk.Tk):
                     UNIQUE(employee_id, work_date)
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS leaves (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    employee_id INTEGER NOT NULL,
+                    leave_type TEXT NOT NULL,
+                    start_date TEXT NOT NULL,
+                    end_date TEXT NOT NULL,
+                    reason TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY(employee_id) REFERENCES employees(id)
+                )
+            """)
 
     # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
     def _build_interface(self):
@@ -132,6 +144,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="به‌روزرسانی", command=self.refresh_all).pack(side="right", padx=4)
         ttk.Button(action_row, text="خروجی CSV", command=self.export_csv).pack(side="left", padx=4)
         ttk.Button(action_row, text="گزارش روزانه / ماهانه", command=self.show_report).pack(side="left", padx=4)
+        ttk.Button(action_row, text="مدیریت مرخصی", command=self.manage_leaves).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -449,6 +462,136 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions, text="ذخیره گزارش CSV", command=save_report).pack(side="right", padx=4)
         ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
         load_report()
+
+    # پنجره ثبت، مشاهده و حذف مرخصی؛ داده‌ها در جدول مستقل SQLite نگهداری می‌شوند.
+    def manage_leaves(self):
+        selected_code = self._selected_employee()
+        if selected_code is None:
+            return
+
+        with self._connect() as db:
+            employee = db.execute(
+                "SELECT id, full_name FROM employees WHERE employee_code = ?",
+                (selected_code,)
+            ).fetchone()
+        if employee is None:
+            messagebox.showerror("کارمند پیدا نشد", "اطلاعات کارمند انتخاب‌شده موجود نیست.")
+            return
+
+        dialog = tk.Toplevel(self)
+        dialog.title(f"مدیریت مرخصی | {employee['full_name']}")
+        dialog.geometry("900x590")
+        dialog.minsize(720, 460)
+        dialog.transient(self)
+
+        form = ttk.LabelFrame(dialog, text=f"ثبت مرخصی برای {employee['full_name']}", padding=12)
+        form.pack(fill="x", padx=14, pady=12)
+
+        type_var = tk.StringVar(value="استحقاقی")
+        start_var = tk.StringVar(value=date.today().isoformat())
+        end_var = tk.StringVar(value=date.today().isoformat())
+        reason_var = tk.StringVar()
+
+        ttk.Label(form, text="نوع مرخصی").grid(row=0, column=0, padx=5, pady=5, sticky="e")
+        ttk.Combobox(
+            form, textvariable=type_var,
+            values=("استحقاقی", "استعلاجی", "بدون حقوق", "ساعتی", "سایر"),
+            state="readonly", width=16
+        ).grid(row=0, column=1, padx=5, pady=5)
+        ttk.Label(form, text="از تاریخ").grid(row=0, column=2, padx=5, pady=5, sticky="e")
+        ttk.Entry(form, textvariable=start_var, width=14, justify="center").grid(row=0, column=3, padx=5, pady=5)
+        ttk.Label(form, text="تا تاریخ").grid(row=0, column=4, padx=5, pady=5, sticky="e")
+        ttk.Entry(form, textvariable=end_var, width=14, justify="center").grid(row=0, column=5, padx=5, pady=5)
+        ttk.Label(form, text="دلیل (اختیاری)").grid(row=1, column=0, padx=5, pady=5, sticky="e")
+        ttk.Entry(form, textvariable=reason_var, justify="right").grid(
+            row=1, column=1, columnspan=5, padx=5, pady=5, sticky="ew"
+        )
+        for column in range(6):
+            form.columnconfigure(column, weight=1)
+
+        table_frame = ttk.LabelFrame(dialog, text="سوابق مرخصی این کارمند", padding=10)
+        table_frame.pack(fill="both", expand=True, padx=14, pady=(0, 10))
+        columns = ("type", "start", "end", "days", "reason")
+        headings = ("نوع", "از تاریخ", "تا تاریخ", "روزها", "دلیل")
+        widths = (120, 120, 120, 70, 300)
+        table = ttk.Treeview(table_frame, columns=columns, show="headings", height=10)
+        for column, heading, width in zip(columns, headings, widths):
+            table.heading(column, text=heading, anchor="center")
+            table.column(column, width=width, minwidth=60, anchor="center")
+        scroll = ttk.Scrollbar(table_frame, orient="vertical", command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        table.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        def refresh_leaves():
+            for item in table.get_children():
+                table.delete(item)
+            with self._connect() as db:
+                rows = db.execute("""
+                    SELECT id, leave_type, start_date, end_date, reason
+                    FROM leaves WHERE employee_id = ?
+                    ORDER BY start_date DESC, id DESC
+                """, (employee["id"],)).fetchall()
+            for row in rows:
+                first = date.fromisoformat(row["start_date"])
+                last = date.fromisoformat(row["end_date"])
+                days = (last - first).days + 1
+                table.insert("", "end", iid=str(row["id"]), values=(
+                    row["leave_type"], row["start_date"], row["end_date"], days, row["reason"] or "—"
+                ))
+
+        def save_leave():
+            try:
+                first = date.fromisoformat(start_var.get().strip())
+                last = date.fromisoformat(end_var.get().strip())
+                if first > last:
+                    raise ValueError("تاریخ آغاز نباید بعد از تاریخ پایان باشد.")
+            except ValueError as exc:
+                messagebox.showerror(
+                    "تاریخ نامعتبر", f"تاریخ‌ها را با قالب YYYY-MM-DD وارد کن.\\n{exc}", parent=dialog
+                )
+                return
+
+            with self._connect() as db:
+                overlap = db.execute("""
+                    SELECT 1 FROM leaves
+                    WHERE employee_id = ? AND start_date <= ? AND end_date >= ?
+                    LIMIT 1
+                """, (employee["id"], last.isoformat(), first.isoformat())).fetchone()
+                if overlap:
+                    messagebox.showwarning(
+                        "تداخل مرخصی", "برای این کارمند در این بازه، مرخصی دیگری ثبت شده است.", parent=dialog
+                    )
+                    return
+                db.execute("""
+                    INSERT INTO leaves
+                    (employee_id, leave_type, start_date, end_date, reason, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                """, (
+                    employee["id"], type_var.get(), first.isoformat(), last.isoformat(),
+                    reason_var.get().strip(), datetime.now().isoformat(timespec="seconds")
+                ))
+            refresh_leaves()
+            messagebox.showinfo("ثبت مرخصی", "مرخصی با موفقیت ثبت شد.", parent=dialog)
+            reason_var.set("")
+
+        def delete_leave():
+            selected = table.selection()
+            if not selected:
+                messagebox.showwarning("انتخاب مرخصی", "ابتدا یک ردیف از سوابق را انتخاب کن.", parent=dialog)
+                return
+            if not messagebox.askyesno("حذف مرخصی", "مرخصی انتخاب‌شده حذف شود؟", parent=dialog):
+                return
+            with self._connect() as db:
+                db.execute("DELETE FROM leaves WHERE id = ?", (int(selected[0]),))
+            refresh_leaves()
+
+        actions = ttk.Frame(dialog, padding=(14, 0, 14, 14))
+        actions.pack(fill="x")
+        ttk.Button(actions, text="ثبت مرخصی", command=save_leave).pack(side="right", padx=4)
+        ttk.Button(actions, text="حذف مورد انتخاب‌شده", command=delete_leave).pack(side="right", padx=4)
+        ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
+        refresh_leaves()
 
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
