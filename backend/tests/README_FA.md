@@ -7,7 +7,7 @@
 از ریشه مخزن، پس از فعال‌کردن محیط مجازی و نصب وابستگی‌های بک‌اند:
 
 ```powershell
-python -m unittest discover -s backend/tests -v
+python -m unittest discover -s backend/tests -t . -v
 ```
 
 ## نکات
