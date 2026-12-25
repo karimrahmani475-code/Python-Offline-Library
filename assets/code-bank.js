@@ -2788,6 +2788,106 @@ const PYTHON_CODE_BANK = [
       "mainloop برنامه را تا بسته‌شدن پنجره فعال نگه می‌دارد."
     ],
     "practice": "پروژه را توسعه بده: ستون email اضافه کن، دکمه خروجی CSV بساز، شماره‌های تکراری را بررسی کن و پیش از استفاده واقعی از پایگاه داده نسخه پشتیبان تهیه کن."
+  },
+  {
+    "id": 366,
+    "cat": "پروژه‌های کاربردی",
+    "title": "فرم ثبت کارمند با اعتبارسنجی و SQLite",
+    "level": "متوسط",
+    "goal": "ساخت فرم گرافیکی برای ثبت کد، نام، سمت و شماره تماس کارمند و ذخیره در SQLite.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom tkinter import messagebox\n\ndef setup():\n    with sqlite3.connect(\"employees.db\") as db:\n        db.execute(\"\"\"CREATE TABLE IF NOT EXISTS employees (\n            code TEXT PRIMARY KEY, name TEXT NOT NULL,\n            job TEXT NOT NULL, phone TEXT)\"\"\")\n\ndef save():\n    code, name, job, phone = [e.get().strip() for e in entries]\n    if not code or not name or not job:\n        messagebox.showwarning(\"بررسی\", \"کد، نام و سمت الزامی است.\")\n        return\n    try:\n        with sqlite3.connect(\"employees.db\") as db:\n            db.execute(\"INSERT INTO employees VALUES (?, ?, ?, ?)\",\n                       (code, name, job, phone))\n        messagebox.showinfo(\"موفق\", \"کارمند ثبت شد.\")\n        for e in entries:\n            e.delete(0, tk.END)\n    except sqlite3.IntegrityError:\n        messagebox.showerror(\"خطا\", \"کد کارمندی تکراری است.\")\n\nsetup()\nroot = tk.Tk()\nroot.title(\"ثبت کارمند\")\nroot.geometry(\"380x300\")\nentries = []\nfor i, label in enumerate((\"کد کارمندی\", \"نام\", \"سمت\", \"شماره تماس\")):\n    tk.Label(root, text=label).grid(row=i, column=0, padx=8, pady=8)\n    entry = tk.Entry(root)\n    entry.grid(row=i, column=1, padx=8, pady=8)\n    entries.append(entry)\ntk.Button(root, text=\"ذخیره کارمند\", command=save).grid(\n    row=4, column=0, columnspan=2, pady=15)\nroot.mainloop()",
+    "output": "با اجرای برنامه پنجره ثبت کارمند باز می‌شود. اطلاعات در employees.db ذخیره می‌شود و کد تکراری پذیرفته نمی‌شود.",
+    "lines": [
+      "sqlite3 برای کار با پایگاه داده SQLite است.",
+      "CREATE TABLE IF NOT EXISTS جدول را در صورت نبودن ایجاد می‌کند.",
+      "PRIMARY KEY یکتا بودن کد کارمند را تضمین می‌کند.",
+      "strip فاصله‌های ابتدا و انتهای ورودی را حذف می‌کند.",
+      "شرط if فیلدهای ضروری را بررسی می‌کند.",
+      "علامت ? جای‌نگهدار پارامتر SQL است و مقادیر جداگانه فرستاده می‌شوند.",
+      "IntegrityError خطای کد تکراری را مدیریت می‌کند.",
+      "mainloop پنجره را فعال نگه می‌دارد."
+    ],
+    "practice": "یک فیلد ایمیل اضافه کن و آن را نیز در جدول ذخیره کن."
+  },
+  {
+    "id": 367,
+    "cat": "پروژه‌های کاربردی",
+    "title": "نمایش و جست‌وجوی کارمندان در جدول",
+    "level": "متوسط",
+    "goal": "خواندن اطلاعات از SQLite، نمایش در جدول Treeview و جست‌وجو بر اساس کد یا نام.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom tkinter import ttk\n\ndef load_employees(keyword=\"\"):\n    for item in table.get_children():\n        table.delete(item)\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT code, name, job, phone FROM employees\n            WHERE code LIKE ? OR name LIKE ? ORDER BY name\n        \"\"\", (f\"%{keyword}%\", f\"%{keyword}%\")).fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef search():\n    load_employees(search_entry.get().strip())\n\nroot = tk.Tk()\nroot.title(\"فهرست کارمندان\")\nroot.geometry(\"650x400\")\nsearch_entry = tk.Entry(root, width=35)\nsearch_entry.pack(pady=10)\ntk.Button(root, text=\"جست‌وجو\", command=search).pack()\ncolumns = (\"code\", \"name\", \"job\", \"phone\")\ntable = ttk.Treeview(root, columns=columns, show=\"headings\")\nfor col, title in zip(columns, (\"کد\", \"نام\", \"سمت\", \"تماس\")):\n    table.heading(col, text=title)\n    table.column(col, width=130)\ntable.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)\nload_employees()\nroot.mainloop()",
+    "output": "پنجره فهرست کارمندان باز می‌شود. با نوشتن بخشی از کد یا نام و زدن جست‌وجو، ردیف‌های مطابق نمایش داده می‌شوند.",
+    "lines": [
+      "load_employees واژه جست‌وجو را دریافت می‌کند.",
+      "get_children شناسه ردیف‌های قبلی را می‌گیرد و delete آن‌ها را پاک می‌کند.",
+      "SELECT ستون‌های مورد نیاز را می‌خواند.",
+      "LIKE برای جست‌وجوی الگو است.",
+      "% یعنی هر تعداد نویسه می‌تواند پیش یا پس از عبارت باشد.",
+      "fetchall نتیجه‌ها را به شکل ردیف برمی‌گرداند.",
+      "Treeview با insert هر ردیف را نمایش می‌دهد.",
+      "این کد به جدول employees ساخته‌شده در کد ۳۶۶ نیاز دارد."
+    ],
+    "practice": "دکمه نمایش همه بساز تا همه کارمندان دوباره دیده شوند."
+  },
+  {
+    "id": 368,
+    "cat": "پروژه‌های کاربردی",
+    "title": "ثبت ورود و خروج کارمند",
+    "level": "متوسط",
+    "goal": "ثبت زمان ورود و خروج با ساعت سیستم و نمایش رویدادهای امروز.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom tkinter import messagebox\nfrom datetime import datetime\n\ndef setup():\n    with sqlite3.connect(\"employees.db\") as db:\n        db.execute(\"\"\"CREATE TABLE IF NOT EXISTS attendance (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            employee_code TEXT NOT NULL,\n            event TEXT NOT NULL, event_time TEXT NOT NULL)\"\"\")\n\ndef record_event(event):\n    code = code_entry.get().strip()\n    if not code:\n        messagebox.showwarning(\"اطلاعات\", \"کد کارمند را وارد کن.\")\n        return\n    now = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n    with sqlite3.connect(\"employees.db\") as db:\n        exists = db.execute(\"SELECT 1 FROM employees WHERE code = ?\",\n                            (code,)).fetchone()\n        if not exists:\n            messagebox.showerror(\"خطا\", \"کارمند ثبت نشده است.\")\n            return\n        db.execute(\"\"\"INSERT INTO attendance\n            (employee_code, event, event_time) VALUES (?, ?, ?)\"\"\",\n                   (code, event, now))\n    messagebox.showinfo(\"ثبت شد\", f\"{event}: {now}\")\n\ndef show_today():\n    today = datetime.now().strftime(\"%Y-%m-%d\")\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"SELECT event, event_time FROM attendance\n            WHERE employee_code = ? AND event_time LIKE ?\n            ORDER BY event_time\"\"\",\n            (code_entry.get().strip(), today + \"%\")).fetchall()\n    result.delete(\"1.0\", tk.END)\n    for event, stamp in rows:\n        result.insert(tk.END, f\"{event} | {stamp}\\n\")\n\nsetup()\nroot = tk.Tk()\nroot.title(\"حضور و خروج\")\nroot.geometry(\"420x350\")\ntk.Label(root, text=\"کد کارمندی\").pack(pady=5)\ncode_entry = tk.Entry(root)\ncode_entry.pack()\ntk.Button(root, text=\"ثبت ورود\",\n          command=lambda: record_event(\"ورود\")).pack(pady=5)\ntk.Button(root, text=\"ثبت خروج\",\n          command=lambda: record_event(\"خروج\")).pack(pady=5)\ntk.Button(root, text=\"رویدادهای امروز\", command=show_today).pack(pady=5)\nresult = tk.Text(root, height=10, width=45)\nresult.pack(pady=10)\nroot.mainloop()",
+    "output": "دکمه ورود یا خروج زمان فعلی را ذخیره می‌کند. دکمه رویدادهای امروز، رویدادهای همان کارمند را نشان می‌دهد.",
+    "lines": [
+      "datetime.now زمان فعلی سیستم را می‌گیرد.",
+      "strftime زمان را به قالب متنی استاندارد تبدیل می‌کند.",
+      "جدول attendance هر رویداد را جداگانه نگه می‌دارد.",
+      "AUTOINCREMENT شناسه را خودکار افزایش می‌دهد.",
+      "پیش از ثبت، وجود کد در جدول employees بررسی می‌شود.",
+      "lambda نام رویداد را به تابع می‌فرستد.",
+      "این نمونه رویدادها را ثبت می‌کند؛ محاسبه ساعت کار به جفت‌کردن ورود و خروج معتبر نیاز دارد.",
+      "این کد به جدول employees از کد ۳۶۶ نیاز دارد."
+    ],
+    "practice": "بررسی کن اگر آخرین رویداد کارمند ورود بود، ثبت ورود دوباره را رد کنی."
+  },
+  {
+    "id": 369,
+    "cat": "پروژه‌های کاربردی",
+    "title": "گزارش ماهانه حضور کارمندان",
+    "level": "متوسط",
+    "goal": "تهیه گزارش شمار ورود و خروج هر کارمند در ماه مشخص با SQLite و نمایش در جدول.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom tkinter import ttk, messagebox\n\ndef monthly_report():\n    month = month_entry.get().strip()\n    if len(month) != 7 or month[4] != \"-\":\n        messagebox.showwarning(\"ماه نامعتبر\", \"ماه را مانند 2026-12 وارد کن.\")\n        return\n    for item in report_table.get_children():\n        report_table.delete(item)\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name,\n              SUM(CASE WHEN a.event = 'ورود' THEN 1 ELSE 0 END),\n              SUM(CASE WHEN a.event = 'خروج' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN attendance AS a\n              ON e.code = a.employee_code\n             AND substr(a.event_time, 1, 7) = ?\n            GROUP BY e.code, e.name ORDER BY e.name\n        \"\"\", (month,)).fetchall()\n    for row in rows:\n        report_table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"گزارش ماهانه حضور\")\nroot.geometry(\"650x380\")\ntk.Label(root, text=\"ماه (مثلاً 2026-12)\").pack(pady=5)\nmonth_entry = tk.Entry(root)\nmonth_entry.pack()\ntk.Button(root, text=\"ساخت گزارش\", command=monthly_report).pack(pady=8)\ncolumns = (\"code\", \"name\", \"in_count\", \"out_count\")\nreport_table = ttk.Treeview(root, columns=columns, show=\"headings\")\nfor col, title in zip(columns, (\"کد\", \"نام\", \"تعداد ورود\", \"تعداد خروج\")):\n    report_table.heading(col, text=title)\n    report_table.column(col, width=140)\nreport_table.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)\nroot.mainloop()",
+    "output": "ماه را مانند 2026-12 وارد کن. تعداد رویدادهای ورود و خروج هر کارمند نمایش داده می‌شود؛ حتی کارمند بدون رویداد نیز در گزارش می‌ماند.",
+    "lines": [
+      "LEFT JOIN کارمندانی را که رویداد ندارند نیز نگه می‌دارد.",
+      "CASE WHEN رویدادهای ورود و خروج را جدا می‌شمارد.",
+      "SUM تعداد هر نوع رویداد را جمع می‌کند.",
+      "substr بخش سال و ماه را از زمان جدا می‌کند.",
+      "GROUP BY نتیجه را برای هر کارمند گروه‌بندی می‌کند.",
+      "ماه با پارامتر ? به SQL فرستاده می‌شود.",
+      "این گزارش تعداد رویدادها را می‌شمارد، نه مجموع ساعت کاری.",
+      "به جدول‌های employees و attendance نیاز دارد."
+    ],
+    "practice": "ستون تعداد روزهای دارای رویداد را به گزارش اضافه کن."
+  },
+  {
+    "id": 370,
+    "cat": "پروژه‌های کاربردی",
+    "title": "خروجی CSV از گزارش کارمندان",
+    "level": "متوسط",
+    "goal": "ذخیره تعداد ورود و خروج کارمندان در فایل CSV قابل بازکردن در صفحه‌گسترده‌ها.",
+    "code": "import sqlite3\nimport csv\nfrom tkinter import Tk, filedialog, messagebox\n\ndef export_report():\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name, e.job,\n              SUM(CASE WHEN a.event = 'ورود' THEN 1 ELSE 0 END),\n              SUM(CASE WHEN a.event = 'خروج' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN attendance AS a ON e.code = a.employee_code\n            GROUP BY e.code, e.name, e.job ORDER BY e.name\n        \"\"\").fetchall()\n    if not rows:\n        messagebox.showinfo(\"گزارش\", \"اطلاعاتی برای خروجی وجود ندارد.\")\n        return\n    path = filedialog.asksaveasfilename(\n        defaultextension=\".csv\",\n        filetypes=[(\"CSV\", \"*.csv\")], title=\"ذخیره گزارش\")\n    if not path:\n        return\n    with open(path, \"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n        writer = csv.writer(file)\n        writer.writerow([\"کد\", \"نام\", \"سمت\", \"تعداد ورود\", \"تعداد خروج\"])\n        writer.writerows(rows)\n    messagebox.showinfo(\"موفق\", \"فایل گزارش ذخیره شد.\")\n\nroot = Tk()\nroot.withdraw()\nexport_report()\nroot.destroy()",
+    "output": "پنجره انتخاب مسیر باز می‌شود و گزارش با سرستون‌های فارسی در قالب CSV ذخیره می‌شود.",
+    "lines": [
+      "csv کتابخانه استاندارد نوشتن فایل CSV است.",
+      "asksaveasfilename پنجره انتخاب مسیر را باز می‌کند.",
+      "اگر کاربر لغو کند path خالی است و تابع پایان می‌یابد.",
+      "newline خالی از خط‌های خالی اضافی جلوگیری می‌کند.",
+      "utf-8-sig به نمایش متن فارسی در برخی نسخه‌های Excel کمک می‌کند.",
+      "writerow یک ردیف سرستون می‌نویسد.",
+      "writerows همه ردیف‌های گزارش را می‌نویسد.",
+      "به جدول‌های employees و attendance نیاز دارد و همه رویدادهای ذخیره‌شده را صادر می‌کند."
+    ],
+    "practice": "شرط ماه را به پرس‌وجو اضافه کن تا فقط گزارش یک ماه صادر شود."
   }
 ];
 
