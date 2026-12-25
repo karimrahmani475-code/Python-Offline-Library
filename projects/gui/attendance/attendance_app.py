@@ -1,18 +1,5 @@
 """
-سیستم حاضری
-
-            db.execute("""CREATE TABLE IF NOT EXISTS order_materials (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                order_id INTEGER NOT NULL,
-                item_id INTEGER NOT NULL,
-                required_quantity REAL NOT NULL CHECK(required_quantity > 0),
-                issued_quantity REAL NOT NULL DEFAULT 0 CHECK(issued_quantity >= 0),
-                created_at TEXT NOT NULL,
-                UNIQUE(order_id, item_id),
-                FOREIGN KEY(order_id) REFERENCES orders(id),
-                FOREIGN KEY(item_id) REFERENCES inventory_items(id)
-            )""")
- دیجیتالی کارمندان
+سیستم حاضری دیجیتالی کارمندان
 نسخه آموزشی دسکتاپ با Tkinter و SQLite
 اجرا: python attendance_app.py
 """
@@ -151,6 +138,52 @@ class AttendanceApp(tk.Tk):
                 quantity REAL NOT NULL CHECK(quantity > 0), movement_date TEXT NOT NULL,
                 notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL,
                 FOREIGN KEY(item_id) REFERENCES inventory_items(id))""")
+
+            db.execute("""CREATE TABLE IF NOT EXISTS customers (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                customer_code TEXT NOT NULL UNIQUE,
+                full_name TEXT NOT NULL,
+                phone TEXT NOT NULL DEFAULT '',
+                address TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS orders (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_code TEXT NOT NULL UNIQUE,
+                customer_id INTEGER NOT NULL,
+                product_type TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT '',
+                quantity REAL NOT NULL CHECK(quantity > 0),
+                unit_price REAL NOT NULL CHECK(unit_price >= 0),
+                total_amount REAL NOT NULL CHECK(total_amount >= 0),
+                advance_amount REAL NOT NULL DEFAULT 0 CHECK(advance_amount >= 0),
+                status TEXT NOT NULL DEFAULT 'در انتظار',
+                order_date TEXT NOT NULL,
+                due_date TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY(customer_id) REFERENCES customers(id)
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS order_payments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id INTEGER NOT NULL,
+                payment_date TEXT NOT NULL,
+                amount REAL NOT NULL CHECK(amount > 0),
+                notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY(order_id) REFERENCES orders(id)
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS order_materials (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                required_quantity REAL NOT NULL CHECK(required_quantity > 0),
+                issued_quantity REAL NOT NULL DEFAULT 0 CHECK(issued_quantity >= 0),
+                created_at TEXT NOT NULL,
+                UNIQUE(order_id, item_id),
+                FOREIGN KEY(order_id) REFERENCES orders(id),
+                FOREIGN KEY(item_id) REFERENCES inventory_items(id)
+            )""")
+
 
     # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
     def _build_interface(self):
@@ -1725,39 +1758,6 @@ class AttendanceApp(tk.Tk):
                 ORDER BY a.work_date DESC, e.full_name
             """)
 
-            db.execute("""CREATE TABLE IF NOT EXISTS customers (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                customer_code TEXT NOT NULL UNIQUE,
-                full_name TEXT NOT NULL,
-                phone TEXT NOT NULL DEFAULT '',
-                address TEXT NOT NULL DEFAULT '',
-                created_at TEXT NOT NULL
-            )""")
-            db.execute("""CREATE TABLE IF NOT EXISTS orders (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                order_code TEXT NOT NULL UNIQUE,
-                customer_id INTEGER NOT NULL,
-                product_type TEXT NOT NULL,
-                description TEXT NOT NULL DEFAULT '',
-                quantity REAL NOT NULL CHECK(quantity > 0),
-                unit_price REAL NOT NULL CHECK(unit_price >= 0),
-                total_amount REAL NOT NULL CHECK(total_amount >= 0),
-                advance_amount REAL NOT NULL DEFAULT 0 CHECK(advance_amount >= 0),
-                status TEXT NOT NULL DEFAULT 'در انتظار',
-                order_date TEXT NOT NULL,
-                due_date TEXT NOT NULL DEFAULT '',
-                created_at TEXT NOT NULL,
-                FOREIGN KEY(customer_id) REFERENCES customers(id)
-            )""")
-            db.execute("""CREATE TABLE IF NOT EXISTS order_payments (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                order_id INTEGER NOT NULL,
-                payment_date TEXT NOT NULL,
-                amount REAL NOT NULL CHECK(amount > 0),
-                notes TEXT NOT NULL DEFAULT '',
-                created_at TEXT NOT NULL,
-                FOREIGN KEY(order_id) REFERENCES orders(id)
-            )""")
 .fetchall()
         with open(path, "w", newline="", encoding="utf-8-sig") as file:
             writer = csv.writer(file)
