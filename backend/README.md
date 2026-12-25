@@ -45,3 +45,14 @@ After dependencies are installed, the application and SQLite database work local
 - Progress completed while offline is synchronized after a profile is registered or the backend reconnects. The sync endpoint records completion without inventing a quiz score.
 - Local settings are preserved and sent to SQLite when a local profile is connected; a missing local settings record is loaded from SQLite.
 - GitHub Pages cannot run this Python backend. Pages can display the static frontend, while this local backend runs on the user's computer.
+
+
+## Run automated tests
+
+From the repository root, with the virtual environment activated:
+
+```powershell
+python -m unittest discover -s backend/tests -v
+```
+
+The tests use Python's built-in `unittest` module and a temporary SQLite database. They do not modify the real local database and do not require pytest. Current tests call API functions directly; HTTP-level integration tests will be added in a later step.
