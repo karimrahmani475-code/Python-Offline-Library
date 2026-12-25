@@ -247,7 +247,7 @@ backend/
 از پوشه اصلی مخزن و در حالی که محیط مجازی فعال است:
 
 ```powershell
-python -m unittest discover -s backend/tests -v
+python -m unittest discover -s backend/tests -t . -v
 ```
 
 ### مواردی که پوشش داده شده‌اند
