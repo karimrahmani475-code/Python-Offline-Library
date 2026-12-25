@@ -32,6 +32,7 @@
         <a class="nav-link" href="#practice" data-page="practice"><span>⌨</span> محیط تمرین</a>
         <a class="nav-link" href="#codebank" data-page="codebank"><span>⌘</span> بانک کدها</a>
         <a class="nav-link" href="#libraries" data-page="libraries"><span>⬇</span> نصب کتابخانه‌ها</a>
+        <a class="nav-link" href="#backend" data-page="backend"><span>⌁</span> آموزش بک‌اند</a>
         <a class="nav-link" href="#projects" data-page="projects"><span>▣</span> پروژه‌ها</a>
         <a class="nav-link" href="#book" data-page="book"><span>▥</span> کتاب قابل چاپ</a>
         <a class="nav-link" href="#progress" data-page="progress"><span>◷</span> پیشرفت من</a>
@@ -905,6 +906,28 @@ python -m pip install --upgrade pip</code></pre>
             <li>برای پروژه‌های مهم نسخه‌ها را در <code>requirements.txt</code> ثبت و در محیط جداگانه آزمایش کن.</li>
           </ul>
         </div>
+      </section>
+
+      
+      <section class="page" id="page-backend">
+        <div class="page-intro"><span class="eyebrow">آموزش مستقل بک‌اند پایتون</span><h1>آزمایشگاه بک‌اند</h1><p>این بخش برای یادگیری و آزمایش ساختار سمت سرور است. هر مرحله شامل ساختار پوشه‌ها، فایل‌های کامل، کتابخانه‌های لازم، کامنت‌های فارسی، روش اجرا و آزمون خواهد بود.</p></div>
+        <div class="backend-hero"><div><span class="tag">مسیر مستقل · Python + FastAPI + SQLite</span><h2>از اولین API تا بک‌اند ساختاریافته</h2><p>تو کدها را روی رایانه اجرا و آزمایش می‌کنی؛ محتوای آموزشی، نقشه فایل‌ها و نسخه‌های توضیح‌دار در همین کتابخانه نگهداری می‌شود.</p></div><span class="backend-mark">API</span></div>
+        <div class="section-heading"><div><span class="eyebrow">نقشه پوشه‌ها</span><h2>ساختار فعلی بک‌اند</h2></div><span class="tag">پروژه موجود</span></div>
+        <div class="backend-tree" dir="ltr"><pre>Python-Offline-Library/\n├── backend/\n│   ├── main.py              # نقطه شروع API و مسیرها\n│   ├── requirements.txt     # وابستگی‌های بک‌اند\n│   ├── README.md            # راهنمای کوتاه اجرا\n│   ├── LEARNING_GUIDE_FA.md # راهنمای آموزشی فارسی\n│   └── data/                # پایگاه داده محلی (در زمان اجرا)\n│       └── library.db       # خودکار ساخته می‌شود\n├── assets/                  # رابط وب کتابخانه\n├── projects/                # پروژه‌های آموزشی مستقل\n└── start_backend.bat        # اجرای سرور محلی در Windows</pre></div>
+        <div class="section-heading"><div><span class="eyebrow">ترتیب یادگیری</span><h2>مراحل آموزش بک‌اند</h2></div></div>
+        <div class="backend-module-grid">
+          <article class="panel backend-module"><span class="tag">مرحله ۰۱ · پایه</span><h3>معماری و محیط مجازی</h3><p>نقش بک‌اند، درخواست و پاسخ HTTP، ساخت venv، فایل requirements و اجرای سرور محلی.</p><small>کتابخانه‌ها: FastAPI، Uvicorn</small></article>
+          <article class="panel backend-module"><span class="tag">مرحله ۰۲ · API</span><h3>مسیرها و اعتبارسنجی</h3><p>GET، POST، PUT، DELETE، مدل‌های Pydantic، کدهای وضعیت و پیام خطای مناسب.</p><small>کتابخانه‌ها: FastAPI، Pydantic</small></article>
+          <article class="panel backend-module"><span class="tag">مرحله ۰۳ · پایگاه داده</span><h3>SQLite و عملیات CRUD</h3><p>جدول، کلید اصلی و خارجی، پرس‌وجوی پارامتری، تراکنش، commit و rollback.</p><small>کتابخانه‌ها: sqlite3 استاندارد Python</small></article>
+          <article class="panel backend-module"><span class="tag">مرحله ۰۴ · ساختار حرفه‌ای</span><h3>تفکیک فایل‌ها و لایه‌ها</h3><p>جداکردن تنظیمات، مدل‌ها، طرح‌های ورودی، مسیرها، سرویس‌ها و دسترسی به داده.</p><small>فعلاً بدون افزودن بسته غیرضروری</small></article>
+          <article class="panel backend-module"><span class="tag">مرحله ۰۵ · کیفیت</span><h3>تست و گزارش خطا</h3><p>تست endpointها، داده معتبر و نامعتبر، مرزها، logging و مدیریت خطا.</p><small>کتابخانه پیشنهادی: pytest</small></article>
+          <article class="panel backend-module"><span class="tag">مرحله ۰۶ · امنیت</span><h3>امنیت و آماده‌سازی انتشار</h3><p>اعتبارسنجی ورودی، حفاظت تنظیمات، کنترل دسترسی، محدودیت درخواست و پشتیبان‌گیری.</p><small>امنیت قبل از انتشار عمومی</small></article>
+        </div>
+        <div class="info-box"><b>فایل راهنمای کامل:</b> در این سند توضیح فارسی ساختار، وظیفه هر فایل، وابستگی‌ها، نمونه کد کامنت‌گذاری‌شده و ترتیب آزمایش قرار دارد.</div>
+        <a class="primary-button" href="backend/LEARNING_GUIDE_FA.md" target="_blank" rel="noopener">بازکردن راهنمای کامل بک‌اند فارسی ←</a>
+        <a class="secondary-button" href="backend/README.md" target="_blank" rel="noopener">راهنمای اجرای فعلی</a>
+        <a class="secondary-button" href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener">مستندات API محلی (پس از اجرای سرور)</a>
+        <div class="library-note">نکته: لینک مستندات API فقط وقتی روی همان رایانه و پس از اجرای سرور باز می‌شود که بک‌اند فعال باشد. GitHub Pages به‌تنهایی قادر به اجرای Python نیست.</div>
       </section>
 
       <section class="page" id="page-projects">
