@@ -21,7 +21,7 @@ DB_PATH = DATA_DIR / "attendance.db"
 class AttendanceApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("سیستم حاضری دیجیتالی کارمندان")
+        self.title("سیستم حاضری دیجیتالی کارمندان | حالت آفلاین")
         self.geometry("1120x720")
         self.minsize(900, 600)
         self.configure(bg="#f3f6fb")
@@ -90,7 +90,7 @@ class AttendanceApp(tk.Tk):
             bg="#17324d", fg="white", font=("Tahoma", 18, "bold")
         ).pack(anchor="e")
         tk.Label(
-            header, text="مدیریت کارمندان • ثبت ورود و خروج • گزارش روزانه",
+            header, text="حالت آفلاین • اطلاعات روی همین رایانه • بدون نیاز به اینترنت",
             bg="#17324d", fg="#d8e7f5", font=("Tahoma", 9)
         ).pack(anchor="e", pady=(5, 0))
 
