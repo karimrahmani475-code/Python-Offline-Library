@@ -432,7 +432,8 @@ const PYTHON_CODE_BANK = [
       "__init__ هنگام ساخت شیء اجرا می‌شود.",
       "self به همان شیء ساخته‌شده اشاره می‌کند.",
       "title و done ویژگی‌های هر کار هستند.",
-      "complete وضعیت کار را به انجام‌شده تغییر می‌دهد."
+      "complete وضعیت کار را به انجام‌شده تغییر می‌دهد.",
+      "پیش از خروجی CSV، مقدارهای متنی آغازشونده با =، +، - یا @ خنثی می‌شوند تا هنگام بازکردن فایل در صفحه‌گسترده به‌عنوان فرمول اجرا نشوند."
     ],
     "practice": "متدی به نام reopen بساز که وضعیت کار را دوباره False کند."
   },
@@ -9169,7 +9170,7 @@ const PYTHON_CODE_BANK = [
     "title": "خروجی گرفتن از SQLite به فایل CSV",
     "level": "متوسط",
     "goal": "خواندن رکوردهای پایگاه داده و ذخیره آن‌ها در فایل CSV با پشتیبانی از UTF-8.",
-    "code": "import csv\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\noutput_path = Path(\"students.csv\")\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.executemany(\"INSERT INTO students VALUES (?, ?)\", [(1, \"مینا\"), (2, \"علی\")])\n    rows = connection.execute(\"SELECT id, name FROM students ORDER BY id\").fetchall()\n\nwith output_path.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\"])\n    writer.writerows(rows)\n\nprint(output_path.exists())",
+    "code": "import csv\n\ndef safe_csv_cell(value):\n    text = str(value)\n    if isinstance(value, str) and text.startswith((\"=\", \"+\", \"-\", \"@\", \"\\\\t\", \"\\\\r\")):\n        return \"'\" + text\n    return value\n\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\noutput_path = Path(\"students.csv\")\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.executemany(\"INSERT INTO students VALUES (?, ?)\", [(1, \"مینا\"), (2, \"علی\")])\n    rows = connection.execute(\"SELECT id, name FROM students ORDER BY id\").fetchall()\n\nwith output_path.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\"])\n    writer.writerows([[safe_csv_cell(value) for value in row] for row in rows])\n\nprint(output_path.exists())",
     "output": "True",
     "lines": [
       "csv برای نوشتن فایل‌های CSV وارد می‌شود.",
@@ -9186,7 +9187,8 @@ const PYTHON_CODE_BANK = [
       "سطر عنوان ستون‌ها نوشته می‌شود.",
       "تمام ردیف‌های دریافت‌شده نوشته می‌شوند.",
       "exists بررسی می‌کند فایل خروجی ساخته شده است.",
-      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد.",
+      "پیش از خروجی CSV، مقدارهای متنی آغازشونده با =، +، - یا @ خنثی می‌شوند تا هنگام بازکردن فایل در صفحه‌گسترده به‌عنوان فرمول اجرا نشوند."
     ],
     "practice": "جدول کارمندان را از یک فایل SQLite واقعی بخوان و ستون‌های کد، نام و بخش را به CSV فارسی صادر کن."
   },
@@ -9491,7 +9493,7 @@ const PYTHON_CODE_BANK = [
     "title": "خروجی گرفتن از اطلاعات SQLite به فایل CSV",
     "level": "متوسط",
     "goal": "ذخیره نتیجه یک پرس‌وجوی SQLite در فایل CSV با سرستون و پشتیبانی بهتر از Excel.",
-    "code": "import csv\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\nDB = Path(__file__).with_name(\"people.db\")\nCSV_FILE = Path(__file__).with_name(\"people_export.csv\")\n\nwith managed_connection(DB) as con:\n    con.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    if con.execute(\"SELECT COUNT(*) FROM people\").fetchone()[0] == 0:\n        con.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\")])\n    rows = con.execute(\"SELECT id, name, phone FROM people ORDER BY id\").fetchall()\n\nwith CSV_FILE.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\", \"شماره تماس\"])\n    writer.writerows(rows)\n\nprint(\"فایل ساخته شد:\", CSV_FILE.name)\nprint(\"تعداد رکوردها:\", len(rows))",
+    "code": "import csv\n\ndef safe_csv_cell(value):\n    text = str(value)\n    if isinstance(value, str) and text.startswith((\"=\", \"+\", \"-\", \"@\", \"\\\\t\", \"\\\\r\")):\n        return \"'\" + text\n    return value\n\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\nDB = Path(__file__).with_name(\"people.db\")\nCSV_FILE = Path(__file__).with_name(\"people_export.csv\")\n\nwith managed_connection(DB) as con:\n    con.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    if con.execute(\"SELECT COUNT(*) FROM people\").fetchone()[0] == 0:\n        con.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\")])\n    rows = con.execute(\"SELECT id, name, phone FROM people ORDER BY id\").fetchall()\n\nwith CSV_FILE.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\", \"شماره تماس\"])\n    writer.writerows([[safe_csv_cell(value) for value in row] for row in rows])\n\nprint(\"فایل ساخته شد:\", CSV_FILE.name)\nprint(\"تعداد رکوردها:\", len(rows))",
     "output": "فایل people_export.csv در کنار برنامه ساخته می‌شود و تعداد ردیف‌های صادرشده چاپ می‌شود.",
     "lines": [
       "csv ماژول استاندارد پایتون برای خواندن و نوشتن CSV است.",
@@ -9504,7 +9506,8 @@ const PYTHON_CODE_BANK = [
       "writer.writerow سرستون‌ها را می‌نویسد.",
       "writer.writerows همه ردیف‌ها را پشت سر هم ثبت می‌کند.",
       "len تعداد ردیف‌های خروجی را می‌شمارد.",
-      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ بلوک with خود sqlite3 به‌تنهایی اتصال را نمی‌بندد."
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ بلوک with خود sqlite3 به‌تنهایی اتصال را نمی‌بندد.",
+      "پیش از خروجی CSV، مقدارهای متنی آغازشونده با =، +، - یا @ خنثی می‌شوند تا هنگام بازکردن فایل در صفحه‌گسترده به‌عنوان فرمول اجرا نشوند."
     ],
     "practice": "یک دکمه Export به برنامه Tkinter اضافه کن و مسیر خروجی را با filedialog.asksaveasfilename از کاربر بگیر."
   },
@@ -9624,7 +9627,7 @@ const PYTHON_CODE_BANK = [
     "title": "خروجی CSV از گزارش کارمندان",
     "level": "متوسط",
     "goal": "ذخیره تعداد ورود و خروج کارمندان در فایل CSV قابل بازکردن در صفحه‌گسترده‌ها.",
-    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport csv\nfrom tkinter import Tk, filedialog, messagebox\n\ndef export_report():\n    with managed_connection(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name, e.job,\n              SUM(CASE WHEN a.event = 'ورود' THEN 1 ELSE 0 END),\n              SUM(CASE WHEN a.event = 'خروج' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN attendance AS a ON e.code = a.employee_code\n            GROUP BY e.code, e.name, e.job ORDER BY e.name\n        \"\"\").fetchall()\n    if not rows:\n        messagebox.showinfo(\"گزارش\", \"اطلاعاتی برای خروجی وجود ندارد.\")\n        return\n    path = filedialog.asksaveasfilename(\n        defaultextension=\".csv\",\n        filetypes=[(\"CSV\", \"*.csv\")], title=\"ذخیره گزارش\")\n    if not path:\n        return\n    with open(path, \"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n        writer = csv.writer(file)\n        writer.writerow([\"کد\", \"نام\", \"سمت\", \"تعداد ورود\", \"تعداد خروج\"])\n        writer.writerows(rows)\n    messagebox.showinfo(\"موفق\", \"فایل گزارش ذخیره شد.\")\n\nroot = Tk()\nroot.withdraw()\nexport_report()\nroot.destroy()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport csv\n\ndef safe_csv_cell(value):\n    text = str(value)\n    if isinstance(value, str) and text.startswith((\"=\", \"+\", \"-\", \"@\", \"\\\\t\", \"\\\\r\")):\n        return \"'\" + text\n    return value\n\nfrom tkinter import Tk, filedialog, messagebox\n\ndef export_report():\n    with managed_connection(\"employees.db\") as db:\n        rows = db.execute(\"\"\"\n            SELECT e.code, e.name, e.job,\n              SUM(CASE WHEN a.event = 'ورود' THEN 1 ELSE 0 END),\n              SUM(CASE WHEN a.event = 'خروج' THEN 1 ELSE 0 END)\n            FROM employees AS e\n            LEFT JOIN attendance AS a ON e.code = a.employee_code\n            GROUP BY e.code, e.name, e.job ORDER BY e.name\n        \"\"\").fetchall()\n    if not rows:\n        messagebox.showinfo(\"گزارش\", \"اطلاعاتی برای خروجی وجود ندارد.\")\n        return\n    path = filedialog.asksaveasfilename(\n        defaultextension=\".csv\",\n        filetypes=[(\"CSV\", \"*.csv\")], title=\"ذخیره گزارش\")\n    if not path:\n        return\n    with open(path, \"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n        writer = csv.writer(file)\n        writer.writerow([\"کد\", \"نام\", \"سمت\", \"تعداد ورود\", \"تعداد خروج\"])\n        writer.writerows([[safe_csv_cell(value) for value in row] for row in rows])\n    messagebox.showinfo(\"موفق\", \"فایل گزارش ذخیره شد.\")\n\nroot = Tk()\nroot.withdraw()\nexport_report()\nroot.destroy()",
     "output": "پنجره انتخاب مسیر باز می‌شود و گزارش با سرستون‌های فارسی در قالب CSV ذخیره می‌شود.",
     "lines": [
       "csv کتابخانه استاندارد نوشتن فایل CSV است.",
@@ -9635,7 +9638,8 @@ const PYTHON_CODE_BANK = [
       "writerow یک ردیف سرستون می‌نویسد.",
       "writerows همه ردیف‌های گزارش را می‌نویسد.",
       "به جدول‌های employees و attendance نیاز دارد و همه رویدادهای ذخیره‌شده را صادر می‌کند.",
-      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ بلوک with خود sqlite3 به‌تنهایی اتصال را نمی‌بندد."
+      "managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در finally اتصال SQLite را می‌بندد؛ بلوک with خود sqlite3 به‌تنهایی اتصال را نمی‌بندد.",
+      "پیش از خروجی CSV، مقدارهای متنی آغازشونده با =، +، - یا @ خنثی می‌شوند تا هنگام بازکردن فایل در صفحه‌گسترده به‌عنوان فرمول اجرا نشوند."
     ],
     "practice": "شرط ماه را به پرس‌وجو اضافه کن تا فقط گزارش یک ماه صادر شود."
   },
