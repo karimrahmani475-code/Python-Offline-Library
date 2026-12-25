@@ -1018,6 +1018,11 @@ python -m pip install --upgrade pip</code></pre>
         <section class="panel attendance-panel">
           <div class="panel-heading"><div><span class="eyebrow">فایل‌های قابل مطالعه بدون اینترنت</span><h2>کدها و راهنماهای پروژه</h2></div><span class="tag">ذخیره‌شده داخل کتابخانه</span></div>
           <p class="muted">هر فایل را انتخاب کن تا محتوای کامل آن همین‌جا نمایش داده شود. برای دیدن کدها به GitHub یا اینترنت نیاز نیست.</p>
+          <div class="attendance-file-search">
+            <label for="attendanceFileSearch">جست‌وجو در فایل‌های همین پروژه</label>
+            <input id="attendanceFileSearch" type="search" placeholder="نام فایل، موضوع یا واژه‌ای از کد را بنویس..." autocomplete="off">
+            <small id="attendanceFileSearchStatus" aria-live="polite">۸ فایل آفلاین آماده مطالعه است.</small>
+          </div>
           <div class="attendance-action-grid">
             <button class="attendance-action-card is-selected" type="button" data-attendance-file="attendance_app.py" aria-pressed="true"><strong>🐍 کد اصلی برنامه</strong><span>رابط گرافیکی، کارمندان، ورود و خروج، SQLite و CSV</span></button>
             <button class="attendance-action-card" type="button" data-attendance-file="face_auth.py" aria-pressed="false"><strong>🧩 ماژول اختیاری چهره</strong><span>کد منبع تأیید یک‌به‌یک چهره</span></button>
