@@ -16,11 +16,13 @@ CONFIDENCE_LIMIT = 65.0
 
 
 def _model_path(employee_code):
+    """تعیین نام فایل الگوی محلی بدون قراردادن کد کارمند در نام فایل."""
     safe_name = hashlib.sha256(employee_code.encode("utf-8")).hexdigest()
     return DATA_DIR / f"{safe_name}.yml"
 
 
 def _capture_samples():
+    """گرفتن نمونه‌های موقت از یک چهره؛ تصویرها در دیسک ذخیره نمی‌شوند."""
     cascade = cv2.CascadeClassifier(str(CASCADE_PATH))
     if cascade.empty():
         raise RuntimeError("فایل تشخیص چهره OpenCV بارگذاری نشد.")
@@ -56,6 +58,7 @@ def _capture_samples():
 
 
 def enroll_employee(employee_code):
+    """ساخت و ذخیره الگوی عددی چهره برای کارمند انتخاب‌شده."""
     samples = _capture_samples()
     recognizer = cv2.face.LBPHFaceRecognizer_create()
     labels = np.ones(len(samples), dtype=np.int32)
@@ -64,6 +67,7 @@ def enroll_employee(employee_code):
 
 
 def verify_employee(employee_code):
+    """مقایسه زنده با الگوی همان کارمند؛ این تابع جست‌وجوی جمعیتی نمی‌کند."""
     model_path = _model_path(employee_code)
     if not model_path.exists():
         raise RuntimeError("برای این کارمند الگوی چهره‌ای ثبت نشده است.")
@@ -99,6 +103,7 @@ def verify_employee(employee_code):
 
 
 def delete_employee(employee_code):
+    """حذف فایل الگوی بیومتریک کارمند از حافظه محلی."""
     path = _model_path(employee_code)
     if path.exists():
         path.unlink()
