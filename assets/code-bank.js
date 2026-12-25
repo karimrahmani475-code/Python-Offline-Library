@@ -2578,6 +2578,112 @@ const PYTHON_CODE_BANK = [
     ],
     "practice": "نمونه را به خواندن employees.csv تبدیل کن؛ اگر سرستون لازم وجود نداشت پیام خطای روشن بده و هیچ ردیفی را وارد نکن."
   }
+  {
+    "id": 356,
+    "cat": "رابط گرافیکی",
+    "title": "ساخت پنجره Tkinter و پایگاه داده SQLite",
+    "level": "متوسط",
+    "goal": "ساخت پنجره ساده و ایجاد خودکار فایل پایگاه داده و جدول افراد.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\n\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS people (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            name TEXT NOT NULL,\n            phone TEXT NOT NULL\n        )\n    \"\"\")\n\nroot = tk.Tk()\nroot.title(\"دفتر ثبت افراد\")\nroot.geometry(\"420x240\")\n\ntk.Label(root, text=\"پایگاه داده آماده است.\", font=(\"Tahoma\", 13)).pack(pady=25)\ntk.Label(root, text=f\"فایل داده: {DB_PATH.name}\").pack()\ntk.Button(root, text=\"بستن\", command=root.destroy).pack(pady=20)\n\nroot.mainloop()",
+    "output": "با اجرای برنامه یک پنجره باز می‌شود و فایل people.db در کنار فایل پایتون ساخته می‌شود.",
+    "lines": [
+      "sqlite3 ابزار داخلی پایتون برای کار با SQLite است و نصب جداگانه نمی‌خواهد.",
+      "tkinter ابزار ساخت رابط گرافیکی دسکتاپ است.",
+      "Path(__file__).with_name مسیر فایل پایگاه داده را در کنار برنامه تعیین می‌کند.",
+      "with sqlite3.connect اتصال را باز می‌کند و پس از پایان بلوک می‌بندد.",
+      "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن می‌سازد.",
+      "id شناسه خودکار هر ردیف است.",
+      "name و phone ستون‌های متنی و اجباری هستند.",
+      "tk.Tk پنجره اصلی را ایجاد می‌کند.",
+      "Label متن را در پنجره نشان می‌دهد.",
+      "Button دکمه بستن پنجره را می‌سازد.",
+      "mainloop چرخه رویدادهای پنجره را فعال نگه می‌دارد."
+    ],
+    "practice": "عنوان پنجره را تغییر بده و یک ستون email به جدول اضافه کن؛ برای پایگاه داده موجود، از دستور ALTER TABLE با بررسی ساختار استفاده کن."
+  },
+  {
+    "id": 357,
+    "cat": "رابط گرافیکی",
+    "title": "فرم ثبت اطلاعات با ذخیره در SQLite",
+    "level": "متوسط",
+    "goal": "گرفتن نام و شماره تماس از فرم و ذخیره امن آن‌ها در پایگاه داده.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import messagebox\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef save_person():\n    name = name_entry.get().strip()\n    phone = phone_entry.get().strip()\n    if not name or not phone:\n        messagebox.showwarning(\"اطلاعات ناقص\", \"نام و شماره تماس را وارد کن.\")\n        return\n    with sqlite3.connect(DB_PATH) as db:\n        db.execute(\"INSERT INTO people (name, phone) VALUES (?, ?)\", (name, phone))\n    name_entry.delete(0, tk.END)\n    phone_entry.delete(0, tk.END)\n    messagebox.showinfo(\"ذخیره شد\", \"اطلاعات با موفقیت ثبت شد.\")\n\nroot = tk.Tk()\nroot.title(\"ثبت افراد\")\nroot.geometry(\"380x260\")\ntk.Label(root, text=\"نام کامل\").pack(pady=(15, 3))\nname_entry = tk.Entry(root, width=35)\nname_entry.pack()\ntk.Label(root, text=\"شماره تماس\").pack(pady=(12, 3))\nphone_entry = tk.Entry(root, width=35)\nphone_entry.pack()\ntk.Button(root, text=\"ذخیره اطلاعات\", command=save_person).pack(pady=20)\nroot.mainloop()",
+    "output": "با واردکردن نام و شماره تماس و فشردن دکمه، پیام «اطلاعات با موفقیت ثبت شد» نمایش داده می‌شود.",
+    "lines": [
+      "تابع save_person هنگام کلیک روی دکمه اجرا می‌شود.",
+      "get متن داخل Entry را می‌خواند.",
+      "strip فاصله‌های ابتدا و انتهای متن را حذف می‌کند.",
+      "اگر یکی از فیلدها خالی باشد، پیام هشدار نمایش داده و تابع متوقف می‌شود.",
+      "INSERT INTO رکورد جدید می‌سازد.",
+      "علامت‌های ? جای پارامترها هستند و داده‌ها جداگانه ارسال می‌شوند؛ این روش از اتصال ناامن متن ورودی به SQL جلوگیری می‌کند.",
+      "پس از ذخیره، ورودی‌ها پاک می‌شوند.",
+      "messagebox نتیجه عملیات را به کاربر اعلام می‌کند."
+    ],
+    "practice": "یک ورودی برای نام بخش اضافه کن و ستون department را نیز در دستور CREATE TABLE و INSERT قرار بده."
+  },
+  {
+    "id": 358,
+    "cat": "رابط گرافیکی",
+    "title": "نمایش رکوردهای SQLite در جدول Treeview",
+    "level": "متوسط",
+    "goal": "خواندن رکوردها از پایگاه داده و نمایش منظم آن‌ها در جدول گرافیکی.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    db.execute(\"INSERT INTO people (name, phone) SELECT 'مینا', '0700000000' WHERE NOT EXISTS (SELECT 1 FROM people)\")\n\ndef load_people():\n    for row_id in table.get_children():\n        table.delete(row_id)\n    with sqlite3.connect(DB_PATH) as db:\n        rows = db.execute(\"SELECT id, name, phone FROM people ORDER BY id DESC\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"فهرست افراد\")\nroot.geometry(\"520x320\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\ntable.heading(\"id\", text=\"شناسه\")\ntable.heading(\"name\", text=\"نام\")\ntable.heading(\"phone\", text=\"شماره تماس\")\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\ntk.Button(root, text=\"بارگذاری دوباره\", command=load_people).pack(pady=8)\nload_people()\nroot.mainloop()",
+    "output": "جدولی با ستون‌های شناسه، نام و شماره تماس نمایش داده می‌شود؛ در پایگاه داده خالی یک ردیف نمونه درج می‌شود.",
+    "lines": [
+      "ttk.Treeview ویجت جدول در Tkinter است.",
+      "columns نام داخلی ستون‌ها را تعیین می‌کند.",
+      "show='headings' ستون درختی پیش‌فرض را پنهان می‌کند.",
+      "heading عنوان قابل مشاهده هر ستون را تنظیم می‌کند.",
+      "get_children شناسه ردیف‌های فعلی جدول را می‌دهد.",
+      "حلقه نخست ردیف‌های قبلی را پاک می‌کند تا داده تکراری نشود.",
+      "SELECT رکوردها را از SQLite می‌خواند.",
+      "fetchall همه نتیجه‌ها را به شکل فهرست برمی‌گرداند.",
+      "insert هر رکورد را به جدول گرافیکی اضافه می‌کند.",
+      "fill='both' و expand=True جدول را با پنجره بزرگ می‌کنند."
+    ],
+    "practice": "یک ستون department به جدول SQLite و Treeview اضافه کن و مقدار آن را نیز در SELECT بخوان."
+  },
+  {
+    "id": 359,
+    "cat": "رابط گرافیکی",
+    "title": "جست‌وجوی زنده نام در برنامه Tkinter و SQLite",
+    "level": "متوسط",
+    "goal": "جست‌وجوی رکوردها بر اساس نام و به‌روزرسانی جدول با نتیجه‌ها.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    db.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\"), (\"سارا\", \"0703\")])\n\ndef search_people(*args):\n    keyword = search_entry.get().strip()\n    with sqlite3.connect(DB_PATH) as db:\n        rows = db.execute(\n            \"SELECT id, name, phone FROM people WHERE name LIKE ? ORDER BY id DESC\",\n            (f\"%{keyword}%\",)\n        ).fetchall()\n    for item in table.get_children():\n        table.delete(item)\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"جست‌وجوی افراد\")\nroot.geometry(\"520x340\")\ntk.Label(root, text=\"نام مورد جست‌وجو:\").pack(pady=(12, 4))\nsearch_entry = tk.Entry(root, width=35)\nsearch_entry.pack()\nsearch_entry.bind(\"<KeyRelease>\", search_people)\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in [(\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")]:\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\nsearch_people()\nroot.mainloop()",
+    "output": "با تایپ بخشی از نام، فقط رکوردهای دارای آن عبارت در جدول باقی می‌مانند.",
+    "lines": [
+      "LIKE برای جست‌وجوی الگو در متن استفاده می‌شود.",
+      "علامت درصد قبل و بعد عبارت یعنی متن می‌تواند در هر جای نام قرار داشته باشد.",
+      "پارامتر جست‌وجو به شکل تاپل تک‌عضوی ارسال می‌شود؛ ویرگول انتهایی مهم است.",
+      "bind رویداد KeyRelease را به تابع جست‌وجو متصل می‌کند.",
+      "*args اجازه می‌دهد تابع اطلاعات رویداد Tkinter را نیز دریافت کند.",
+      "هر بار جدول از نتیجه قبلی پاک و با نتیجه جدید پر می‌شود.",
+      "جست‌وجو با پارامتر SQL انجام می‌شود، نه با چسباندن مستقیم متن کاربر به دستور."
+    ],
+    "practice": "جست‌وجو را طوری گسترش بده که نام یا شماره تماس را بررسی کند؛ از شرط name LIKE ? OR phone LIKE ? استفاده کن."
+  },
+  {
+    "id": 360,
+    "cat": "رابط گرافیکی",
+    "title": "ویرایش و حذف رکورد انتخاب‌شده در Treeview",
+    "level": "حرفه‌ای",
+    "goal": "انتخاب رکورد از جدول، ویرایش اطلاعات و حذف امن آن با تأیید کاربر.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk, messagebox, simpledialog\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef refresh():\n    for item in table.get_children():\n        table.delete(item)\n    with sqlite3.connect(DB_PATH) as db:\n        rows = db.execute(\"SELECT id, name, phone FROM people ORDER BY id DESC\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef selected_id():\n    selected = table.selection()\n    if not selected:\n        messagebox.showwarning(\"انتخاب لازم است\", \"ابتدا یک ردیف را انتخاب کن.\")\n        return None\n    return table.item(selected[0], \"values\")[0]\n\ndef edit_person():\n    person_id = selected_id()\n    if person_id is None:\n        return\n    values = table.item(table.selection()[0], \"values\")\n    new_name = simpledialog.askstring(\"ویرایش نام\", \"نام تازه:\", initialvalue=values[1])\n    if new_name is None:\n        return\n    new_phone = simpledialog.askstring(\"ویرایش تماس\", \"شماره تازه:\", initialvalue=values[2])\n    if new_phone is None:\n        return\n    if not new_name.strip() or not new_phone.strip():\n        messagebox.showwarning(\"ورودی نامعتبر\", \"نام و شماره نباید خالی باشند.\")\n        return\n    with sqlite3.connect(DB_PATH) as db:\n        db.execute(\"UPDATE people SET name = ?, phone = ? WHERE id = ?\", (new_name.strip(), new_phone.strip(), person_id))\n    refresh()\n\ndef delete_person():\n    person_id = selected_id()\n    if person_id is None:\n        return\n    if not messagebox.askyesno(\"تأیید حذف\", \"این رکورد حذف شود؟\"):\n        return\n    with sqlite3.connect(DB_PATH) as db:\n        db.execute(\"DELETE FROM people WHERE id = ?\", (person_id,))\n    refresh()\n\nroot = tk.Tk()\nroot.title(\"مدیریت رکوردها\")\nroot.geometry(\"560x360\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in [(\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")]:\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\nbuttons = tk.Frame(root)\nbuttons.pack(pady=8)\ntk.Button(buttons, text=\"ویرایش\", command=edit_person).pack(side=\"left\", padx=5)\ntk.Button(buttons, text=\"حذف\", command=delete_person).pack(side=\"left\", padx=5)\nrefresh()\nroot.mainloop()",
+    "output": "پس از انتخاب ردیف، دکمه ویرایش امکان تغییر نام و شماره را می‌دهد؛ دکمه حذف قبل از حذف تأیید می‌گیرد.",
+    "lines": [
+      "selection شناسه ردیف انتخاب‌شده در Treeview را برمی‌گرداند.",
+      "اگر هیچ ردیفی انتخاب نشده باشد، پیام هشدار نشان داده می‌شود.",
+      "item اطلاعات ردیف انتخاب‌شده را می‌خواند.",
+      "simpledialog مقدار تازه را از کاربر می‌گیرد.",
+      "اگر کاربر پنجره را لغو کند، مقدار None برمی‌گردد و عملیات متوقف می‌شود.",
+      "UPDATE مقادیر رکوردی با شناسه مشخص را تغییر می‌دهد.",
+      "DELETE رکورد انتخاب‌شده را با شرط شناسه حذف می‌کند.",
+      "پرس‌وجوها از پارامترهای ? استفاده می‌کنند.",
+      "askyesno پیش از حذف تأیید می‌گیرد.",
+      "refresh جدول را پس از هر تغییر دوباره از پایگاه داده می‌خواند."
+    ],
+    "practice": "برای پروژه دفترچه تلفن، فیلد ایمیل را اضافه کن و عملیات ثبت، نمایش، جست‌وجو، ویرایش و حذف را برای آن کامل کن."
+  }
 ];
 
 (()=>{
