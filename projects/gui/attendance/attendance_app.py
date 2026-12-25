@@ -495,7 +495,7 @@ class AttendanceApp(tk.Tk):
         ttk.Label(form, text="نوع مرخصی").grid(row=0, column=0, padx=5, pady=5, sticky="e")
         ttk.Combobox(
             form, textvariable=type_var,
-            values=("استحقاقی", "استعلاجی", "بدون حقوق", "ساعتی", "سایر"),
+            values=("استحقاقی", "استعلاجی", "بدون حقوق", "سایر"),
             state="readonly", width=16
         ).grid(row=0, column=1, padx=5, pady=5)
         ttk.Label(form, text="از تاریخ").grid(row=0, column=2, padx=5, pady=5, sticky="e")
@@ -548,7 +548,7 @@ class AttendanceApp(tk.Tk):
                     raise ValueError("تاریخ آغاز نباید بعد از تاریخ پایان باشد.")
             except ValueError as exc:
                 messagebox.showerror(
-                    "تاریخ نامعتبر", f"تاریخ‌ها را با قالب YYYY-MM-DD وارد کن.\\n{exc}", parent=dialog
+                    "تاریخ نامعتبر", f"تاریخ‌ها را با قالب YYYY-MM-DD وارد کن.\n{exc}", parent=dialog
                 )
                 return
 
