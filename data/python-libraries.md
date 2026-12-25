@@ -40,6 +40,7 @@ python -m pip install --upgrade pip
 | Pydantic | اعتبارسنجی مدل داده | `python -m pip install pydantic` |
 | python-multipart | دریافت آپلود فایل در FastAPI | `python -m pip install python-multipart` |
 | requests | ارسال درخواست HTTP | `python -m pip install requests` |
+| httpx | درخواست HTTP همگام و ناهمگام و تست API | `python -m pip install httpx` |
 | httpx | کلاینت HTTP و تست API | `python -m pip install httpx` |
 
 اجرای فایل `main.py`:
@@ -72,6 +73,7 @@ python -m pip install python-multipart
 | pandas | تحلیل داده و فایل‌های جدولی | `python -m pip install pandas` |
 | Matplotlib | رسم نمودار | `python -m pip install matplotlib` |
 | scikit-learn | یادگیری ماشین کلاسیک | `python -m pip install scikit-learn` |
+| joblib | ذخیره و بارگذاری مدل‌های scikit-learn | `python -m pip install joblib` |
 | opencv-python | پردازش تصویر و ویدیو | `python -m pip install opencv-python` |
 | mediapipe | ابزارهای تشخیص نقاط کلیدی تصویر | `python -m pip install mediapipe` |
 | PyTorch | شبکه‌های عصبی و یادگیری عمیق | `python -m pip install torch torchvision` |
