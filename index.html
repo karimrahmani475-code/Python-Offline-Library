@@ -12,7 +12,7 @@
   
   
   <link rel="stylesheet" href="assets/style.css?v=20261225-21">
-  <link rel="stylesheet" href="assets/offline-assets.css?v=20261225-21">
+  <link rel="stylesheet" href="assets/offline-assets.css?v=20261225-22">
 </head>
 <body>
   <div class="app-shell">
@@ -1015,14 +1015,22 @@ python -m pip install --upgrade pip</code></pre>
           <div><span class="tag">Tkinter · SQLite · Python</span><h2>پروژه‌ای مستقل از درس‌ها و سایر پروژه‌ها</h2><p>تمام فایل‌های این پروژه در پوشه جداگانه قرار دارند. اجرای نسخه پایه به اینترنت و بسته pip اضافی نیاز ندارد.</p></div>
           <div class="attendance-project-icon" aria-hidden="true">✓</div>
         </div>
-        <div class="attendance-action-grid">
-          <a class="attendance-action-card" href="projects/gui/attendance/README_FA.md" target="_blank" rel="noopener"><strong>📘 راهنمای کامل پروژه</strong><span>نصب، اجرا، روش استفاده، پایگاه داده، پشتیبان‌گیری و نکات حریم خصوصی</span></a>
-          <a class="attendance-action-card" href="projects/gui/attendance/attendance_app.py" target="_blank" rel="noopener"><strong>🐍 کد اصلی برنامه</strong><span>رابط گرافیکی، ثبت کارمند، ورود و خروج، SQLite و خروجی CSV</span></a>
-          <a class="attendance-action-card" href="projects/gui/attendance/face_auth.py" target="_blank" rel="noopener"><strong>🧩 ماژول اختیاری چهره</strong><span>کد منبع تأیید یک‌به‌یک چهره؛ فقط پس از رضایت آگاهانه</span></a>
-          <a class="attendance-action-card" href="projects/gui/attendance/PROJECT_STRUCTURE_FA.md" target="_blank" rel="noopener"><strong>🗂️ ساختار و معماری پوشه‌ها</strong><span>وظیفه هر فایل، مسیر داده‌ها و ارتباط اجزای پروژه</span></a>
-          <a class="attendance-action-card" href="projects/gui/attendance/CODE_EXPLANATION_FA.md" target="_blank" rel="noopener"><strong>📝 توضیح کدها به فارسی</strong><span>شرح بخش‌های برنامه، توابع، SQL و جریان اجرای پروژه</span></a>
-          <a class="attendance-action-card" href="projects/gui/attendance/requirements-optional.txt" target="_blank" rel="noopener"><strong>📦 وابستگی‌های اختیاری</strong><span>فهرست بسته‌های لازم برای فعال‌کردن قابلیت چهره</span></a>
-        </div>
+        <section class="panel attendance-panel">
+          <div class="panel-heading"><div><span class="eyebrow">فایل‌های قابل مطالعه بدون اینترنت</span><h2>کدها و راهنماهای پروژه</h2></div><span class="tag">ذخیره‌شده داخل کتابخانه</span></div>
+          <p class="muted">هر فایل را انتخاب کن تا محتوای کامل آن همین‌جا نمایش داده شود. برای دیدن کدها به GitHub یا اینترنت نیاز نیست.</p>
+          <div class="attendance-action-grid">
+            <button class="attendance-action-card is-selected" type="button" data-attendance-file="attendance_app.py" aria-pressed="true"><strong>🐍 کد اصلی برنامه</strong><span>رابط گرافیکی، کارمندان، ورود و خروج، SQLite و CSV</span></button>
+            <button class="attendance-action-card" type="button" data-attendance-file="face_auth.py" aria-pressed="false"><strong>🧩 ماژول اختیاری چهره</strong><span>کد منبع تأیید یک‌به‌یک چهره</span></button>
+            <button class="attendance-action-card" type="button" data-attendance-file="README_FA.md" aria-pressed="false"><strong>📘 راهنمای کامل فارسی</strong><span>نصب، اجرا، استفاده و حالت آفلاین</span></button>
+            <button class="attendance-action-card" type="button" data-attendance-file="PROJECT_STRUCTURE_FA.md" aria-pressed="false"><strong>🗂️ ساختار پوشه‌ها</strong><span>وظیفه فایل‌ها و معماری پروژه</span></button>
+            <button class="attendance-action-card" type="button" data-attendance-file="CODE_EXPLANATION_FA.md" aria-pressed="false"><strong>📝 توضیح کدها</strong><span>شرح فارسی بخش‌ها و توابع</span></button>
+            <button class="attendance-action-card" type="button" data-attendance-file="requirements-optional.txt" aria-pressed="false"><strong>📦 وابستگی‌ها</strong><span>فهرست بسته‌های اختیاری چهره</span></button>
+          </div>
+          <div id="attendanceCodeViewer" class="attendance-code-viewer">
+            <div class="attendance-code-toolbar"><strong data-file-title>کد اصلی برنامه</strong><div><button class="secondary-button" type="button" data-copy-code>کپی کد</button><button class="secondary-button" type="button" data-download-code>ذخیره فایل</button></div></div>
+            <pre class="attendance-code-content" dir="ltr"><code></code></pre>
+          </div>
+        </section>
         <section class="panel attendance-panel">
           <div class="panel-heading"><div><span class="eyebrow">ساختار پوشه‌ها</span><h2>نقشه فایل‌های پروژه</h2></div><span class="tag">پوشه مستقل</span></div>
           <pre class="attendance-tree"><code>projects/
@@ -1158,7 +1166,8 @@ python -m pip install --upgrade pip</code></pre>
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="assets/app.js?v=20261225-21"></script>
+  <script src="assets/app.js?v=20261225-22"></script>
+  <script src="assets/attendance-library.js?v=20261225-22"></script>
   <script src="assets/libraries.js?v=20261225-20"></script>
   <script src="assets/code-bank.js?v=20261223-17"></script>
   <script src="assets/practice-tasks.js?v=20261223-10"></script>
