@@ -10,7 +10,7 @@ from contextlib import contextmanager
 import tkinter as tk
 from datetime import datetime, date
 from pathlib import Path
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox, filedialog, simpledialog
 
 APP_DIR = Path(__file__).resolve().parent
 DATA_DIR = APP_DIR / "data"
@@ -190,6 +190,41 @@ class AttendanceApp(tk.Tk):
                 notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL,
                 FOREIGN KEY(order_id) REFERENCES orders(id)
             )""")
+
+            db.execute("""CREATE TABLE IF NOT EXISTS workshop_tools (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                tool_code TEXT NOT NULL UNIQUE,
+                tool_name TEXT NOT NULL,
+                category TEXT NOT NULL DEFAULT '',
+                total_quantity REAL NOT NULL CHECK(total_quantity > 0),
+                unit TEXT NOT NULL DEFAULT 'عدد',
+                notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS tool_assignments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                tool_id INTEGER NOT NULL,
+                employee_id INTEGER NOT NULL,
+                assigned_quantity REAL NOT NULL CHECK(assigned_quantity > 0),
+                returned_quantity REAL NOT NULL DEFAULT 0 CHECK(returned_quantity >= 0),
+                assigned_date TEXT NOT NULL,
+                due_date TEXT NOT NULL DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'نزد کارمند',
+                notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY(tool_id) REFERENCES workshop_tools(id),
+                FOREIGN KEY(employee_id) REFERENCES employees(id)
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS tool_assignment_returns (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                assignment_id INTEGER NOT NULL,
+                return_quantity REAL NOT NULL CHECK(return_quantity > 0),
+                return_date TEXT NOT NULL,
+                notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                FOREIGN KEY(assignment_id) REFERENCES tool_assignments(id)
+            )""")
+
             db.execute("""CREATE TABLE IF NOT EXISTS production_steps (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL,
                 step_name TEXT NOT NULL, assigned_to TEXT NOT NULL DEFAULT '',
@@ -251,6 +286,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="مدیریت مالی", command=self.manage_finance).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت انبار", command=self.manage_inventory).pack(side="left", padx=4)
         ttk.Button(action_row, text="مشتریان و سفارش‌ها", command=self.manage_customers_orders).pack(side="left", padx=4)
+        ttk.Button(action_row, text="ابزارهای کارگاه", command=self.manage_workshop_tools).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -1946,6 +1982,253 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions,text="به‌روزرسانی",command=refresh).pack(side="right",padx=4)
         ttk.Button(actions,text="بستن",command=dialog.destroy).pack(side="left",padx=4)
         load_items(); refresh()
+
+
+    # مدیریت مستقل ابزارهای بادوام کارگاه؛ جدا از مواد مصرفی انبار.
+    def manage_workshop_tools(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("مدیریت ابزارهای کارگاه")
+        dialog.geometry("1120x720")
+        dialog.minsize(900, 600)
+        dialog.transient(self)
+
+        tabs = ttk.Notebook(dialog)
+        tools_tab = ttk.Frame(tabs, padding=10)
+        assign_tab = ttk.Frame(tabs, padding=10)
+        report_tab = ttk.Frame(tabs, padding=10)
+        tabs.add(tools_tab, text="تعریف ابزار")
+        tabs.add(assign_tab, text="تحویل و بازگشت")
+        tabs.add(report_tab, text="گزارش ابزارها")
+        tabs.pack(fill="both", expand=True, padx=10, pady=10)
+
+        tool_code_var, tool_name_var = tk.StringVar(), tk.StringVar()
+        category_var, total_var = tk.StringVar(), tk.StringVar(value="1")
+        unit_var, tool_notes_var = tk.StringVar(value="عدد"), tk.StringVar()
+        form = ttk.LabelFrame(tools_tab, text="ثبت ابزار جدید", padding=10)
+        form.pack(fill="x", pady=(0, 10))
+        fields = (("کد یکتای ابزار", tool_code_var), ("نام ابزار", tool_name_var),
+                  ("دسته‌بندی", category_var), ("تعداد کل", total_var),
+                  ("واحد", unit_var), ("یادداشت", tool_notes_var))
+        for index, (label, variable) in enumerate(fields):
+            box = ttk.Frame(form)
+            box.grid(row=0, column=index, padx=4, sticky="ew")
+            ttk.Label(box, text=label).pack(anchor="e")
+            ttk.Entry(box, textvariable=variable, justify="right", width=16).pack(fill="x")
+            form.columnconfigure(index, weight=1)
+
+        tool_tree = self._make_tree(tools_tab,
+            ("code", "name", "category", "total", "assigned", "available", "unit"),
+            ("کد", "نام ابزار", "دسته", "کل", "نزد کارمندان", "موجود", "واحد"),
+            (90, 180, 120, 75, 110, 75, 65))
+
+        employee_map, tool_map = {}, {}
+        employee_var, tool_var = tk.StringVar(), tk.StringVar()
+        quantity_var, due_var, assignment_notes_var = tk.StringVar(value="1"), tk.StringVar(), tk.StringVar()
+        assign_form = ttk.LabelFrame(assign_tab, text="تحویل ابزار به کارمند فعال", padding=10)
+        assign_form.pack(fill="x", pady=(0, 10))
+        for index, (label, variable) in enumerate((
+            ("ابزار", tool_var), ("کارمند", employee_var),
+            ("تعداد", quantity_var), ("موعد بازگشت YYYY-MM-DD", due_var),
+            ("یادداشت", assignment_notes_var)
+        )):
+            box = ttk.Frame(assign_form)
+            box.grid(row=0, column=index, padx=4, sticky="ew")
+            ttk.Label(box, text=label).pack(anchor="e")
+            if index < 2:
+                widget = ttk.Combobox(box, textvariable=variable, state="readonly", width=20)
+            else:
+                widget = ttk.Entry(box, textvariable=variable, justify="right", width=18)
+            widget.pack(fill="x")
+            assign_form.columnconfigure(index, weight=1)
+
+        assignment_tree = self._make_tree(assign_tab,
+            ("id", "tool", "employee", "assigned", "returned", "remaining", "date", "due", "status"),
+            ("شناسه", "ابزار", "کارمند", "تحویلی", "برگشتی", "نزد کارمند", "تاریخ تحویل", "موعد", "وضعیت"),
+            (55, 140, 140, 70, 70, 85, 100, 100, 100))
+
+        report_search = tk.StringVar()
+        report_bar = ttk.Frame(report_tab)
+        report_bar.pack(fill="x", pady=(0, 8))
+        ttk.Label(report_bar, text="جست‌وجو در ابزار، کارمند یا کد").pack(side="right", padx=5)
+        ttk.Entry(report_bar, textvariable=report_search, justify="right", width=32).pack(side="right")
+        report_tree = self._make_tree(report_tab,
+            ("tool", "code", "employee", "remaining", "due", "status"),
+            ("ابزار", "کد ابزار", "کارمند", "نزد کارمند", "موعد بازگشت", "وضعیت"),
+            (180, 100, 180, 100, 120, 110))
+        report_status = ttk.Label(report_tab, text="")
+        report_status.pack(anchor="e", pady=5)
+
+        def refresh_tools():
+            with self._connect() as db:
+                rows = db.execute("""SELECT t.id,t.tool_code,t.tool_name,t.category,t.total_quantity,t.unit,
+                    COALESCE(SUM(a.assigned_quantity-a.returned_quantity),0) assigned
+                    FROM workshop_tools t LEFT JOIN tool_assignments a ON a.tool_id=t.id
+                    GROUP BY t.id ORDER BY t.tool_name""").fetchall()
+            for node in tool_tree.get_children(): tool_tree.delete(node)
+            tool_map.clear()
+            choices=[]
+            for row in rows:
+                available=float(row["total_quantity"])-float(row["assigned"])
+                label=f'{row["tool_code"]} | {row["tool_name"]}'
+                tool_map[label]=row["id"]; choices.append(label)
+                tool_tree.insert("", "end", iid=str(row["id"]), values=(
+                    row["tool_code"],row["tool_name"],row["category"],
+                    f'{row["total_quantity"]:g}',f'{row["assigned"]:g}',
+                    f'{available:g}',row["unit"]))
+            tool_var.set(tool_var.get() if tool_var.get() in choices else (choices[0] if choices else ""))
+
+        def refresh_employees_for_tools():
+            with self._connect() as db:
+                rows=db.execute("SELECT id,employee_code,full_name FROM employees WHERE active=1 ORDER BY full_name").fetchall()
+            employee_map.clear(); choices=[]
+            for row in rows:
+                label=f'{row["employee_code"]} | {row["full_name"]}'
+                employee_map[label]=row["id"]; choices.append(label)
+            employee_box["values"]=choices
+            if employee_var.get() not in choices: employee_var.set(choices[0] if choices else "")
+
+        def refresh_assignments():
+            with self._connect() as db:
+                rows=db.execute("""SELECT a.*,t.tool_name,e.full_name,
+                    a.assigned_quantity-a.returned_quantity remaining
+                    FROM tool_assignments a JOIN workshop_tools t ON t.id=a.tool_id
+                    JOIN employees e ON e.id=a.employee_id
+                    WHERE a.returned_quantity<a.assigned_quantity ORDER BY a.assigned_date DESC,a.id DESC""").fetchall()
+            for node in assignment_tree.get_children(): assignment_tree.delete(node)
+            for row in rows:
+                assignment_tree.insert("","end",iid=str(row["id"]),values=(
+                    row["id"],row["tool_name"],row["full_name"],f'{row["assigned_quantity"]:g}',
+                    f'{row["returned_quantity"]:g}',f'{row["remaining"]:g}',row["assigned_date"],
+                    row["due_date"],row["status"]))
+
+        def refresh_report():
+            query=report_search.get().strip()
+            with self._connect() as db:
+                rows=db.execute("""SELECT t.tool_name,t.tool_code,e.full_name,
+                    a.assigned_quantity-a.returned_quantity remaining,a.due_date,a.status
+                    FROM tool_assignments a JOIN workshop_tools t ON t.id=a.tool_id
+                    JOIN employees e ON e.id=a.employee_id
+                    WHERE a.returned_quantity<a.assigned_quantity
+                    AND (t.tool_name LIKE ? OR t.tool_code LIKE ? OR e.full_name LIKE ?)
+                    ORDER BY CASE WHEN a.due_date<>'' AND a.due_date<? THEN 0 ELSE 1 END,a.due_date""",
+                    (f"%{query}%",f"%{query}%",f"%{query}%",date.today().isoformat())).fetchall()
+            for node in report_tree.get_children(): report_tree.delete(node)
+            overdue=0
+            for row in rows:
+                late=bool(row["due_date"] and row["due_date"]<date.today().isoformat())
+                overdue+=int(late)
+                report_tree.insert("","end",values=(row["tool_name"],row["tool_code"],row["full_name"],
+                    f'{row["remaining"]:g}',row["due_date"],"دیرکرد" if late else "نزد کارمند"))
+            report_status.config(text=f"تعداد ردیف‌ها: {len(rows)} | موارد دارای دیرکرد: {overdue}")
+
+        def refresh_all_tools():
+            refresh_tools(); refresh_employees_for_tools(); refresh_assignments(); refresh_report()
+
+        def add_tool():
+            code,name=tool_code_var.get().strip(),tool_name_var.get().strip()
+            if not code or not name:
+                messagebox.showwarning("اطلاعات ناقص","کد و نام ابزار را وارد کن.",parent=dialog); return
+            try:
+                total=float(total_var.get().strip().replace(",",""))
+                if total<=0: raise ValueError("تعداد کل باید بیشتر از صفر باشد.")
+            except ValueError as err:
+                messagebox.showerror("تعداد نامعتبر",str(err),parent=dialog); return
+            try:
+                with self._connect() as db:
+                    db.execute("""INSERT INTO workshop_tools(tool_code,tool_name,category,total_quantity,unit,notes,created_at)
+                        VALUES(?,?,?,?,?,?,?)""",(code,name,category_var.get().strip(),total,
+                        unit_var.get().strip() or "عدد",tool_notes_var.get().strip(),datetime.now().isoformat(timespec="seconds")))
+            except sqlite3.IntegrityError:
+                messagebox.showerror("کد تکراری","این کد ابزار قبلاً ثبت شده است.",parent=dialog); return
+            for variable in (tool_code_var,tool_name_var,category_var,tool_notes_var): variable.set("")
+            total_var.set("1"); refresh_all_tools()
+
+        def assign_tool():
+            tool_id=tool_map.get(tool_var.get()); employee_id=employee_map.get(employee_var.get())
+            if tool_id is None or employee_id is None:
+                messagebox.showwarning("انتخاب لازم است","ابزار و کارمند فعال را انتخاب کن.",parent=dialog); return
+            try:
+                amount=float(quantity_var.get().strip().replace(",",""))
+                if amount<=0: raise ValueError("تعداد تحویل باید بیشتر از صفر باشد.")
+                due=due_var.get().strip()
+                if due: date.fromisoformat(due)
+            except ValueError as err:
+                messagebox.showerror("مقدار یا تاریخ نامعتبر",str(err),parent=dialog); return
+            with self._connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                tool=db.execute("""SELECT t.total_quantity-COALESCE(SUM(a.assigned_quantity-a.returned_quantity),0) available
+                    FROM workshop_tools t LEFT JOIN tool_assignments a ON a.tool_id=t.id
+                    WHERE t.id=? GROUP BY t.id""",(tool_id,)).fetchone()
+                if not tool or amount>float(tool["available"]):
+                    messagebox.showerror("موجودی ناکافی",f"مقدار قابل تحویل: {float(tool['available']) if tool else 0:g}",parent=dialog); return
+                db.execute("""INSERT INTO tool_assignments(tool_id,employee_id,assigned_quantity,returned_quantity,
+                    assigned_date,due_date,status,notes,created_at) VALUES(?,?,?,0,?,?,'نزد کارمند',?,?)""",
+                    (tool_id,employee_id,amount,date.today().isoformat(),due,assignment_notes_var.get().strip(),
+                    datetime.now().isoformat(timespec="seconds")))
+            quantity_var.set("1"); assignment_notes_var.set(""); refresh_all_tools()
+
+        def return_tool():
+            selected=assignment_tree.selection()
+            if not selected:
+                messagebox.showwarning("انتخاب تحویل","یک ردیف تحویل باز را انتخاب کن.",parent=dialog); return
+            assignment_id=int(selected[0])
+            amount_text=simpledialog.askstring("بازگشت ابزار","چه تعداد ابزار بازگردانده شد؟",parent=dialog)
+            if amount_text is None: return
+            try:
+                amount=float(amount_text.strip().replace(",",""))
+                if amount<=0: raise ValueError("تعداد بازگشت باید بیشتر از صفر باشد.")
+            except ValueError as err:
+                messagebox.showerror("تعداد نامعتبر",str(err),parent=dialog); return
+            with self._connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                row=db.execute("SELECT assigned_quantity,returned_quantity FROM tool_assignments WHERE id=?",
+                    (assignment_id,)).fetchone()
+                if not row: return
+                remaining=float(row["assigned_quantity"])-float(row["returned_quantity"])
+                if amount>remaining:
+                    messagebox.showerror("تعداد بیش از حد",f"حداکثر مقدار قابل بازگشت: {remaining:g}",parent=dialog); return
+                returned_on=date.today().isoformat()
+                db.execute("""INSERT INTO tool_assignment_returns(assignment_id,return_quantity,return_date,notes,created_at)
+                    VALUES(?,?,?,'',?)""",(assignment_id,amount,returned_on,datetime.now().isoformat(timespec="seconds")))
+                new_returned=float(row["returned_quantity"])+amount
+                status="برگشت داده شده" if new_returned>=float(row["assigned_quantity"]) else "بازگشت جزئی"
+                db.execute("UPDATE tool_assignments SET returned_quantity=?,status=? WHERE id=?",
+                    (new_returned,status,assignment_id))
+            refresh_all_tools()
+
+        def export_tools_report():
+            path=filedialog.asksaveasfilename(parent=dialog,title="ذخیره گزارش ابزارهای نزد کارمندان",
+                defaultextension=".csv",filetypes=[("CSV","*.csv")])
+            if not path: return
+            with self._connect() as db:
+                rows=db.execute("""SELECT t.tool_code,t.tool_name,e.employee_code,e.full_name,
+                    a.assigned_quantity,a.returned_quantity,a.assigned_quantity-a.returned_quantity remaining,
+                    a.assigned_date,a.due_date,a.status
+                    FROM tool_assignments a JOIN workshop_tools t ON t.id=a.tool_id
+                    JOIN employees e ON e.id=a.employee_id
+                    WHERE a.returned_quantity<a.assigned_quantity ORDER BY a.due_date""").fetchall()
+            with open(path,"w",newline="",encoding="utf-8-sig") as output:
+                writer=csv.writer(output)
+                writer.writerow(["کد ابزار","نام ابزار","کد کارمند","نام کارمند","تحویلی","برگشتی","نزد کارمند","تاریخ تحویل","موعد بازگشت","وضعیت"])
+                for row in rows: writer.writerow([row[key] for key in ("tool_code","tool_name","employee_code","full_name",
+                    "assigned_quantity","returned_quantity","remaining","assigned_date","due_date","status")])
+            messagebox.showinfo("گزارش آماده شد",f"فایل CSV ذخیره شد:\n{path}",parent=dialog)
+
+        actions=ttk.Frame(tools_tab); actions.pack(fill="x",pady=8)
+        ttk.Button(actions,text="ثبت ابزار",command=add_tool).pack(side="right",padx=4)
+        ttk.Button(actions,text="به‌روزرسانی",command=refresh_all_tools).pack(side="right",padx=4)
+        assign_actions=ttk.Frame(assign_tab); assign_actions.pack(fill="x",pady=8)
+        ttk.Button(assign_actions,text="ثبت تحویل ابزار",command=assign_tool).pack(side="right",padx=4)
+        ttk.Button(assign_actions,text="ثبت بازگشت / بازگشت جزئی",command=return_tool).pack(side="right",padx=4)
+        ttk.Button(assign_actions,text="به‌روزرسانی",command=refresh_all_tools).pack(side="right",padx=4)
+        report_actions=ttk.Frame(report_tab); report_actions.pack(fill="x",pady=8)
+        ttk.Button(report_actions,text="خروجی CSV",command=export_tools_report).pack(side="right",padx=4)
+        ttk.Button(report_actions,text="به‌روزرسانی",command=refresh_all_tools).pack(side="right",padx=4)
+        report_search.trace_add("write",lambda *_:refresh_report())
+        # مرجع کمبوباکس کارمند برای به‌روزرسانی فهرست فعال‌ها
+        employee_box=next(child for child in assign_form.winfo_children()[1].winfo_children()
+                          if isinstance(child,ttk.Combobox))
+        refresh_all_tools()
 
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
