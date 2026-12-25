@@ -65,6 +65,50 @@ else:
 
 ---
 
+### خروجی نمونه
+```text
+عدد اول: 12
+عملگر (+ - * /): *
+عدد دوم: 3
+نتیجه: 36.0
+```
+
+### الگوریتم و English Pseudocode
+۱. چهار تابع محاسباتی را تعریف کن.
+۲. دو عدد و عملگر را دریافت کن.
+۳. تابع مربوط به عملگر را فراخوانی کن.
+۴. اگر تقسیم بر صفر بود پیام مناسب نشان بده.
+
+```text
+START
+DEFINE add, subtract, multiply, divide
+INPUT first, operator, second
+SELECT function by operator
+CALL selected function
+IF result is None
+    DISPLAY division error
+ELSE
+    DISPLAY result
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف تابع‌های محاسباتی]
+ B --> C[دریافت دو عدد و عملگر]
+ C --> D{انتخاب عملگر}
+ D --> E[فراخوانی تابع مناسب]
+ E --> F{نتیجه None است؟}
+ F -- بله --> G[نمایش خطای تقسیم]
+ F -- خیر --> H[نمایش نتیجه]
+ G --> I([پایان])
+ H --> I
+```
+
+---
+
 ## پروژهٔ ۰۱۲: اعتبارسنجی نام کاربری
 **شناسه:** PY-012 | **سطح:** مقدماتی | **فایل:** `project_012.py`
 
@@ -109,6 +153,45 @@ print(message)
 
 ---
 
+### خروجی نمونه
+```text
+نام کاربری: student_01
+نام کاربری معتبر است.
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+INPUT username
+REMOVE leading and trailing spaces
+IF length is less than 4
+    RETURN invalid
+REMOVE underscores temporarily
+CHECK remaining characters are alphanumeric ASCII
+IF valid
+    DISPLAY accepted
+ELSE
+    DISPLAY rejected
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت و پاک‌سازی نام]
+ B --> C{طول حداقل ۴ است؟}
+ C -- خیر --> D[نمایش نام کوتاه]
+ C -- بله --> E{فقط نویسه مجاز است؟}
+ E -- بله --> F[نمایش معتبر]
+ E -- خیر --> G[نمایش نامعتبر]
+ D --> H([پایان])
+ F --> H
+ G --> H
+```
+
+---
+
 ## پروژهٔ ۰۱۳: شمارش واژه‌های یک متن
 **شناسه:** PY-013 | **سطح:** مقدماتی | **فایل:** `project_013.py`
 
@@ -143,6 +226,39 @@ print("تعداد خط‌ها:", result["lines"])
 
 ### تمرین
 تعداد دفعات تکرار یک واژهٔ انتخابی را نیز محاسبه کن. برای جست‌وجوی ساده می‌توانی متن را با `lower()` یکسان‌سازی کنی.
+
+---
+
+### خروجی نمونه
+```text
+متن را وارد کن: Python is fun
+تعداد نویسه‌ها: 13
+تعداد واژه‌ها: 3
+تعداد خط‌ها: 1
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+INPUT text
+SPLIT text into words
+SPLIT text into lines
+COUNT characters, words and lines
+STORE counts in a dictionary
+DISPLAY each count
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت متن]
+ B --> C[تقسیم به واژه و خط]
+ C --> D[شمارش نویسه‌ها]
+ D --> E[ساخت دیکشنری نتیجه]
+ E --> F[نمایش گزارش]
+ F --> G([پایان])
+```
 
 ---
 
@@ -209,6 +325,61 @@ while True:
 
 ---
 
+### خروجی نمونه
+```text
+1) افزودن یادداشت
+2) نمایش یادداشت‌ها
+3) خروج
+انتخاب: 1
+یادداشت: تمرین پایتون
+یادداشت ذخیره شد.
+```
+هنگام نمایش، یادداشت همراه تاریخ و ساعت ثبت‌شده نشان داده می‌شود؛ مقدار زمان در هر اجرا متفاوت است.
+
+### الگوریتم و English Pseudocode
+```text
+START
+SET notes_file path
+REPEAT
+    DISPLAY menu
+    INPUT choice
+    IF choice is add
+        INPUT note
+        IF note is not empty
+            ADD timestamp and note to file
+        END IF
+    ELSE IF choice is show
+        IF file exists
+            READ and DISPLAY notes
+        ELSE
+            DISPLAY empty message
+        END IF
+    ELSE IF choice is exit
+        EXIT LOOP
+    ELSE
+        DISPLAY invalid choice
+    END IF
+END REPEAT
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[نمایش منو]
+ B --> C[دریافت انتخاب]
+ C --> D{انتخاب چیست؟}
+ D -- افزودن --> E[دریافت و ذخیره یادداشت]
+ D -- نمایش --> F[خواندن و نمایش فایل]
+ D -- خروج --> G([پایان])
+ D -- نامعتبر --> H[نمایش پیام]
+ E --> B
+ F --> B
+ H --> B
+```
+
+---
+
 ## پروژهٔ ۰۱۵: ذخیره و بازیابی تنظیمات با JSON
 **شناسه:** PY-015 | **سطح:** مقدماتی تا متوسط | **فایل:** `project_015.py`
 
@@ -264,6 +435,57 @@ print("تنظیمات ذخیره شد.")
 
 ---
 
+### خروجی نمونه
+```text
+تنظیمات فعلی: {'display_name': 'دانشجو', 'language': 'fa'}
+نام نمایشی جدید (خالی برای بدون تغییر): Mina
+تنظیمات ذخیره شد.
+```
+پس از اجرای دوباره، فایل JSON نام Mina را نگه می‌دارد.
+
+### الگوریتم و English Pseudocode
+```text
+START
+IF settings file exists
+    TRY to read JSON
+    IF JSON is invalid
+        USE default settings
+    END IF
+ELSE
+    USE default settings
+END IF
+DISPLAY current settings
+INPUT new display name
+IF input is not empty
+    UPDATE display name
+END IF
+WRITE settings as JSON
+DISPLAY saved message
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B{فایل تنظیمات وجود دارد؟}
+ B -- خیر --> C[تنظیمات پیش‌فرض]
+ B -- بله --> D[خواندن JSON]
+ D --> E{JSON معتبر است؟}
+ E -- خیر --> C
+ E -- بله --> F[تنظیمات خوانده‌شده]
+ C --> G[نمایش تنظیمات]
+ F --> G
+ G --> H[دریافت نام جدید]
+ H --> I{نام خالی نیست؟}
+ I -- بله --> J[به‌روزرسانی نام]
+ I -- خیر --> K[حفظ نام قبلی]
+ J --> L[ذخیره JSON]
+ K --> L
+ L --> M([پایان])
+```
+
+---
+
 ## پروژهٔ ۰۱۶: پشتیبان‌گیری از فایل متنی
 **شناسه:** PY-016 | **سطح:** متوسط | **فایل:** `project_016.py`
 
@@ -304,6 +526,44 @@ else:
 
 ---
 
+### خروجی نمونه
+```text
+نسخهٔ پشتیبان ساخته شد: backups/my_notes_20261225_101530.txt
+```
+نام فایل بر اساس زمان اجرای واقعی ساخته می‌شود و ممکن است متفاوت باشد.
+
+### الگوریتم و English Pseudocode
+```text
+START
+SET source file
+IF source does not exist
+    DISPLAY missing-file message
+ELSE
+    CREATE backup folder if needed
+    GENERATE timestamp
+    SET destination path
+    COPY source to destination
+    DISPLAY backup path
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعیین فایل اصلی]
+ B --> C{فایل وجود دارد؟}
+ C -- خیر --> D[نمایش فایل پیدا نشد]
+ C -- بله --> E[ساخت پوشه پشتیبان]
+ E --> F[ساخت نام یکتا با زمان]
+ F --> G[کپی فایل]
+ G --> H[نمایش مسیر نسخه پشتیبان]
+ D --> I([پایان])
+ H --> I
+```
+
+---
+
 ## پروژهٔ ۰۱۷: مدیریت خطا در ورودی عددی
 **شناسه:** PY-017 | **سطح:** مقدماتی تا متوسط | **فایل:** `project_017.py`
 
@@ -338,6 +598,45 @@ print("دو برابر عدد:", number * 2)
 
 ### تمرین
 تابعی بنویس که فقط عدد صحیح مثبت را بپذیرد.
+
+---
+
+### خروجی نمونه
+```text
+یک عدد وارد کن: abc
+ورودی معتبر نیست؛ نمونه‌ای مانند 12 یا 3.5 وارد کن.
+یک عدد وارد کن: 4.5
+عدد دریافت‌شده: 4.5
+دو برابر عدد: 9.0
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+REPEAT
+    INPUT raw_value
+    TRY to convert raw_value to float
+    IF conversion succeeds
+        RETURN number
+    ELSE
+        DISPLAY input error
+    END IF
+UNTIL valid number
+DISPLAY number and its double
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت متن]
+ B --> C{تبدیل به عدد موفق است؟}
+ C -- خیر --> D[نمایش خطا]
+ D --> B
+ C -- بله --> E[محاسبه دو برابر]
+ E --> F[نمایش نتیجه]
+ F --> G([پایان])
+```
 
 ---
 
@@ -385,6 +684,40 @@ python project_018.py
 
 ### تمرین
 تابع تبدیل سانتی‌متر به متر و متر به سانتی‌متر اضافه کن.
+
+---
+
+### خروجی نمونه
+```text
+مسافت به کیلومتر: 5
+وزن به کیلوگرم: 2
+مایل: 3.107
+کیلومتر از مایل: 16.093
+گرم: 2000.0
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+IMPORT conversion functions
+INPUT distance in kilometers
+INPUT weight in kilograms
+CONVERT kilometers to miles
+CONVERT 10 miles to kilometers
+CONVERT kilograms to grams
+DISPLAY converted values
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[واردکردن توابع از ماژول]
+ B --> C[دریافت مسافت و وزن]
+ C --> D[اجرای تابع‌های تبدیل]
+ D --> E[گردکردن و نمایش نتیجه]
+ E --> F([پایان])
+```
 
 ---
 
@@ -444,6 +777,64 @@ print("فایل ذخیره‌شده:", csv_file.resolve())
 
 ### تمرین
 بخش خواندن فایل CSV را اضافه کن و رکوردهای قبلی را در ترمینال نمایش بده.
+
+---
+
+### خروجی نمونه
+```text
+نام (برای پایان خالی بگذار): Mina
+نمره از 100: 80
+نام (برای پایان خالی بگذار):
+تعداد رکوردها: 1
+میانگین: 80.0
+فایل ذخیره‌شده: .../scores.csv
+```
+مسیر کامل فایل به پوشه اجرای برنامه بستگی دارد.
+
+### الگوریتم و English Pseudocode
+```text
+START
+CREATE empty records list
+REPEAT
+    INPUT name
+    IF name is empty
+        EXIT LOOP
+    END IF
+    TRY to read score
+    IF score is between 0 and 100
+        ADD record
+    ELSE
+        DISPLAY validation error
+    END IF
+END REPEAT
+WRITE CSV header and records
+IF records are not empty
+    CALCULATE and DISPLAY average
+ELSE
+    DISPLAY no-record message
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت فهرست رکوردها]
+ B --> C[دریافت نام]
+ C --> D{نام خالی است؟}
+ D -- بله --> H[نوشتن فایل CSV]
+ D -- خیر --> E[دریافت و بررسی نمره]
+ E --> F{نمره معتبر است؟}
+ F -- خیر --> C
+ F -- بله --> G[افزودن رکورد]
+ G --> C
+ H --> I{رکورد وجود دارد؟}
+ I -- بله --> J[محاسبه میانگین]
+ I -- خیر --> K[نمایش نبود رکورد]
+ J --> L[نمایش گزارش]
+ K --> L
+ L --> M([پایان])
+```
 
 ---
 
@@ -519,6 +910,60 @@ print("نتیجه در quiz_result.json ذخیره شد.")
 ۱. برای هر پاسخ، توضیح کوتاه نمایش بده.  
 ۲. پرسش‌ها را از فایل JSON بخوان.  
 ۳. چند آزمون و تاریخ اجرای آن‌ها را در یک فایل تاریخچه نگه‌داری کن.
+
+---
+
+### خروجی نمونه
+```text
+سؤال 1: کدام دستور متن را نمایش می‌دهد؟
+1) input
+2) print
+3) len
+4) type
+شماره پاسخ: 2
+درست!
+...
+نتیجه: 3 از 3
+درصد: 100.0
+نتیجه در quiz_result.json ذخیره شد.
+```
+
+### الگوریتم و English Pseudocode
+```text
+START
+PREPARE questions and correct answers
+SET score = 0
+FOR each question
+    DISPLAY question and options
+    INPUT choice
+    IF choice matches answer
+        INCREASE score
+    ELSE
+        DISPLAY correct answer
+    END IF
+END FOR
+CALCULATE percentage
+SAVE result as JSON
+DISPLAY score and percentage
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[آماده‌سازی پرسش‌ها و نمره صفر]
+ B --> C[نمایش پرسش و گزینه‌ها]
+ C --> D[دریافت پاسخ]
+ D --> E{پاسخ درست است؟}
+ E -- بله --> F[افزایش نمره]
+ E -- خیر --> G[نمایش پاسخ صحیح]
+ F --> H{پرسش دیگری مانده؟}
+ G --> H
+ H -- بله --> C
+ H -- خیر --> I[محاسبه درصد]
+ I --> J[ذخیره JSON و نمایش نتیجه]
+ J --> K([پایان])
+```
 
 ---
 
