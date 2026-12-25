@@ -2460,6 +2460,123 @@ const PYTHON_CODE_BANK = [
       "exists بررسی می‌کند فایل خروجی ساخته شده است."
     ],
     "practice": "جدول کارمندان را از یک فایل SQLite واقعی بخوان و ستون‌های کد، نام و بخش را به CSV فارسی صادر کن."
+  },
+  {
+    "id": 351,
+    "cat": "پایگاه داده",
+    "title": "ساخت توابع CRUD برای مدیریت کتاب‌ها",
+    "level": "متوسط",
+    "goal": "تقسیم عملیات ایجاد، خواندن، ویرایش و حذف داده به توابع کوچک و قابل استفاده مجدد.",
+    "code": "import sqlite3\n\nDB = \":memory:\"\n\ndef add_book(connection, title):\n    cursor = connection.execute(\n        \"INSERT INTO books (title) VALUES (?)\", (title,)\n    )\n    return cursor.lastrowid\n\ndef get_books(connection):\n    return connection.execute(\n        \"SELECT id, title FROM books ORDER BY id\"\n    ).fetchall()\n\nwith sqlite3.connect(DB) as connection:\n    connection.execute(\"CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)\")\n    book_id = add_book(connection, \"Python مقدماتی\")\n    print(book_id, get_books(connection))",
+    "output": "1 [(1, 'Python مقدماتی')]",
+    "lines": [
+      "sqlite3 ماژول پایگاه داده را وارد می‌کند.",
+      "DB مسیر پایگاه داده را مشخص می‌کند؛ اینجا حافظه‌ای است.",
+      "تابع add_book اتصال و عنوان کتاب را دریافت می‌کند.",
+      "INSERT یک ردیف جدید درج می‌کند.",
+      "علامت سؤال جای مقدار را می‌گیرد و مقدار جداگانه ارسال می‌شود.",
+      "lastrowid شناسه ردیف تازه‌ساخته‌شده را برمی‌گرداند.",
+      "تابع get_books فهرست کتاب‌ها را دریافت می‌کند.",
+      "SELECT فقط ستون‌های لازم را با ترتیب شناسه می‌خواند.",
+      "with اتصال را مدیریت می‌کند.",
+      "جدول books با شناسه خودکار و عنوان اجباری ساخته می‌شود.",
+      "تابع درج فراخوانی و شناسه ذخیره می‌شود.",
+      "شناسه و فهرست کتاب‌ها چاپ می‌شوند."
+    ],
+    "practice": "دو تابع update_book و delete_book بنویس؛ برای هر دو شناسه را با پارامتر SQL بفرست و نتیجه را با SELECT بررسی کن."
+  },
+  {
+    "id": 352,
+    "cat": "پایگاه داده",
+    "title": "جست‌وجوی متنی در SQLite با LIKE",
+    "level": "متوسط",
+    "goal": "جست‌وجوی بخشی از نام یا عنوان با پارامترگذاری امن.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.executemany(\n        \"INSERT INTO employees (name) VALUES (?)\",\n        [(\"Ali Rahmani\",), (\"Sara Ahmadi\",), (\"Alina\",)]\n    )\n    keyword = \"Ali\"\n    rows = connection.execute(\n        \"SELECT name FROM employees WHERE name LIKE ? ORDER BY name\",\n        (f\"%{keyword}%\",)\n    ).fetchall()\n    print([row[0] for row in rows])",
+    "output": "['Ali Rahmani', 'Alina']",
+    "lines": [
+      "sqlite3 ماژول اتصال به SQLite است.",
+      "یک دیتابیس موقت ایجاد می‌شود.",
+      "جدول employees برای نگهداری نام کارمندان ساخته می‌شود.",
+      "executemany چند نام را با پارامترهای جداگانه درج می‌کند.",
+      "keyword متن مورد جست‌وجو است.",
+      "LIKE برای تطبیق الگوی متنی استفاده می‌شود.",
+      "علامت % در دو طرف واژه یعنی متن می‌تواند قبل یا بعد از آن کاراکترهای دیگری داشته باشد.",
+      "الگو به‌عنوان پارامتر فرستاده می‌شود؛ متن کاربر مستقیماً به SQL چسبانده نمی‌شود.",
+      "fetchall همه نتایج را می‌گیرد.",
+      "نام‌های یافت‌شده چاپ می‌شوند."
+    ],
+    "practice": "جست‌وجوی نام خانوادگی را اضافه کن و نتیجه‌ها را بر اساس id مرتب کن. توجه کن که در LIKE، حروف بزرگ و کوچک ممکن است بسته به تنظیمات و نوع متن رفتار متفاوتی داشته باشند."
+  },
+  {
+    "id": 353,
+    "cat": "پایگاه داده",
+    "title": "ویرایش رکورد و بررسی rowcount",
+    "level": "متوسط",
+    "goal": "ویرایش یک رکورد و تشخیص اینکه آیا واقعاً ردیفی تغییر کرده است.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT)\")\n    connection.execute(\"INSERT INTO tasks (id, title) VALUES (?, ?)\", (1, \"تمرین اول\"))\n    cursor = connection.execute(\n        \"UPDATE tasks SET title = ? WHERE id = ?\", (\"تمرین تکمیل‌شده\", 1)\n    )\n    if cursor.rowcount == 1:\n        print(\"رکورد ویرایش شد\")\n    else:\n        print(\"رکوردی پیدا نشد\")\n    print(connection.execute(\"SELECT title FROM tasks WHERE id = ?\", (1,)).fetchone()[0])",
+    "output": "رکورد ویرایش شد\nتمرین تکمیل‌شده",
+    "lines": [
+      "sqlite3 ابزار کار با SQLite است.",
+      "پایگاه داده موقت ایجاد می‌شود.",
+      "جدول tasks ساخته می‌شود.",
+      "یک وظیفه با شناسه ۱ درج می‌شود.",
+      "UPDATE عنوان را تغییر می‌دهد.",
+      "عنوان و شناسه با دو پارامتر جداگانه ارسال می‌شوند.",
+      "rowcount تعداد ردیف‌های تحت تأثیر دستور را نشان می‌دهد.",
+      "اگر یک ردیف تغییر کرده باشد پیام موفقیت چاپ می‌شود.",
+      "در غیر این صورت شناسه‌ای مطابق شرط پیدا نشده است یا تغییری رخ نداده است.",
+      "SELECT مقدار ذخیره‌شده را دوباره می‌خواند.",
+      "عنوان جدید چاپ می‌شود."
+    ],
+    "practice": "تابع update_task بساز که شناسه و عنوان تازه را بگیرد و با rowcount مقدار True یا False برگرداند."
+  },
+  {
+    "id": 354,
+    "cat": "پایگاه داده",
+    "title": "حذف رکورد با کنترل نتیجه عملیات",
+    "level": "متوسط",
+    "goal": "حذف یک ردیف با شرط مشخص و گزارش درست نتیجه به برنامه.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT)\")\n    connection.executemany(\n        \"INSERT INTO notes (id, text) VALUES (?, ?)\",\n        [(1, \"یادداشت اول\"), (2, \"یادداشت دوم\")]\n    )\n    cursor = connection.execute(\"DELETE FROM notes WHERE id = ?\", (2,))\n    if cursor.rowcount:\n        print(\"حذف انجام شد\")\n    else:\n        print(\"یادداشت پیدا نشد\")\n    remaining = connection.execute(\"SELECT COUNT(*) FROM notes\").fetchone()[0]\n    print(remaining)",
+    "output": "حذف انجام شد\n1",
+    "lines": [
+      "sqlite3 ماژول پایگاه داده است.",
+      "پایگاه داده حافظه‌ای ایجاد می‌شود.",
+      "جدول notes ساخته می‌شود.",
+      "دو یادداشت با شناسه‌های مشخص درج می‌شوند.",
+      "DELETE ردیفی را که شناسه آن با پارامتر برابر باشد حذف می‌کند.",
+      "شناسه به‌صورت پارامتر ارسال می‌شود تا ورودی به‌عنوان کد SQL تفسیر نشود.",
+      "rowcount تعداد ردیف‌های حذف‌شده را گزارش می‌کند.",
+      "اگر مقداری غیرصفر باشد، حذف انجام شده است.",
+      "در غیر این صورت ردیف موردنظر پیدا نشده است.",
+      "COUNT تعداد یادداشت‌های باقی‌مانده را می‌شمارد.",
+      "تعداد نهایی چاپ می‌شود."
+    ],
+    "practice": "حذف را داخل تابعی به نام delete_note قرار بده و پیش از حذف در برنامه گرافیکی از کاربر تأیید بگیر."
+  },
+  {
+    "id": 355,
+    "cat": "داده و CSV",
+    "title": "واردکردن امن ردیف‌های CSV به SQLite",
+    "level": "حرفه‌ای",
+    "goal": "خواندن فایل CSV با DictReader و درج چند ردیف در پایگاه داده با پارامترگذاری امن.",
+    "code": "import csv\nimport sqlite3\nfrom io import StringIO\n\ncsv_text = \"name,department\\nMina,IT\\nOmid,Sales\\n\"\nsource = StringIO(csv_text)\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\n        \"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT)\"\n    )\n    reader = csv.DictReader(source)\n    rows = [(row[\"name\"], row[\"department\"]) for row in reader]\n    connection.executemany(\n        \"INSERT INTO employees (name, department) VALUES (?, ?)\", rows\n    )\n    result = connection.execute(\n        \"SELECT name, department FROM employees ORDER BY id\"\n    ).fetchall()\n    print(result)",
+    "output": "[('Mina', 'IT'), ('Omid', 'Sales')]",
+    "lines": [
+      "csv برای خواندن فایل‌های CSV استفاده می‌شود.",
+      "sqlite3 اتصال به پایگاه داده را فراهم می‌کند.",
+      "StringIO یک متن را مانند فایل قابل خواندن می‌کند تا مثال مستقل باشد.",
+      "csv_text داده نمونه با سرستون و دو ردیف است.",
+      "StringIO متن را به جریان فایل تبدیل می‌کند.",
+      "پایگاه داده موقت ایجاد می‌شود.",
+      "جدول employees ساخته می‌شود.",
+      "DictReader هر ردیف را به دیکشنری با کلیدهای نام ستون تبدیل می‌کند.",
+      "لیست تاپل‌ها از ستون‌های name و department ساخته می‌شود.",
+      "executemany همه ردیف‌ها را با پارامترهای امن درج می‌کند.",
+      "پرس‌وجو داده‌های ذخیره‌شده را با ترتیب شناسه می‌خواند.",
+      "نتیجه چاپ می‌شود.",
+      "برای فایل واقعی، فایل را با encoding مناسب مانند utf-8-sig باز کن و ستون‌های مورد انتظار و داده‌های ورودی را اعتبارسنجی کن."
+    ],
+    "practice": "نمونه را به خواندن employees.csv تبدیل کن؛ اگر سرستون لازم وجود نداشت پیام خطای روشن بده و هیچ ردیفی را وارد نکن."
   }
 ];
 
