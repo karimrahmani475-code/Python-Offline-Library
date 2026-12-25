@@ -2524,7 +2524,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 151,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "تبدیل داده‌ها به JSON و بازخوانی آن‌ها",
     "level": "متوسط",
     "goal": "آشنایی با قالب JSON برای تبادل داده میان برنامه‌ها و APIها؛ بدون نیاز به اینترنت یا نصب کتابخانه.",
@@ -2544,7 +2544,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 152,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت پارامترهای جست‌وجوی API با urlencode",
     "level": "متوسط",
     "goal": "ساخت امن و درست query string برای ارسال فیلترها و پارامترهای جست‌وجو در نشانی API؛ فقط از کتابخانه استاندارد استفاده می‌شود.",
@@ -2563,7 +2563,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 153,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت درخواست HTTP با متد GET و هدرها",
     "level": "متوسط",
     "goal": "شناخت اجزای یک درخواست HTTP و ساخت شیء Request پیش از ارسال آن؛ این مثال هیچ اتصال اینترنتی برقرار نمی‌کند.",
@@ -2584,7 +2584,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 154,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "دریافت پاسخ JSON از یک API محلی با HTTP GET",
     "level": "حرفه‌ای",
     "goal": "تمرین چرخه واقعی درخواست و پاسخ HTTP با یک سرور محلی آزمایشی؛ به اینترنت و نصب بسته اضافی نیاز ندارد.",
@@ -2620,7 +2620,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 155,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ارسال داده JSON به API محلی با HTTP POST",
     "level": "حرفه‌ای",
     "goal": "یادگیری ارسال اطلاعات با POST، تنظیم Content-Type و خواندن پاسخ سرور؛ تمام ارتباط فقط روی رایانه خودتان انجام می‌شود.",
@@ -2659,7 +2659,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 156,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "مدیریت خطاهای درخواست HTTP با HTTPError و URLError",
     "level": "حرفه‌ای",
     "goal": "آشنایی با دو خطای رایج هنگام ارتباط HTTP و نوشتن برنامه‌ای که به‌جای متوقف‌شدن، خطا را کنترل کند. مثال از سرور محلی استفاده می‌کند.",
@@ -2695,7 +2695,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 157,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "بررسی کد وضعیت و هدرهای پاسخ HTTP",
     "level": "متوسط",
     "goal": "خواندن status code و هدرهای پاسخ و تشخیص موفقیت درخواست بر اساس بازه کدهای HTTP؛ با سرور محلی و بدون اینترنت.",
@@ -2731,7 +2731,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 158,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "تبدیل پاسخ JSON API به فهرست و پردازش رکوردها",
     "level": "متوسط",
     "goal": "تمرین پردازش پاسخ JSON که شامل آرایه‌ای از رکوردهاست؛ داده‌ها به‌صورت محلی شبیه‌سازی شده‌اند و به اینترنت نیاز نیست.",
@@ -2758,7 +2758,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 159,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت تابع عمومی برای ارسال درخواست GET و خواندن JSON",
     "level": "حرفه‌ای",
     "goal": "جلوگیری از تکرار کد با ساخت تابعی قابل استفاده مجدد برای درخواست GET، خواندن پاسخ و تبدیل JSON؛ با endpoint محلی.",
@@ -2794,7 +2794,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 160,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت API محلی با چند مسیر و پاسخ متفاوت",
     "level": "حرفه‌ای",
     "goal": "درک مفهوم route یا مسیر و طراحی چند endpoint در یک سرور کوچک؛ این تمرین فقط روی localhost اجرا می‌شود.",
@@ -2835,7 +2835,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 161,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ارسال درخواست GET با پارامترهای سفارشی",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint محلی که پارامترهای query string را دریافت و بررسی می‌کند؛ تمرین دریافت ورودی از URL بدون اینترنت.",
@@ -2874,7 +2874,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 162,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "خواندن داده‌های JSON تو‌در‌تو از پاسخ API",
     "level": "متوسط",
     "goal": "دسترسی به اشیای تو‌در‌تو و آرایه‌های داخل پاسخ JSON؛ داده نمونه به‌صورت محلی قرار دارد.",
@@ -2896,7 +2896,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 163,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت API محلی برای مدیریت فهرست کاربران",
     "level": "حرفه‌ای",
     "goal": "ساخت endpointهای ساده برای نمایش فهرست کاربران و نمایش یک کاربر با شناسه؛ اطلاعات در حافظه برنامه نگهداری می‌شود.",
@@ -2938,7 +2938,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 164,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "اعتبارسنجی داده‌های دریافتی در API",
     "level": "حرفه‌ای",
     "goal": "بررسی نوع و محتوای داده‌های JSON پیش از پذیرفتن آن‌ها؛ استفاده از تابع اعتبارسنجی مستقل و پاسخ خطای مناسب در API محلی.",
@@ -2982,7 +2982,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 165,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت قالب استاندارد پاسخ موفق و خطای API",
     "level": "حرفه‌ای",
     "goal": "یکسان‌سازی شکل پاسخ‌های API با کلیدهای success، data و error تا مصرف‌کننده همیشه ساختار قابل پیش‌بینی دریافت کند.",
@@ -3026,7 +3026,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 166,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "افزودن کاربر جدید به API با درخواست POST",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint برای دریافت اطلاعات کاربر و افزودن آن به فهرست در حافظه؛ همراه با اعتبارسنجی ساده و پاسخ 201.",
@@ -3072,7 +3072,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 167,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ویرایش اطلاعات کاربر با درخواست PUT",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint برای یافتن کاربر بر اساس شناسه و به‌روزرسانی نام او با متد PUT؛ داده‌ها در حافظه نگهداری می‌شوند.",
@@ -3116,7 +3116,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 168,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "حذف کاربر از API با درخواست DELETE",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint حذف کاربر با متد DELETE و بازگرداندن پاسخ مناسب در صورت موفقیت یا نبودن شناسه.",
@@ -3156,7 +3156,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 169,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "جست‌وجو و فیلتر کاربران در API",
     "level": "حرفه‌ای",
     "goal": "دریافت پارامترهای جست‌وجو از URL و فیلترکردن فهرست کاربران بر اساس نام؛ با امکان محدودکردن تعداد نتایج.",
@@ -3199,7 +3199,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 170,
-    "cat": "API",
+    "cat": "HTTP و API پایه",
     "title": "ساخت سیستم CRUD کامل کاربران با API محلی",
     "level": "حرفه‌ای",
     "goal": "ترکیب چهار عملیات Create، Read، Update و Delete در یک API آموزشی؛ داده‌ها در حافظه هستند و با خاموش‌شدن برنامه پاک می‌شوند.",
@@ -3259,7 +3259,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 171,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت اولین API با FastAPI",
     "level": "متوسط",
     "goal": "آشنایی با FastAPI، ساخت برنامه و تعریف نخستین مسیر GET برای پاسخ ساده JSON. برای اجرا باید بسته fastapi و سرور uvicorn نصب باشند.",
@@ -3287,7 +3287,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 172,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دریافت شناسه با Path Parameters در FastAPI",
     "level": "متوسط",
     "goal": "یادگیری پارامتر مسیر برای ساخت endpointهایی که شناسه یک منبع را از URL دریافت می‌کنند.",
@@ -3318,7 +3318,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 173,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دریافت و اعتبارسنجی Query Parameters در FastAPI",
     "level": "متوسط",
     "goal": "یادگیری پارامترهای پرس‌وجو برای جست‌وجو و محدودکردن نتایج از طریق بخش بعد از علامت سؤال در URL.",
@@ -3351,7 +3351,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 174,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دریافت بدنه JSON با مدل Pydantic در FastAPI",
     "level": "حرفه‌ای",
     "goal": "تعریف مدل داده با Pydantic و دریافت امن و اعتبارسنجی‌شده اطلاعات هنگام درخواست POST.",
@@ -3384,7 +3384,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 175,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "تعریف Response Model و کد وضعیت در FastAPI",
     "level": "حرفه‌ای",
     "goal": "استفاده از response_model برای تعیین ساختار پاسخ و status_code برای مشخص‌کردن کد HTTP در زمان ایجاد منبع جدید.",
@@ -3425,7 +3425,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 176,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت endpoint ثبت‌نام کاربران با FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت مسیر POST برای ثبت کاربر، اعتبارسنجی ورودی با Pydantic و جلوگیری از ثبت ایمیل تکراری. این نمونه آموزشی از فهرست حافظه استفاده می‌کند.",
@@ -3464,7 +3464,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 177,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت endpoint ورود و بررسی گذرواژه در FastAPI",
     "level": "حرفه‌ای",
     "goal": "آشنایی آموزشی با هش‌کردن گذرواژه و مقایسه امن مقدار واردشده؛ گذرواژه خام در فهرست کاربران ذخیره نمی‌شود. برای سامانه واقعی از راهکار احراز هویت بازبینی‌شده استفاده کنید.",
@@ -3505,7 +3505,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 178,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت خطاهای API با HTTPException در FastAPI",
     "level": "متوسط",
     "goal": "ساخت پاسخ‌های خطای روشن برای شناسه ناموجود، ورودی نامعتبر و وضعیت‌های HTTP مناسب.",
@@ -3541,7 +3541,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 179,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت مسیرهای CRUD برای کاربران با FastAPI",
     "level": "حرفه‌ای",
     "goal": "پیاده‌سازی عملیات ایجاد، خواندن، ویرایش و حذف کاربران با مدل‌های Pydantic و مسیرهای HTTP؛ داده‌ها در حافظه نگهداری می‌شوند.",
@@ -3588,7 +3588,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 180,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "اتصال FastAPI به پایگاه داده SQLite",
     "level": "حرفه‌ای",
     "goal": "ذخیره دائمی اطلاعات کاربران در SQLite با کتابخانه استاندارد sqlite3 و ساخت endpointهای ساده ایجاد و خواندن؛ برای این مثال به نصب بسته دیتابیس جداگانه نیاز نیست.",
@@ -3642,7 +3642,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 181,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دریافت یک کاربر از SQLite با شناسه در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت مسیر GET برای دریافت یک رکورد مشخص از SQLite با شناسه و مدیریت پاسخ 404 در صورت نبودن کاربر.",
@@ -3680,7 +3680,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 182,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ویرایش کاربر در SQLite با درخواست PUT و FastAPI",
     "level": "حرفه‌ای",
     "goal": "به‌روزرسانی رکورد موجود در SQLite با دستور UPDATE، بررسی rowcount و بازگرداندن خطای 404 برای شناسه ناموجود.",
@@ -3722,7 +3722,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 183,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "حذف کاربر از SQLite با درخواست DELETE و FastAPI",
     "level": "حرفه‌ای",
     "goal": "حذف رکورد از پایگاه داده SQLite با دستور DELETE، ثبت تغییرات و مدیریت شناسه ناموجود.",
@@ -3759,7 +3759,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 184,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جداسازی مدل ورودی و خروجی با Pydantic در FastAPI",
     "level": "حرفه‌ای",
     "goal": "استفاده از مدل جداگانه برای داده دریافتی و پاسخ API؛ فیلد داخلی مانند رمز محرمانه در پاسخ عمومی نمایش داده نمی‌شود.",
@@ -3802,7 +3802,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 185,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت پروژه مدیریت کاربران با FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "ترکیب مدل‌های Pydantic، مسیرهای GET و POST و PUT و DELETE و پایگاه داده SQLite در یک برنامه یکپارچه آموزشی.",
@@ -3870,7 +3870,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 186,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جست‌وجوی کاربران در SQLite با پارامترهای FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint جست‌وجوی کاربران با Query Parameter و جست‌وجوی بخشی از نام با LIKE و پارامترگذاری امن SQL.",
@@ -3908,7 +3908,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 187,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "صفحه‌بندی کاربران با limit و offset در FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "تقسیم فهرست بزرگ کاربران به صفحه‌های کوچک با پارامترهای limit و offset و تعیین محدودیت برای تعداد نتایج هر درخواست.",
@@ -3953,7 +3953,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 188,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مرتب‌سازی امن کاربران با پارامترهای API",
     "level": "حرفه‌ای",
     "goal": "افزودن قابلیت مرتب‌سازی نتایج بر اساس ستون‌های مجاز و جهت صعودی یا نزولی، بدون قراردادن مستقیم ورودی ناشناس در SQL.",
@@ -3994,7 +3994,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 189,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت محصولات با FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "ساخت جدول مستقل محصولات و endpointهای افزودن و فهرست‌کردن محصول‌ها با اعتبارسنجی قیمت و موجودی.",
@@ -4059,7 +4059,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 190,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساختاردهی مسیرهای API با APIRouter در FastAPI",
     "level": "حرفه‌ای",
     "goal": "آشنایی با APIRouter برای جداکردن مسیرهای کاربران از برنامه اصلی و اتصال router به FastAPI با prefix و tag.",
@@ -4107,7 +4107,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 191,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت سفارش‌های فروشگاه با FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ثبت سفارش که وجود کاربر و محصول را بررسی کند، سفارش را در SQLite ذخیره کند و قیمت محصول را از پایگاه داده بخواند.",
@@ -4170,7 +4170,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 192,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ارتباط محصولات و دسته‌بندی‌ها با رابطه یک‌به‌چند",
     "level": "حرفه‌ای",
     "goal": "ساخت جدول categories و افزودن category_id به محصولات تا هر دسته بتواند چند محصول داشته باشد و هر محصول به یک دسته تعلق بگیرد.",
@@ -4236,7 +4236,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 193,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "فعال‌سازی و آزمایش Foreign Key در SQLite",
     "level": "حرفه‌ای",
     "goal": "درک کلید خارجی و فعال‌سازی آن در هر اتصال SQLite برای جلوگیری از ثبت رکوردی که به والد ناموجود اشاره می‌کند.",
@@ -4286,7 +4286,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 194,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "نمایش جزئیات سفارش و اقلام آن با JOIN",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint جزئیات سفارش که اطلاعات کاربر، سفارش و محصول را با JOIN از چند جدول مرتبط دریافت کند.",
@@ -4335,7 +4335,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 195,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API یکپارچه فروشگاه با کاربران، محصولات و سفارش‌ها",
     "level": "حرفه‌ای",
     "goal": "ترکیب سه موجودیت کاربران، محصولات و سفارش‌ها در یک API کوچک با SQLite، کلید خارجی، ثبت سفارش و مشاهده فهرست سفارش‌ها.",
@@ -4419,7 +4419,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 196,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت موجودی محصولات با FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint برای مشاهده و تغییر موجودی یک محصول با اعتبارسنجی مقدار و بررسی وجود محصول.",
@@ -4468,7 +4468,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 197,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "کاهش خودکار موجودی هنگام ثبت سفارش در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ثبت سفارش تنها در صورتی که موجودی کافی باشد؛ کاهش موجودی و ایجاد سفارش باید با هم انجام شوند تا سفارش ناقص ثبت نشود.",
@@ -4521,7 +4521,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 198,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت تراکنش و Rollback در SQLite با FastAPI",
     "level": "حرفه‌ای",
     "goal": "یادگیری تراکنش برای اجرای چند تغییر وابسته؛ اگر هر مرحله شکست خورد همه تغییرات همان تراکنش لغو شوند.",
@@ -4575,7 +4575,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 199,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت گزارش فروش با SUM و GROUP BY در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint گزارش فروش برای محاسبه مجموع درآمد و تعداد سفارش‌ها و گروه‌بندی فروش بر اساس محصول.",
@@ -4623,7 +4623,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 200,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جست‌وجو و فیلتر سفارش‌ها با پارامترهای FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint جست‌وجوی سفارش‌ها با فیلتر شناسه کاربر، شناسه محصول و محدودیت تعداد نتایج؛ شرط‌ها به‌صورت امن و پویا ساخته می‌شوند.",
@@ -4679,7 +4679,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 201,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ویرایش اطلاعات محصول با درخواست PUT در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ویرایش کامل اطلاعات محصول با مدل Pydantic، بررسی شناسه و کوئری امن SQLite.",
@@ -4724,7 +4724,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 202,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "حذف محصول با DELETE و بررسی وابستگی سفارش‌ها",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint حذف محصول و مدیریت محدودیت کلید خارجی؛ محصولی که در سفارش‌ها استفاده شده است نباید بی‌احتیاط حذف شود.",
@@ -4767,7 +4767,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 203,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "استفاده از Dependency برای مدیریت اتصال SQLite در FastAPI",
     "level": "حرفه‌ای",
     "goal": "جلوگیری از تکرار کد اتصال پایگاه داده با ساخت تابع dependency و تزریق اتصال به endpointها.",
@@ -4812,7 +4812,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 204,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت مدل پاسخ استاندارد با Pydantic در FastAPI",
     "level": "حرفه‌ای",
     "goal": "تعریف response_model برای کنترل ساختار پاسخ API و جلوگیری از نمایش فیلدهای داخلی پایگاه داده.",
@@ -4859,7 +4859,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 205,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "آزمایش endpointهای FastAPI با TestClient",
     "level": "حرفه‌ای",
     "goal": "نوشتن آزمون خودکار برای endpointها تا پاسخ موفق، داده JSON و خطای شناسه ناموجود بررسی شوند.",
@@ -4901,7 +4901,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 206,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API ثبت و مشاهده سفارش‌های فروشگاه",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint برای ثبت سفارش با اعتبارسنجی شناسه کاربر و محصول، محاسبه مبلغ کل و ذخیره سفارش در SQLite.",
@@ -4925,7 +4925,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 207,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ارتباط محصولات و دسته‌بندی‌ها با کلید خارجی",
     "level": "حرفه‌ای",
     "goal": "طراحی رابطه یک‌به‌چند؛ هر دسته‌بندی می‌تواند چند محصول داشته باشد و هر محصول به یک دسته‌بندی متصل شود.",
@@ -4949,7 +4949,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 208,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "کاهش موجودی محصول با تراکنش SQLite",
     "level": "حرفه‌ای",
     "goal": "کاهش موجودی هنگام ثبت سفارش و استفاده از تراکنش برای جلوگیری از ذخیره ناقص عملیات.",
@@ -4973,7 +4973,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 209,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "گزارش مجموع فروش با GROUP BY در FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint گزارش‌گیری که تعداد سفارش‌ها و مجموع مبلغ فروش را برای هر محصول محاسبه کند.",
@@ -4997,7 +4997,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 210,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جست‌وجو و فیلتر سفارش‌ها با پارامترهای Query",
     "level": "حرفه‌ای",
     "goal": "ساخت API برای فیلتر سفارش‌ها بر اساس شناسه کاربر، حداقل مبلغ و حداکثر مبلغ با کوئری پارامتری امن.",
@@ -5021,7 +5021,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 211,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API ثبت‌نام کاربران با FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ثبت‌نام با اعتبارسنجی نام کاربری و ذخیره کاربر در SQLite؛ رمز عبور خام هرگز ذخیره نمی‌شود و برای نمونه از هش PBKDF2 استفاده می‌شود.",
@@ -5045,7 +5045,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 212,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "بررسی رمز عبور با PBKDF2 و مقایسه امن هش",
     "level": "حرفه‌ای",
     "goal": "یادگیری روش بررسی رمز واردشده با salt ذخیره‌شده و مقایسه هش‌ها به‌صورت زمان‌ثابت با hmac.compare_digest.",
@@ -5069,7 +5069,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 213,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ورود کاربران و ساخت توکن JWT در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ورود با OAuth2 و صدور JWT زمان‌دار؛ برای اجرای نمونه به fastapi، uvicorn، PyJWT و python-multipart نیاز است.",
@@ -5094,7 +5094,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 214,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "محافظت از مسیر خصوصی با اعتبارسنجی JWT",
     "level": "حرفه‌ای",
     "goal": "خواندن Bearer token از درخواست، بررسی امضا و زمان انقضا و محدودکردن دسترسی به endpoint خصوصی.",
@@ -5120,7 +5120,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 215,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت نقش کاربران و سطح دسترسی در FastAPI",
     "level": "حرفه‌ای",
     "goal": "افزودن نقش به کاربر و ساخت وابستگی قابل استفاده مجدد برای محدودکردن endpointها به نقش‌های مجاز.",
@@ -5144,7 +5144,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 216,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "آپلود فایل با FastAPI و UploadFile",
     "level": "حرفه‌ای",
     "goal": "دریافت فایل از درخواست multipart، محدودکردن پسوندهای مجاز و ذخیره آن با نام تصادفی به‌جای اعتماد به نام ارسالی کاربر.",
@@ -5170,7 +5170,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 217,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دانلود امن فایل با FileResponse در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ارائه فایل ذخیره‌شده از طریق API با FileResponse و جلوگیری از دریافت مسیر دلخواه از کاربر.",
@@ -5194,7 +5194,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 218,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ذخیره مشخصات فایل‌های آپلودشده در SQLite",
     "level": "حرفه‌ای",
     "goal": "ثبت نام اصلی، نام ذخیره‌شده، اندازه و زمان ایجاد فایل در SQLite تا بتوان فایل‌ها را از طریق شناسه مدیریت کرد.",
@@ -5221,7 +5221,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 219,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "نمایش فهرست فایل‌ها با صفحه‌بندی در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint فهرست فایل‌ها با پارامترهای limit و offset و مرتب‌سازی بر اساس زمان ثبت.",
@@ -5245,7 +5245,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 220,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "حذف فایل و رکورد آن با کنترل مسیر در FastAPI",
     "level": "حرفه‌ای",
     "goal": "حذف فایل از پوشه مجاز و سپس حذف رکورد SQLite، با بررسی وجود رکورد و جلوگیری از پذیرش مسیر دلخواه.",
@@ -5272,7 +5272,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 221,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جست‌وجوی پیشرفته محصولات با FastAPI و SQLite",
     "level": "حرفه‌ای",
     "goal": "جست‌وجوی محصولات با عبارت، حداقل و حداکثر قیمت و شناسه دسته؛ همه مقادیر با پارامترهای امن SQL ارسال می‌شوند.",
@@ -5300,7 +5300,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 222,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "فیلتر چندشرطی سفارش‌ها با FastAPI",
     "level": "حرفه‌ای",
     "goal": "فیلتر سفارش‌ها با وضعیت، شناسه کاربر و بازه مبلغ، همراه با اعتبارسنجی ورودی و query پارامتری.",
@@ -5329,7 +5329,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 223,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "خروجی گرفتن از اطلاعات به CSV در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت فایل CSV در حافظه و ارسال آن برای دانلود از endpoint؛ csv و io داخلی پایتون هستند.",
@@ -5358,7 +5358,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 224,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "خروجی گرفتن از اطلاعات به JSON و دانلود فایل",
     "level": "حرفه‌ای",
     "goal": "خواندن داده‌ها از SQLite، تبدیل آن‌ها به JSON خوانا و ارائه فایل دانلودی با نام مشخص.",
@@ -5386,7 +5386,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 225,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "واردکردن گروهی محصولات به SQLite با FastAPI",
     "level": "حرفه‌ای",
     "goal": "دریافت فهرست محصولات، اعتبارسنجی با Pydantic و درج گروهی در SQLite همراه گزارش تعداد ثبت‌شده و موارد تکراری.",
@@ -5418,7 +5418,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 226,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ثبت‌نام کاربر و هش امن رمز عبور",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ثبت‌نام، اعتبارسنجی ایمیل، هش رمز عبور با Argon2 و جلوگیری از ایمیل تکراری.",
@@ -5448,7 +5448,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 227,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ورود کاربر و ساخت توکن JWT",
     "level": "حرفه‌ای",
     "goal": "بررسی رمز عبور با هش ذخیره‌شده و صدور توکن JWT امضاشده با زمان انقضا.",
@@ -5480,7 +5480,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 228,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "احراز هویت درخواست‌ها با JWT",
     "level": "حرفه‌ای",
     "goal": "دریافت Bearer Token از هدر، بررسی امضا و انقضا و شناسایی کاربر جاری از پایگاه داده.",
@@ -5508,7 +5508,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 229,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "کنترل سطح دسترسی مدیر و کاربر عادی",
     "level": "حرفه‌ای",
     "goal": "استفاده از وابستگی احراز هویت مشترک و محدودکردن مسیر مدیریتی به نقش admin.",
@@ -5533,7 +5533,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 230,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت کاربران و ویرایش پروفایل",
     "level": "حرفه‌ای",
     "goal": "ویرایش نام نمایشی کاربر جاری و ساخت فهرست مدیریتی کاربران با محدودیت دسترسی.",
@@ -5563,7 +5563,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 231,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت درخواست بازیابی رمز عبور با توکن یک‌بارمصرف",
     "level": "حرفه‌ای",
     "goal": "ساخت توکن تصادفی، ذخیره هش آن در SQLite و تعیین زمان انقضای درخواست بازیابی رمز عبور.",
@@ -5594,7 +5594,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 232,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "تأیید ایمیل با توکن زمان‌دار",
     "level": "حرفه‌ای",
     "goal": "ایجاد توکن تأیید ایمیل، نگهداری هش آن و فعال‌کردن ایمیل کاربر پس از تأیید معتبر.",
@@ -5625,7 +5625,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 233,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "صفحه‌بندی فهرست کاربران با limit و offset",
     "level": "متوسط",
     "goal": "بازگرداندن کاربران در صفحه‌های کوچک همراه با تعداد کل و تعداد صفحه‌ها.",
@@ -5652,7 +5652,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 234,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جست‌وجو و مرتب‌سازی امن کاربران",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint جست‌وجوی ایمیل و مرتب‌سازی کنترل‌شده بدون قراردادن ورودی خام در SQL.",
@@ -5677,7 +5677,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 235,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ثبت رویدادهای ورود و خروج کاربران",
     "level": "حرفه‌ای",
     "goal": "ذخیره رویدادهای ورود و خروج با شناسه کاربر و زمان UTC بدون ثبت رمز عبور یا توکن.",
@@ -5707,7 +5707,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 236,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت نشست‌های فعال کاربران",
     "level": "حرفه‌ای",
     "goal": "ساخت نشست تصادفی سمت سرور، ذخیره هش شناسه نشست، تعیین انقضا و ابطال نشست.",
@@ -5736,7 +5736,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 237,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "محدودسازی تعداد درخواست‌های API",
     "level": "حرفه‌ای",
     "goal": "ساخت محدودکننده ساده درخواست بر اساس IP با پنجره زمانی و پاسخ 429.",
@@ -5765,7 +5765,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 238,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "آپلود امن فایل با FastAPI",
     "level": "حرفه‌ای",
     "goal": "دریافت فایل با محدودیت اندازه و پسوند، نام تصادفی و ذخیره امن بدون اعتماد به نام ارسالی.",
@@ -5796,7 +5796,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 239,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دانلود امن فایل از مسیر ذخیره‌سازی",
     "level": "حرفه‌ای",
     "goal": "یافتن فایل با شناسه پایگاه داده و جلوگیری از دسترسی به مسیرهای خارج از پوشه آپلود.",
@@ -5825,7 +5825,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 240,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت یکپارچه خطاهای API",
     "level": "حرفه‌ای",
     "goal": "تعریف قالب ثابت پاسخ خطا برای خطاهای برنامه و درخواست‌های نامعتبر.",
@@ -5854,7 +5854,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 241,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API با معماری چندلایه",
     "level": "حرفه‌ای",
     "goal": "جداکردن مسیرهای API، منطق کسب‌وکار و دسترسی به داده برای نگهداری آسان‌تر پروژه.",
@@ -5886,7 +5886,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 242,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جداسازی Router و Controller در FastAPI",
     "level": "حرفه‌ای",
     "goal": "انتقال مسیرها به APIRouter و منطق پاسخ‌دهی به Controller مستقل برای سازمان‌دهی پروژه.",
@@ -5914,7 +5914,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 243,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "اتصال FastAPI به SQLAlchemy و ساخت Session",
     "level": "حرفه‌ای",
     "goal": "ساخت Engine، SessionLocal، Base و وابستگی دریافت و بستن نشست پایگاه داده.",
@@ -5945,7 +5945,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 244,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت مدل‌های پایگاه داده با SQLAlchemy ORM",
     "level": "حرفه‌ای",
     "goal": "تعریف مدل‌های User و Article، کلید اصلی، قید یکتا و رابطه یک‌به‌چند.",
@@ -5981,7 +5981,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 245,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "پیاده‌سازی عملیات CRUD با SQLAlchemy و FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت endpointهای ایجاد، خواندن، ویرایش و حذف مقاله با نشست پایگاه داده و اعتبارسنجی Pydantic.",
@@ -6018,7 +6018,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 246,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "پیاده‌سازی Repository Pattern با SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "جداکردن queryهای پایگاه داده از منطق endpoint و سرویس برای تست‌پذیری بهتر.",
@@ -6050,7 +6050,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 247,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت تراکنش و rollback در SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "ثبت چند تغییر مرتبط در یک تراکنش و بازگرداندن همه تغییرها هنگام بروز خطا.",
@@ -6086,7 +6086,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 248,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت رابطه‌ها و بارگذاری داده مرتبط با SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "تعریف رابطه یک‌به‌چند و استفاده از selectinload برای خواندن داده مرتبط با query بهینه‌تر.",
@@ -6120,7 +6120,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 249,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "صفحه‌بندی داده‌ها با SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint صفحه‌بندی با offset و limit و محاسبه تعداد کل رکوردها.",
@@ -6153,7 +6153,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 250,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت تغییرات پایگاه داده با Alembic",
     "level": "حرفه‌ای",
     "goal": "آشنایی با migration نسخه‌دار برای ایجاد و تغییر جدول‌های SQLAlchemy بدون اجرای دستی ALTER TABLE.",
@@ -6185,7 +6185,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 251,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت مدل کاربر و نقش‌ها با SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "تعریف جدول کاربران با ایمیل یکتا، هش رمز عبور و نقش محدودشده برای آماده‌سازی احراز هویت.",
@@ -6215,7 +6215,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 252,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ثبت‌نام کاربر با هش امن رمز عبور و SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ثبت‌نام، اعتبارسنجی ایمیل، هش رمز با Argon2 و جلوگیری از ثبت ایمیل تکراری.",
@@ -6248,7 +6248,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 253,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ورود کاربر و ساخت JWT با FastAPI",
     "level": "حرفه‌ای",
     "goal": "بررسی رمز واردشده با Argon2 و صدور توکن JWT با زمان انقضای مشخص.",
@@ -6282,7 +6282,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 254,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "کنترل دسترسی بر اساس نقش کاربر در FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت وابستگی احراز هویت JWT و محدود کردن یک مسیر به نقش مدیر.",
@@ -6312,7 +6312,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 255,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت کاربران برای مدیر سیستم",
     "level": "حرفه‌ای",
     "goal": "ساخت مسیر مدیریتی برای فهرست کاربران، جست‌وجوی ایمیل و غیرفعال‌سازی حساب با کنترل نقش.",
@@ -6348,7 +6348,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 256,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "تأیید ایمیل با توکن یک‌بارمصرف",
     "level": "حرفه‌ای",
     "goal": "ساخت توکن تصادفی، ذخیره هش و بررسی انقضای تأیید ایمیل.",
@@ -6378,7 +6378,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 257,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "بازیابی رمز عبور با توکن امن و Argon2",
     "level": "حرفه‌ای",
     "goal": "درخواست بازیابی با پاسخ عمومی، توکن کوتاه‌عمر و تغییر رمز یک‌بارمصرف.",
@@ -6409,7 +6409,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 258,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت نشست کاربران و ابطال نشست‌ها",
     "level": "حرفه‌ای",
     "goal": "نگهداری هش توکن نشست، بررسی انقضا و ابطال نشست جاری یا همه نشست‌ها.",
@@ -6441,7 +6441,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 259,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ثبت رویدادهای حسابرسی API با SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "ثبت عامل، نوع عملیات، هدف و زمان بدون ذخیره اطلاعات محرمانه.",
@@ -6473,7 +6473,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 260,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "تغییر رمز عبور با Argon2 و بررسی رمز فعلی",
     "level": "حرفه‌ای",
     "goal": "اعتبارسنجی رمز فعلی، هش رمز جدید و مدیریت درست تراکنش پایگاه داده.",
@@ -6503,7 +6503,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 261,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت نشست دیتابیس با Dependency در FastAPI",
     "level": "متوسط",
     "goal": "ساخت dependency برای ایجاد یک SQLAlchemy Session در هر درخواست و بستن مطمئن آن.",
@@ -6532,7 +6532,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 262,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جداسازی منطق کسب‌وکار در Service Layer",
     "level": "متوسط",
     "goal": "جدا کردن عملیات پایگاه داده از endpointهای FastAPI برای خوانایی و آزمون‌پذیری بهتر.",
@@ -6561,7 +6561,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 263,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "فیلتر، مرتب‌سازی امن و صفحه‌بندی API",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint فهرست با فیلتر متن، مرتب‌سازی از allowlist و صفحه‌بندی محدود.",
@@ -6592,7 +6592,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 264,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "اجرای کار پس‌زمینه با BackgroundTasks",
     "level": "متوسط",
     "goal": "پاسخ سریع API و واگذاری یک کار سبک پس‌زمینه به سازوکار BackgroundTasks در FastAPI.",
@@ -6623,7 +6623,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 265,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت یکپارچه خطاها و Response Model در FastAPI",
     "level": "حرفه‌ای",
     "goal": "تعریف پاسخ استاندارد، مدل خروجی و مدیریت خطای دامنه‌ای بدون افشای جزئیات داخلی.",
@@ -6654,7 +6654,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 266,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "آپلود فایل با FastAPI و ذخیره امن",
     "level": "حرفه‌ای",
     "goal": "دریافت فایل با UploadFile، محدودیت حجم و نام ذخیره‌سازی تصادفی.",
@@ -6686,7 +6686,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 267,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "اعتبارسنجی اندازه و محتوای فایل آپلودی",
     "level": "حرفه‌ای",
     "goal": "بررسی محدودیت حجم، پسوند، MIME و امضای ابتدایی PDF و PNG پیش از ذخیره.",
@@ -6716,7 +6716,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 268,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "دانلود امن فایل با FastAPI",
     "level": "حرفه‌ای",
     "goal": "ارائه فایل با شناسه ثبت‌شده و جلوگیری از دسترسی به مسیرهای خارج از پوشه مجاز.",
@@ -6746,7 +6746,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 269,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ثبت فراداده فایل‌ها در SQLAlchemy",
     "level": "حرفه‌ای",
     "goal": "ذخیره نام امن، نام اصلی نمایشی، اندازه، نوع محتوا و مالک فایل در پایگاه داده.",
@@ -6780,7 +6780,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 270,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت اسناد PDF با PyMuPDF",
     "level": "حرفه‌ای",
     "goal": "استخراج متن PDF آپلودشده، محدودیت اندازه و تعداد صفحات و برگرداندن متن استخراج‌شده.",
@@ -6812,7 +6812,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 271,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API جست‌وجوی اسناد با فیلتر و صفحه‌بندی",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint برای جست‌وجوی عنوان و متن اسناد، فیلتر نوع فایل، صفحه‌بندی و مرتب‌سازی امن با SQLAlchemy و FastAPI.",
@@ -6840,7 +6840,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 272,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "استخراج متن و مشخصات PDF و ثبت در SQLite",
     "level": "حرفه‌ای",
     "goal": "دریافت PDF در FastAPI، محدودکردن حجم و تعداد صفحات، استخراج متن و فراداده با PyMuPDF و ثبت نتیجه در SQLite.",
@@ -6877,7 +6877,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 273,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "تبدیل فایل Word DOCX به متن با FastAPI",
     "level": "حرفه‌ای",
     "goal": "ساخت API برای دریافت DOCX، بررسی حجم و پسوند، استخراج پاراگراف‌ها و برگرداندن متن به صورت JSON با python-docx.",
@@ -6906,7 +6906,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 274,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API آموزشی خلاصه‌سازی متن اسناد",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint اعتبارسنجی‌شده برای خلاصه‌سازی مقدماتی متن. این الگوریتم نمایشی جمله‌های نخست را انتخاب می‌کند و مدل هوش مصنوعی واقعی نیست.",
@@ -6938,7 +6938,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 275,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت نسخه‌های اسناد با SQLAlchemy و FastAPI",
     "level": "حرفه‌ای",
     "goal": "ذخیره متن نسخه‌های مختلف هر سند، ایجاد سند، افزودن نسخه جدید و مشاهده تاریخچه با رابطه یک‌به‌چند و تراکنش امن.",
@@ -6985,7 +6985,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 276,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "هش‌کردن امن رمز عبور با الگوریتم Argon2",
     "level": "حرفه‌ای",
     "goal": "آشنایی با ذخیره امن رمز عبور با pwdlib و Argon2؛ رمز اصلی هرگز در پایگاه داده ذخیره نمی‌شود.",
@@ -7010,7 +7010,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 277,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API ثبت‌نام و ورود کاربران",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint ثبت‌نام و ورود با FastAPI و SQLAlchemy؛ هش‌کردن رمز عبور با Argon2 و جلوگیری از افشای هش در پاسخ.",
@@ -7049,7 +7049,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 278,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "کنترل دسترسی کاربران با نقش‌ها در FastAPI",
     "level": "حرفه‌ای",
     "goal": "پیاده‌سازی نقش‌های user و admin و محافظت از endpoint مدیریتی با dependency؛ نمونه از کاربر آزمایشی ثابت استفاده می‌کند تا مفهوم کنترل دسترسی روشن شود.",
@@ -7081,7 +7081,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 279,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت توکن زمان‌دار برای بازیابی رمز عبور",
     "level": "حرفه‌ای",
     "goal": "ساخت توکن امضاشده و دارای زمان انقضا با itsdangerous برای جریان بازیابی رمز؛ توکن فقط یک‌بار باید در فرایند امن مصرف شود.",
@@ -7111,7 +7111,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 280,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت JWT دسترسی و محافظت از API",
     "level": "حرفه‌ای",
     "goal": "صدور JWT کوتاه‌عمر و بررسی امضای آن با PyJWT و FastAPI؛ نمونه آموزشی برای فهم access token است و جایگزین طراحی کامل امنیت تولید نیست.",
@@ -7148,7 +7148,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 281,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت محصولات با FastAPI",
     "level": "حرفه‌ای",
     "goal": "تعریف مدل محصول و ساخت endpointهای ایجاد و فهرست‌کردن محصولات با SQLAlchemy و Pydantic.",
@@ -7191,7 +7191,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 282,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "پیاده‌سازی CRUD کامل محصولات",
     "level": "حرفه‌ای",
     "goal": "تکمیل عملیات Create، Read، Update و Delete برای محصول با FastAPI، Pydantic و SQLAlchemy.",
@@ -7238,7 +7238,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 283,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "جست‌وجو و فیلتر پیشرفته محصولات",
     "level": "حرفه‌ای",
     "goal": "ساخت API فهرست محصولات با جست‌وجوی نام، بازه قیمت، فیلتر موجودی، صفحه‌بندی و مرتب‌سازی امن.",
@@ -7280,7 +7280,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 284,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "اتصال API فروشگاه به PostgreSQL",
     "level": "حرفه‌ای",
     "goal": "پیکربندی اتصال SQLAlchemy به PostgreSQL از طریق متغیر محیطی، مدیریت نشست و آماده‌سازی مدل ساده محصول.",
@@ -7318,7 +7318,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 285,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت سفارش و کاهش موجودی",
     "level": "حرفه‌ای",
     "goal": "ثبت سفارش و اقلام آن در یک تراکنش پایگاه داده، بررسی موجودی و کاهش اتمیک موجودی با SQLAlchemy.",
@@ -7366,7 +7366,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 286,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API مدیریت مشتریان",
     "level": "حرفه‌ای",
     "goal": "ساخت مدل مشتری با ایمیل یکتا و endpointهای ایجاد و فهرست مشتریان با FastAPI و SQLAlchemy.",
@@ -7406,7 +7406,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 287,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ارتباط مشتری و سفارش با Relationship",
     "level": "حرفه‌ای",
     "goal": "تعریف رابطه یک‌به‌چند بین مشتری و سفارش و ساخت endpoint دریافت سفارش‌های یک مشتری.",
@@ -7450,7 +7450,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 288,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت سیستم فاکتور فروش و اقلام آن",
     "level": "حرفه‌ای",
     "goal": "ذخیره فاکتور و اقلام آن در یک تراکنش و محاسبه جمع جزء، تخفیف، مالیات و مبلغ نهایی با Decimal.",
@@ -7510,7 +7510,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 289,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "محاسبه دقیق مالیات و تخفیف با Decimal",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint محاسبه قیمت نهایی با اعتبارسنجی نرخ‌ها و گردکردن دقیق پول.",
@@ -7542,7 +7542,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 290,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "تولید و دریافت فاکتور PDF با ReportLab",
     "level": "حرفه‌ای",
     "goal": "ساخت فایل PDF در حافظه و ارسال آن از endpoint با StreamingResponse، بدون ذخیره فایل موقت روی دیسک.",
@@ -7583,7 +7583,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 291,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API گزارش فروش",
     "level": "حرفه‌ای",
     "goal": "گروه‌بندی فروش بر اساس روز و محاسبه تعداد سفارش و درآمد با SQLAlchemy.",
@@ -7627,7 +7627,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 292,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "خروجی گرفتن از اطلاعات فروش به CSV",
     "level": "حرفه‌ای",
     "goal": "ساخت فایل CSV در حافظه با io.StringIO و ارسال آن از API با StreamingResponse.",
@@ -7659,7 +7659,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 293,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت API آمار داشبورد فروش",
     "level": "حرفه‌ای",
     "goal": "ارائه خلاصه فروش شامل تعداد سفارش‌ها، درآمد کل، میانگین مبلغ و تعداد مشتریان با یک endpoint.",
@@ -7702,7 +7702,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 294,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "نوشتن تست خودکار برای API با TestClient",
     "level": "حرفه‌ای",
     "goal": "آزمودن endpointهای FastAPI با pytest و TestClient و بررسی پاسخ موفق و خطای اعتبارسنجی.",
@@ -7747,7 +7747,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 295,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت خطا و ثبت رویدادهای API",
     "level": "حرفه‌ای",
     "goal": "تعریف پاسخ یکسان برای خطاهای برنامه و ثبت رویدادهای فنی بدون افشای اطلاعات حساس.",
@@ -7782,7 +7782,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 296,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ساخت سیستم احراز هویت با توکن JWT",
     "level": "حرفه‌ای",
     "goal": "آشنایی با OAuth2PasswordBearer و ساخت و اعتبارسنجی توکن دسترسی JWT در FastAPI.",
@@ -7820,7 +7820,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 297,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "ثبت‌نام و ورود با رمز عبور هش‌شده",
     "level": "حرفه‌ای",
     "goal": "ذخیره هش رمز عبور به‌جای متن اصلی و ساخت مسیر ثبت‌نام و ورود با pwdlib و JWT.",
@@ -7864,7 +7864,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 298,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "مدیریت نقش‌ها و سطح دسترسی کاربران",
     "level": "حرفه‌ای",
     "goal": "اعمال کنترل دسترسی مبتنی بر نقش با وابستگی‌های FastAPI و نقش‌های محدود و مشخص.",
@@ -7903,7 +7903,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 299,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "محافظت از endpointها با احراز هویت",
     "level": "حرفه‌ای",
     "goal": "اتصال جریان توکن JWT و رمزهای هش‌شده به endpointهای محافظت‌شده با دریافت هویت کاربر.",
@@ -7951,7 +7951,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 300,
-    "cat": "API",
+    "cat": "FastAPI",
     "title": "پروژه جامع API فروشگاه با کاربران و نقش‌ها",
     "level": "حرفه‌ای",
     "goal": "ترکیب مدل کاربران، هش رمز، JWT، نقش مدیر و endpointهای محصول در یک پروژه آموزشی FastAPI.",
@@ -8026,7 +8026,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 301,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "راه‌اندازی پروژه Django و ساخت برنامه",
     "level": "متوسط",
     "goal": "ساخت پروژه Django و یک app مستقل با دستورهای رسمی مدیریت پروژه.",
@@ -8045,7 +8045,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 302,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "تعریف مدل Django و اجرای migration",
     "level": "متوسط",
     "goal": "تعریف جدول کتاب با Model و اعمال تغییرات ساختار پایگاه داده با migration.",
@@ -8065,7 +8065,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 303,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "جست‌وجو و فیلتر امن با Django ORM",
     "level": "متوسط",
     "goal": "خواندن داده‌ها با QuerySet و فیلتر کردن رکوردها بدون ساخت دستی SQL.",
@@ -8085,7 +8085,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 304,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت API با Django REST Framework",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint خواندن کتاب‌ها با ModelSerializer و ModelViewSet.",
@@ -8107,7 +8107,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 305,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "اعتبارسنجی ورودی API با Serializer",
     "level": "حرفه‌ای",
     "goal": "اعتبارسنجی داده‌های ورودی با Serializer و جلوگیری از پذیرش عنوان یا نویسنده خالی.",
@@ -8129,7 +8129,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 306,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت API کامل CRUD با ModelViewSet",
     "level": "حرفه‌ای",
     "goal": "ارائه عملیات ایجاد، خواندن، ویرایش و حذف کتاب‌ها با Django REST Framework.",
@@ -8150,7 +8150,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 307,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "کنترل مجوز نوشتن فقط برای مدیران",
     "level": "حرفه‌ای",
     "goal": "ساخت Permission سفارشی که خواندن را عمومی و ایجاد یا تغییر یا حذف را به مدیر واردشده محدود کند.",
@@ -8171,7 +8171,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 308,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "صفحه‌بندی نتایج API با PageNumberPagination",
     "level": "حرفه‌ای",
     "goal": "تقسیم فهرست کتاب‌ها به صفحه‌های کوچک و تعیین اندازه صفحه با تنظیمات DRF.",
@@ -8192,7 +8192,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 309,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "جست‌وجو و مرتب‌سازی کنترل‌شده در DRF",
     "level": "حرفه‌ای",
     "goal": "افزودن SearchFilter و OrderingFilter با محدود کردن فیلدهای قابل جست‌وجو و مرتب‌سازی.",
@@ -8214,7 +8214,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 310,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "نوشتن آزمون API با APITestCase",
     "level": "حرفه‌ای",
     "goal": "آزمودن endpoint فهرست کتاب‌ها و پاسخ موفق API با ابزار آزمون DRF.",
@@ -8236,7 +8236,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 311,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "اتصال Django به PostgreSQL",
     "level": "حرفه‌ای",
     "goal": "تنظیم اتصال Django به پایگاه داده PostgreSQL با متغیرهای محیطی و درایور psycopg.",
@@ -8258,7 +8258,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 312,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "مدیریت تراکنش پایگاه داده با transaction.atomic",
     "level": "حرفه‌ای",
     "goal": "اجرای چند تغییر مرتبط در یک تراکنش و بازگرداندن همه تغییرها در صورت خطا.",
@@ -8280,7 +8280,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 313,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت endpoint ثبت‌نام با رمز عبور هش‌شده",
     "level": "حرفه‌ای",
     "goal": "اعتبارسنجی اطلاعات ثبت‌نام و ایجاد کاربر با create_user به‌جای ذخیره رمز خام.",
@@ -8302,7 +8302,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 314,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ورود کاربر با Django authenticate و login",
     "level": "حرفه‌ای",
     "goal": "اعتبارسنجی نام کاربری و رمز با سیستم احراز هویت Django و ایجاد نشست کاربر.",
@@ -8325,7 +8325,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 315,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "محدود کردن API به داده‌های متعلق به کاربر",
     "level": "حرفه‌ای",
     "goal": "فیلتر کردن QuerySet بر اساس کاربر واردشده و ثبت مالک رکورد از request.user.",
@@ -8348,7 +8348,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 316,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت API امن برای مدیریت اطلاعات کاربران",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint مشاهده و ویرایش پروفایل کاربر بدون اجازه تغییر نقش‌ها و فیلدهای مدیریتی.",
@@ -8369,7 +8369,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 317,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "پیاده‌سازی بازیابی رمز عبور با ابزار داخلی Django",
     "level": "حرفه‌ای",
     "goal": "فعال‌سازی جریان استاندارد درخواست پیوند بازیابی رمز و ثبت رمز جدید با توکن امن Django.",
@@ -8391,7 +8391,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 318,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ارسال ایمیل از Django با تنظیمات محیطی",
     "level": "حرفه‌ای",
     "goal": "ارسال ایمیل متنی با send_mail و خواندن اطلاعات SMTP از متغیرهای محیطی.",
@@ -8414,7 +8414,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 319,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "آپلود و مدیریت امن فایل با Django REST Framework",
     "level": "حرفه‌ای",
     "goal": "دریافت فایل با MultiPartParser، محدودکردن حجم و پسوند و ذخیره از طریق FileField.",
@@ -8438,7 +8438,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 320,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت API آپلود تصویر با ImageField",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint دریافت تصویر با اعتبارسنجی اولیه و ذخیره آن با ImageField.",
@@ -8461,7 +8461,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 321,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "شبیه‌سازی پرداخت آزمایشی برای سفارش",
     "level": "حرفه‌ای",
     "goal": "آشنایی با وضعیت پرداخت و ثبت نتیجه یک درگاه آزمایشی بدون اتصال به پول واقعی.",
@@ -8484,7 +8484,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 322,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت API مدیریت سفارش‌های کاربر",
     "level": "حرفه‌ای",
     "goal": "ساخت endpointهای فهرست و مشاهده سفارش با محدودکردن QuerySet به مالک سفارش.",
@@ -8507,7 +8507,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 323,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت سبد خرید ساده با نشست Django",
     "level": "حرفه‌ای",
     "goal": "ذخیره شناسه و تعداد محصولات در سبد خرید نشست کاربر و محاسبه مبلغ از پایگاه داده.",
@@ -8531,7 +8531,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 324,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "اعتبارسنجی پیشرفته داده‌ها در Serializer",
     "level": "حرفه‌ای",
     "goal": "اعتبارسنجی فیلدهای منفرد و ارتباط میان فیلدها در Django REST Framework.",
@@ -8555,7 +8555,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 325,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "گزارش‌گیری فروش با ORM و تجمیع داده‌ها",
     "level": "حرفه‌ای",
     "goal": "محاسبه تعداد سفارش‌ها و مجموع فروش با Count و Sum در Django ORM.",
@@ -8578,7 +8578,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 326,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "صفحه‌بندی قابل تنظیم نتایج API با DRF",
     "level": "حرفه‌ای",
     "goal": "تقسیم فهرست‌های بزرگ API به صفحه‌های کوچک با اندازه قابل کنترل.",
@@ -8601,7 +8601,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 327,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "جست‌وجو و فیلتر امن در API با Django Filter",
     "level": "حرفه‌ای",
     "goal": "فیلترکردن فهرست محصولات بر اساس فیلدهای مجاز و جست‌وجوی متنی.",
@@ -8625,7 +8625,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 328,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "محدودکردن تعداد درخواست‌های API با Throttling",
     "level": "حرفه‌ای",
     "goal": "تنظیم سقف درخواست برای endpointها با قابلیت داخلی throttling در DRF.",
@@ -8649,7 +8649,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 329,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ذخیره موقت پاسخ API با Cache در Django",
     "level": "حرفه‌ای",
     "goal": "استفاده از cache_page برای کاهش اجرای تکراری QuerySet در endpoint فهرست عمومی.",
@@ -8672,7 +8672,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 330,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "نوشتن آزمون یکپارچه برای endpointهای API",
     "level": "حرفه‌ای",
     "goal": "آزمون وضعیت پاسخ، داده خروجی و محدودیت دسترسی با ابزارهای تست DRF.",
@@ -8696,7 +8696,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 331,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساختاردهی بک‌اند با لایه‌های Service و View",
     "level": "حرفه‌ای",
     "goal": "جداکردن منطق کسب‌وکار از view و serializer برای نگهداری آسان‌تر پروژه.",
@@ -8720,7 +8720,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 332,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "مدیریت خطاهای API با پاسخ استاندارد",
     "level": "حرفه‌ای",
     "goal": "یکسان‌سازی قالب پاسخ خطا در Django REST Framework و ثبت جزئیات فنی بدون افشای آن به مشتری.",
@@ -8743,7 +8743,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 333,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ثبت رویدادهای برنامه با Logging",
     "level": "حرفه‌ای",
     "goal": "پیکربندی logging برای ثبت رویدادها در کنسول و فایل با سطح‌بندی مناسب.",
@@ -8769,7 +8769,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 334,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "تفکیک تنظیمات توسعه و تولید با متغیر محیطی",
     "level": "حرفه‌ای",
     "goal": "جداکردن تنظیمات محیط توسعه و تولید و جلوگیری از قرارگرفتن کلید محرمانه در مخزن.",
@@ -8793,7 +8793,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 335,
-    "cat": "API",
+    "cat": "Django و DRF",
     "title": "ساخت Health Check برای پایش وضعیت بک‌اند",
     "level": "حرفه‌ای",
     "goal": "ساخت endpoint سبک برای بررسی در دسترس بودن برنامه و اتصال پایگاه داده.",
@@ -8817,7 +8817,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 336,
-    "cat": "API",
+    "cat": "وظایف پس‌زمینه",
     "title": "اتصال Celery به Redis به‌عنوان صف وظایف",
     "level": "حرفه‌ای",
     "goal": "پیکربندی Redis به‌عنوان broker و backend برای اجرای وظایف پس‌زمینه با Celery در پروژه Django.",
@@ -8842,7 +8842,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 337,
-    "cat": "API",
+    "cat": "وظایف پس‌زمینه",
     "title": "ساخت و اجرای وظیفه پس‌زمینه با Celery",
     "level": "حرفه‌ای",
     "goal": "انتقال یک کار زمان‌بر به worker تا درخواست وب منتظر پایان عملیات نماند.",
@@ -8864,7 +8864,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 338,
-    "cat": "API",
+    "cat": "وظایف پس‌زمینه",
     "title": "زمان‌بندی وظایف دوره‌ای با Celery Beat",
     "level": "حرفه‌ای",
     "goal": "اجرای خودکار یک وظیفه در بازه زمانی مشخص بدون نیاز به درخواست مستقیم کاربر.",
@@ -8887,7 +8887,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 339,
-    "cat": "API",
+    "cat": "وظایف پس‌زمینه",
     "title": "ارسال ایمیل در پس‌زمینه با Celery و Django",
     "level": "حرفه‌ای",
     "goal": "فرستادن ایمیل بدون معطل‌کردن پاسخ HTTP و خواندن تنظیمات SMTP از متغیرهای محیطی.",
@@ -8910,7 +8910,7 @@ const PYTHON_CODE_BANK = [
   },
   {
     "id": 340,
-    "cat": "API",
+    "cat": "وظایف پس‌زمینه",
     "title": "مدیریت تلاش مجدد و شکست وظایف Celery",
     "level": "حرفه‌ای",
     "goal": "اجرای retry با فاصله افزایشی و ثبت خطای نهایی وظیفه بدون افشای داده محرمانه.",
