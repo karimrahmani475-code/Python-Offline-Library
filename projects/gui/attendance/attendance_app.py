@@ -119,6 +119,10 @@ class AttendanceApp(tk.Tk):
         action_row.pack(fill="x", pady=(0, 10))
         ttk.Button(action_row, text="ثبت ورود", command=self.mark_check_in).pack(side="right", padx=4)
         ttk.Button(action_row, text="ثبت خروج", command=self.mark_check_out).pack(side="right", padx=4)
+        ttk.Button(action_row, text="ثبت چهره کارمند", command=self.enroll_face).pack(side="right", padx=4)
+        ttk.Button(action_row, text="حذف الگوی چهره", command=self.delete_face).pack(side="right", padx=4)
+        ttk.Button(action_row, text="ورود با چهره", command=lambda: self.verify_and_mark("in")).pack(side="right", padx=4)
+        ttk.Button(action_row, text="خروج با چهره", command=lambda: self.verify_and_mark("out")).pack(side="right", padx=4)
         ttk.Button(action_row, text="به‌روزرسانی", command=self.refresh_all).pack(side="right", padx=4)
         ttk.Button(action_row, text="خروجی CSV", command=self.export_csv).pack(side="left", padx=4)
 
@@ -245,6 +249,54 @@ class AttendanceApp(tk.Tk):
 
         self.refresh_attendance()
         messagebox.showinfo("ثبت حاضری", message)
+
+    def enroll_face(self):
+        code = self._selected_employee()
+        if code is None:
+            return
+        if not messagebox.askyesno(
+            "رضایت ثبت چهره",
+            "ثبت الگوی بیومتریک چهره فقط با رضایت آگاهانه کارمند مجاز است. "
+            "الگو روی همین رایانه ذخیره می‌شود و عکس خام نگهداری نمی‌شود. "
+            "کارمند می‌تواند هر زمان درخواست حذف کند. آیا رضایت داده است؟"
+        ):
+            return
+        try:
+            from face_auth import enroll_employee
+            enroll_employee(code)
+            messagebox.showinfo("ثبت چهره", "الگوی چهره ثبت شد. عکس خام ذخیره نشده است.")
+        except ImportError:
+            messagebox.showerror("کتابخانه موجود نیست", "ابتدا وابستگی‌های اختیاری OpenCV را نصب کن.")
+        except Exception as exc:
+            messagebox.showerror("ثبت چهره ناموفق", str(exc))
+
+    def delete_face(self):
+        code = self._selected_employee()
+        if code is None:
+            return
+        if not messagebox.askyesno("حذف الگوی چهره", "الگوی بیومتریک این کارمند از این رایانه حذف شود؟"):
+            return
+        try:
+            from face_auth import delete_employee
+            deleted = delete_employee(code)
+            messagebox.showinfo("حذف الگو", "الگو حذف شد." if deleted else "برای این کارمند الگویی ثبت نشده بود.")
+        except Exception as exc:
+            messagebox.showerror("خطا", str(exc))
+
+    def verify_and_mark(self, action):
+        code = self._selected_employee()
+        if code is None:
+            return
+        try:
+            from face_auth import verify_employee
+            if not verify_employee(code):
+                messagebox.showwarning("تأیید نشد", "چهره با الگوی ثبت‌شده تطبیق نداشت.")
+                return
+            self._mark_attendance(action)
+        except ImportError:
+            messagebox.showerror("کتابخانه موجود نیست", "ابتدا وابستگی‌های اختیاری OpenCV را نصب کن.")
+        except Exception as exc:
+            messagebox.showerror("خطای دوربین یا تشخیص", str(exc))
 
     def mark_check_in(self):
         self._mark_attendance("in")
