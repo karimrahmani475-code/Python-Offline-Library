@@ -60,6 +60,33 @@ print("=" * 30)
 
 ---
 
+### الگوریتم
+۱. مقدارهای نام، سن، رشته و هدف را تعیین کن.
+۲. خط جداکننده و عنوان کارت را چاپ کن.
+۳. هر مقدار را با برچسب مناسب نمایش بده.
+
+### English Pseudocode
+```text
+START
+SET name, age, field, goal
+DISPLAY card header
+DISPLAY each value with its label
+DISPLAY card footer
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تعریف چهار متغیر]
+ B --> C[چاپ عنوان کارت]
+ C --> D[چاپ اطلاعات]
+ D --> E[چاپ خط پایانی]
+ E --> F([پایان])
+```
+
+---
+
 ## پروژهٔ ۰۰۲: محاسبه‌گر سن
 **شناسه:** PY-002  
 **موضوع:** ورودی، تبدیل نوع و محاسبه  
@@ -108,6 +135,40 @@ else:
 
 ### خطای رایج
 اگر `int()` را حذف کنی، نمی‌توانی متن سال را مستقیماً از عدد سال جاری کم کنی.
+
+---
+
+### خروجی نمونه برای سال نامعتبر
+```text
+سال تولد خود را وارد کن: 2030
+سال تولد نمی‌تواند در آینده باشد.
+```
+
+### English Pseudocode
+```text
+START
+SET current_year
+INPUT birth_year
+IF birth_year > current_year
+    DISPLAY future-year error
+ELSE
+    CALCULATE age
+    DISPLAY age
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت سال تولد]
+ B --> C{سال در آینده است؟}
+ C -- بله --> D[نمایش پیام خطا]
+ C -- خیر --> E[محاسبه سن تقریبی]
+ E --> F[نمایش سن]
+ D --> G([پایان])
+ F --> G
+```
 
 ---
 
@@ -160,6 +221,61 @@ if operator in ["+", "-", "*"] or (operator == "/" and second != 0):
 
 ---
 
+### خروجی نمونه
+```text
+عدد اول: 8
+عملگر را وارد کن (+ - * /): +
+عدد دوم: 2
+نتیجه: 10.0
+```
+
+### الگوریتم و شبه‌کد انگلیسی
+۱. دو عدد و عملگر را دریافت کن.
+۲. بر اساس عملگر، محاسبه مناسب را انجام بده.
+۳. در تقسیم، صفر بودن مقسوم‌علیه را بررسی کن.
+۴. اگر عملگر ناشناخته بود، پیام خطا بده.
+
+```text
+START
+INPUT first, operator, second
+IF operator is +
+    SET result = first + second
+ELSE IF operator is -
+    SET result = first - second
+ELSE IF operator is *
+    SET result = first * second
+ELSE IF operator is /
+    IF second is zero
+        DISPLAY division error
+    ELSE
+        SET result = first / second
+    END IF
+ELSE
+    DISPLAY invalid operator
+END IF
+DISPLAY result only when calculation is valid
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت دو عدد و عملگر]
+ B --> C{عملگر معتبر است؟}
+ C -- خیر --> D[نمایش خطای عملگر]
+ C -- بله --> E{عملگر تقسیم است؟}
+ E -- بله --> F{عدد دوم صفر است؟}
+ F -- بله --> G[نمایش خطای تقسیم بر صفر]
+ F -- خیر --> H[محاسبه نتیجه]
+ E -- خیر --> H
+ H --> I[نمایش نتیجه]
+ D --> J([پایان])
+ G --> J
+ I --> J
+```
+
+---
+
 ## پروژهٔ ۰۰۴: تبدیل‌کنندهٔ دما
 **شناسه:** PY-004  
 **موضوع:** فرمول، عدد اعشاری و انتخاب  
@@ -203,6 +319,52 @@ else:
 
 ---
 
+### خروجی نمونه
+```text
+1) سانتی‌گراد به فارنهایت
+2) فارنهایت به سانتی‌گراد
+انتخاب تو: 1
+دما به سانتی‌گراد: 25
+دمای تبدیل‌شده: 77.0 F
+```
+
+### English Pseudocode
+```text
+START
+DISPLAY conversion choices
+INPUT choice
+IF choice is 1
+    INPUT celsius
+    CALCULATE fahrenheit
+    DISPLAY fahrenheit
+ELSE IF choice is 2
+    INPUT fahrenheit
+    CALCULATE celsius
+    DISPLAY celsius
+ELSE
+    DISPLAY invalid choice
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[نمایش دو گزینه]
+ B --> C[دریافت انتخاب]
+ C --> D{انتخاب ۱ است؟}
+ D -- بله --> E[دریافت سانتی‌گراد و تبدیل]
+ D -- خیر --> F{انتخاب ۲ است؟}
+ F -- بله --> G[دریافت فارنهایت و تبدیل]
+ F -- خیر --> H[نمایش گزینه نامعتبر]
+ E --> I[نمایش نتیجه]
+ G --> I
+ H --> J([پایان])
+ I --> J
+```
+
+---
+
 ## پروژهٔ ۰۰۵: بررسی زوج یا فرد بودن
 **شناسه:** PY-005  
 **موضوع:** باقی‌ماندهٔ تقسیم و شرط  
@@ -233,6 +395,37 @@ else:
 
 ### تمرین
 برنامه را توسعه بده تا علاوه بر زوج یا فرد بودن، مثبت، منفی یا صفر بودن عدد را نیز تشخیص دهد.
+
+---
+
+### خروجی نمونه
+```text
+یک عدد صحیح وارد کن: 14
+این عدد زوج است.
+```
+
+### English Pseudocode
+```text
+START
+INPUT number
+IF number MOD 2 equals 0
+    DISPLAY even
+ELSE
+    DISPLAY odd
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت عدد]
+ B --> C{باقی‌مانده تقسیم بر ۲ صفر است؟}
+ C -- بله --> D[نمایش زوج]
+ C -- خیر --> E[نمایش فرد]
+ D --> F([پایان])
+ E --> F
+```
 
 ---
 
@@ -271,6 +464,36 @@ for multiplier in range(1, 11):
 
 ### تمرین
 جدول ضرب را از ۱ تا ۲۰ گسترش بده و فقط حاصل‌ضرب‌های زوج را نمایش بده.
+
+---
+
+### الگوریتم و شبه‌کد انگلیسی
+۱. عدد موردنظر را دریافت کن.
+۲. شمارنده را از ۱ تا ۱۰ تغییر بده.
+۳. در هر دور عدد اصلی را در شمارنده ضرب کن.
+۴. عبارت کامل ضرب را چاپ کن.
+
+```text
+START
+INPUT number
+FOR multiplier FROM 1 TO 10
+    SET result = number * multiplier
+    DISPLAY number, multiplier, result
+END FOR
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت عدد]
+ B --> C[تنظیم شمارنده روی ۱]
+ C --> D{شمارنده تا ۱۰ است؟}
+ D -- بله --> E[محاسبه و چاپ حاصل]
+ E --> F[افزایش شمارنده]
+ F --> D
+ D -- خیر --> G([پایان])
+```
 
 ---
 
@@ -315,6 +538,57 @@ print("تعداد تلاش‌ها:", attempts)
 
 ---
 
+### خروجی نمونه
+```text
+عدد را حدس بزن: 4
+عدد بزرگ‌تری امتحان کن.
+عدد را حدس بزن: 8
+عدد کوچک‌تری امتحان کن.
+عدد را حدس بزن: 7
+آفرین! پاسخ درست است.
+تعداد تلاش‌ها: 3
+```
+
+### English Pseudocode
+```text
+START
+SET secret_number = 7
+SET attempts = 0
+REPEAT
+    INPUT guess
+    INCREASE attempts
+    IF guess < secret_number
+        DISPLAY try higher
+    ELSE IF guess > secret_number
+        DISPLAY try lower
+    ELSE
+        DISPLAY correct
+        EXIT LOOP
+    END IF
+UNTIL correct guess
+DISPLAY attempts
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تنظیم عدد مخفی و شمارنده]
+ B --> C[دریافت حدس]
+ C --> D[افزایش تلاش]
+ D --> E{حدس کوچک‌تر است؟}
+ E -- بله --> F[راهنمایی: بزرگ‌تر]
+ E -- خیر --> G{حدس بزرگ‌تر است؟}
+ G -- بله --> H[راهنمایی: کوچک‌تر]
+ G -- خیر --> I[نمایش پاسخ درست]
+ F --> C
+ H --> C
+ I --> J[نمایش تعداد تلاش‌ها]
+ J --> K([پایان])
+```
+
+---
+
 ## پروژهٔ ۰۰۸: شمارش حروف یک جمله
 **شناسه:** PY-008  
 **موضوع:** رشته‌ها و حلقه  
@@ -343,6 +617,36 @@ print("تعداد فاصله‌ها:", space_count)
 
 ### تمرین
 تعداد واژه‌ها را نیز محاسبه کن. راهنمایی: از `split()` و سپس `len()` استفاده کن.
+
+---
+
+### خروجی نمونه
+```text
+یک جمله بنویس: Python is fun
+تعداد نویسه‌ها: 13
+تعداد فاصله‌ها: 2
+```
+
+### English Pseudocode
+```text
+START
+INPUT sentence
+SET character_count = LENGTH(sentence)
+SET space_count = COUNT spaces in sentence
+DISPLAY character_count
+DISPLAY space_count
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت جمله]
+ B --> C[شمارش کل نویسه‌ها]
+ C --> D[شمارش فاصله‌ها]
+ D --> E[نمایش دو شمارش]
+ E --> F([پایان])
+```
 
 ---
 
@@ -385,6 +689,50 @@ else:
 
 ### تمرین
 پس از نمایش فهرست، تعداد کالاها را با `len()` چاپ کن.
+
+---
+
+### خروجی نمونه
+```text
+نام کالا (برای پایان، تمام بنویس): کتاب
+نام کالا (برای پایان، تمام بنویس): قلم
+نام کالا (برای پایان، تمام بنویس): تمام
+
+فهرست خرید:
+1 - کتاب
+2 - قلم
+```
+
+### English Pseudocode
+```text
+START
+CREATE empty shopping_list
+REPEAT
+    INPUT item
+    IF item is "تمام"
+        EXIT LOOP
+    END IF
+    IF item is not empty
+        APPEND item to shopping_list
+    END IF
+UNTIL finished
+DISPLAY numbered shopping_list
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت فهرست خالی]
+ B --> C[دریافت نام کالا]
+ C --> D{عبارت پایان است؟}
+ D -- بله --> H[نمایش فهرست]
+ D -- خیر --> E{متن خالی است؟}
+ E -- بله --> C
+ E -- خیر --> F[افزودن کالا]
+ F --> C
+ H --> I([پایان])
+```
 
 ---
 
@@ -442,6 +790,55 @@ else:
 ۱. تعداد نمره‌ها را از کاربر بپرس تا محدود به سه درس نباشد.  
 ۲. بالاترین و پایین‌ترین نمره را نمایش بده.  
 ۳. نتیجه را در یک فایل متنی ذخیره کن؛ این قابلیت پیش‌نیاز پروژه‌های فایل است.
+
+---
+
+### English Pseudocode
+```text
+START
+INPUT student_name
+CREATE empty scores list
+REPEAT 3 times
+    INPUT score
+    IF score is outside 0..100
+        DISPLAY invalid score
+        EXIT LOOP
+    ELSE
+        APPEND score
+    END IF
+END REPEAT
+IF list contains 3 scores
+    CALCULATE average
+    DISPLAY student and scores
+    IF average >= 50
+        DISPLAY passed
+    ELSE
+        DISPLAY needs improvement
+    END IF
+ELSE
+    DISPLAY calculation cancelled
+END IF
+END
+```
+
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت نام و ساخت فهرست]
+ B --> C[دریافت نمره]
+ C --> D{نمره بین صفر و صد است؟}
+ D -- خیر --> E[لغو محاسبه]
+ D -- بله --> F[افزودن نمره]
+ F --> G{سه نمره ثبت شده؟}
+ G -- خیر --> C
+ G -- بله --> H[محاسبه میانگین]
+ H --> I{میانگین حداقل ۵۰ است؟}
+ I -- بله --> J[نمایش قبولی]
+ I -- خیر --> K[نمایش نیاز به تلاش]
+ E --> L([پایان])
+ J --> L
+ K --> L
+```
 
 ---
 
