@@ -8974,16 +8974,16 @@ const PYTHON_CODE_BANK = [
     "title": "اجرای پرس‌وجوی امن با SQLite",
     "level": "متوسط",
     "goal": "ساخت جدول، درج داده و جست‌وجوی امن با پارامتر؛ جلوگیری از چسباندن مستقیم ورودی کاربر به SQL.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.execute(\"INSERT INTO employees (name) VALUES (?)\", (\"Sara\",))\n    name = \"Sara\"\n    rows = connection.execute(\n        \"SELECT id, name FROM employees WHERE name = ?\", (name,)\n    ).fetchall()\n    print(rows)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.execute(\"INSERT INTO employees (name) VALUES (?)\", (\"Sara\",))\n    name = \"Sara\"\n    rows = connection.execute(\n        \"SELECT id, name FROM employees WHERE name = ?\", (name,)\n    ).fetchall()\n    print(rows)",
     "output": "[(1, 'Sara')]",
     "lines": [
       "import sqlite3 ماژول پایگاه داده SQLite را وارد می‌کند.",
       "connect(':memory:') یک پایگاه داده موقت در حافظه می‌سازد.",
-      "with اتصال را مدیریت می‌کند و در پایان آن را می‌بندد.",
       "CREATE TABLE جدول کارمندان را با شناسه و نام می‌سازد.",
       "علامت سؤال جای پارامتر را مشخص می‌کند؛ مقدار جداگانه ارسال می‌شود.",
       "fetchall همه ردیف‌های نتیجه را به شکل فهرست برمی‌گرداند.",
-      "print نتیجه پرس‌وجو را نمایش می‌دهد."
+      "print نتیجه پرس‌وجو را نمایش می‌دهد.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک جدول books با ستون‌های id و title بساز و کتابی را با پارامتر درج و جست‌وجو کن."
   },
@@ -8993,7 +8993,7 @@ const PYTHON_CODE_BANK = [
     "title": "تراکنش و بازگشت تغییرات در SQLite",
     "level": "متوسط",
     "goal": "آشنایی با تراکنش و rollback هنگام بروز خطا تا تغییر ناقص در پایگاه داده باقی نماند.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE accounts (balance INTEGER)\")\n    connection.execute(\"INSERT INTO accounts VALUES (100)\")\n    try:\n        with connection:\n            connection.execute(\"UPDATE accounts SET balance = balance - 30\")\n            raise ValueError(\"خطای آزمایشی\")\n    except ValueError:\n        print(\"تراکنش بازگردانده شد\")\n    balance = connection.execute(\"SELECT balance FROM accounts\").fetchone()[0]\n    print(balance)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE accounts (balance INTEGER)\")\n    connection.execute(\"INSERT INTO accounts VALUES (100)\")\n    try:\n        with connection:\n            connection.execute(\"UPDATE accounts SET balance = balance - 30\")\n            raise ValueError(\"خطای آزمایشی\")\n    except ValueError:\n        print(\"تراکنش بازگردانده شد\")\n    balance = connection.execute(\"SELECT balance FROM accounts\").fetchone()[0]\n    print(balance)",
     "output": "تراکنش بازگردانده شد\n100",
     "lines": [
       "sqlite3 پایگاه داده را مدیریت می‌کند.",
@@ -9005,7 +9005,8 @@ const PYTHON_CODE_BANK = [
       "موجودی ۳۰ واحد کاهش می‌یابد اما خطای آزمایشی عمداً رخ می‌دهد.",
       "except خطا را می‌گیرد و پیام را چاپ می‌کند.",
       "پرس‌وجوی SELECT موجودی نهایی را می‌خواند.",
-      "نتیجه ۱۰۰ نشان می‌دهد کاهش موجودی ذخیره نشده است."
+      "نتیجه ۱۰۰ نشان می‌دهد کاهش موجودی ذخیره نشده است.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "تراکنشی بنویس که دو تغییر انجام دهد و با خطای کنترل‌شده ثابت کند هر دو تغییر بازگردانده می‌شوند."
   },
@@ -9015,7 +9016,7 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت ایندکس برای جست‌وجوی سریع‌تر",
     "level": "متوسط",
     "goal": "شناخت ایندکس و ایجاد آن روی ستونی که زیاد جست‌وجو می‌شود.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, code TEXT, title TEXT)\")\n    connection.executemany(\n        \"INSERT INTO products (code, title) VALUES (?, ?)\",\n        [(\"P-100\", \"Keyboard\"), (\"P-200\", \"Mouse\")]\n    )\n    connection.execute(\"CREATE INDEX idx_products_code ON products(code)\")\n    result = connection.execute(\n        \"SELECT title FROM products WHERE code = ?\", (\"P-200\",)\n    ).fetchone()\n    print(result[0])",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, code TEXT, title TEXT)\")\n    connection.executemany(\n        \"INSERT INTO products (code, title) VALUES (?, ?)\",\n        [(\"P-100\", \"Keyboard\"), (\"P-200\", \"Mouse\")]\n    )\n    connection.execute(\"CREATE INDEX idx_products_code ON products(code)\")\n    result = connection.execute(\n        \"SELECT title FROM products WHERE code = ?\", (\"P-200\",)\n    ).fetchone()\n    print(result[0])",
     "output": "Mouse",
     "lines": [
       "sqlite3 ابزار SQLite را فراهم می‌کند.",
@@ -9025,7 +9026,8 @@ const PYTHON_CODE_BANK = [
       "CREATE INDEX ایندکس نام‌گذاری‌شده‌ای روی ستون code می‌سازد.",
       "جست‌وجو با پارامتر امن انجام می‌شود.",
       "fetchone یک ردیف را می‌گیرد و [0] عنوان را برمی‌دارد.",
-      "ایندکس می‌تواند جست‌وجوهای پرتکرار روی code را سریع‌تر کند، اما برای هر ستون لازم نیست."
+      "ایندکس می‌تواند جست‌وجوهای پرتکرار روی code را سریع‌تر کند، اما برای هر ستون لازم نیست.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "برای ستون email در جدول users یک ایندکس بساز و با EXPLAIN QUERY PLAN طرح جست‌وجو را بررسی کن."
   },
@@ -9035,7 +9037,7 @@ const PYTHON_CODE_BANK = [
     "title": "صفحه‌بندی نتایج با LIMIT و OFFSET",
     "level": "متوسط",
     "goal": "نمایش بخشی از ردیف‌ها به جای بارگذاری همه نتایج در یک صفحه.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT)\")\n    connection.executemany(\n        \"INSERT INTO tasks (title) VALUES (?)\",\n        [(\"درس پایتون\" ,), (\"تمرین SQL\",), (\"پروژه گرافیکی\",), (\"مرور درس\",)]\n    )\n    page = 2\n    page_size = 2\n    offset = (page - 1) * page_size\n    rows = connection.execute(\n        \"SELECT title FROM tasks ORDER BY id LIMIT ? OFFSET ?\",\n        (page_size, offset)\n    ).fetchall()\n    print([row[0] for row in rows])",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT)\")\n    connection.executemany(\n        \"INSERT INTO tasks (title) VALUES (?)\",\n        [(\"درس پایتون\" ,), (\"تمرین SQL\",), (\"پروژه گرافیکی\",), (\"مرور درس\",)]\n    )\n    page = 2\n    page_size = 2\n    offset = (page - 1) * page_size\n    rows = connection.execute(\n        \"SELECT title FROM tasks ORDER BY id LIMIT ? OFFSET ?\",\n        (page_size, offset)\n    ).fetchall()\n    print([row[0] for row in rows])",
     "output": "['پروژه گرافیکی', 'مرور درس']",
     "lines": [
       "sqlite3 ماژول پایگاه داده است.",
@@ -9046,7 +9048,8 @@ const PYTHON_CODE_BANK = [
       "offset تعداد ردیف‌هایی است که باید رد شوند.",
       "ORDER BY id ترتیب نتیجه را ثابت می‌کند.",
       "LIMIT و OFFSET با پارامتر ارسال می‌شوند تا دو مقدار کنترلی امن باشند.",
-      "فهرست عنوان‌های صفحه دوم چاپ می‌شود."
+      "فهرست عنوان‌های صفحه دوم چاپ می‌شود.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "تعداد وظایف هر صفحه را ۳ قرار بده و صفحه اول و دوم را جداگانه نمایش بده."
   },
@@ -9056,7 +9059,7 @@ const PYTHON_CODE_BANK = [
     "title": "تهیه نسخه پشتیبان SQLite با API داخلی",
     "level": "حرفه‌ای",
     "goal": "ساخت نسخه پشتیبان پایگاه داده با متد backup خود SQLite بدون کپی‌کردن دستی فایل هنگام فعالیت برنامه.",
-    "code": "import sqlite3\nfrom pathlib import Path\n\nsource_path = Path(\"attendance.db\")\nbackup_path = Path(\"attendance-backup.db\")\n\nwith sqlite3.connect(source_path) as source:\n    with sqlite3.connect(backup_path) as destination:\n        source.backup(destination)\n\nprint(backup_path.exists())",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\nsource_path = Path(\"attendance.db\")\nbackup_path = Path(\"attendance-backup.db\")\n\nwith managed_connection(source_path) as source:\n    with managed_connection(backup_path) as destination:\n        source.backup(destination)\n\nprint(backup_path.exists())",
     "output": "True  (اگر فایل attendance.db وجود داشته و دسترسی نوشتن مجاز باشد)",
     "lines": [
       "sqlite3 برای اتصال به پایگاه داده استفاده می‌شود.",
@@ -9067,7 +9070,8 @@ const PYTHON_CODE_BANK = [
       "اتصال destination فایل پشتیبان را ایجاد یا باز می‌کند.",
       "source.backup(destination) از API پشتیبان‌گیری SQLite استفاده می‌کند.",
       "exists بررسی می‌کند فایل پشتیبان ساخته شده است یا نه.",
-      "این نمونه به فایل attendance.db واقعی نیاز دارد و باید در پوشه‌ای با مجوز نوشتن اجرا شود."
+      "این نمونه به فایل attendance.db واقعی نیاز دارد و باید در پوشه‌ای با مجوز نوشتن اجرا شود.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "مسیر پایگاه داده یک پروژه آزمایشی خودت را قرار بده، نسخه پشتیبان را در پوشه backups ذخیره کن و پس از پشتیبان‌گیری وجود فایل را بررسی کن."
   },
@@ -9077,7 +9081,7 @@ const PYTHON_CODE_BANK = [
     "title": "خواندن ردیف‌ها با sqlite3.Row",
     "level": "متوسط",
     "goal": "دسترسی به ستون‌های نتیجه با نام به‌جای شماره اندیس.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.row_factory = sqlite3.Row\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.execute(\"INSERT INTO students VALUES (?, ?)\", (1, \"Mina\"))\n    row = connection.execute(\"SELECT id, name FROM students\").fetchone()\n    print(row[\"name\"], row[\"id\"])",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.row_factory = sqlite3.Row\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.execute(\"INSERT INTO students VALUES (?, ?)\", (1, \"Mina\"))\n    row = connection.execute(\"SELECT id, name FROM students\").fetchone()\n    print(row[\"name\"], row[\"id\"])",
     "output": "Mina 1",
     "lines": [
       "sqlite3 ماژول کار با پایگاه داده SQLite را وارد می‌کند.",
@@ -9087,7 +9091,8 @@ const PYTHON_CODE_BANK = [
       "جدول students ساخته می‌شود.",
       "دستور INSERT با پارامترهای جداگانه اجرا می‌شود.",
       "fetchone یک ردیف را برمی‌گرداند.",
-      "row[\"name\"] و row[\"id\"] مقدار ستون‌ها را با نام می‌خوانند."
+      "row[\"name\"] و row[\"id\"] مقدار ستون‌ها را با نام می‌خوانند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "جدولی با ستون‌های id و email بساز و نتیجه را با نام ستون‌ها نمایش بده."
   },
@@ -9097,7 +9102,7 @@ const PYTHON_CODE_BANK = [
     "title": "رابطه جدول‌ها با کلید خارجی",
     "level": "متوسط",
     "goal": "تعریف رابطه یک‌به‌چند و فعال‌کردن بررسی کلید خارجی در SQLite.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"PRAGMA foreign_keys = ON\")\n    connection.execute(\"CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.execute(\"\"\"CREATE TABLE employees (\n        id INTEGER PRIMARY KEY,\n        name TEXT,\n        department_id INTEGER REFERENCES departments(id)\n    )\"\"\")\n    connection.execute(\"INSERT INTO departments VALUES (?, ?)\", (1, \"IT\"))\n    connection.execute(\"INSERT INTO employees VALUES (?, ?, ?)\", (10, \"Omid\", 1))\n    print(connection.execute(\"SELECT name FROM employees WHERE department_id = ?\", (1,)).fetchone()[0])",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"PRAGMA foreign_keys = ON\")\n    connection.execute(\"CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.execute(\"\"\"CREATE TABLE employees (\n        id INTEGER PRIMARY KEY,\n        name TEXT,\n        department_id INTEGER REFERENCES departments(id)\n    )\"\"\")\n    connection.execute(\"INSERT INTO departments VALUES (?, ?)\", (1, \"IT\"))\n    connection.execute(\"INSERT INTO employees VALUES (?, ?, ?)\", (10, \"Omid\", 1))\n    print(connection.execute(\"SELECT name FROM employees WHERE department_id = ?\", (1,)).fetchone()[0])",
     "output": "Omid",
     "lines": [
       "sqlite3 ابزار پایگاه داده را وارد می‌کند.",
@@ -9108,7 +9113,8 @@ const PYTHON_CODE_BANK = [
       "بخش IT با شناسه ۱ ثبت می‌شود.",
       "کارمند Omid به بخش دارای شناسه ۱ متصل می‌شود.",
       "پرس‌وجوی پارامتری نام کارمند آن بخش را می‌خواند.",
-      "اگر شناسه بخش ناموجود باشد، SQLite درج را رد می‌کند."
+      "اگر شناسه بخش ناموجود باشد، SQLite درج را رد می‌کند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک جدول projects بساز که هر پروژه به یک department متصل باشد و درج شناسه ناموجود را آزمایش کن."
   },
@@ -9118,7 +9124,7 @@ const PYTHON_CODE_BANK = [
     "title": "مرتب‌سازی امن با فهرست مجاز ستون‌ها",
     "level": "حرفه‌ای",
     "goal": "ساخت مرتب‌سازی پویا بدون قرار دادن نام ستون دلخواه کاربر در SQL.",
-    "code": "import sqlite3\n\nallowed_columns = {\"name\": \"name\", \"age\": \"age\"}\nrequested_sort = \"age\"\nsort_column = allowed_columns.get(requested_sort, \"name\")\n\ndef main():\n    with sqlite3.connect(\":memory:\") as connection:\n        connection.execute(\"CREATE TABLE people (name TEXT, age INTEGER)\")\n        connection.executemany(\"INSERT INTO people VALUES (?, ?)\", [(\"Sara\", 20), (\"Ali\", 18)])\n        query = f\"SELECT name, age FROM people ORDER BY {sort_column}\"\n        for row in connection.execute(query):\n            print(row)\n\nmain()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nallowed_columns = {\"name\": \"name\", \"age\": \"age\"}\nrequested_sort = \"age\"\nsort_column = allowed_columns.get(requested_sort, \"name\")\n\ndef main():\n    with managed_connection(\":memory:\") as connection:\n        connection.execute(\"CREATE TABLE people (name TEXT, age INTEGER)\")\n        connection.executemany(\"INSERT INTO people VALUES (?, ?)\", [(\"Sara\", 20), (\"Ali\", 18)])\n        query = f\"SELECT name, age FROM people ORDER BY {sort_column}\"\n        for row in connection.execute(query):\n            print(row)\n\nmain()",
     "output": "('Ali', 18)\n('Sara', 20)",
     "lines": [
       "sqlite3 برای پایگاه داده استفاده می‌شود.",
@@ -9130,7 +9136,8 @@ const PYTHON_CODE_BANK = [
       "دو ردیف با پارامترهای SQL درج می‌شوند.",
       "نام ستون را نمی‌توان با علامت سؤال پارامتری کرد؛ بنابراین فقط مقدار تأییدشده از allowlist در متن SQL قرار می‌گیرد.",
       "ردیف‌ها بر اساس سن به ترتیب صعودی چاپ می‌شوند.",
-      "شرط if برای ورودی نامعتبر نیز می‌توانست خطا بدهد؛ این نمونه به‌جای آن مقدار پیش‌فرض امن دارد."
+      "شرط if برای ورودی نامعتبر نیز می‌توانست خطا بدهد؛ این نمونه به‌جای آن مقدار پیش‌فرض امن دارد.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "گزینه‌های name و age را نگه دار، مرتب‌سازی نزولی را با انتخاب ثابت ASC یا DESC پیاده کن و جهت مرتب‌سازی را نیز از فهرست مجاز بگیر."
   },
@@ -9140,7 +9147,7 @@ const PYTHON_CODE_BANK = [
     "title": "نسخه‌بندی ساختار پایگاه داده با user_version",
     "level": "حرفه‌ای",
     "goal": "نگهداری شماره نسخه ساختار SQLite برای مدیریت تغییرات ساده دیتابیس.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    current_version = connection.execute(\"PRAGMA user_version\").fetchone()[0]\n    if current_version < 1:\n        connection.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT)\")\n        connection.execute(\"PRAGMA user_version = 1\")\n    new_version = connection.execute(\"PRAGMA user_version\").fetchone()[0]\n    print(current_version, new_version)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    current_version = connection.execute(\"PRAGMA user_version\").fetchone()[0]\n    if current_version < 1:\n        connection.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT)\")\n        connection.execute(\"PRAGMA user_version = 1\")\n    new_version = connection.execute(\"PRAGMA user_version\").fetchone()[0]\n    print(current_version, new_version)",
     "output": "0 1",
     "lines": [
       "sqlite3 اتصال به پایگاه داده را فراهم می‌کند.",
@@ -9151,7 +9158,8 @@ const PYTHON_CODE_BANK = [
       "شماره نسخه به ۱ افزایش می‌یابد.",
       "نسخه جدید دوباره خوانده می‌شود.",
       "خروجی ۰ و ۱ یعنی دیتابیس از نسخه اولیه به نسخه ۱ ارتقا یافته است.",
-      "در پروژه واقعی هر ارتقا را مرحله‌ای، قابل آزمون و داخل تراکنش مناسب طراحی کن."
+      "در پروژه واقعی هر ارتقا را مرحله‌ای، قابل آزمون و داخل تراکنش مناسب طراحی کن.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "نسخه دوم بساز که ستون created_at را اضافه کند؛ آن را فقط زمانی اجرا کن که user_version کمتر از ۲ باشد."
   },
@@ -9161,7 +9169,7 @@ const PYTHON_CODE_BANK = [
     "title": "خروجی گرفتن از SQLite به فایل CSV",
     "level": "متوسط",
     "goal": "خواندن رکوردهای پایگاه داده و ذخیره آن‌ها در فایل CSV با پشتیبانی از UTF-8.",
-    "code": "import csv\nimport sqlite3\nfrom pathlib import Path\n\noutput_path = Path(\"students.csv\")\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.executemany(\"INSERT INTO students VALUES (?, ?)\", [(1, \"مینا\"), (2, \"علی\")])\n    rows = connection.execute(\"SELECT id, name FROM students ORDER BY id\").fetchall()\n\nwith output_path.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\"])\n    writer.writerows(rows)\n\nprint(output_path.exists())",
+    "code": "import csv\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom pathlib import Path\n\noutput_path = Path(\"students.csv\")\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.executemany(\"INSERT INTO students VALUES (?, ?)\", [(1, \"مینا\"), (2, \"علی\")])\n    rows = connection.execute(\"SELECT id, name FROM students ORDER BY id\").fetchall()\n\nwith output_path.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\"])\n    writer.writerows(rows)\n\nprint(output_path.exists())",
     "output": "True",
     "lines": [
       "csv برای نوشتن فایل‌های CSV وارد می‌شود.",
@@ -9177,7 +9185,8 @@ const PYTHON_CODE_BANK = [
       "csv.writer شیء نوشتن CSV را می‌سازد.",
       "سطر عنوان ستون‌ها نوشته می‌شود.",
       "تمام ردیف‌های دریافت‌شده نوشته می‌شوند.",
-      "exists بررسی می‌کند فایل خروجی ساخته شده است."
+      "exists بررسی می‌کند فایل خروجی ساخته شده است.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "جدول کارمندان را از یک فایل SQLite واقعی بخوان و ستون‌های کد، نام و بخش را به CSV فارسی صادر کن."
   },
@@ -9187,7 +9196,7 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت توابع CRUD برای مدیریت کتاب‌ها",
     "level": "متوسط",
     "goal": "تقسیم عملیات ایجاد، خواندن، ویرایش و حذف داده به توابع کوچک و قابل استفاده مجدد.",
-    "code": "import sqlite3\n\nDB = \":memory:\"\n\ndef add_book(connection, title):\n    cursor = connection.execute(\n        \"INSERT INTO books (title) VALUES (?)\", (title,)\n    )\n    return cursor.lastrowid\n\ndef get_books(connection):\n    return connection.execute(\n        \"SELECT id, title FROM books ORDER BY id\"\n    ).fetchall()\n\nwith sqlite3.connect(DB) as connection:\n    connection.execute(\"CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)\")\n    book_id = add_book(connection, \"Python مقدماتی\")\n    print(book_id, get_books(connection))",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nDB = \":memory:\"\n\ndef add_book(connection, title):\n    cursor = connection.execute(\n        \"INSERT INTO books (title) VALUES (?)\", (title,)\n    )\n    return cursor.lastrowid\n\ndef get_books(connection):\n    return connection.execute(\n        \"SELECT id, title FROM books ORDER BY id\"\n    ).fetchall()\n\nwith managed_connection(DB) as connection:\n    connection.execute(\"CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)\")\n    book_id = add_book(connection, \"Python مقدماتی\")\n    print(book_id, get_books(connection))",
     "output": "1 [(1, 'Python مقدماتی')]",
     "lines": [
       "sqlite3 ماژول پایگاه داده را وارد می‌کند.",
@@ -9201,7 +9210,8 @@ const PYTHON_CODE_BANK = [
       "with اتصال را مدیریت می‌کند.",
       "جدول books با شناسه خودکار و عنوان اجباری ساخته می‌شود.",
       "تابع درج فراخوانی و شناسه ذخیره می‌شود.",
-      "شناسه و فهرست کتاب‌ها چاپ می‌شوند."
+      "شناسه و فهرست کتاب‌ها چاپ می‌شوند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "دو تابع update_book و delete_book بنویس؛ برای هر دو شناسه را با پارامتر SQL بفرست و نتیجه را با SELECT بررسی کن."
   },
@@ -9211,7 +9221,7 @@ const PYTHON_CODE_BANK = [
     "title": "جست‌وجوی متنی در SQLite با LIKE",
     "level": "متوسط",
     "goal": "جست‌وجوی بخشی از نام یا عنوان با پارامترگذاری امن.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.executemany(\n        \"INSERT INTO employees (name) VALUES (?)\",\n        [(\"Ali Rahmani\",), (\"Sara Ahmadi\",), (\"Alina\",)]\n    )\n    keyword = \"Ali\"\n    rows = connection.execute(\n        \"SELECT name FROM employees WHERE name LIKE ? ORDER BY name\",\n        (f\"%{keyword}%\",)\n    ).fetchall()\n    print([row[0] for row in rows])",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.executemany(\n        \"INSERT INTO employees (name) VALUES (?)\",\n        [(\"Ali Rahmani\",), (\"Sara Ahmadi\",), (\"Alina\",)]\n    )\n    keyword = \"Ali\"\n    rows = connection.execute(\n        \"SELECT name FROM employees WHERE name LIKE ? ORDER BY name\",\n        (f\"%{keyword}%\",)\n    ).fetchall()\n    print([row[0] for row in rows])",
     "output": "['Ali Rahmani', 'Alina']",
     "lines": [
       "sqlite3 ماژول اتصال به SQLite است.",
@@ -9223,7 +9233,8 @@ const PYTHON_CODE_BANK = [
       "علامت % در دو طرف واژه یعنی متن می‌تواند قبل یا بعد از آن کاراکترهای دیگری داشته باشد.",
       "الگو به‌عنوان پارامتر فرستاده می‌شود؛ متن کاربر مستقیماً به SQL چسبانده نمی‌شود.",
       "fetchall همه نتایج را می‌گیرد.",
-      "نام‌های یافت‌شده چاپ می‌شوند."
+      "نام‌های یافت‌شده چاپ می‌شوند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "جست‌وجوی نام خانوادگی را اضافه کن و نتیجه‌ها را بر اساس id مرتب کن. توجه کن که در LIKE، حروف بزرگ و کوچک ممکن است بسته به تنظیمات و نوع متن رفتار متفاوتی داشته باشند."
   },
@@ -9233,7 +9244,7 @@ const PYTHON_CODE_BANK = [
     "title": "ویرایش رکورد و بررسی rowcount",
     "level": "متوسط",
     "goal": "ویرایش یک رکورد و تشخیص اینکه آیا واقعاً ردیفی تغییر کرده است.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT)\")\n    connection.execute(\"INSERT INTO tasks (id, title) VALUES (?, ?)\", (1, \"تمرین اول\"))\n    cursor = connection.execute(\n        \"UPDATE tasks SET title = ? WHERE id = ?\", (\"تمرین تکمیل‌شده\", 1)\n    )\n    if cursor.rowcount == 1:\n        print(\"رکورد ویرایش شد\")\n    else:\n        print(\"رکوردی پیدا نشد\")\n    print(connection.execute(\"SELECT title FROM tasks WHERE id = ?\", (1,)).fetchone()[0])",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT)\")\n    connection.execute(\"INSERT INTO tasks (id, title) VALUES (?, ?)\", (1, \"تمرین اول\"))\n    cursor = connection.execute(\n        \"UPDATE tasks SET title = ? WHERE id = ?\", (\"تمرین تکمیل‌شده\", 1)\n    )\n    if cursor.rowcount == 1:\n        print(\"رکورد ویرایش شد\")\n    else:\n        print(\"رکوردی پیدا نشد\")\n    print(connection.execute(\"SELECT title FROM tasks WHERE id = ?\", (1,)).fetchone()[0])",
     "output": "رکورد ویرایش شد\nتمرین تکمیل‌شده",
     "lines": [
       "sqlite3 ابزار کار با SQLite است.",
@@ -9246,7 +9257,8 @@ const PYTHON_CODE_BANK = [
       "اگر یک ردیف تغییر کرده باشد پیام موفقیت چاپ می‌شود.",
       "در غیر این صورت شناسه‌ای مطابق شرط پیدا نشده است یا تغییری رخ نداده است.",
       "SELECT مقدار ذخیره‌شده را دوباره می‌خواند.",
-      "عنوان جدید چاپ می‌شود."
+      "عنوان جدید چاپ می‌شود.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "تابع update_task بساز که شناسه و عنوان تازه را بگیرد و با rowcount مقدار True یا False برگرداند."
   },
@@ -9256,7 +9268,7 @@ const PYTHON_CODE_BANK = [
     "title": "حذف رکورد با کنترل نتیجه عملیات",
     "level": "متوسط",
     "goal": "حذف یک ردیف با شرط مشخص و گزارش درست نتیجه به برنامه.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT)\")\n    connection.executemany(\n        \"INSERT INTO notes (id, text) VALUES (?, ?)\",\n        [(1, \"یادداشت اول\"), (2, \"یادداشت دوم\")]\n    )\n    cursor = connection.execute(\"DELETE FROM notes WHERE id = ?\", (2,))\n    if cursor.rowcount:\n        print(\"حذف انجام شد\")\n    else:\n        print(\"یادداشت پیدا نشد\")\n    remaining = connection.execute(\"SELECT COUNT(*) FROM notes\").fetchone()[0]\n    print(remaining)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT)\")\n    connection.executemany(\n        \"INSERT INTO notes (id, text) VALUES (?, ?)\",\n        [(1, \"یادداشت اول\"), (2, \"یادداشت دوم\")]\n    )\n    cursor = connection.execute(\"DELETE FROM notes WHERE id = ?\", (2,))\n    if cursor.rowcount:\n        print(\"حذف انجام شد\")\n    else:\n        print(\"یادداشت پیدا نشد\")\n    remaining = connection.execute(\"SELECT COUNT(*) FROM notes\").fetchone()[0]\n    print(remaining)",
     "output": "حذف انجام شد\n1",
     "lines": [
       "sqlite3 ماژول پایگاه داده است.",
@@ -9269,7 +9281,8 @@ const PYTHON_CODE_BANK = [
       "اگر مقداری غیرصفر باشد، حذف انجام شده است.",
       "در غیر این صورت ردیف موردنظر پیدا نشده است.",
       "COUNT تعداد یادداشت‌های باقی‌مانده را می‌شمارد.",
-      "تعداد نهایی چاپ می‌شود."
+      "تعداد نهایی چاپ می‌شود.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "حذف را داخل تابعی به نام delete_note قرار بده و پیش از حذف در برنامه گرافیکی از کاربر تأیید بگیر."
   },
@@ -9279,7 +9292,7 @@ const PYTHON_CODE_BANK = [
     "title": "واردکردن امن ردیف‌های CSV به SQLite",
     "level": "حرفه‌ای",
     "goal": "خواندن فایل CSV با DictReader و درج چند ردیف در پایگاه داده با پارامترگذاری امن.",
-    "code": "import csv\nimport sqlite3\nfrom io import StringIO\n\ncsv_text = \"name,department\\nMina,IT\\nOmid,Sales\\n\"\nsource = StringIO(csv_text)\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\n        \"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT)\"\n    )\n    reader = csv.DictReader(source)\n    rows = [(row[\"name\"], row[\"department\"]) for row in reader]\n    connection.executemany(\n        \"INSERT INTO employees (name, department) VALUES (?, ?)\", rows\n    )\n    result = connection.execute(\n        \"SELECT name, department FROM employees ORDER BY id\"\n    ).fetchall()\n    print(result)",
+    "code": "import csv\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nfrom io import StringIO\n\ncsv_text = \"name,department\\nMina,IT\\nOmid,Sales\\n\"\nsource = StringIO(csv_text)\n\nwith managed_connection(\":memory:\") as connection:\n    connection.execute(\n        \"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT)\"\n    )\n    reader = csv.DictReader(source)\n    rows = [(row[\"name\"], row[\"department\"]) for row in reader]\n    connection.executemany(\n        \"INSERT INTO employees (name, department) VALUES (?, ?)\", rows\n    )\n    result = connection.execute(\n        \"SELECT name, department FROM employees ORDER BY id\"\n    ).fetchall()\n    print(result)",
     "output": "[('Mina', 'IT'), ('Omid', 'Sales')]",
     "lines": [
       "csv برای خواندن فایل‌های CSV استفاده می‌شود.",
@@ -9294,7 +9307,8 @@ const PYTHON_CODE_BANK = [
       "executemany همه ردیف‌ها را با پارامترهای امن درج می‌کند.",
       "پرس‌وجو داده‌های ذخیره‌شده را با ترتیب شناسه می‌خواند.",
       "نتیجه چاپ می‌شود.",
-      "برای فایل واقعی، فایل را با encoding مناسب مانند utf-8-sig باز کن و ستون‌های مورد انتظار و داده‌های ورودی را اعتبارسنجی کن."
+      "برای فایل واقعی، فایل را با encoding مناسب مانند utf-8-sig باز کن و ستون‌های مورد انتظار و داده‌های ورودی را اعتبارسنجی کن.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "نمونه را به خواندن employees.csv تبدیل کن؛ اگر سرستون لازم وجود نداشت پیام خطای روشن بده و هیچ ردیفی را وارد نکن."
   },
@@ -9304,20 +9318,20 @@ const PYTHON_CODE_BANK = [
     "title": "ساخت پنجره Tkinter و پایگاه داده SQLite",
     "level": "متوسط",
     "goal": "ساخت پنجره ساده و ایجاد خودکار فایل پایگاه داده و جدول افراد.",
-    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\n\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS people (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            name TEXT NOT NULL,\n            phone TEXT NOT NULL\n        )\n    \"\"\")\n\nroot = tk.Tk()\nroot.title(\"دفتر ثبت افراد\")\nroot.geometry(\"420x240\")\n\ntk.Label(root, text=\"پایگاه داده آماده است.\", font=(\"Tahoma\", 13)).pack(pady=25)\ntk.Label(root, text=f\"فایل داده: {DB_PATH.name}\").pack()\ntk.Button(root, text=\"بستن\", command=root.destroy).pack(pady=20)\n\nroot.mainloop()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport tkinter as tk\nfrom pathlib import Path\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\n\nwith managed_connection(DB_PATH) as db:\n    db.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS people (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            name TEXT NOT NULL,\n            phone TEXT NOT NULL\n        )\n    \"\"\")\n\nroot = tk.Tk()\nroot.title(\"دفتر ثبت افراد\")\nroot.geometry(\"420x240\")\n\ntk.Label(root, text=\"پایگاه داده آماده است.\", font=(\"Tahoma\", 13)).pack(pady=25)\ntk.Label(root, text=f\"فایل داده: {DB_PATH.name}\").pack()\ntk.Button(root, text=\"بستن\", command=root.destroy).pack(pady=20)\n\nroot.mainloop()",
     "output": "با اجرای برنامه یک پنجره باز می‌شود و فایل people.db در کنار فایل پایتون ساخته می‌شود.",
     "lines": [
       "sqlite3 ابزار داخلی پایتون برای کار با SQLite است و نصب جداگانه نمی‌خواهد.",
       "tkinter ابزار ساخت رابط گرافیکی دسکتاپ است.",
       "Path(__file__).with_name مسیر فایل پایگاه داده را در کنار برنامه تعیین می‌کند.",
-      "with sqlite3.connect اتصال را باز می‌کند و پس از پایان بلوک می‌بندد.",
       "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن می‌سازد.",
       "id شناسه خودکار هر ردیف است.",
       "name و phone ستون‌های متنی و اجباری هستند.",
       "tk.Tk پنجره اصلی را ایجاد می‌کند.",
       "Label متن را در پنجره نشان می‌دهد.",
       "Button دکمه بستن پنجره را می‌سازد.",
-      "mainloop چرخه رویدادهای پنجره را فعال نگه می‌دارد."
+      "mainloop چرخه رویدادهای پنجره را فعال نگه می‌دارد.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "عنوان پنجره را تغییر بده و یک ستون email به جدول اضافه کن؛ برای پایگاه داده موجود، از دستور ALTER TABLE با بررسی ساختار استفاده کن."
   },
@@ -9327,7 +9341,7 @@ const PYTHON_CODE_BANK = [
     "title": "فرم ثبت اطلاعات با ذخیره در SQLite",
     "level": "متوسط",
     "goal": "گرفتن نام و شماره تماس از فرم و ذخیره امن آن‌ها در پایگاه داده.",
-    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import messagebox\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef save_person():\n    name = name_entry.get().strip()\n    phone = phone_entry.get().strip()\n    if not name or not phone:\n        messagebox.showwarning(\"اطلاعات ناقص\", \"نام و شماره تماس را وارد کن.\")\n        return\n    with sqlite3.connect(DB_PATH) as db:\n        db.execute(\"INSERT INTO people (name, phone) VALUES (?, ?)\", (name, phone))\n    name_entry.delete(0, tk.END)\n    phone_entry.delete(0, tk.END)\n    messagebox.showinfo(\"ذخیره شد\", \"اطلاعات با موفقیت ثبت شد.\")\n\nroot = tk.Tk()\nroot.title(\"ثبت افراد\")\nroot.geometry(\"380x260\")\ntk.Label(root, text=\"نام کامل\").pack(pady=(15, 3))\nname_entry = tk.Entry(root, width=35)\nname_entry.pack()\ntk.Label(root, text=\"شماره تماس\").pack(pady=(12, 3))\nphone_entry = tk.Entry(root, width=35)\nphone_entry.pack()\ntk.Button(root, text=\"ذخیره اطلاعات\", command=save_person).pack(pady=20)\nroot.mainloop()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import messagebox\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith managed_connection(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef save_person():\n    name = name_entry.get().strip()\n    phone = phone_entry.get().strip()\n    if not name or not phone:\n        messagebox.showwarning(\"اطلاعات ناقص\", \"نام و شماره تماس را وارد کن.\")\n        return\n    with managed_connection(DB_PATH) as db:\n        db.execute(\"INSERT INTO people (name, phone) VALUES (?, ?)\", (name, phone))\n    name_entry.delete(0, tk.END)\n    phone_entry.delete(0, tk.END)\n    messagebox.showinfo(\"ذخیره شد\", \"اطلاعات با موفقیت ثبت شد.\")\n\nroot = tk.Tk()\nroot.title(\"ثبت افراد\")\nroot.geometry(\"380x260\")\ntk.Label(root, text=\"نام کامل\").pack(pady=(15, 3))\nname_entry = tk.Entry(root, width=35)\nname_entry.pack()\ntk.Label(root, text=\"شماره تماس\").pack(pady=(12, 3))\nphone_entry = tk.Entry(root, width=35)\nphone_entry.pack()\ntk.Button(root, text=\"ذخیره اطلاعات\", command=save_person).pack(pady=20)\nroot.mainloop()",
     "output": "با واردکردن نام و شماره تماس و فشردن دکمه، پیام «اطلاعات با موفقیت ثبت شد» نمایش داده می‌شود.",
     "lines": [
       "تابع save_person هنگام کلیک روی دکمه اجرا می‌شود.",
@@ -9337,7 +9351,8 @@ const PYTHON_CODE_BANK = [
       "INSERT INTO رکورد جدید می‌سازد.",
       "علامت‌های ? جای پارامترها هستند و داده‌ها جداگانه ارسال می‌شوند؛ این روش از اتصال ناامن متن ورودی به SQL جلوگیری می‌کند.",
       "پس از ذخیره، ورودی‌ها پاک می‌شوند.",
-      "messagebox نتیجه عملیات را به کاربر اعلام می‌کند."
+      "messagebox نتیجه عملیات را به کاربر اعلام می‌کند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک ورودی برای نام بخش اضافه کن و ستون department را نیز در دستور CREATE TABLE و INSERT قرار بده."
   },
@@ -9347,7 +9362,7 @@ const PYTHON_CODE_BANK = [
     "title": "نمایش رکوردهای SQLite در جدول Treeview",
     "level": "متوسط",
     "goal": "خواندن رکوردها از پایگاه داده و نمایش منظم آن‌ها در جدول گرافیکی.",
-    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    db.execute(\"INSERT INTO people (name, phone) SELECT 'مینا', '0700000000' WHERE NOT EXISTS (SELECT 1 FROM people)\")\n\ndef load_people():\n    for row_id in table.get_children():\n        table.delete(row_id)\n    with sqlite3.connect(DB_PATH) as db:\n        rows = db.execute(\"SELECT id, name, phone FROM people ORDER BY id DESC\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"فهرست افراد\")\nroot.geometry(\"520x320\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\ntable.heading(\"id\", text=\"شناسه\")\ntable.heading(\"name\", text=\"نام\")\ntable.heading(\"phone\", text=\"شماره تماس\")\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\ntk.Button(root, text=\"بارگذاری دوباره\", command=load_people).pack(pady=8)\nload_people()\nroot.mainloop()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith managed_connection(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    db.execute(\"INSERT INTO people (name, phone) SELECT 'مینا', '0700000000' WHERE NOT EXISTS (SELECT 1 FROM people)\")\n\ndef load_people():\n    for row_id in table.get_children():\n        table.delete(row_id)\n    with managed_connection(DB_PATH) as db:\n        rows = db.execute(\"SELECT id, name, phone FROM people ORDER BY id DESC\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"فهرست افراد\")\nroot.geometry(\"520x320\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\ntable.heading(\"id\", text=\"شناسه\")\ntable.heading(\"name\", text=\"نام\")\ntable.heading(\"phone\", text=\"شماره تماس\")\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\ntk.Button(root, text=\"بارگذاری دوباره\", command=load_people).pack(pady=8)\nload_people()\nroot.mainloop()",
     "output": "جدولی با ستون‌های شناسه، نام و شماره تماس نمایش داده می‌شود؛ در پایگاه داده خالی یک ردیف نمونه درج می‌شود.",
     "lines": [
       "ttk.Treeview ویجت جدول در Tkinter است.",
@@ -9359,7 +9374,8 @@ const PYTHON_CODE_BANK = [
       "SELECT رکوردها را از SQLite می‌خواند.",
       "fetchall همه نتیجه‌ها را به شکل فهرست برمی‌گرداند.",
       "insert هر رکورد را به جدول گرافیکی اضافه می‌کند.",
-      "fill='both' و expand=True جدول را با پنجره بزرگ می‌کنند."
+      "fill='both' و expand=True جدول را با پنجره بزرگ می‌کنند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "یک ستون department به جدول SQLite و Treeview اضافه کن و مقدار آن را نیز در SELECT بخوان."
   },
@@ -9369,7 +9385,7 @@ const PYTHON_CODE_BANK = [
     "title": "جست‌وجوی زنده نام در برنامه Tkinter و SQLite",
     "level": "متوسط",
     "goal": "جست‌وجوی رکوردها بر اساس نام و به‌روزرسانی جدول با نتیجه‌ها.",
-    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    db.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\"), (\"سارا\", \"0703\")])\n\ndef search_people(*args):\n    keyword = search_entry.get().strip()\n    with sqlite3.connect(DB_PATH) as db:\n        rows = db.execute(\n            \"SELECT id, name, phone FROM people WHERE name LIKE ? ORDER BY id DESC\",\n            (f\"%{keyword}%\",)\n        ).fetchall()\n    for item in table.get_children():\n        table.delete(item)\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"جست‌وجوی افراد\")\nroot.geometry(\"520x340\")\ntk.Label(root, text=\"نام مورد جست‌وجو:\").pack(pady=(12, 4))\nsearch_entry = tk.Entry(root, width=35)\nsearch_entry.pack()\nsearch_entry.bind(\"<KeyRelease>\", search_people)\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in [(\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")]:\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\nsearch_people()\nroot.mainloop()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith managed_connection(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    db.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\"), (\"سارا\", \"0703\")])\n\ndef search_people(*args):\n    keyword = search_entry.get().strip()\n    with managed_connection(DB_PATH) as db:\n        rows = db.execute(\n            \"SELECT id, name, phone FROM people WHERE name LIKE ? ORDER BY id DESC\",\n            (f\"%{keyword}%\",)\n        ).fetchall()\n    for item in table.get_children():\n        table.delete(item)\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\nroot = tk.Tk()\nroot.title(\"جست‌وجوی افراد\")\nroot.geometry(\"520x340\")\ntk.Label(root, text=\"نام مورد جست‌وجو:\").pack(pady=(12, 4))\nsearch_entry = tk.Entry(root, width=35)\nsearch_entry.pack()\nsearch_entry.bind(\"<KeyRelease>\", search_people)\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in [(\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")]:\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\nsearch_people()\nroot.mainloop()",
     "output": "با تایپ بخشی از نام، فقط رکوردهای دارای آن عبارت در جدول باقی می‌مانند.",
     "lines": [
       "LIKE برای جست‌وجوی الگو در متن استفاده می‌شود.",
@@ -9378,7 +9394,8 @@ const PYTHON_CODE_BANK = [
       "bind رویداد KeyRelease را به تابع جست‌وجو متصل می‌کند.",
       "*args اجازه می‌دهد تابع اطلاعات رویداد Tkinter را نیز دریافت کند.",
       "هر بار جدول از نتیجه قبلی پاک و با نتیجه جدید پر می‌شود.",
-      "جست‌وجو با پارامتر SQL انجام می‌شود، نه با چسباندن مستقیم متن کاربر به دستور."
+      "جست‌وجو با پارامتر SQL انجام می‌شود، نه با چسباندن مستقیم متن کاربر به دستور.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "جست‌وجو را طوری گسترش بده که نام یا شماره تماس را بررسی کند؛ از شرط name LIKE ? OR phone LIKE ? استفاده کن."
   },
@@ -9388,7 +9405,7 @@ const PYTHON_CODE_BANK = [
     "title": "ویرایش و حذف رکورد انتخاب‌شده در Treeview",
     "level": "حرفه‌ای",
     "goal": "انتخاب رکورد از جدول، ویرایش اطلاعات و حذف امن آن با تأیید کاربر.",
-    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk, messagebox, simpledialog\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef refresh():\n    for item in table.get_children():\n        table.delete(item)\n    with sqlite3.connect(DB_PATH) as db:\n        rows = db.execute(\"SELECT id, name, phone FROM people ORDER BY id DESC\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef selected_id():\n    selected = table.selection()\n    if not selected:\n        messagebox.showwarning(\"انتخاب لازم است\", \"ابتدا یک ردیف را انتخاب کن.\")\n        return None\n    return table.item(selected[0], \"values\")[0]\n\ndef edit_person():\n    person_id = selected_id()\n    if person_id is None:\n        return\n    values = table.item(table.selection()[0], \"values\")\n    new_name = simpledialog.askstring(\"ویرایش نام\", \"نام تازه:\", initialvalue=values[1])\n    if new_name is None:\n        return\n    new_phone = simpledialog.askstring(\"ویرایش تماس\", \"شماره تازه:\", initialvalue=values[2])\n    if new_phone is None:\n        return\n    if not new_name.strip() or not new_phone.strip():\n        messagebox.showwarning(\"ورودی نامعتبر\", \"نام و شماره نباید خالی باشند.\")\n        return\n    with sqlite3.connect(DB_PATH) as db:\n        db.execute(\"UPDATE people SET name = ?, phone = ? WHERE id = ?\", (new_name.strip(), new_phone.strip(), person_id))\n    refresh()\n\ndef delete_person():\n    person_id = selected_id()\n    if person_id is None:\n        return\n    if not messagebox.askyesno(\"تأیید حذف\", \"این رکورد حذف شود؟\"):\n        return\n    with sqlite3.connect(DB_PATH) as db:\n        db.execute(\"DELETE FROM people WHERE id = ?\", (person_id,))\n    refresh()\n\nroot = tk.Tk()\nroot.title(\"مدیریت رکوردها\")\nroot.geometry(\"560x360\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in [(\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")]:\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\nbuttons = tk.Frame(root)\nbuttons.pack(pady=8)\ntk.Button(buttons, text=\"ویرایش\", command=edit_person).pack(side=\"left\", padx=5)\ntk.Button(buttons, text=\"حذف\", command=delete_person).pack(side=\"left\", padx=5)\nrefresh()\nroot.mainloop()",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk, messagebox, simpledialog\n\nDB_PATH = Path(__file__).with_name(\"people.db\")\nwith managed_connection(DB_PATH) as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef refresh():\n    for item in table.get_children():\n        table.delete(item)\n    with managed_connection(DB_PATH) as db:\n        rows = db.execute(\"SELECT id, name, phone FROM people ORDER BY id DESC\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef selected_id():\n    selected = table.selection()\n    if not selected:\n        messagebox.showwarning(\"انتخاب لازم است\", \"ابتدا یک ردیف را انتخاب کن.\")\n        return None\n    return table.item(selected[0], \"values\")[0]\n\ndef edit_person():\n    person_id = selected_id()\n    if person_id is None:\n        return\n    values = table.item(table.selection()[0], \"values\")\n    new_name = simpledialog.askstring(\"ویرایش نام\", \"نام تازه:\", initialvalue=values[1])\n    if new_name is None:\n        return\n    new_phone = simpledialog.askstring(\"ویرایش تماس\", \"شماره تازه:\", initialvalue=values[2])\n    if new_phone is None:\n        return\n    if not new_name.strip() or not new_phone.strip():\n        messagebox.showwarning(\"ورودی نامعتبر\", \"نام و شماره نباید خالی باشند.\")\n        return\n    with managed_connection(DB_PATH) as db:\n        db.execute(\"UPDATE people SET name = ?, phone = ? WHERE id = ?\", (new_name.strip(), new_phone.strip(), person_id))\n    refresh()\n\ndef delete_person():\n    person_id = selected_id()\n    if person_id is None:\n        return\n    if not messagebox.askyesno(\"تأیید حذف\", \"این رکورد حذف شود؟\"):\n        return\n    with managed_connection(DB_PATH) as db:\n        db.execute(\"DELETE FROM people WHERE id = ?\", (person_id,))\n    refresh()\n\nroot = tk.Tk()\nroot.title(\"مدیریت رکوردها\")\nroot.geometry(\"560x360\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in [(\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")]:\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=12)\nbuttons = tk.Frame(root)\nbuttons.pack(pady=8)\ntk.Button(buttons, text=\"ویرایش\", command=edit_person).pack(side=\"left\", padx=5)\ntk.Button(buttons, text=\"حذف\", command=delete_person).pack(side=\"left\", padx=5)\nrefresh()\nroot.mainloop()",
     "output": "پس از انتخاب ردیف، دکمه ویرایش امکان تغییر نام و شماره را می‌دهد؛ دکمه حذف قبل از حذف تأیید می‌گیرد.",
     "lines": [
       "selection شناسه ردیف انتخاب‌شده در Treeview را برمی‌گرداند.",
@@ -9400,7 +9417,8 @@ const PYTHON_CODE_BANK = [
       "DELETE رکورد انتخاب‌شده را با شرط شناسه حذف می‌کند.",
       "پرس‌وجوها از پارامترهای ? استفاده می‌کنند.",
       "askyesno پیش از حذف تأیید می‌گیرد.",
-      "refresh جدول را پس از هر تغییر دوباره از پایگاه داده می‌خواند."
+      "refresh جدول را پس از هر تغییر دوباره از پایگاه داده می‌خواند.",
+      "تابع managed_connection با contextmanager تراکنش را commit یا rollback می‌کند و در بخش finally اتصال SQLite را حتماً می‌بندد؛ خود context manager داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "برای پروژه دفترچه تلفن، فیلد ایمیل را اضافه کن و عملیات ثبت، نمایش، جست‌وجو، ویرایش و حذف را برای آن کامل کن."
   },
