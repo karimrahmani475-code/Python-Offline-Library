@@ -51,6 +51,26 @@ root.mainloop()
 **تمرین توسعه:**
 رنگ پس‌زمینه و اندازهٔ پنجره را تغییر بده.
 
+### English Pseudocode
+```text
+START
+IMPORT tkinter
+CREATE main window
+SET title and size
+CREATE and place welcome label
+START event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت پنجره]
+ B --> C[تنظیم عنوان و اندازه]
+ C --> D[ساخت و نمایش برچسب]
+ D --> E[اجرای mainloop]
+ E --> F([پایان با بستن پنجره])
+```
+
 ## پروژهٔ 052: دکمهٔ تغییر پیام
 
 **سطح:** مبتدی تا متوسط  
@@ -91,6 +111,28 @@ root.mainloop()
 
 **تمرین توسعه:**
 یک دکمهٔ پاک‌کردن پیام اضافه کن.
+
+### English Pseudocode
+```text
+START
+CREATE window and label
+DEFINE change_message callback
+CREATE button linked to callback
+WHEN clicked: UPDATE label text
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت پنجره و برچسب]
+ B --> C[تعریف تابع رویداد]
+ C --> D[ساخت دکمه]
+ D --> E{دکمه کلیک شد؟}
+ E -- بله --> F[تغییر متن برچسب]
+ F --> E
+ E -- بستن پنجره --> G([پایان])
+```
 
 ## پروژهٔ 053: دریافت نام در فرم
 
@@ -138,6 +180,33 @@ root.mainloop()
 **تمرین توسعه:**
 برای ورودی نام، محدودیت طول مناسب تعریف کن.
 
+### English Pseudocode
+```text
+START
+CREATE Entry and result label
+WHEN button clicked
+    READ and TRIM name
+    IF name is empty
+        DISPLAY validation message
+    ELSE
+        DISPLAY greeting
+    END IF
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت فرم نام]
+ B --> C[دریافت نام]
+ C --> D{نام خالی است؟}
+ D -- بله --> E[نمایش پیام خطا]
+ D -- خیر --> F[نمایش خوشامد]
+ E --> C
+ F --> C
+ C --> G([بستن پنجره])
+```
+
 ## پروژهٔ 054: شمارندهٔ کلیک
 
 **سطح:** متوسط  
@@ -181,6 +250,29 @@ root.mainloop()
 
 **تمرین توسعه:**
 دکمهٔ بازنشانی شمارنده اضافه کن.
+
+### English Pseudocode
+```text
+START
+SET count = 0
+CREATE label and button
+WHEN button clicked
+    INCREASE count by 1
+    UPDATE label
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[تنظیم شمارنده صفر]
+ B --> C[نمایش شمارنده و دکمه]
+ C --> D{کلیک شد؟}
+ D -- بله --> E[افزایش شمارنده]
+ E --> F[به‌روزرسانی برچسب]
+ F --> C
+ D -- بستن پنجره --> G([پایان])
+```
 
 ## پروژهٔ 055: تبدیل دما در پنجره
 
@@ -229,6 +321,31 @@ root.mainloop()
 **تمرین توسعه:**
 برچسب راهنما و نمونهٔ ورودی اضافه کن.
 
+### English Pseudocode
+```text
+START
+CREATE input field and result label
+WHEN convert button clicked
+    TRY to convert input to float
+    CALCULATE Fahrenheit
+    DISPLAY formatted result
+    IF conversion fails: DISPLAY error
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت دمای سانتی‌گراد]
+ B --> C{ورودی عددی است؟}
+ C -- بله --> D[محاسبه فارنهایت]
+ D --> E[نمایش نتیجه]
+ C -- خیر --> F[نمایش خطا]
+ E --> B
+ F --> B
+ B --> G([بستن پنجره])
+```
+
 ## پروژهٔ 056: فهرست کارهای روزانه
 
 **سطح:** متوسط  
@@ -274,6 +391,32 @@ root.mainloop()
 **تمرین توسعه:**
 دکمهٔ پاک‌کردن همهٔ کارها را اضافه کن.
 
+### English Pseudocode
+```text
+START
+CREATE Entry and Listbox
+WHEN add button clicked
+    READ and TRIM task
+    IF task is not empty
+        INSERT task at list end
+        CLEAR Entry
+    END IF
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت ورودی و فهرست]
+ B --> C[دریافت کار]
+ C --> D{متن خالی نیست؟}
+ D -- بله --> E[افزودن به Listbox]
+ E --> F[پاک‌کردن ورودی]
+ F --> C
+ D -- خیر --> C
+ C --> G([بستن پنجره])
+```
+
 ## پروژهٔ 057: حذف مورد انتخاب‌شده
 
 **سطح:** متوسط  
@@ -317,6 +460,30 @@ root.mainloop()
 
 **تمرین توسعه:**
 پیش از حذف، نام مورد انتخاب‌شده را در یک برچسب نشان بده.
+
+### English Pseudocode
+```text
+START
+CREATE Listbox with sample items
+WHEN remove button clicked
+    GET selected indexes
+    IF selection exists
+        DELETE selected item
+    END IF
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت فهرست نمونه]
+ B --> C[انتخاب یک مورد]
+ C --> D{موردی انتخاب شده؟}
+ D -- بله --> E[حذف مورد انتخابی]
+ E --> C
+ D -- خیر --> C
+ C --> F([بستن پنجره])
+```
 
 ## پروژهٔ 058: ذخیره یادداشت متنی
 
@@ -363,6 +530,30 @@ root.mainloop()
 
 **تمرین توسعه:**
 قابلیت بازکردن فایل یادداشت و نمایش متن قبلی را اضافه کن.
+
+### English Pseudocode
+```text
+START
+CREATE multiline text box
+WHEN save button clicked
+    READ text content
+    REMOVE extra boundary whitespace
+    WRITE UTF-8 text to local file
+    DISPLAY saved file path
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت کادر یادداشت]
+ B --> C[نوشتن متن]
+ C --> D[فشردن ذخیره]
+ D --> E[خواندن متن و نوشتن فایل]
+ E --> F[نمایش مسیر ذخیره]
+ F --> C
+ C --> G([بستن پنجره])
+```
 
 ## پروژهٔ 059: ماشین‌حساب گرافیکی
 
@@ -428,6 +619,35 @@ root.mainloop()
 **تمرین توسعه:**
 دکمهٔ پاک‌کردن ورودی‌ها و انتخاب عملگر را اضافه کن.
 
+### English Pseudocode
+```text
+START
+CREATE two input fields and operator menu
+WHEN calculate button clicked
+    TRY to parse both numbers
+    SELECT operation
+    IF division and second is zero: RAISE error
+    DISPLAY result
+    HANDLE ValueError and ZeroDivisionError
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[دریافت دو عدد و عملگر]
+ B --> C{هر دو ورودی عددی‌اند؟}
+ C -- خیر --> D[نمایش خطای ورودی]
+ C -- بله --> E{عملگر تقسیم و عدد دوم صفر است؟}
+ E -- بله --> F[نمایش خطای تقسیم]
+ E -- خیر --> G[اجرای عملیات]
+ G --> H[نمایش نتیجه]
+ D --> B
+ F --> B
+ H --> B
+ B --> I([بستن پنجره])
+```
+
 ## پروژهٔ 060: فرم ثبت دانشجو
 
 **سطح:** متوسط  
@@ -477,6 +697,33 @@ root.mainloop()
 **تمرین توسعه:**
 اطلاعات فرم را در یک فایل CSV ذخیره کن.
 
+### English Pseudocode
+```text
+START
+CREATE name Entry and course OptionMenu
+WHEN display button clicked
+    READ and TRIM name
+    READ selected course
+    IF name is empty
+        DISPLAY validation message
+    ELSE
+        DISPLAY name and course
+    END IF
+RUN event loop
+END
+```
+### فلوچارت
+```mermaid
+flowchart TD
+ A([شروع]) --> B[ساخت فرم دانشجو]
+ B --> C[دریافت نام و رشته]
+ C --> D{نام خالی است؟}
+ D -- بله --> E[نمایش پیام]
+ D -- خیر --> F[نمایش اطلاعات]
+ E --> C
+ F --> C
+ C --> G([بستن پنجره])
+```
 
 ## معیار موفقیت بسته
 - هر ۱۰ فایل جداگانه اجرا شود.
