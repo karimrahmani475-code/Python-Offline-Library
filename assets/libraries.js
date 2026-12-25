@@ -27,7 +27,7 @@
     {name:"sqlite3",label:"SQLite3",category:"database",group:"پایگاه داده",description:"پایگاه داده سبک و محلی؛ بخشی از کتابخانه استاندارد Python.",command:"",use:"ذخیره کارمندان و حاضری"},
     {name:"csv",label:"CSV",category:"data",group:"داده و فایل",description:"خواندن و نوشتن گزارش‌های جدولی؛ بدون نصب جداگانه.",command:"",use:"خروجی گزارش حاضری"},
     {name:"datetime",label:"Datetime",category:"basics",group:"ابزارهای پایه",description:"مدیریت تاریخ و ساعت سیستم؛ بخشی از Python.",command:"",use:"ثبت ساعت ورود و خروج"},
-    {name:"opencv-contrib-python",label:"OpenCV Contrib",category:"ai",group:"هوش مصنوعی",description:"پردازش تصویر و الگوریتم LBPH برای نمونه آزمایشی تطبیق چهره؛ بسته نسبتاً حجیم.",command:"python -m pip install opencv-contrib-python",use:"دوربین و تطبیق یک‌به‌یک چهره"},
+    {name:"opencv-contrib-python",label:"OpenCV Contrib",category:"ai",group:"هوش مصنوعی",description:"نسخه دارای ماژول‌های اضافی پردازش تصویر؛ جایگزین opencv-python است و نباید همراه آن نصب شود. بسته نسبتاً حجیم.",command:"python -m pip install opencv-contrib-python",use:"دوربین و تطبیق یک‌به‌یک چهره"},
 
     {name:"pydantic",label:"Pydantic",category:"web",group:"وب و API",description:"اعتبارسنجی و تبدیل داده با مدل‌های نوع‌دار؛ در FastAPI بسیار پرکاربرد است.",command:"python -m pip install pydantic",use:"اعتبارسنجی ورودی و خروجی API"},
     {name:"httpx",label:"HTTPX",category:"web",group:"وب و API",description:"ارسال درخواست HTTP همگام و ناهمگام و آزمایش endpointها.",command:"python -m pip install httpx",use:"ارتباط API و تست برنامه‌های FastAPI"},
