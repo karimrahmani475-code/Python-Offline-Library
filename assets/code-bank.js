@@ -1376,14 +1376,16 @@ const PYTHON_CODE_BANK = [
     "title": "خواندن CSV با DictReader",
     "level": "متوسط",
     "goal": "خواندن فایل جدولی با نام ستون‌ها و محاسبه یک مقدار.",
-    "code": "import csv\n\nwith open(\"scores.csv\", newline=\"\", encoding=\"utf-8\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row[\"name\"], row[\"score\"])",
-    "output": "برای نمونه فایل با ستون‌های name,score هر ردیف به صورت نام و نمره نمایش داده می‌شود.",
+    "code": "import csv\nfrom pathlib import Path\n\ncsv_path = Path(\"scores.csv\")\nif not csv_path.exists():\n    csv_path.write_text(\"name,score\\nSara,19\\nOmid,17\\n\", encoding=\"utf-8\")\n\nwith csv_path.open(newline=\"\", encoding=\"utf-8\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row[\"name\"], row[\"score\"])",
+    "output": "Sara 19\nOmid 17",
     "lines": [
       "csv.DictReader ردیف نخست را به عنوان نام ستون‌ها در نظر می‌گیرد.",
-      "open فایل را با رمزگذاری UTF-8 باز می‌کند.",
-      "newline خالی برای خواندن درست خط‌های CSV توصیه می‌شود.",
-      "هر row یک دیکشنری است؛ نام ستون کلید آن است.",
-      "with فایل را پس از پایان بلوک به‌درستی می‌بندد."
+      "Path مسیر فایل CSV را نگه می‌دارد.",
+      "اگر فایل وجود نداشته باشد، دو ردیف نمونه با UTF-8 ساخته می‌شود.",
+      "open فایل را با newline خالی برای خواندن درست CSV باز می‌کند.",
+      "هر row یک دیکشنری است و نام ستون کلید آن است.",
+      "بلوک with فایل را پس از پایان کار می‌بندد.",
+      "اگر فایل از قبل وجود داشته باشد، همان محتوای قبلی خوانده می‌شود."
     ],
     "practice": "فایل scores.csv نمونه‌ای با دو ستون name و score بساز و فقط نمره‌های بالاتر از ۱۵ را چاپ کن."
   },
