@@ -126,6 +126,19 @@ class AttendanceApp(tk.Tk):
                 )
             """)
 
+
+            db.execute("""CREATE TABLE IF NOT EXISTS inventory_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE,
+                item_name TEXT NOT NULL, category TEXT NOT NULL DEFAULT '',
+                unit TEXT NOT NULL DEFAULT 'عدد', min_quantity REAL NOT NULL DEFAULT 0 CHECK(min_quantity >= 0),
+                created_at TEXT NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS inventory_movements (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, item_id INTEGER NOT NULL,
+                movement_type TEXT NOT NULL CHECK(movement_type IN ('in', 'out')),
+                quantity REAL NOT NULL CHECK(quantity > 0), movement_date TEXT NOT NULL,
+                notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL,
+                FOREIGN KEY(item_id) REFERENCES inventory_items(id))""")
+
     # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
     def _build_interface(self):
         header = tk.Frame(self, bg="#17324d", padx=22, pady=18)
@@ -175,6 +188,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="مدیریت کارمندان", command=self.manage_employees).pack(side="left", padx=4)
         ttk.Button(action_row, text="حقوق و معاش", command=self.manage_payroll).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت مالی", command=self.manage_finance).pack(side="left", padx=4)
+        ttk.Button(action_row, text="مدیریت انبار", command=self.manage_inventory).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -1207,6 +1221,147 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions, text="خروجی CSV", command=export_finance).pack(side="left", padx=4)
         ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
         load_transactions()
+
+
+    # مدیریت کالاها و گردش ورود و خروج؛ مانده از روی گردش‌ها محاسبه می‌شود.
+    def manage_inventory(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("مدیریت انبار شرکت")
+        dialog.geometry("1080x700")
+        dialog.minsize(880, 580)
+        dialog.transient(self)
+
+        product = ttk.LabelFrame(dialog, text="تعریف کالای جدید", padding=10)
+        product.pack(fill="x", padx=12, pady=10)
+        sku, name = tk.StringVar(), tk.StringVar()
+        category, unit = tk.StringVar(), tk.StringVar(value="عدد")
+        minimum = tk.StringVar(value="0")
+        for col, (label, var) in enumerate((("کد یکتا", sku), ("نام کالا", name),
+                ("دسته‌بندی", category), ("واحد", unit), ("حد هشدار", minimum))):
+            cell = ttk.Frame(product); cell.grid(row=0, column=col, padx=5, sticky="ew")
+            ttk.Label(cell, text=label).pack(anchor="e")
+            ttk.Entry(cell, textvariable=var, justify="right", width=17).pack(fill="x", pady=4)
+            product.columnconfigure(col, weight=1)
+
+        movement = ttk.LabelFrame(dialog, text="ثبت ورود یا خروج", padding=10)
+        movement.pack(fill="x", padx=12, pady=(0, 8))
+        selected, qty = tk.StringVar(), tk.StringVar()
+        move_date, notes = tk.StringVar(value=date.today().isoformat()), tk.StringVar()
+        move_type = tk.StringVar(value="ورود")
+        for col, (label, var) in enumerate((("کالا", selected), ("مقدار", qty),
+                ("تاریخ YYYY-MM-DD", move_date), ("یادداشت", notes))):
+            cell = ttk.Frame(movement); cell.grid(row=0, column=col, padx=5, sticky="ew")
+            ttk.Label(cell, text=label).pack(anchor="e")
+            if col == 0:
+                combo = ttk.Combobox(cell, textvariable=var, state="readonly", width=23)
+                combo.pack(fill="x", pady=4)
+            else:
+                ttk.Entry(cell, textvariable=var, justify="right", width=20).pack(fill="x", pady=4)
+            movement.columnconfigure(col, weight=1)
+        ttk.Label(movement, text="نوع").grid(row=1, column=3, sticky="e", padx=5)
+        ttk.Combobox(movement, textvariable=move_type, values=("ورود", "خروج"),
+                     state="readonly", width=12).grid(row=2, column=3, sticky="ew", padx=5)
+
+        search_var = tk.StringVar()
+        searchbox = ttk.Frame(dialog); searchbox.pack(fill="x", padx=14, pady=4)
+        ttk.Label(searchbox, text="جست‌وجوی کد یا نام کالا").pack(side="right", padx=5)
+        ttk.Entry(searchbox, textvariable=search_var, justify="right", width=28).pack(side="right")
+
+        box = ttk.LabelFrame(dialog, text="موجودی فعلی انبار", padding=8)
+        box.pack(fill="both", expand=True, padx=12, pady=8)
+        cols = ("sku","name","category","unit","incoming","outgoing","balance","minimum","status")
+        tree = ttk.Treeview(box, columns=cols, show="headings", height=11)
+        for col, title, width in zip(cols, ("کد","نام کالا","دسته‌بندی","واحد","ورود","خروج","موجودی","حد هشدار","وضعیت"),
+                                     (85,160,110,60,85,85,85,85,90)):
+            tree.heading(col, text=title, anchor="center"); tree.column(col, width=width, anchor="center")
+        scroll=ttk.Scrollbar(box,orient="vertical",command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set); tree.pack(side="left",fill="both",expand=True); scroll.pack(side="right",fill="y")
+        status_label=ttk.Label(dialog,text=""); status_label.pack(anchor="e",padx=16)
+        item_ids={}
+
+        def refresh():
+            with self._connect() as db:
+                rows=db.execute("""SELECT i.id,i.sku,i.item_name,i.category,i.unit,i.min_quantity,
+                    COALESCE(SUM(CASE WHEN m.movement_type='in' THEN m.quantity ELSE 0 END),0) incoming,
+                    COALESCE(SUM(CASE WHEN m.movement_type='out' THEN m.quantity ELSE 0 END),0) outgoing
+                    FROM inventory_items i LEFT JOIN inventory_movements m ON m.item_id=i.id
+                    GROUP BY i.id ORDER BY i.item_name""").fetchall()
+            for node in tree.get_children(): tree.delete(node)
+            item_ids.clear(); choices=[]; low=0; query=search_var.get().strip().casefold()
+            for row in rows:
+                balance=float(row["incoming"])-float(row["outgoing"])
+                warning=balance <= float(row["min_quantity"])
+                low += int(warning)
+                if query and query not in row["sku"].casefold() and query not in row["item_name"].casefold(): continue
+                label=f'{row["sku"]} | {row["item_name"]}'; choices.append(label); item_ids[label]=row["id"]
+                tree.insert("","end",iid=str(row["id"]),values=(row["sku"],row["item_name"],row["category"],row["unit"],
+                    f'{row["incoming"]:,.2f}',f'{row["outgoing"]:,.2f}',f'{balance:,.2f}',f'{row["min_quantity"]:,.2f}',
+                    "کمبود" if warning else "موجود"))
+            combo["values"]=choices
+            if selected.get() not in choices: selected.set(choices[0] if choices else "")
+            status_label.config(text=f"تعداد کالاها: {len(rows)} | کالاهای در حد هشدار یا کمتر: {low}")
+
+        def add_product():
+            try:
+                limit=float(minimum.get().strip().replace(",",""))
+                if limit < 0: raise ValueError("حد هشدار نمی‌تواند منفی باشد.")
+            except ValueError as err:
+                messagebox.showerror("مقدار نامعتبر",str(err),parent=dialog); return
+            if not sku.get().strip() or not name.get().strip() or not unit.get().strip():
+                messagebox.showwarning("اطلاعات ناقص","کد، نام و واحد کالا الزامی است.",parent=dialog); return
+            try:
+                with self._connect() as db:
+                    db.execute("""INSERT INTO inventory_items(sku,item_name,category,unit,min_quantity,created_at)
+                        VALUES(?,?,?,?,?,?)""",(sku.get().strip(),name.get().strip(),category.get().strip(),
+                        unit.get().strip(),limit,datetime.now().isoformat(timespec="seconds")))
+            except sqlite3.IntegrityError:
+                messagebox.showerror("کد تکراری","این کد کالا قبلاً ثبت شده است.",parent=dialog); return
+            sku.set(""); name.set(""); category.set(""); minimum.set("0"); refresh()
+
+        def add_movement():
+            item_id=item_ids.get(selected.get())
+            if item_id is None:
+                messagebox.showwarning("انتخاب کالا","ابتدا یک کالا تعریف و انتخاب کن.",parent=dialog); return
+            try:
+                amount=float(qty.get().strip().replace(",",""))
+                day=date.fromisoformat(move_date.get().strip()).isoformat()
+                if amount <= 0: raise ValueError("مقدار باید بیشتر از صفر باشد.")
+            except ValueError as err:
+                messagebox.showerror("اطلاعات نامعتبر",str(err),parent=dialog); return
+            kind="in" if move_type.get()=="ورود" else "out"
+            with self._connect() as db:
+                current=db.execute("""SELECT COALESCE(SUM(CASE WHEN movement_type='in' THEN quantity ELSE -quantity END),0)
+                    FROM inventory_movements WHERE item_id=?""",(item_id,)).fetchone()[0]
+                if kind=="out" and amount > float(current):
+                    messagebox.showerror("موجودی ناکافی",f"موجودی فعلی {float(current):,.2f} است.",parent=dialog); return
+                db.execute("""INSERT INTO inventory_movements(item_id,movement_type,quantity,movement_date,notes,created_at)
+                    VALUES(?,?,?,?,?,?)""",(item_id,kind,amount,day,notes.get().strip(),datetime.now().isoformat(timespec="seconds")))
+            qty.set(""); notes.set(""); refresh()
+
+        def export_csv():
+            path=filedialog.asksaveasfilename(title="ذخیره گزارش انبار",defaultextension=".csv",
+                filetypes=[("CSV","*.csv")],parent=dialog)
+            if not path: return
+            with self._connect() as db:
+                rows=db.execute("""SELECT i.sku,i.item_name,i.category,i.unit,
+                    COALESCE(SUM(CASE WHEN m.movement_type='in' THEN m.quantity ELSE 0 END),0) incoming,
+                    COALESCE(SUM(CASE WHEN m.movement_type='out' THEN m.quantity ELSE 0 END),0) outgoing,i.min_quantity
+                    FROM inventory_items i LEFT JOIN inventory_movements m ON m.item_id=i.id
+                    GROUP BY i.id ORDER BY i.item_name""").fetchall()
+            with open(path,"w",newline="",encoding="utf-8-sig") as output:
+                writer=csv.writer(output); writer.writerow(["کد","نام","دسته‌بندی","واحد","ورود","خروج","موجودی","حد هشدار"])
+                for row in rows: writer.writerow([row["sku"],row["item_name"],row["category"],row["unit"],
+                    row["incoming"],row["outgoing"],row["incoming"]-row["outgoing"],row["min_quantity"]])
+            messagebox.showinfo("گزارش آماده",f"گزارش ذخیره شد:\n{path}",parent=dialog)
+
+        actions=ttk.Frame(dialog); actions.pack(fill="x",padx=12,pady=10)
+        ttk.Button(actions,text="ثبت کالای جدید",command=add_product).pack(side="right",padx=4)
+        ttk.Button(actions,text="ثبت ورود / خروج",command=add_movement).pack(side="right",padx=4)
+        ttk.Button(actions,text="به‌روزرسانی",command=refresh).pack(side="right",padx=4)
+        ttk.Button(actions,text="خروجی CSV",command=export_csv).pack(side="left",padx=4)
+        ttk.Button(actions,text="بستن",command=dialog.destroy).pack(side="left",padx=4)
+        search_var.trace_add("write",lambda *_:refresh())
+        refresh()
 
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
