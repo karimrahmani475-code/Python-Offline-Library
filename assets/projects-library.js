@@ -13,7 +13,7 @@
   const escapeHtml = value => String(value).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   function inline(text) {
     return escapeHtml(text)
-      .replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>")
+      .replace(/\x60([^\x60]+)\x60/g, '<code dir="ltr">$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
   }
@@ -21,32 +21,32 @@
     const lines = source.replace(/\r/g,"").split("\n");
     const out = [];
     let paragraph = [], list = null, code = false, codeLines = [], codeLang = "";
-    const flushParagraph = () => { if (paragraph.length) { out.push("<p>"+inline(paragraph.join(" "))+"</p>"); paragraph=[]; } };
+    const flushParagraph = () => { if (paragraph.length) { out.push('<p dir="rtl">'+inline(paragraph.join(" "))+"</p>"); paragraph=[]; } };
     const flushList = () => { if (list) { out.push("</"+list+">"); list=null; } };
     for (const line of lines) {
       if (line.trim().startsWith("```")) {
         flushParagraph(); flushList();
         if (!code) { code=true; codeLines=[]; codeLang=line.trim().slice(3).trim(); }
-        else { out.push('<pre class="project-pack-code"><code'+(codeLang?' data-language="'+escapeHtml(codeLang)+'"':'')+'>'+escapeHtml(codeLines.join("\n"))+'</code></pre>'); code=false; codeLang=""; }
+        else { out.push('<pre class="project-pack-code" dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:plaintext"><code dir="ltr"'+(codeLang?' data-language="'+escapeHtml(codeLang)+'"':'')+'>'+escapeHtml(codeLines.join("\n"))+'</code></pre>'); code=false; codeLang=""; }
         continue;
       }
       if (code) { codeLines.push(line); continue; }
       const trimmed=line.trim();
       if (!trimmed) { flushParagraph(); flushList(); continue; }
       const heading=trimmed.match(/^(#{1,4})\s+(.+)$/);
-      if (heading) { flushParagraph(); flushList(); const level=heading[1].length+1; out.push("<h"+level+">"+inline(heading[2])+"</h"+level+">"); continue; }
+      if (heading) { flushParagraph(); flushList(); const level=heading[1].length+1; out.push('<h'+level+' dir="rtl">'+inline(heading[2])+"</h"+level+">"); continue; }
       if (/^(---|\*\*\*)$/.test(trimmed)) { flushParagraph(); flushList(); out.push("<hr>"); continue; }
-      if (trimmed.startsWith(">")) { flushParagraph(); flushList(); out.push("<blockquote>"+inline(trimmed.replace(/^>\s?/,""))+"</blockquote>"); continue; }
+      if (trimmed.startsWith(">")) { flushParagraph(); flushList(); out.push('<blockquote dir="rtl">'+inline(trimmed.replace(/^>\s?/,""))+"</blockquote>"); continue; }
       const ul=trimmed.match(/^[-*+]\s+(.+)$/), ol=trimmed.match(/^\d+[.)]\s+(.+)$/);
       if (ul || ol) {
         flushParagraph(); const wanted=ul?"ul":"ol";
-        if (list!==wanted) { flushList(); list=wanted; out.push("<"+list+">"); }
+        if (list!==wanted) { flushList(); list=wanted; out.push('<'+list+' dir="rtl">'); }
         out.push("<li>"+inline((ul||ol)[1])+"</li>"); continue;
       }
       flushList(); paragraph.push(trimmed);
     }
     flushParagraph(); flushList();
-    if (code) out.push("<pre><code>"+escapeHtml(codeLines.join("\n"))+"</code></pre>");
+    if (code) out.push('<pre dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:plaintext"><code dir="ltr">'+escapeHtml(codeLines.join("\n"))+"</code></pre>");
     return out.join("\n");
   }
   function init() {
