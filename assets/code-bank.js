@@ -2984,6 +2984,98 @@ const PYTHON_CODE_BANK = [
       "این کد به جدول‌های employees و leaves نیاز دارد."
     ],
     "practice": "گزارش را به فایل CSV صادر کن و سرستون فارسی برای آن بنویس."
+  },
+  {
+    "id": 376,
+    "cat": "پروژه‌های کاربردی",
+    "title": "ساخت نسخه پشتیبان از پایگاه داده",
+    "level": "متوسط",
+    "goal": "کپی‌کردن فایل SQLite در یک پوشه پشتیبان با نام دارای تاریخ و ساعت.",
+    "code": "import sqlite3\nfrom pathlib import Path\nfrom datetime import datetime\n\nsource = Path(\"employees.db\")\nbackup_folder = Path(\"backups\")\nbackup_folder.mkdir(exist_ok=True)\n\nif not source.exists():\n    print(\"فایل پایگاه داده پیدا نشد.\")\nelse:\n    stamp = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n    destination = backup_folder / f\"employees_{stamp}.db\"\n\n    with sqlite3.connect(source) as original:\n        with sqlite3.connect(destination) as backup:\n            original.backup(backup)\n\n    print(\"نسخه پشتیبان ساخته شد:\", destination)",
+    "output": "اگر employees.db وجود داشته باشد، یک نسخه پشتیبان زمان‌دار در پوشه backups ساخته می‌شود.",
+    "lines": [
+      "Path برای کار با مسیر فایل‌ها استفاده می‌شود.",
+      "mkdir(exist_ok=True) پوشه را می‌سازد و اگر از قبل وجود داشته باشد خطا نمی‌دهد.",
+      "strftime زمان را به رشته‌ای مناسب نام فایل تبدیل می‌کند.",
+      "sqlite3.connect اتصال به پایگاه داده را ایجاد می‌کند.",
+      "متد backup روش پشتیبان‌گیری SQLite است و از کپی ساده فایل هنگام فعال بودن پایگاه داده مطمئن‌تر است.",
+      "مسیر مقصد شامل تاریخ و ساعت است تا نسخه‌های قبلی جایگزین نشوند."
+    ],
+    "practice": "پس از پشتیبان‌گیری، وجود فایل مقصد را با exists بررسی و اندازه آن را با stat().st_size چاپ کن."
+  },
+  {
+    "id": 377,
+    "cat": "پروژه‌های کاربردی",
+    "title": "بازیابی پایگاه داده از نسخه پشتیبان",
+    "level": "متوسط",
+    "goal": "انتقال داده‌ها از یک فایل پشتیبان معتبر به پایگاه داده اصلی با استفاده از قابلیت backup در SQLite.",
+    "code": "import sqlite3\nfrom pathlib import Path\n\nbackup_file = Path(\"backups/employees_backup.db\")\ndatabase_file = Path(\"employees_restored.db\")\n\nif not backup_file.exists():\n    print(\"فایل پشتیبان پیدا نشد؛ بازیابی انجام نشد.\")\nelse:\n    try:\n        with sqlite3.connect(backup_file) as source:\n            with sqlite3.connect(database_file) as target:\n                source.backup(target)\n        print(\"بازیابی در فایل جداگانه انجام شد:\", database_file)\n    except sqlite3.Error as error:\n        print(\"خطای SQLite:\", error)",
+    "output": "اگر فایل پشتیبان معتبر باشد، اطلاعات در employees_restored.db بازیابی می‌شود؛ فایل اصلی دست‌نخورده می‌ماند.",
+    "lines": [
+      "Path مسیر فایل پشتیبان و مقصد را نگه می‌دارد.",
+      "exists پیش از بازکردن فایل وجود آن را بررسی می‌کند.",
+      "در این مثال بازیابی در فایل جداگانه انجام می‌شود تا داده اصلی ناخواسته جایگزین نشود.",
+      "source.backup(target) پایگاه داده مبدأ را به مقصد منتقل می‌کند.",
+      "sqlite3.Error خطاهای مربوط به SQLite را می‌گیرد.",
+      "نام فایل نمونه را با نام واقعی نسخه پشتیبان خودت جایگزین کن."
+    ],
+    "practice": "پس از بازیابی، جدول employees را بخوان و تعداد رکوردهای آن را چاپ کن."
+  },
+  {
+    "id": 378,
+    "cat": "پروژه‌های کاربردی",
+    "title": "بررسی سلامت پایگاه داده SQLite",
+    "level": "متوسط",
+    "goal": "اجرای دستور PRAGMA integrity_check برای بررسی سازگاری ساختار داخلی فایل پایگاه داده.",
+    "code": "import sqlite3\nfrom pathlib import Path\n\ndatabase = Path(\"employees.db\")\n\nif not database.exists():\n    print(\"پایگاه داده وجود ندارد.\")\nelse:\n    try:\n        with sqlite3.connect(database) as db:\n            result = db.execute(\"PRAGMA integrity_check\").fetchone()\n        if result and result[0] == \"ok\":\n            print(\"بررسی سلامت موفق بود.\")\n        else:\n            print(\"نتیجه بررسی:\", result)\n    except sqlite3.Error as error:\n        print(\"خطای پایگاه داده:\", error)",
+    "output": "اگر ساختار پایگاه داده سالم باشد، پیام «بررسی سلامت موفق بود» نمایش داده می‌شود.",
+    "lines": [
+      "PRAGMA دستور ویژه SQLite برای بررسی یا تنظیم ویژگی‌های پایگاه داده است.",
+      "integrity_check سازگاری ساختار داخلی پایگاه داده را بررسی می‌کند.",
+      "fetchone نخستین ردیف نتیجه را می‌خواند.",
+      "نتیجه ok نشان‌دهنده موفقیت بررسی است.",
+      "این بررسی جایگزین نسخه پشتیبان منظم نیست.",
+      "در صورت مشاهده خطا، پیش از هر تعمیر یا تغییر، از فایل موجود یک نسخه کپی تهیه کن."
+    ],
+    "practice": "نام فایل پایگاه داده را از ورودی کاربر بگیر و پیش از بررسی وجود آن را کنترل کن."
+  },
+  {
+    "id": 379,
+    "cat": "پروژه‌های کاربردی",
+    "title": "ثبت رویدادهای برنامه در فایل گزارش",
+    "level": "متوسط",
+    "goal": "استفاده از logging برای ثبت پیام‌های اطلاعاتی و خطاها در فایل مستقل.",
+    "code": "import logging\n\nlogging.basicConfig(\n    filename=\"employee_app.log\",\n    level=logging.INFO,\n    format=\"%(asctime)s - %(levelname)s - %(message)s\",\n    encoding=\"utf-8\"\n)\n\ndef add_employee_log(code, name):\n    if not code.strip() or not name.strip():\n        logging.warning(\"ثبت کارمند با اطلاعات ناقص انجام نشد.\")\n        return\n\n    logging.info(\"درخواست ثبت کارمند با کد %s\", code)\n    try:\n        # در برنامه واقعی، عملیات ذخیره SQLite در این قسمت انجام می‌شود.\n        logging.info(\"اطلاعات کارمند %s آماده ثبت است.\", name)\n    except Exception:\n        logging.exception(\"خطا هنگام پردازش اطلاعات کارمند\")\n\nadd_employee_log(\"E205\", \"مریم\")\nprint(\"رویداد برنامه در فایل گزارش ثبت شد.\")",
+    "output": "پیام‌های ثبت‌شده در فایل employee_app.log ذخیره می‌شوند. این مثال عملیات واقعی SQLite انجام نمی‌دهد و فقط الگوی گزارش‌گیری را نشان می‌دهد.",
+    "lines": [
+      "logging کتابخانه استاندارد ثبت رویدادها است.",
+      "filename نام فایل گزارش را تعیین می‌کند.",
+      "level حداقل سطح پیام‌هایی را مشخص می‌کند که ثبت می‌شوند.",
+      "INFO برای رویدادهای عادی و WARNING برای وضعیت‌های قابل توجه است.",
+      "در format زمان، سطح و متن پیام ثبت می‌شود.",
+      "logging.exception خطا را همراه اطلاعات استثنا ثبت می‌کند.",
+      "در برنامه واقعی، اطلاعات حساس مانند رمز عبور را در گزارش ننویس."
+    ],
+    "practice": "یک پیام error برای زمانی اضافه کن که فایل پایگاه داده پیدا نمی‌شود."
+  },
+  {
+    "id": 380,
+    "cat": "پروژه‌های کاربردی",
+    "title": "مدیریت اتصال SQLite با تابع مشترک",
+    "level": "متوسط",
+    "goal": "ساخت تابعی برای ایجاد اتصال به پایگاه داده و استفاده مجدد از آن در عملیات مختلف.",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef database_connection():\n    connection = sqlite3.connect(\"employees.db\")\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\ndef count_employees():\n    with database_connection() as db:\n        row = db.execute(\n            \"SELECT COUNT(*) FROM employees\"\n        ).fetchone()\n        return row[0]\n\ntry:\n    print(\"تعداد کارمندان:\", count_employees())\nexcept sqlite3.Error as error:\n    print(\"خطای پایگاه داده:\", error)",
+    "output": "در صورت وجود جدول employees، تعداد کارمندان چاپ می‌شود. اتصال پس از پایان کار بسته می‌شود.",
+    "lines": [
+      "@contextmanager تابع را به یک context manager تبدیل می‌کند.",
+      "yield اتصال را در اختیار بخش with قرار می‌دهد.",
+      "commit تغییرات را نهایی می‌کند.",
+      "rollback در صورت خطا تغییرات تراکنش را برمی‌گرداند.",
+      "finally در هر حالت اجرا می‌شود و اتصال را می‌بندد.",
+      "COUNT(*) تعداد ردیف‌های جدول را محاسبه می‌کند.",
+      "این کد به جدول employees ساخته‌شده در کد ۳۶۶ نیاز دارد."
+    ],
+    "practice": "یک تابع insert_employee بساز که با database_connection یک کارمند جدید ذخیره کند."
   }
 ];
 
