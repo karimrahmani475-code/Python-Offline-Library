@@ -9887,7 +9887,7 @@ const PYTHON_CODE_BANK = [
     "level": "متوسط",
     "goal": "ساخت فهرست جدید از روی فهرست موجود با یک عبارت کوتاه و خوانا.",
     "code": "numbers = [1, 2, 3, 4, 5, 6]\nsquares = [number ** 2 for number in numbers if number % 2 == 0]\n\nprint(squares)",
-    "output": "[4,  16, 36]",
+    "output": "[4, 16, 36]",
     "lines": [
       "عبارت داخل کروشه یک فهرست جدید می‌سازد.",
       "for number in numbers هر عضو را به نوبت می‌خواند.",
