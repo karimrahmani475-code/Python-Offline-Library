@@ -52,7 +52,7 @@ After dependencies are installed, the application and SQLite database work local
 From the repository root, with the virtual environment activated:
 
 ```powershell
-python -m unittest discover -s backend/tests -v
+python -m unittest discover -s backend/tests -t . -v
 ```
 
 The tests use Python's built-in `unittest` module and a temporary SQLite database. They do not modify the real local database and do not require pytest. Current tests call API functions directly; HTTP-level integration tests will be added in a later step.
