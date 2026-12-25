@@ -11,11 +11,17 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+# ------------------------------------------------------------
+# ۱) مسیرهای پروژه و محل ذخیره داده‌های محلی
+# ------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA_DIR / "library.db"
 
+# ------------------------------------------------------------
+# ۲) ساخت برنامه اصلی FastAPI
+# ------------------------------------------------------------
 app = FastAPI(
     title="Python Offline Library API",
     version="1.0.0",
@@ -23,6 +29,9 @@ app = FastAPI(
 )
 
 
+# ------------------------------------------------------------
+# ۳) مدیریت اتصال پایگاه داده و تراکنش‌ها
+# ------------------------------------------------------------
 @contextmanager
 def db_connection():
     connection = sqlite3.connect(DB_PATH, timeout=15)
@@ -38,6 +47,7 @@ def db_connection():
         connection.close()
 
 
+# ساخت جدول‌ها در اولین اجرا؛ IF NOT EXISTS داده قبلی را حفظ می‌کند.
 def initialize_database() -> None:
     with db_connection() as db:
         db.executescript(
@@ -84,7 +94,7 @@ def initialize_database() -> None:
             );
             """
         )
-        # Add the photo column when opening a database made by an older release.
+                    # اگر دیتابیس از نسخه قدیمی باشد، ستون عکس را بدون حذف داده‌های قبلی اضافه کن.
         columns = {row["name"] for row in db.execute("PRAGMA table_info(students)").fetchall()}
         if "photo_data" not in columns:
             db.execute("ALTER TABLE students ADD COLUMN photo_data TEXT NOT NULL DEFAULT ''")
@@ -95,6 +105,9 @@ def on_startup() -> None:
     initialize_database()
 
 
+# ------------------------------------------------------------
+# ۴) مدل‌های ورودی و اعتبارسنجی داده‌ها
+# ------------------------------------------------------------
 class StudentCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=100)
     display_name: str = Field(default="", max_length=60)
@@ -123,6 +136,9 @@ class ProgressSyncPayload(BaseModel):
     lesson_ids: list[int] = Field(default_factory=list)
 
 
+# ------------------------------------------------------------
+# ۵) توابع کمکی برای دسترسی و اعتبارسنجی
+# ------------------------------------------------------------
 def student_or_404(db: sqlite3.Connection, student_id: int) -> sqlite3.Row:
     row = db.execute("SELECT * FROM students WHERE id = ?", (student_id,)).fetchone()
     if row is None:
@@ -144,6 +160,9 @@ def validate_photo(photo: str) -> None:
         raise HTTPException(status_code=422, detail="Unsupported profile photo format.")
 
 
+# ------------------------------------------------------------
+# ۶) مسیرهای API مربوط به سلامت سرویس و پروفایل دانشجو
+# ------------------------------------------------------------
 @app.get("/api/health")
 def health():
     return {"status": "ok", "service": "Python Offline Library API", "database": "SQLite"}
@@ -157,7 +176,7 @@ def create_student(payload: StudentCreate):
     validate_photo(payload.photo)
 
     with db_connection() as db:
-        # BEGIN IMMEDIATE serializes ID allocation so two registrations cannot get the same ID.
+            # قفل نوشتن را زودتر می‌گیریم تا دو ثبت هم‌زمان شناسه یکسان نسازند.
         db.execute("BEGIN IMMEDIATE")
         last_id = db.execute("SELECT COALESCE(MAX(id), 100) AS last_id FROM students").fetchone()["last_id"]
         student_id = max(100, int(last_id)) + 1
@@ -194,6 +213,9 @@ def update_student(student_id: int, payload: StudentUpdate):
         return serialize_student(student_or_404(db, student_id))
 
 
+# ------------------------------------------------------------
+# ۷) مسیرهای آزمون، پیشرفت و تاریخچه یادگیری
+# ------------------------------------------------------------
 @app.post("/api/students/{student_id}/quiz")
 def save_quiz_result(student_id: int, payload: QuizResult):
     passed = payload.score >= 70
@@ -225,7 +247,7 @@ def save_quiz_result(student_id: int, payload: QuizResult):
 
 @app.delete("/api/students/{student_id}/progress")
 def reset_progress(student_id: int):
-    """Clear lesson progress and quiz history for this student."""
+    """پیشرفت درس‌ها و تاریخچه آزمون این دانشجو را پاک می‌کند."""
     with db_connection() as db:
         student_or_404(db, student_id)
         db.execute("DELETE FROM lesson_progress WHERE student_id = ?", (student_id,))
@@ -281,6 +303,9 @@ def get_quiz_history(student_id: int):
         return {"student_id": student_id, "attempts": [dict(row) for row in rows]}
 
 
+# ------------------------------------------------------------
+# ۸) مسیرهای تنظیمات دانشجو
+# ------------------------------------------------------------
 @app.get("/api/students/{student_id}/settings")
 def get_settings(student_id: int):
     with db_connection() as db:
@@ -311,6 +336,9 @@ def save_settings(student_id: int, payload: SettingsPayload):
     return {"saved": True, "settings": data}
 
 
+# ------------------------------------------------------------
+# ۹) نمایش رابط وب و انتشار کنترل‌شده فایل‌های ایستا
+# ------------------------------------------------------------
 @app.get("/")
 def home():
     return FileResponse(ROOT / "index.html")
@@ -331,6 +359,6 @@ def projects_10000_roadmap():
     return FileResponse(ROOT / "PROJECTS_10000_ROADMAP_FA.md", media_type="text/markdown; charset=utf-8")
 
 
-# Only publish frontend assets and Markdown project guides. Never expose backend/ or its database.
+# فقط فایل‌های رابط کاربری و راهنماهای پروژه را منتشر کن؛ پوشه backend و دیتابیس نباید عمومی شوند.
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
 app.mount("/projects", StaticFiles(directory=ROOT / "projects", html=False), name="projects")
