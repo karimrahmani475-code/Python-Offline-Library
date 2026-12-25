@@ -2350,6 +2350,116 @@ const PYTHON_CODE_BANK = [
       "این نمونه به فایل attendance.db واقعی نیاز دارد و باید در پوشه‌ای با مجوز نوشتن اجرا شود."
     ],
     "practice": "مسیر پایگاه داده یک پروژه آزمایشی خودت را قرار بده، نسخه پشتیبان را در پوشه backups ذخیره کن و پس از پشتیبان‌گیری وجود فایل را بررسی کن."
+  },
+  {
+    "id": 346,
+    "cat": "پایگاه داده",
+    "title": "خواندن ردیف‌ها با sqlite3.Row",
+    "level": "متوسط",
+    "goal": "دسترسی به ستون‌های نتیجه با نام به‌جای شماره اندیس.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.row_factory = sqlite3.Row\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.execute(\"INSERT INTO students VALUES (?, ?)\", (1, \"Mina\"))\n    row = connection.execute(\"SELECT id, name FROM students\").fetchone()\n    print(row[\"name\"], row[\"id\"])",
+    "output": "Mina 1",
+    "lines": [
+      "sqlite3 ماژول کار با پایگاه داده SQLite را وارد می‌کند.",
+      "یک پایگاه داده موقت در حافظه ساخته می‌شود.",
+      "row_factory تعیین می‌کند ردیف‌ها با چه ساختاری برگردند.",
+      "sqlite3.Row اجازه می‌دهد ستون را هم با نام و هم با شماره بخوانیم.",
+      "جدول students ساخته می‌شود.",
+      "دستور INSERT با پارامترهای جداگانه اجرا می‌شود.",
+      "fetchone یک ردیف را برمی‌گرداند.",
+      "row[\"name\"] و row[\"id\"] مقدار ستون‌ها را با نام می‌خوانند."
+    ],
+    "practice": "جدولی با ستون‌های id و email بساز و نتیجه را با نام ستون‌ها نمایش بده."
+  },
+  {
+    "id": 347,
+    "cat": "پایگاه داده",
+    "title": "رابطه جدول‌ها با کلید خارجی",
+    "level": "متوسط",
+    "goal": "تعریف رابطه یک‌به‌چند و فعال‌کردن بررسی کلید خارجی در SQLite.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"PRAGMA foreign_keys = ON\")\n    connection.execute(\"CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.execute(\"\"\"CREATE TABLE employees (\n        id INTEGER PRIMARY KEY,\n        name TEXT,\n        department_id INTEGER REFERENCES departments(id)\n    )\"\"\")\n    connection.execute(\"INSERT INTO departments VALUES (?, ?)\", (1, \"IT\"))\n    connection.execute(\"INSERT INTO employees VALUES (?, ?, ?)\", (10, \"Omid\", 1))\n    print(connection.execute(\"SELECT name FROM employees WHERE department_id = ?\", (1,)).fetchone()[0])",
+    "output": "Omid",
+    "lines": [
+      "sqlite3 ابزار پایگاه داده را وارد می‌کند.",
+      "پایگاه داده موقت ایجاد می‌شود.",
+      "PRAGMA foreign_keys = ON بررسی کلیدهای خارجی را برای این اتصال فعال می‌کند.",
+      "جدول departments جدول والد است.",
+      "جدول employees جدول فرزند است و department_id به departments.id اشاره می‌کند.",
+      "بخش IT با شناسه ۱ ثبت می‌شود.",
+      "کارمند Omid به بخش دارای شناسه ۱ متصل می‌شود.",
+      "پرس‌وجوی پارامتری نام کارمند آن بخش را می‌خواند.",
+      "اگر شناسه بخش ناموجود باشد، SQLite درج را رد می‌کند."
+    ],
+    "practice": "یک جدول projects بساز که هر پروژه به یک department متصل باشد و درج شناسه ناموجود را آزمایش کن."
+  },
+  {
+    "id": 348,
+    "cat": "پایگاه داده",
+    "title": "مرتب‌سازی امن با فهرست مجاز ستون‌ها",
+    "level": "حرفه‌ای",
+    "goal": "ساخت مرتب‌سازی پویا بدون قرار دادن نام ستون دلخواه کاربر در SQL.",
+    "code": "import sqlite3\n\nallowed_columns = {\"name\": \"name\", \"age\": \"age\"}\nrequested_sort = \"age\"\nsort_column = allowed_columns.get(requested_sort, \"name\")\n\ndef main():\n    with sqlite3.connect(\":memory:\") as connection:\n        connection.execute(\"CREATE TABLE people (name TEXT, age INTEGER)\")\n        connection.executemany(\"INSERT INTO people VALUES (?, ?)\", [(\"Sara\", 20), (\"Ali\", 18)])\n        query = f\"SELECT name, age FROM people ORDER BY {sort_column}\"\n        for row in connection.execute(query):\n            print(row)\n\nmain()",
+    "output": "('Ali', 18)\n('Sara', 20)",
+    "lines": [
+      "sqlite3 برای پایگاه داده استفاده می‌شود.",
+      "allowed_columns فقط نام ستون‌های مورد تأیید برنامه را نگه می‌دارد.",
+      "در این مثال کاربر مرتب‌سازی بر اساس age را درخواست کرده است.",
+      "get مقدار را فقط از فهرست مجاز می‌گیرد؛ مقدار ناشناخته به name تبدیل می‌شود.",
+      "تابع main اجرای نمونه را سازمان‌دهی می‌کند.",
+      "جدول people ساخته می‌شود.",
+      "دو ردیف با پارامترهای SQL درج می‌شوند.",
+      "نام ستون را نمی‌توان با علامت سؤال پارامتری کرد؛ بنابراین فقط مقدار تأییدشده از allowlist در متن SQL قرار می‌گیرد.",
+      "ردیف‌ها بر اساس سن به ترتیب صعودی چاپ می‌شوند.",
+      "شرط if برای ورودی نامعتبر نیز می‌توانست خطا بدهد؛ این نمونه به‌جای آن مقدار پیش‌فرض امن دارد."
+    ],
+    "practice": "گزینه‌های name و age را نگه دار، مرتب‌سازی نزولی را با انتخاب ثابت ASC یا DESC پیاده کن و جهت مرتب‌سازی را نیز از فهرست مجاز بگیر."
+  },
+  {
+    "id": 349,
+    "cat": "پایگاه داده",
+    "title": "نسخه‌بندی ساختار پایگاه داده با user_version",
+    "level": "حرفه‌ای",
+    "goal": "نگهداری شماره نسخه ساختار SQLite برای مدیریت تغییرات ساده دیتابیس.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    current_version = connection.execute(\"PRAGMA user_version\").fetchone()[0]\n    if current_version < 1:\n        connection.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT)\")\n        connection.execute(\"PRAGMA user_version = 1\")\n    new_version = connection.execute(\"PRAGMA user_version\").fetchone()[0]\n    print(current_version, new_version)",
+    "output": "0 1",
+    "lines": [
+      "sqlite3 اتصال به پایگاه داده را فراهم می‌کند.",
+      "یک پایگاه داده موقت برای نمایش ایجاد می‌شود.",
+      "PRAGMA user_version شماره نسخه ساختار ذخیره‌شده در فایل دیتابیس را می‌خواند.",
+      "اگر نسخه کمتر از ۱ باشد، مرحله نخست ساختار اجرا می‌شود.",
+      "جدول notes در نسخه نخست ساخته می‌شود.",
+      "شماره نسخه به ۱ افزایش می‌یابد.",
+      "نسخه جدید دوباره خوانده می‌شود.",
+      "خروجی ۰ و ۱ یعنی دیتابیس از نسخه اولیه به نسخه ۱ ارتقا یافته است.",
+      "در پروژه واقعی هر ارتقا را مرحله‌ای، قابل آزمون و داخل تراکنش مناسب طراحی کن."
+    ],
+    "practice": "نسخه دوم بساز که ستون created_at را اضافه کند؛ آن را فقط زمانی اجرا کن که user_version کمتر از ۲ باشد."
+  },
+  {
+    "id": 350,
+    "cat": "داده و CSV",
+    "title": "خروجی گرفتن از SQLite به فایل CSV",
+    "level": "متوسط",
+    "goal": "خواندن رکوردهای پایگاه داده و ذخیره آن‌ها در فایل CSV با پشتیبانی از UTF-8.",
+    "code": "import csv\nimport sqlite3\nfrom pathlib import Path\n\noutput_path = Path(\"students.csv\")\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE students (id INTEGER, name TEXT)\")\n    connection.executemany(\"INSERT INTO students VALUES (?, ?)\", [(1, \"مینا\"), (2, \"علی\")])\n    rows = connection.execute(\"SELECT id, name FROM students ORDER BY id\").fetchall()\n\nwith output_path.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\"])\n    writer.writerows(rows)\n\nprint(output_path.exists())",
+    "output": "True",
+    "lines": [
+      "csv برای نوشتن فایل‌های CSV وارد می‌شود.",
+      "sqlite3 برای خواندن داده‌ها استفاده می‌شود.",
+      "Path مسیر خروجی را به شکل شیء مسیر مدیریت می‌کند.",
+      "نام فایل خروجی students.csv است.",
+      "پایگاه داده موقت ایجاد می‌شود.",
+      "جدول دانشجویان ساخته می‌شود.",
+      "دو ردیف با متن فارسی و پارامترهای امن درج می‌شوند.",
+      "داده‌ها با ترتیب شناسه خوانده می‌شوند.",
+      "فایل برای نوشتن باز می‌شود؛ newline خالی از خطوط اضافی جلوگیری می‌کند.",
+      "utf-8-sig به سازگاری بهتر متن فارسی در برخی نسخه‌های Excel کمک می‌کند.",
+      "csv.writer شیء نوشتن CSV را می‌سازد.",
+      "سطر عنوان ستون‌ها نوشته می‌شود.",
+      "تمام ردیف‌های دریافت‌شده نوشته می‌شوند.",
+      "exists بررسی می‌کند فایل خروجی ساخته شده است."
+    ],
+    "practice": "جدول کارمندان را از یک فایل SQLite واقعی بخوان و ستون‌های کد، نام و بخش را به CSV فارسی صادر کن."
   }
 ];
 
