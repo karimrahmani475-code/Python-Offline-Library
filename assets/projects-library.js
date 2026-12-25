@@ -10,6 +10,8 @@
     "041-050":"بسته پنجم · ساختار حرفه‌ای و تست",
     "051-060":"بسته ششم · رابط گرافیکی Tkinter"
   };
+  if (window.PROJECTS_EXTRA_PACKS) Object.assign(PACKS, window.PROJECTS_EXTRA_PACKS);
+  if (window.PROJECTS_EXTRA_TITLES) Object.assign(titles, window.PROJECTS_EXTRA_TITLES);
   const escapeHtml = value => String(value).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   function inline(text) {
     return escapeHtml(text)
