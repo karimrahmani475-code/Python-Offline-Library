@@ -6,6 +6,8 @@ window.ATTENDANCE_PROJECT_FILES = {"attendance_app.py":{"label":"کد اصلی �
   const viewer=root.querySelector("#attendanceCodeViewer");
   if(!viewer)return;
   const buttons=[...root.querySelectorAll("[data-attendance-file]")];
+  const searchInput=root.querySelector("#attendanceFileSearch");
+  const searchStatus=root.querySelector("#attendanceFileSearchStatus");
   const title=viewer.querySelector("[data-file-title]");
   const code=viewer.querySelector("code");
   const copy=viewer.querySelector("[data-copy-code]");
@@ -23,6 +25,27 @@ window.ATTENDANCE_PROJECT_FILES = {"attendance_app.py":{"label":"کد اصلی �
       button.setAttribute("aria-pressed",String(active));
     });
     copy.disabled=false;download.disabled=false;
+  }
+  if(searchInput){
+    searchInput.addEventListener("input",()=>{
+      const query=searchInput.value.trim().toLocaleLowerCase();
+      let matches=0;
+      buttons.forEach(button=>{
+        const name=button.dataset.attendanceFile;
+        const file=window.ATTENDANCE_PROJECT_FILES[name];
+        const haystack=(name+" "+file.label+" "+file.content).toLocaleLowerCase();
+        const visible=!query||haystack.includes(query);
+        button.hidden=!visible;
+        if(visible)matches++;
+      });
+      if(searchStatus){
+        searchStatus.textContent=query
+          ? (matches+" فایل از "+buttons.length+" فایل با این عبارت مطابقت دارد.")
+          : (buttons.length+" فایل آفلاین آماده مطالعه است.");
+      }
+      const firstVisible=buttons.find(button=>!button.hidden);
+      if(query&&firstVisible)openFile(firstVisible.dataset.attendanceFile);
+    });
   }
   root.addEventListener("click",event=>{
     const button=event.target.closest("[data-attendance-file]");
