@@ -688,3 +688,45 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;}
 #page-backend .backend-module small{color:#6255bd;font-weight:700}
 @media(max-width:900px){#page-backend .backend-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#page-backend .backend-module-grid{grid-template-columns:1fr}#page-backend .backend-hero{padding:20px;align-items:flex-start}#page-backend .backend-mark{font-size:25px}}
+
+
+/* جداسازی قطعی صفحات اصلی؛ تنها صفحه فعال قابل نمایش و تعامل است. */
+.main-area > section.page[hidden],
+.main-area > section.page:not(.active) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.main-area > section.page.active {
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#page-attendance .attendance-project-hero {
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin:12px 0 22px;padding:26px;border-radius:20px;color:#fff;
+  background:linear-gradient(120deg,#15334b,#285b70 65%,#466f88);
+}
+#page-attendance .attendance-project-hero h2{margin:12px 0;font-size:22px}
+#page-attendance .attendance-project-hero p{color:#e3edf4;line-height:2}
+#page-attendance .attendance-project-icon{display:grid;place-items:center;width:84px;height:84px;border:1px solid #ffffff55;border-radius:24px;font-size:48px;color:#b8f2d1}
+#page-attendance .attendance-action-grid,
+#page-attendance .attendance-dependency-grid,
+#page-attendance .attendance-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+#page-attendance .attendance-action-card,
+#page-attendance .attendance-dependency-grid article{display:flex;flex-direction:column;gap:9px;padding:18px;border:1px solid var(--border,#e5e7eb);border-radius:16px;background:var(--panel,#fff);text-decoration:none;color:inherit;line-height:1.9}
+#page-attendance .attendance-action-card strong{font-size:16px}
+#page-attendance .attendance-action-card span,
+#page-attendance .attendance-dependency-grid article span{color:var(--muted);font-size:13px}
+#page-attendance .attendance-dependency-grid article small{color:#6558bd;font-weight:700}
+#page-attendance .attendance-panel{margin:18px 0;padding:20px}
+#page-attendance .attendance-tree,
+#page-attendance .attendance-command{padding:16px;border-radius:12px;background:#101827;color:#dce8f5;overflow:auto;direction:ltr;text-align:left;line-height:1.9}
+#page-attendance .attendance-tree code,
+#page-attendance .attendance-command code{white-space:pre}
+#page-attendance .attendance-steps{line-height:2.2}
+#page-attendance .attendance-steps li{margin:10px 0}
+#page-attendance .attendance-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-attendance .attendance-feature-grid span{padding:13px;border-radius:12px;background:var(--soft,#f4f5fa);line-height:1.8}
+@media(max-width:900px){#page-attendance .attendance-action-grid,#page-attendance .attendance-dependency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-attendance .attendance-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#page-attendance .attendance-action-grid,#page-attendance .attendance-dependency-grid,#page-attendance .attendance-feature-grid{grid-template-columns:1fr}#page-attendance .attendance-project-hero{padding:18px;align-items:flex-start}#page-attendance .attendance-project-icon{width:58px;height:58px;font-size:32px}}
