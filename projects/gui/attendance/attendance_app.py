@@ -113,6 +113,18 @@ class AttendanceApp(tk.Tk):
                     UNIQUE(employee_id, period)
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS finance_transactions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    transaction_date TEXT NOT NULL,
+                    transaction_type TEXT NOT NULL CHECK(transaction_type IN ('income', 'expense')),
+                    category TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    amount REAL NOT NULL CHECK(amount > 0),
+                    notes TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL
+                )
+            """)
 
     # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
     def _build_interface(self):
@@ -162,6 +174,7 @@ class AttendanceApp(tk.Tk):
         ttk.Button(action_row, text="مدیریت مرخصی", command=self.manage_leaves).pack(side="left", padx=4)
         ttk.Button(action_row, text="مدیریت کارمندان", command=self.manage_employees).pack(side="left", padx=4)
         ttk.Button(action_row, text="حقوق و معاش", command=self.manage_payroll).pack(side="left", padx=4)
+        ttk.Button(action_row, text="مدیریت مالی", command=self.manage_finance).pack(side="left", padx=4)
 
         split = ttk.Panedwindow(body, orient="horizontal")
         split.pack(fill="both", expand=True)
@@ -1028,6 +1041,172 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions, text="حذف مورد انتخاب‌شده", command=delete_leave).pack(side="right", padx=4)
         ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
         refresh_leaves()
+
+    # دفتر مستقل درآمد و هزینه شرکت؛ اطلاعات در SQLite محلی ذخیره می‌شود.
+    def manage_finance(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("مدیریت مالی شرکت | افغانی")
+        dialog.geometry("1080x720")
+        dialog.minsize(850, 600)
+        dialog.transient(self)
+
+        form = ttk.LabelFrame(dialog, text="ثبت درآمد یا هزینه (افغانی)", padding=12)
+        form.pack(fill="x", padx=12, pady=10)
+        date_var = tk.StringVar(value=date.today().isoformat())
+        type_var = tk.StringVar(value="درآمد")
+        category_var = tk.StringVar(value="عمومی")
+        title_var, amount_var, notes_var = tk.StringVar(), tk.StringVar(), tk.StringVar()
+        fields = (("تاریخ (YYYY-MM-DD)", date_var), ("دسته‌بندی", category_var),
+                  ("عنوان", title_var), ("مبلغ به افغانی", amount_var), ("یادداشت", notes_var))
+        for index, (label, variable) in enumerate(fields):
+            cell = ttk.Frame(form)
+            cell.grid(row=0, column=index, padx=5, sticky="ew")
+            ttk.Label(cell, text=label).pack(anchor="e")
+            ttk.Entry(cell, textvariable=variable, justify="right", width=18).pack(fill="x", pady=(4, 0))
+            form.columnconfigure(index, weight=1)
+        ttk.Label(form, text="نوع تراکنش").grid(row=1, column=4, sticky="e", padx=5, pady=(8, 0))
+        ttk.Combobox(form, textvariable=type_var, values=("درآمد", "هزینه"),
+                     state="readonly", width=15).grid(row=2, column=4, sticky="ew", padx=5)
+
+        filters = ttk.LabelFrame(dialog, text="فیلتر گزارش", padding=10)
+        filters.pack(fill="x", padx=12, pady=(0, 8))
+        start_var = tk.StringVar(value=date.today().replace(day=1).isoformat())
+        end_var = tk.StringVar(value=date.today().isoformat())
+        filter_type_var = tk.StringVar(value="همه")
+        for label, variable in (("از تاریخ", start_var), ("تا تاریخ", end_var)):
+            ttk.Label(filters, text=label).pack(side="right", padx=4)
+            ttk.Entry(filters, textvariable=variable, width=13, justify="center").pack(side="right", padx=4)
+        ttk.Label(filters, text="نوع").pack(side="right", padx=4)
+        ttk.Combobox(filters, textvariable=filter_type_var, values=("همه", "درآمد", "هزینه"),
+                     state="readonly", width=10).pack(side="right", padx=4)
+
+        summary = ttk.LabelFrame(dialog, text="خلاصه مالی بازه انتخاب‌شده (افغانی)", padding=10)
+        summary.pack(fill="x", padx=12, pady=(0, 8))
+        income_label = ttk.Label(summary, text="مجموع درآمد: ۰")
+        expense_label = ttk.Label(summary, text="مجموع هزینه: ۰")
+        balance_label = ttk.Label(summary, text="تراز: ۰")
+        for label in (income_label, expense_label, balance_label):
+            label.pack(side="right", padx=18)
+
+        table_box = ttk.LabelFrame(dialog, text="تراکنش‌های ثبت‌شده", padding=8)
+        table_box.pack(fill="both", expand=True, padx=12, pady=(0, 8))
+        columns = ("date", "type", "category", "title", "amount", "notes")
+        tree = ttk.Treeview(table_box, columns=columns, show="headings", height=11)
+        for column, heading, width in zip(columns,
+            ("تاریخ", "نوع", "دسته‌بندی", "عنوان", "مبلغ (افغانی)", "یادداشت"),
+            (110, 85, 130, 220, 130, 200)):
+            tree.heading(column, text=heading, anchor="center")
+            tree.column(column, width=width, minwidth=65, anchor="center")
+        scroll = ttk.Scrollbar(table_box, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        def get_range():
+            try:
+                start = date.fromisoformat(start_var.get().strip())
+                end = date.fromisoformat(end_var.get().strip())
+                if start > end:
+                    raise ValueError("تاریخ آغاز باید پیش از تاریخ پایان باشد.")
+                return start.isoformat(), end.isoformat()
+            except ValueError as error:
+                messagebox.showerror("بازه نامعتبر", str(error), parent=dialog)
+                return None
+
+        def load_transactions():
+            period = get_range()
+            if period is None:
+                return
+            sql = """SELECT id, transaction_date, transaction_type, category, title, amount, notes
+                     FROM finance_transactions WHERE transaction_date BETWEEN ? AND ?"""
+            params = list(period)
+            if filter_type_var.get() in ("درآمد", "هزینه"):
+                sql += " AND transaction_type = ?"
+                params.append("income" if filter_type_var.get() == "درآمد" else "expense")
+            sql += " ORDER BY transaction_date DESC, id DESC"
+            with self._connect() as db:
+                rows = db.execute(sql, params).fetchall()
+                totals = db.execute("""
+                    SELECT COALESCE(SUM(CASE WHEN transaction_type='income' THEN amount ELSE 0 END), 0) AS income,
+                           COALESCE(SUM(CASE WHEN transaction_type='expense' THEN amount ELSE 0 END), 0) AS expense
+                    FROM finance_transactions WHERE transaction_date BETWEEN ? AND ?
+                """, period).fetchone()
+            for item in tree.get_children():
+                tree.delete(item)
+            for row in rows:
+                tree.insert("", "end", iid=str(row["id"]), values=(
+                    row["transaction_date"], "درآمد" if row["transaction_type"] == "income" else "هزینه",
+                    row["category"], row["title"], f'{row["amount"]:,.2f}', row["notes"]))
+            income, expense = float(totals["income"]), float(totals["expense"])
+            income_label.config(text=f"مجموع درآمد: {income:,.2f}")
+            expense_label.config(text=f"مجموع هزینه: {expense:,.2f}")
+            balance_label.config(text=f"تراز: {income - expense:,.2f}")
+
+        def save_transaction():
+            try:
+                transaction_date = date.fromisoformat(date_var.get().strip()).isoformat()
+                amount = float(amount_var.get().strip().replace(",", ""))
+                if amount <= 0:
+                    raise ValueError("مبلغ باید بیشتر از صفر باشد.")
+            except ValueError as error:
+                messagebox.showerror("اطلاعات نامعتبر", str(error), parent=dialog)
+                return
+            category, title = category_var.get().strip(), title_var.get().strip()
+            if not category or not title:
+                messagebox.showwarning("اطلاعات ناقص", "دسته‌بندی و عنوان را وارد کن.", parent=dialog)
+                return
+            kind = "income" if type_var.get() == "درآمد" else "expense"
+            with self._connect() as db:
+                db.execute("""INSERT INTO finance_transactions
+                    (transaction_date, transaction_type, category, title, amount, notes, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (transaction_date, kind, category, title, amount, notes_var.get().strip(),
+                     datetime.now().isoformat(timespec="seconds")))
+            title_var.set("")
+            amount_var.set("")
+            notes_var.set("")
+            load_transactions()
+            messagebox.showinfo("ثبت شد", "تراکنش مالی با موفقیت ذخیره شد.", parent=dialog)
+
+        def delete_transaction():
+            selected = tree.selection()
+            if not selected:
+                messagebox.showwarning("انتخاب تراکنش", "ابتدا یک تراکنش را انتخاب کن.", parent=dialog)
+                return
+            if messagebox.askyesno("حذف تراکنش", "این تراکنش حذف شود؟", parent=dialog):
+                with self._connect() as db:
+                    db.execute("DELETE FROM finance_transactions WHERE id = ?", (int(selected[0]),))
+                load_transactions()
+
+        def export_finance():
+            path = filedialog.asksaveasfilename(title="ذخیره گزارش مالی", defaultextension=".csv",
+                filetypes=[("CSV", "*.csv")], parent=dialog)
+            if not path:
+                return
+            period = get_range()
+            if period is None:
+                return
+            with self._connect() as db:
+                rows = db.execute("""SELECT transaction_date, transaction_type, category, title, amount, notes
+                    FROM finance_transactions WHERE transaction_date BETWEEN ? AND ?
+                    ORDER BY transaction_date, id""", period).fetchall()
+            with open(path, "w", newline="", encoding="utf-8-sig") as output:
+                writer = csv.writer(output)
+                writer.writerow(["تاریخ", "نوع", "دسته‌بندی", "عنوان", "مبلغ افغانی", "یادداشت"])
+                for row in rows:
+                    writer.writerow([row["transaction_date"],
+                        "درآمد" if row["transaction_type"] == "income" else "هزینه",
+                        row["category"], row["title"], row["amount"], row["notes"]])
+            messagebox.showinfo("گزارش آماده شد", f"گزارش مالی ذخیره شد:\n{path}", parent=dialog)
+
+        actions = ttk.Frame(dialog)
+        actions.pack(fill="x", padx=12, pady=(0, 12))
+        ttk.Button(actions, text="ثبت تراکنش", command=save_transaction).pack(side="right", padx=4)
+        ttk.Button(actions, text="به‌روزرسانی گزارش", command=load_transactions).pack(side="right", padx=4)
+        ttk.Button(actions, text="حذف تراکنش انتخاب‌شده", command=delete_transaction).pack(side="right", padx=4)
+        ttk.Button(actions, text="خروجی CSV", command=export_finance).pack(side="left", padx=4)
+        ttk.Button(actions, text="بستن", command=dialog.destroy).pack(side="left", padx=4)
+        load_transactions()
 
     # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
