@@ -10050,14 +10050,15 @@ const PYTHON_CODE_BANK = [
     "title": "ثبت امن مقدار در SQLite",
     "level": "متوسط",
     "goal": "ذخیره مقدار کاربر در SQLite با پارامترگذاری به‌جای اتصال رشته‌ای SQL.",
-    "code": "import sqlite3\n\nwith sqlite3.connect(\"practice.db\") as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, title TEXT)\")\n    title = \"درس پایتون\"\n    db.execute(\"INSERT INTO notes (title) VALUES (?)\", (title,))\n    db.commit()\n    rows = db.execute(\"SELECT title FROM notes\").fetchall()\n\nprint(rows)",
+    "code": "import sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef managed_connection(path):\n    connection = sqlite3.connect(path)\n    try:\n        yield connection\n        connection.commit()\n    except Exception:\n        connection.rollback()\n        raise\n    finally:\n        connection.close()\n\n\nwith managed_connection(\"practice.db\") as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, title TEXT)\")\n    title = \"درس پایتون\"\n    db.execute(\"INSERT INTO notes (title) VALUES (?)\", (title,))\n    db.commit()\n    rows = db.execute(\"SELECT title FROM notes\").fetchall()\n\nprint(rows)",
     "output": "[('درس پایتون',)]",
     "lines": [
       "sqlite3 به برنامه امکان کار با پایگاه داده SQLite را می‌دهد.",
       "CREATE TABLE IF NOT EXISTS جدول را فقط در صورت نبودن ایجاد می‌کند.",
       "علامت سؤال جایگاه پارامتر را در دستور SQL مشخص می‌کند.",
       "مقدارها جداگانه به execute داده می‌شوند؛ آن‌ها را با اتصال رشته‌ای وارد SQL نکن.",
-      "commit تغییرات را ثبت می‌کند و fetchall نتیجه پرس‌وجو را می‌خواند."
+      "commit تغییرات را ثبت می‌کند و fetchall نتیجه پرس‌وجو را می‌خواند.",
+      "managed_connection در پایان بلوک اتصال را می‌بندد و در صورت خطا rollback انجام می‌دهد؛ with داخلی sqlite3 به‌تنهایی اتصال را نمی‌بندد."
     ],
     "practice": "ستون created_at اضافه کن و زمان ثبت یادداشت را نیز ذخیره کن."
   },
