@@ -19,14 +19,20 @@ window.ATTENDANCE_PROJECT_FILES = {"attendance_app.py":{"label":"کد اصلی �
   const download=viewer.querySelector("[data-download-code]");
   let current="";
   function escapeHtml(value){
-    return value.replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[char]));
+    return value.replace(/[&<>"']/g,function(ch){
+      if(ch==="&")return "&amp;";
+      if(ch==="<")return "&lt;";
+      if(ch===">")return "&gt;";
+      if(ch==='"')return "&quot;";
+      return "&#39;";
+    });
   }
   function renderCode(source){
     const query=currentSearch?currentSearch.value.trim():"";
     if(!query){code.textContent=source;return;}
     const escaped=escapeHtml(source);
-    const safeQuery=query.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\  function openFile(name){
-    const file=window.ATTENDANCE_PROJECT_FILES[name];");
+    const specials=".*+?^$()|[]" + String.fromCharCode(92);
+    const safeQuery=query.split("").map(ch=>specials.includes(ch)?String.fromCharCode(92)+ch:ch).join("");
     const regex=new RegExp(safeQuery,"gi");
     let count=0;
     const marked=escaped.replace(regex,match=>{count++;return "<mark>"+match+"</mark>";});
@@ -40,9 +46,9 @@ window.ATTENDANCE_PROJECT_FILES = {"attendance_app.py":{"label":"کد اصلی �
     if(!file)return;
     current=name;
     title.textContent=file.label+" — "+name;
-    if(currentSearch){currentSearch.value="";}
+    if(currentSearch)currentSearch.value="";
     renderCode(file.content);
-    const lines=file.content.split("\\n").length;
+    const lines=file.content.split(String.fromCharCode(10)).length;
     const bytes=new TextEncoder().encode(file.content).length;
     if(lineMeta)lineMeta.textContent="تعداد خط‌ها: "+lines.toLocaleString("fa-IR");
     if(sizeMeta)sizeMeta.textContent="اندازه: "+(bytes/1024).toFixed(1)+" KB";
