@@ -18,6 +18,8 @@ DATA_DIR.mkdir(exist_ok=True)
 DB_PATH = DATA_DIR / "attendance.db"
 
 
+
+# کلاس اصلی برنامه؛ پنجره‌ها، رویدادها و جریان کلی حاضری را مدیریت می‌کند.
 class AttendanceApp(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -31,6 +33,7 @@ class AttendanceApp(tk.Tk):
         self.refresh_employees()
         self.refresh_attendance()
 
+    # تنظیم ظاهر جدول‌ها، برچسب‌ها و دکمه‌های رابط گرافیکی.
     def _configure_style(self):
         style = ttk.Style(self)
         try:
@@ -45,6 +48,7 @@ class AttendanceApp(tk.Tk):
         style.configure("Card.TLabelframe", padding=12)
         style.configure("Card.TLabelframe.Label", font=("Tahoma", 10, "bold"))
 
+    # اتصال امن و کوتاه‌مدت به SQLite؛ در خطا تراکنش بازگردانده می‌شود.
     @contextmanager
     def _connect(self):
         connection = sqlite3.connect(DB_PATH)
@@ -59,6 +63,7 @@ class AttendanceApp(tk.Tk):
         finally:
             connection.close()
 
+    # ساخت جدول‌های کارمندان و حاضری در اولین اجرا.
     def _create_database(self):
         with self._connect() as db:
             db.execute("""
@@ -82,6 +87,7 @@ class AttendanceApp(tk.Tk):
                 )
             """)
 
+    # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
     def _build_interface(self):
         header = tk.Frame(self, bg="#17324d", padx=22, pady=18)
         header.pack(fill="x")
@@ -173,6 +179,7 @@ class AttendanceApp(tk.Tk):
         y_scroll.pack(side="right", fill="y")
         return tree
 
+    # اعتبارسنجی فرم و ثبت کارمند با پرس‌وجوی پارامتری SQL.
     def add_employee(self):
         code = self.code_var.get().strip()
         name = self.name_var.get().strip()
@@ -195,6 +202,7 @@ class AttendanceApp(tk.Tk):
         self.refresh_employees()
         messagebox.showinfo("ثبت شد", "کارمند با موفقیت اضافه شد.")
 
+    # خواندن کد کارمند انتخاب‌شده از جدول؛ بدون انتخاب ادامه نمی‌دهیم.
     def _selected_employee(self):
         selected = self.employee_tree.selection()
         if not selected:
@@ -203,6 +211,7 @@ class AttendanceApp(tk.Tk):
         values = self.employee_tree.item(selected[0], "values")
         return values[0]
 
+    # منطق مشترک ثبت ورود/خروج؛ از ثبت دوباره در همان روز جلوگیری می‌کند.
     def _mark_attendance(self, action):
         code = self._selected_employee()
         if code is None:
@@ -250,6 +259,7 @@ class AttendanceApp(tk.Tk):
         self.refresh_attendance()
         messagebox.showinfo("ثبت حاضری", message)
 
+    # ثبت الگوی چهره فقط پس از گرفتن تأیید صریح کارمند.
     def enroll_face(self):
         code = self._selected_employee()
         if code is None:
@@ -270,6 +280,7 @@ class AttendanceApp(tk.Tk):
         except Exception as exc:
             messagebox.showerror("ثبت چهره ناموفق", str(exc))
 
+    # حذف الگوی بیومتریک محلی به درخواست کارمند.
     def delete_face(self):
         code = self._selected_employee()
         if code is None:
@@ -283,6 +294,7 @@ class AttendanceApp(tk.Tk):
         except Exception as exc:
             messagebox.showerror("خطا", str(exc))
 
+    # ابتدا تأیید یک‌به‌یک چهره؛ سپس فراخوانی منطق عادی ورود یا خروج.
     def verify_and_mark(self, action):
         code = self._selected_employee()
         if code is None:
@@ -304,6 +316,7 @@ class AttendanceApp(tk.Tk):
     def mark_check_out(self):
         self._mark_attendance("out")
 
+    # تازه‌سازی فهرست کارمندان فعال در جدول رابط.
     def refresh_employees(self):
         for item in self.employee_tree.get_children():
             self.employee_tree.delete(item)
@@ -314,6 +327,7 @@ class AttendanceApp(tk.Tk):
         for row in rows:
             self.employee_tree.insert("", "end", values=(row["employee_code"], row["full_name"], row["department"]))
 
+    # نمایش رکوردهای حاضری مربوط به تاریخ امروز.
     def refresh_attendance(self):
         for item in self.attendance_tree.get_children():
             self.attendance_tree.delete(item)
@@ -338,6 +352,7 @@ class AttendanceApp(tk.Tk):
         self.refresh_employees()
         self.refresh_attendance()
 
+    # تهیه خروجی CSV با UTF-8-SIG برای نمایش بهتر فارسی در Excel.
     def export_csv(self):
         path = filedialog.asksaveasfilename(
             title="ذخیره گزارش حاضری",
