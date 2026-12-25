@@ -183,6 +183,21 @@ class AttendanceApp(tk.Tk):
                 FOREIGN KEY(order_id) REFERENCES orders(id),
                 FOREIGN KEY(item_id) REFERENCES inventory_items(id)
             )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS order_measurements (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL,
+                measurement_name TEXT NOT NULL, width REAL, height REAL, depth REAL,
+                unit TEXT NOT NULL DEFAULT 'cm', quantity REAL NOT NULL DEFAULT 1 CHECK(quantity > 0),
+                notes TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL,
+                FOREIGN KEY(order_id) REFERENCES orders(id)
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS production_steps (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL,
+                step_name TEXT NOT NULL, assigned_to TEXT NOT NULL DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'در انتظار', start_date TEXT NOT NULL DEFAULT '',
+                end_date TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+                UNIQUE(order_id, step_name), FOREIGN KEY(order_id) REFERENCES orders(id)
+            )""")
 
 
     # چیدن اجزای رابط: فرم کارمند، دکمه‌ها و جدول‌های اطلاعات.
@@ -1610,12 +1625,102 @@ class AttendanceApp(tk.Tk):
         ttk.Button(actions,text="ثبت سفارش",command=add_order).pack(side="right",padx=4)
         ttk.Button(actions,text="ثبت پرداخت",command=add_payment).pack(side="right",padx=4)
         ttk.Button(actions,text="مواد و مصرف انبار",command=lambda: self.manage_order_materials(selected_order(), dialog)).pack(side="right",padx=4)
+        ttk.Button(actions,text="تولید و اندازه‌گیری",command=lambda: self.manage_order_production(selected_order(), dialog)).pack(side="right",padx=4)
         ttk.Button(actions,text="تغییر وضعیت سفارش",command=change_status).pack(side="right",padx=4)
         ttk.Button(actions,text="به‌روزرسانی",command=refresh_orders).pack(side="right",padx=4)
         ttk.Button(actions,text="خروجی CSV",command=export_orders).pack(side="left",padx=4)
         ttk.Button(actions,text="بستن",command=dialog.destroy).pack(side="left",padx=4)
         search_var.trace_add("write",lambda *_:refresh_orders())
         refresh_customers(); refresh_orders()
+
+
+    # مدیریت مستقل اندازه‌گیری‌ها و مراحل تولید هر سفارش.
+    def manage_order_production(self, order_id, parent=None):
+        if order_id is None: return
+        with self._connect() as db:
+            order=db.execute("SELECT order_code,product_type,description FROM orders WHERE id=?",(order_id,)).fetchone()
+            if not order:
+                messagebox.showerror("سفارش پیدا نشد","سفارش انتخاب‌شده وجود ندارد.",parent=parent); return
+            now=datetime.now().isoformat(timespec="seconds")
+            for step in ("اندازه‌گیری","برش","جوشکاری","مونتاژ","رنگ‌کاری و پرداخت","کنترل کیفیت","آماده تحویل"):
+                db.execute("""INSERT OR IGNORE INTO production_steps(order_id,step_name,created_at,updated_at) VALUES(?,?,?,?)""",(order_id,step,now,now))
+        dialog=tk.Toplevel(self); dialog.title(f"تولید و اندازه‌گیری | سفارش {order['order_code']}")
+        dialog.geometry("1120x760"); dialog.minsize(900,620); dialog.transient(parent or self)
+        ttk.Label(dialog,text=f"سفارش: {order['order_code']} | محصول: {order['product_type']} | {order['description']}",font=("Tahoma",11,"bold")).pack(anchor="e",padx=14,pady=9)
+        progress=tk.StringVar(value="پیشرفت تولید: ۰٪")
+        ttk.Label(dialog,textvariable=progress,font=("Tahoma",11,"bold")).pack(anchor="e",padx=14)
+        box=ttk.LabelFrame(dialog,text="مراحل تولید و مسئول هر مرحله",padding=8); box.pack(fill="both",expand=True,padx=12,pady=7)
+        cols=("step","person","status","start","end","notes"); tree=ttk.Treeview(box,columns=cols,show="headings",height=8)
+        for c,t,w in zip(cols,("مرحله","مسئول","وضعیت","شروع","پایان","یادداشت"),(150,130,110,105,105,230)):
+            tree.heading(c,text=t); tree.column(c,width=w,anchor="center")
+        tree.pack(fill="both",expand=True,side="left")
+        sc=ttk.Scrollbar(box,orient="vertical",command=tree.yview); tree.configure(yscrollcommand=sc.set); sc.pack(side="right",fill="y")
+        edit=ttk.LabelFrame(dialog,text="ویرایش مرحله انتخاب‌شده",padding=8); edit.pack(fill="x",padx=12,pady=5)
+        person,status,start,end,notes=[tk.StringVar() for _ in range(5)]; status.set("در انتظار")
+        for i,(label,var) in enumerate((("مسئول",person),("وضعیت",status),("تاریخ شروع YYYY-MM-DD",start),("تاریخ پایان YYYY-MM-DD",end),("یادداشت",notes))):
+            cell=ttk.Frame(edit); cell.grid(row=0,column=i,padx=4,sticky="ew"); ttk.Label(cell,text=label).pack(anchor="e")
+            if i==1: ttk.Combobox(cell,textvariable=var,values=("در انتظار","در حال انجام","تکمیل‌شده"),state="readonly",width=17).pack(fill="x",pady=3)
+            else: ttk.Entry(cell,textvariable=var,justify="right",width=22).pack(fill="x",pady=3)
+            edit.columnconfigure(i,weight=1)
+        def refresh_steps():
+            with self._connect() as db: rows=db.execute("SELECT * FROM production_steps WHERE order_id=? ORDER BY id",(order_id,)).fetchall()
+            for n in tree.get_children(): tree.delete(n)
+            for r in rows: tree.insert("","end",iid=str(r["id"]),values=(r["step_name"],r["assigned_to"],r["status"],r["start_date"] or "—",r["end_date"] or "—",r["notes"]))
+            done=sum(r["status"]=="تکمیل‌شده" for r in rows); total=len(rows)
+            progress.set(f"پیشرفت تولید: {int(done*100/total) if total else 0}٪  ({done} از {total} مرحله)")
+        def load_step(_event=None):
+            sel=tree.selection()
+            if not sel:return
+            with self._connect() as db:r=db.execute("SELECT * FROM production_steps WHERE id=? AND order_id=?",(int(sel[0]),order_id)).fetchone()
+            if r:
+                for var,key in ((person,"assigned_to"),(status,"status"),(start,"start_date"),(end,"end_date"),(notes,"notes")):var.set(r[key])
+        def save_step():
+            sel=tree.selection()
+            if not sel:messagebox.showwarning("انتخاب مرحله","ابتدا یک مرحله را انتخاب کن.",parent=dialog);return
+            s,e=start.get().strip(),end.get().strip()
+            try:
+                if s:date.fromisoformat(s)
+                if e:date.fromisoformat(e)
+                if s and e and e<s:raise ValueError("تاریخ پایان نمی‌تواند پیش از تاریخ شروع باشد.")
+                if status.get()=="تکمیل‌شده" and not s:raise ValueError("برای تکمیل مرحله، تاریخ شروع را وارد کن.")
+                if status.get()=="تکمیل‌شده" and not e:e=date.today().isoformat();end.set(e)
+            except ValueError as err:messagebox.showerror("تاریخ نامعتبر",str(err),parent=dialog);return
+            with self._connect() as db:db.execute("""UPDATE production_steps SET assigned_to=?,status=?,start_date=?,end_date=?,notes=?,updated_at=? WHERE id=? AND order_id=?""",(person.get().strip(),status.get(),s,e,notes.get().strip(),datetime.now().isoformat(timespec="seconds"),int(sel[0]),order_id))
+            refresh_steps()
+        tree.bind("<<TreeviewSelect>>",load_step)
+        ttk.Button(edit,text="ذخیره تغییرات مرحله",command=save_step).grid(row=1,column=0,columnspan=5,pady=5)
+        mb=ttk.LabelFrame(dialog,text="ثبت اندازه‌گیری محصول (واحد پیش‌فرض cm)",padding=8);mb.pack(fill="both",expand=True,padx=12,pady=7)
+        name,width,height,depth,unit,qty,mnote=[tk.StringVar() for _ in range(7)];unit.set("cm");qty.set("1")
+        for i,(label,var) in enumerate((("نام قطعه/محل",name),("عرض",width),("ارتفاع",height),("عمق",depth),("واحد",unit),("تعداد",qty),("یادداشت",mnote))):
+            cell=ttk.Frame(mb);cell.grid(row=0,column=i,padx=3,sticky="ew");ttk.Label(cell,text=label).pack(anchor="e");ttk.Entry(cell,textvariable=var,justify="right",width=13).pack(fill="x",pady=3);mb.columnconfigure(i,weight=1)
+        mcols=("name","width","height","depth","unit","qty","notes");mt=ttk.Treeview(mb,columns=mcols,show="headings",height=5)
+        for c,t,w in zip(mcols,("قطعه/محل","عرض","ارتفاع","عمق","واحد","تعداد","یادداشت"),(150,80,80,80,65,65,250)):mt.heading(c,text=t);mt.column(c,width=w,anchor="center")
+        mt.grid(row=1,column=0,columnspan=7,sticky="nsew",pady=5)
+        def refresh_measurements():
+            with self._connect() as db:rows=db.execute("SELECT * FROM order_measurements WHERE order_id=? ORDER BY id DESC",(order_id,)).fetchall()
+            for n in mt.get_children():mt.delete(n)
+            for r in rows:mt.insert("","end",iid=str(r["id"]),values=(r["measurement_name"],r["width"] if r["width"] is not None else "",r["height"] if r["height"] is not None else "",r["depth"] if r["depth"] is not None else "",r["unit"],r["quantity"],r["notes"]))
+        def add_measurement():
+            if not name.get().strip():messagebox.showwarning("نام اندازه","نام قطعه یا محل را وارد کن.",parent=dialog);return
+            try:
+                def num(v):return None if not v.strip() else float(v.strip().replace(",",""))
+                w,h,d=num(width.get()),num(height.get()),num(depth.get());q=float(qty.get().strip().replace(",",""))
+                if q<=0 or any(v is not None and v<0 for v in (w,h,d)):raise ValueError("تعداد باید مثبت و اندازه‌ها منفی نباشند.")
+            except ValueError as err:messagebox.showerror("اندازه نامعتبر",str(err),parent=dialog);return
+            with self._connect() as db:db.execute("""INSERT INTO order_measurements(order_id,measurement_name,width,height,depth,unit,quantity,notes,created_at) VALUES(?,?,?,?,?,?,?,?,?)""",(order_id,name.get().strip(),w,h,d,unit.get().strip() or "cm",q,mnote.get().strip(),datetime.now().isoformat(timespec="seconds")))
+            for v in (name,width,height,depth,mnote):v.set("")
+            qty.set("1");refresh_measurements()
+        def delete_measurement():
+            sel=mt.selection()
+            if not sel:messagebox.showwarning("انتخاب اندازه","ابتدا یک اندازه را انتخاب کن.",parent=dialog);return
+            if not messagebox.askyesno("تأیید حذف","اندازه انتخاب‌شده حذف شود؟",parent=dialog):return
+            with self._connect() as db:db.execute("DELETE FROM order_measurements WHERE id=? AND order_id=?",(int(sel[0]),order_id))
+            refresh_measurements()
+        actions=ttk.Frame(mb);actions.grid(row=2,column=0,columnspan=7,sticky="e")
+        ttk.Button(actions,text="ثبت اندازه‌گیری",command=add_measurement).pack(side="right",padx=4)
+        ttk.Button(actions,text="حذف اندازه انتخاب‌شده",command=delete_measurement).pack(side="right",padx=4)
+        ttk.Label(dialog,text="وضعیت کلی سفارش خودکار تغییر نمی‌کند؛ آن را جداگانه در بخش سفارش‌ها مدیریت کن.",foreground="#8a4b08").pack(anchor="e",padx=14,pady=5)
+        refresh_steps();refresh_measurements()
 
 
     # برنامه‌ریزی مواد هر سفارش و ثبت خروج فقط پس از تأیید صریح کاربر.
