@@ -2247,7 +2247,110 @@ const PYTHON_CODE_BANK = [
 {"id":337,"cat":"API","title":"ساخت و اجرای وظیفه پس‌زمینه با Celery","level":"حرفه‌ای","goal":"انتقال یک کار زمان‌بر به worker تا درخواست وب منتظر پایان عملیات نماند.","code":"# فایل reports/tasks.py\nfrom celery import shared_task\nimport logging\nimport time\n\nlogger = logging.getLogger(__name__)\n\n@shared_task\ndef build_report(report_id: int) -> dict:\n    logger.info(\"Report generation started: id=%s\", report_id)\n    time.sleep(2)  # فقط شبیه‌سازی کار زمان‌بر\n    result = {\n        \"report_id\": report_id,\n        \"status\": \"completed\",\n    }\n    logger.info(\"Report generation completed: id=%s\", report_id)\n    return result\n\n# در یک view یا سرویس Django:\nfrom reports.tasks import build_report\n\ndef request_report(report_id):\n    task = build_report.delay(report_id)\n    return {\"task_id\": task.id, \"status\": \"queued\"}\n\n# بررسی وضعیت در محیط مدیریتی:\n# result = build_report.AsyncResult(task_id)\n# print(result.status)","output":"request_report(52)\n{\"task_id\": \"<شناسه تولیدشده توسط Celery>\", \"status\": \"queued\"}\n\nپس از اجرای worker:\nSUCCESS\n{\"report_id\": 52, \"status\": \"completed\"}","lines":["shared_task اجازه می‌دهد وظیفه بدون وابستگی مستقیم به شیء app تعریف شود.","report_id شناسه گزارش مورد پردازش است؛ در برنامه واقعی هنگام دریافت آن، مجوز دسترسی کاربر به گزارش را بررسی کن.","logger برای ثبت رویدادهای شروع و پایان استفاده می‌شود؛ داده خصوصی گزارش را در log ننویس.","time.sleep فقط برای شبیه‌سازی کار زمان‌بر است و در پروژه واقعی باید با عملیات واقعی جایگزین شود.","تابع یک دیکشنری سازگار با JSON برمی‌گرداند.","delay وظیفه را به broker می‌فرستد و منتظر پایان اجرای آن نمی‌ماند.","task.id شناسه‌ای است که برای پیگیری وضعیت وظیفه به کار می‌رود.","وضعیت queued در پاسخ نمونه یک برچسب برنامه است؛ وضعیت داخلی Celery ممکن است PENDING باشد تا worker آن را دریافت کند.","AsyncResult وضعیت ذخیره‌شده وظیفه را از backend می‌خواند.","برای وظایف مهم، نتیجه و وضعیت را با زمان انقضای مناسب نگهداری کن و داده‌های بزرگ را داخل پیام صف قرار نده."],"practice":"وظیفه‌ای به نام generate_thumbnail بساز که فقط شناسه فایل را دریافت کند و وضعیت اجرای آن را با AsyncResult بررسی کنی."},
 {"id":338,"cat":"API","title":"زمان‌بندی وظایف دوره‌ای با Celery Beat","level":"حرفه‌ای","goal":"اجرای خودکار یک وظیفه در بازه زمانی مشخص بدون نیاز به درخواست مستقیم کاربر.","code":"# فایل reports/tasks.py\nfrom celery import shared_task\nfrom django.utils import timezone\nimport logging\n\nlogger = logging.getLogger(__name__)\n\n@shared_task\ndef daily_summary():\n    today = timezone.localdate()\n    logger.info(\"Daily summary started for date=%s\", today)\n    # اینجا خلاصه روزانه را از داده‌های مجاز تهیه کن.\n    return {\"date\": today.isoformat(), \"status\": \"done\"}\n\n# فایل config/settings.py\nfrom celery.schedules import crontab\n\nCELERY_BEAT_SCHEDULE = {\n    \"daily-summary-at-01-00\": {\n        \"task\": \"reports.tasks.daily_summary\",\n        \"schedule\": crontab(hour=1, minute=0),\n    },\n}\n\n# در دو ترمینال جداگانه:\n# celery -A config worker --loglevel=INFO\n# celery -A config beat --loglevel=INFO","output":"Celery Beat وظیفه daily_summary را هر روز ساعت 01:00\nبه broker می‌فرستد.\n\nWorker وظیفه را اجرا می‌کند:\n{\"date\": \"2026-12-25\", \"status\": \"done\"}","lines":["Celery Beat زمان‌بند وظایف دوره‌ای است و خودش وظیفه را اجرا نمی‌کند؛ آن را به broker می‌فرستد.","timezone.localdate تاریخ محلی تنظیم‌شده در Django را برمی‌گرداند.","daily_summary تابعی است که worker اجرا می‌کند.","ثبت رویداد فقط تاریخ و وضعیت کلی را نگه می‌دارد و نباید اطلاعات خصوصی را وارد log کند.","CELERY_BEAT_SCHEDULE فهرست برنامه‌های زمان‌بندی‌شده را تعریف می‌کند.","کلید daily-summary-at-01-00 نام یکتای برنامه زمان‌بندی است.","task مسیر کامل وظیفه‌ای است که Celery باید اجرا کند.","crontab(hour=1, minute=0) زمان اجرای روزانه ساعت یک بامداد را تعیین می‌کند؛ منطقه زمانی به تنظیمات timezone پروژه وابسته است.","worker پیام‌های صف را دریافت و اجرا می‌کند.","beat زمان‌بندی را کنترل و پیام را ارسال می‌کند؛ فقط یک نمونه Beat برای یک زمان‌بندی مشترک اجرا کن تا وظایف تکراری ناخواسته تولید نشوند.","در استقرار واقعی، Beat و Worker را به‌عنوان سرویس‌های جداگانه مدیریت و خروجی آن‌ها را پایش کن."],"practice":"یک وظیفه هفتگی تعریف کن که هر دوشنبه ساعت 08:30 اجرا شود و زمان‌بندی آن را با crontab تنظیم کن."},
 {"id":339,"cat":"API","title":"ارسال ایمیل در پس‌زمینه با Celery و Django","level":"حرفه‌ای","goal":"فرستادن ایمیل بدون معطل‌کردن پاسخ HTTP و خواندن تنظیمات SMTP از متغیرهای محیطی.","code":"# فایل config/settings.py\nimport os\n\nEMAIL_BACKEND = \"django.core.mail.backends.smtp.EmailBackend\"\nEMAIL_HOST = os.environ[\"EMAIL_HOST\"]\nEMAIL_PORT = int(os.environ.get(\"EMAIL_PORT\", \"587\"))\nEMAIL_HOST_USER = os.environ[\"EMAIL_HOST_USER\"]\nEMAIL_HOST_PASSWORD = os.environ[\"EMAIL_HOST_PASSWORD\"]\nEMAIL_USE_TLS = True\nDEFAULT_FROM_EMAIL = os.environ[\"DEFAULT_FROM_EMAIL\"]\n\n# فایل notifications/tasks.py\nfrom celery import shared_task\nfrom django.core.mail import send_mail\nfrom django.conf import settings\nimport logging\n\nlogger = logging.getLogger(__name__)\n\n@shared_task\ndef send_notification_email(recipient: str, subject: str, message: str):\n    sent = send_mail(\n        subject=subject,\n        message=message,\n        from_email=settings.DEFAULT_FROM_EMAIL,\n        recipient_list=[recipient],\n        fail_silently=False,\n    )\n    logger.info(\"Notification email task completed; sent=%s\", sent)\n    return {\"sent\": sent}\n\n# فراخوانی از سرویس یا view پس از اعتبارسنجی:\n# send_notification_email.delay(\n#     \"user@example.com\",\n#     \"گزارش آماده است\",\n#     \"گزارش شما آماده مشاهده است.\"\n# )\n\n# توسعه محلی بدون SMTP:\n# EMAIL_BACKEND = \"django.core.mail.backends.console.EmailBackend\"","output":"در محیط توسعه با console backend:\nموضوع: گزارش آماده است\nمتن: گزارش شما آماده مشاهده است.\n\nدر محیط SMTP:\nوظیفه به صف فرستاده می‌شود و worker ایمیل را ارسال می‌کند.\n{\"sent\": 1}","lines":["تنظیمات SMTP باید از متغیرهای محیطی خوانده شوند و رمز ایمیل هرگز در کد یا مخزن Git قرار نگیرد.","EMAIL_PORT با int به عدد تبدیل می‌شود؛ مقدار پیش‌فرض 587 برای SMTP همراه STARTTLS رایج است.","EMAIL_USE_TLS=True ارتباط TLS را برای SMTP فعال می‌کند؛ تنظیمات ارائه‌دهنده ایمیل را بررسی کن.","send_mail تابع داخلی Django برای ارسال ایمیل است.","وظیفه Celery ایمیل را در worker ارسال می‌کند تا درخواست وب منتظر شبکه نماند.","recipient باید پس از اعتبارسنجی و کنترل مجوز استفاده شود؛ آدرس گیرنده را از ورودی کنترل‌نشده برای ارسال انبوه نپذیر.","fail_silently=False اجازه می‌دهد خطای ارسال به Celery برسد تا سیاست retry یا مدیریت خطا اجرا شود.","logger فقط نتیجه کلی ارسال را ثبت می‌کند؛ متن ایمیل، رمز SMTP و اطلاعات حساس گیرنده را log نکن.","مقدار بازگشتی send_mail تعداد پیام‌های ارسال‌شده است.","console backend ایمیل را در خروجی کنسول توسعه چاپ می‌کند و برای تولید مناسب نیست.","در تولید از SMTP provider معتبر با TLS و محدودیت نرخ ارسال استفاده کن؛ اعتبارنامه‌ها را در secret manager یا متغیر محیطی امن نگهدار."],"practice":"وظیفه ارسال ایمیل را طوری تغییر بده که هنگام خطای موقت شبکه Celery آن را با فاصله افزایشی دوباره تلاش کند؛ رمز SMTP را در log ثبت نکن."},
-{"id":340,"cat":"API","title":"مدیریت تلاش مجدد و شکست وظایف Celery","level":"حرفه‌ای","goal":"اجرای retry با فاصله افزایشی و ثبت خطای نهایی وظیفه بدون افشای داده محرمانه.","code":"# فایل billing/tasks.py\nfrom celery import shared_task\nfrom celery.utils.log import get_task_logger\n\nlogger = get_task_logger(__name__)\n\n@shared_task(\n    bind=True,\n    autoretry_for=(ConnectionError, TimeoutError),\n    retry_backoff=True,\n    retry_backoff_max=300,\n    retry_jitter=True,\n    max_retries=5,\n)\ndef sync_invoice(self, invoice_id: int):\n    logger.info(\"Invoice sync started: id=%s\", invoice_id)\n\n    # این تابع باید عملیات همگام‌سازی واقعی را انجام دهد.\n    # اگر سرویس بیرونی موقتاً در دسترس نبود،\n    # ConnectionError یا TimeoutError ایجاد می‌شود.\n    result = call_invoice_provider(invoice_id)\n\n    logger.info(\"Invoice sync completed: id=%s\", invoice_id)\n    return {\"invoice_id\": invoice_id, \"status\": \"synced\"}\n\n# نمونه فراخوانی:\n# sync_invoice.delay(9001)\n\n# نکته: call_invoice_provider باید در همین ماژول\n# یا از ماژول دیگری import شده باشد.","output":"Invoice sync started: id=9001\nدر صورت خطای موقت شبکه:\nCelery تلاش مجدد را با تأخیر افزایشی برنامه‌ریزی می‌کند.\n\nپس از موفقیت:\n{\"invoice_id\": 9001, \"status\": \"synced\"}\n\nپس از پایان تلاش‌ها:\nوظیفه با وضعیت FAILURE ثبت می‌شود.","lines":["bind=True نمونه وظیفه را به پارامتر self متصل می‌کند تا اطلاعات و قابلیت‌های وظیفه در دسترس باشد.","autoretry_for نوع خطاهایی را مشخص می‌کند که باید به‌طور خودکار باعث تلاش مجدد شوند.","ConnectionError و TimeoutError نمونه خطاهای موقت ارتباط شبکه هستند؛ خطاهای اعتبارسنجی یا مجوز را خودکار تکرار نکن.","retry_backoff=True فاصله تلاش‌ها را به‌صورت افزایشی تعیین می‌کند.","retry_backoff_max حداکثر فاصله تأخیر را بر حسب ثانیه محدود می‌کند.","retry_jitter=True تغییر تصادفی کوچکی به تأخیر می‌دهد تا تعداد زیادی worker هم‌زمان دوباره درخواست نزنند.","max_retries=5 حداکثر تعداد تلاش‌های مجدد را تعیین می‌کند؛ این مقدار جدا از اجرای اولیه است.","invoice_id شناسه فاکتور است؛ پیش از عملیات باید مالکیت و مجوز دسترسی به آن بررسی شود.","call_invoice_provider نام تابع فرضی اتصال به سرویس بیرونی است و باید در پروژه واقعی پیاده‌سازی یا import شود.","عملیات همگام‌سازی باید idempotent باشد؛ یعنی اجرای دوباره آن اثر مالی یا داده‌ای تکراری ایجاد نکند.","برای عملیات پرداخت، شناسه یکتای درخواست یا idempotency key را در سرویس مقصد نیز استفاده کن.","پس از تمام‌شدن retryها وضعیت FAILURE می‌شود؛ برای پایش، شمارنده شکست و هشدار عملیاتی تعریف کن.","جزئیات حساس درخواست، کلید API و اطلاعات پرداخت را در log یا پیام خطا ثبت نکن."],"practice":"تابع call_invoice_provider آزمایشی بساز که دو بار TimeoutError بدهد و بار سوم موفق شود؛ سپس retry را در محیط آزمون بررسی کن."}
+{"id":340,"cat":"API","title":"مدیریت تلاش مجدد و شکست وظایف Celery","level":"حرفه‌ای","goal":"اجرای retry با فاصله افزایشی و ثبت خطای نهایی وظیفه بدون افشای داده محرمانه.","code":"# فایل billing/tasks.py\nfrom celery import shared_task\nfrom celery.utils.log import get_task_logger\n\nlogger = get_task_logger(__name__)\n\n@shared_task(\n    bind=True,\n    autoretry_for=(ConnectionError, TimeoutError),\n    retry_backoff=True,\n    retry_backoff_max=300,\n    retry_jitter=True,\n    max_retries=5,\n)\ndef sync_invoice(self, invoice_id: int):\n    logger.info(\"Invoice sync started: id=%s\", invoice_id)\n\n    # این تابع باید عملیات همگام‌سازی واقعی را انجام دهد.\n    # اگر سرویس بیرونی موقتاً در دسترس نبود،\n    # ConnectionError یا TimeoutError ایجاد می‌شود.\n    result = call_invoice_provider(invoice_id)\n\n    logger.info(\"Invoice sync completed: id=%s\", invoice_id)\n    return {\"invoice_id\": invoice_id, \"status\": \"synced\"}\n\n# نمونه فراخوانی:\n# sync_invoice.delay(9001)\n\n# نکته: call_invoice_provider باید در همین ماژول\n# یا از ماژول دیگری import شده باشد.","output":"Invoice sync started: id=9001\nدر صورت خطای موقت شبکه:\nCelery تلاش مجدد را با تأخیر افزایشی برنامه‌ریزی می‌کند.\n\nپس از موفقیت:\n{\"invoice_id\": 9001, \"status\": \"synced\"}\n\nپس از پایان تلاش‌ها:\nوظیفه با وضعیت FAILURE ثبت می‌شود.","lines":["bind=True نمونه وظیفه را به پارامتر self متصل می‌کند تا اطلاعات و قابلیت‌های وظیفه در دسترس باشد.","autoretry_for نوع خطاهایی را مشخص می‌کند که باید به‌طور خودکار باعث تلاش مجدد شوند.","ConnectionError و TimeoutError نمونه خطاهای موقت ارتباط شبکه هستند؛ خطاهای اعتبارسنجی یا مجوز را خودکار تکرار نکن.","retry_backoff=True فاصله تلاش‌ها را به‌صورت افزایشی تعیین می‌کند.","retry_backoff_max حداکثر فاصله تأخیر را بر حسب ثانیه محدود می‌کند.","retry_jitter=True تغییر تصادفی کوچکی به تأخیر می‌دهد تا تعداد زیادی worker هم‌زمان دوباره درخواست نزنند.","max_retries=5 حداکثر تعداد تلاش‌های مجدد را تعیین می‌کند؛ این مقدار جدا از اجرای اولیه است.","invoice_id شناسه فاکتور است؛ پیش از عملیات باید مالکیت و مجوز دسترسی به آن بررسی شود.","call_invoice_provider نام تابع فرضی اتصال به سرویس بیرونی است و باید در پروژه واقعی پیاده‌سازی یا import شود.","عملیات همگام‌سازی باید idempotent باشد؛ یعنی اجرای دوباره آن اثر مالی یا داده‌ای تکراری ایجاد نکند.","برای عملیات پرداخت، شناسه یکتای درخواست یا idempotency key را در سرویس مقصد نیز استفاده کن.","پس از تمام‌شدن retryها وضعیت FAILURE می‌شود؛ برای پایش، شمارنده شکست و هشدار عملیاتی تعریف کن.","جزئیات حساس درخواست، کلید API و اطلاعات پرداخت را در log یا پیام خطا ثبت نکن."],"practice":"تابع call_invoice_provider آزمایشی بساز که دو بار TimeoutError بدهد و بار سوم موفق شود؛ سپس retry را در محیط آزمون بررسی کن."},
+  {
+    "id": 341,
+    "cat": "پایگاه داده",
+    "title": "اجرای پرس‌وجوی امن با SQLite",
+    "level": "متوسط",
+    "goal": "ساخت جدول، درج داده و جست‌وجوی امن با پارامتر؛ جلوگیری از چسباندن مستقیم ورودی کاربر به SQL.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT)\")\n    connection.execute(\"INSERT INTO employees (name) VALUES (?)\", (\"Sara\",))\n    name = \"Sara\"\n    rows = connection.execute(\n        \"SELECT id, name FROM employees WHERE name = ?\", (name,)\n    ).fetchall()\n    print(rows)",
+    "output": "[(1, 'Sara')]",
+    "lines": [
+      "import sqlite3 ماژول پایگاه داده SQLite را وارد می‌کند.",
+      "connect(':memory:') یک پایگاه داده موقت در حافظه می‌سازد.",
+      "with اتصال را مدیریت می‌کند و در پایان آن را می‌بندد.",
+      "CREATE TABLE جدول کارمندان را با شناسه و نام می‌سازد.",
+      "علامت سؤال جای پارامتر را مشخص می‌کند؛ مقدار جداگانه ارسال می‌شود.",
+      "fetchall همه ردیف‌های نتیجه را به شکل فهرست برمی‌گرداند.",
+      "print نتیجه پرس‌وجو را نمایش می‌دهد."
+    ],
+    "practice": "یک جدول books با ستون‌های id و title بساز و کتابی را با پارامتر درج و جست‌وجو کن."
+  },
+  {
+    "id": 342,
+    "cat": "پایگاه داده",
+    "title": "تراکنش و بازگشت تغییرات در SQLite",
+    "level": "متوسط",
+    "goal": "آشنایی با تراکنش و rollback هنگام بروز خطا تا تغییر ناقص در پایگاه داده باقی نماند.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE accounts (balance INTEGER)\")\n    connection.execute(\"INSERT INTO accounts VALUES (100)\")\n    try:\n        with connection:\n            connection.execute(\"UPDATE accounts SET balance = balance - 30\")\n            raise ValueError(\"خطای آزمایشی\")\n    except ValueError:\n        print(\"تراکنش بازگردانده شد\")\n    balance = connection.execute(\"SELECT balance FROM accounts\").fetchone()[0]\n    print(balance)",
+    "output": "تراکنش بازگردانده شد\n100",
+    "lines": [
+      "sqlite3 پایگاه داده را مدیریت می‌کند.",
+      "پایگاه داده حافظه‌ای برای تمرین ساخته می‌شود.",
+      "جدول accounts مقدار موجودی را نگه می‌دارد.",
+      "موجودی آغازین ۱۰۰ ثبت می‌شود.",
+      "بلوک try اجرای تراکنش آزمایشی را آغاز می‌کند.",
+      "with connection یک تراکنش ایجاد می‌کند؛ اگر خطا رخ دهد تغییرات rollback می‌شوند.",
+      "موجودی ۳۰ واحد کاهش می‌یابد اما خطای آزمایشی عمداً رخ می‌دهد.",
+      "except خطا را می‌گیرد و پیام را چاپ می‌کند.",
+      "پرس‌وجوی SELECT موجودی نهایی را می‌خواند.",
+      "نتیجه ۱۰۰ نشان می‌دهد کاهش موجودی ذخیره نشده است."
+    ],
+    "practice": "تراکنشی بنویس که دو تغییر انجام دهد و با خطای کنترل‌شده ثابت کند هر دو تغییر بازگردانده می‌شوند."
+  },
+  {
+    "id": 343,
+    "cat": "پایگاه داده",
+    "title": "ساخت ایندکس برای جست‌وجوی سریع‌تر",
+    "level": "متوسط",
+    "goal": "شناخت ایندکس و ایجاد آن روی ستونی که زیاد جست‌وجو می‌شود.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, code TEXT, title TEXT)\")\n    connection.executemany(\n        \"INSERT INTO products (code, title) VALUES (?, ?)\",\n        [(\"P-100\", \"Keyboard\"), (\"P-200\", \"Mouse\")]\n    )\n    connection.execute(\"CREATE INDEX idx_products_code ON products(code)\")\n    result = connection.execute(\n        \"SELECT title FROM products WHERE code = ?\", (\"P-200\",)\n    ).fetchone()\n    print(result[0])",
+    "output": "Mouse",
+    "lines": [
+      "sqlite3 ابزار SQLite را فراهم می‌کند.",
+      "جدول محصولات شامل شناسه، کد و عنوان است.",
+      "executemany یک دستور پارامتری را برای چند ردیف اجرا می‌کند.",
+      "هر جفت مقدار به ترتیب به جای علامت‌های سؤال قرار می‌گیرد.",
+      "CREATE INDEX ایندکس نام‌گذاری‌شده‌ای روی ستون code می‌سازد.",
+      "جست‌وجو با پارامتر امن انجام می‌شود.",
+      "fetchone یک ردیف را می‌گیرد و [0] عنوان را برمی‌دارد.",
+      "ایندکس می‌تواند جست‌وجوهای پرتکرار روی code را سریع‌تر کند، اما برای هر ستون لازم نیست."
+    ],
+    "practice": "برای ستون email در جدول users یک ایندکس بساز و با EXPLAIN QUERY PLAN طرح جست‌وجو را بررسی کن."
+  },
+  {
+    "id": 344,
+    "cat": "پایگاه داده",
+    "title": "صفحه‌بندی نتایج با LIMIT و OFFSET",
+    "level": "متوسط",
+    "goal": "نمایش بخشی از ردیف‌ها به جای بارگذاری همه نتایج در یک صفحه.",
+    "code": "import sqlite3\n\nwith sqlite3.connect(\":memory:\") as connection:\n    connection.execute(\"CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT)\")\n    connection.executemany(\n        \"INSERT INTO tasks (title) VALUES (?)\",\n        [(\"درس پایتون\" ,), (\"تمرین SQL\",), (\"پروژه گرافیکی\",), (\"مرور درس\",)]\n    )\n    page = 2\n    page_size = 2\n    offset = (page - 1) * page_size\n    rows = connection.execute(\n        \"SELECT title FROM tasks ORDER BY id LIMIT ? OFFSET ?\",\n        (page_size, offset)\n    ).fetchall()\n    print([row[0] for row in rows])",
+    "output": "['پروژه گرافیکی', 'مرور درس']",
+    "lines": [
+      "sqlite3 ماژول پایگاه داده است.",
+      "جدول tasks برای نگهداری عنوان وظایف ساخته می‌شود.",
+      "executemany چهار وظیفه را درج می‌کند.",
+      "page شماره صفحه درخواستی است؛ شماره‌گذاری از ۱ آغاز شده است.",
+      "page_size تعداد ردیف‌های هر صفحه را تعیین می‌کند.",
+      "offset تعداد ردیف‌هایی است که باید رد شوند.",
+      "ORDER BY id ترتیب نتیجه را ثابت می‌کند.",
+      "LIMIT و OFFSET با پارامتر ارسال می‌شوند تا دو مقدار کنترلی امن باشند.",
+      "فهرست عنوان‌های صفحه دوم چاپ می‌شود."
+    ],
+    "practice": "تعداد وظایف هر صفحه را ۳ قرار بده و صفحه اول و دوم را جداگانه نمایش بده."
+  },
+  {
+    "id": 345,
+    "cat": "پایگاه داده",
+    "title": "تهیه نسخه پشتیبان SQLite با API داخلی",
+    "level": "حرفه‌ای",
+    "goal": "ساخت نسخه پشتیبان پایگاه داده با متد backup خود SQLite بدون کپی‌کردن دستی فایل هنگام فعالیت برنامه.",
+    "code": "import sqlite3\nfrom pathlib import Path\n\nsource_path = Path(\"attendance.db\")\nbackup_path = Path(\"attendance-backup.db\")\n\nwith sqlite3.connect(source_path) as source:\n    with sqlite3.connect(backup_path) as destination:\n        source.backup(destination)\n\nprint(backup_path.exists())",
+    "output": "True  (اگر فایل attendance.db وجود داشته و دسترسی نوشتن مجاز باشد)",
+    "lines": [
+      "sqlite3 برای اتصال به پایگاه داده استفاده می‌شود.",
+      "Path مدیریت مسیر فایل‌ها را ساده می‌کند.",
+      "source_path مسیر پایگاه داده اصلی است؛ آن را با مسیر واقعی خود جایگزین کن.",
+      "backup_path مسیر فایل پشتیبان است.",
+      "اتصال source به پایگاه داده اصلی باز می‌شود.",
+      "اتصال destination فایل پشتیبان را ایجاد یا باز می‌کند.",
+      "source.backup(destination) از API پشتیبان‌گیری SQLite استفاده می‌کند.",
+      "exists بررسی می‌کند فایل پشتیبان ساخته شده است یا نه.",
+      "این نمونه به فایل attendance.db واقعی نیاز دارد و باید در پوشه‌ای با مجوز نوشتن اجرا شود."
+    ],
+    "practice": "مسیر پایگاه داده یک پروژه آزمایشی خودت را قرار بده، نسخه پشتیبان را در پوشه backups ذخیره کن و پس از پشتیبان‌گیری وجود فایل را بررسی کن."
+  }
 ];
 
 (()=>{
