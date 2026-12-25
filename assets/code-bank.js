@@ -3076,6 +3076,93 @@ const PYTHON_CODE_BANK = [
       "این کد به جدول employees ساخته‌شده در کد ۳۶۶ نیاز دارد."
     ],
     "practice": "یک تابع insert_employee بساز که با database_connection یک کارمند جدید ذخیره کند."
+  },
+  {
+    "id": 381,
+    "cat": "پروژه‌های کاربردی",
+    "title": "جست‌وجوی کارمند با أكثر از یک شرط",
+    "level": "متوسط",
+    "goal": "ترکیب شرط‌های جست‌وجو برای یافتن کارمند با کد، نام یا سمت.",
+    "code": "import sqlite3\n\ndef search_employees(name=\"\", job=\"\"):\n    query = \"\"\"\n        SELECT code, name, job, phone\n        FROM employees\n        WHERE name LIKE ? AND job LIKE ?\n        ORDER BY name\n    \"\"\"\n    with sqlite3.connect(\"employees.db\") as db:\n        rows = db.execute(\n            query, (f\"%{name.strip()}%\", f\"%{job.strip()}%\")\n        ).fetchall()\n\n    if not rows:\n        print(\"نتیجه‌ای پیدا نشد.\")\n    for row in rows:\n        print(row)\n\nsearch_employees(name=\"احمد\", job=\"حسابدار\")",
+    "output": "کارمندانی نمایش داده می‌شوند که نام آن‌ها شامل «احمد» و سمت آن‌ها شامل «حسابدار» باشد.",
+    "lines": [
+      "تابع دو شرط جست‌وجو دریافت می‌کند.",
+      "LIKE برای یافتن بخشی از متن است.",
+      "علامت درصد قبل و بعد متن، تطبیق بخشی را ممکن می‌کند.",
+      "AND یعنی هر دو شرط باید درست باشند.",
+      "پارامترها جداگانه به SQL فرستاده می‌شوند.",
+      "این مثال به جدول employees از کد ۳۶۶ نیاز دارد."
+    ],
+    "practice": "شرط سوم برای شماره تماس اضافه کن و امکان جست‌وجوی خالی را حفظ کن."
+  },
+  {
+    "id": 382,
+    "cat": "پروژه‌های کاربردی",
+    "title": "مرتب‌سازی فهرست کارمندان",
+    "level": "متوسط",
+    "goal": "دریافت فهرست کارمندان با مرتب‌سازی بر اساس نام یا کد.",
+    "code": "import sqlite3\n\ndef list_employees(sort_by=\"name\"):\n    allowed_columns = {\"name\", \"code\", \"job\"}\n    if sort_by not in allowed_columns:\n        print(\"ستون مرتب‌سازی مجاز نیست.\")\n        return\n\n    query = f\"\"\"\n        SELECT code, name, job, phone\n        FROM employees\n        ORDER BY {sort_by} COLLATE NOCASE\n    \"\"\"\n    with sqlite3.connect(\"employees.db\") as db:\n        for employee in db.execute(query):\n            print(employee)\n\nlist_employees(\"name\")\nprint(\"--- مرتب‌سازی بر اساس کد ---\")\nlist_employees(\"code\")",
+    "output": "ابتدا کارمندان بر اساس نام و سپس بر اساس کد مرتب و چاپ می‌شوند.",
+    "lines": [
+      "ORDER BY ترتیب نمایش ردیف‌ها را تعیین می‌کند.",
+      "COLLATE NOCASE مقایسه متنی را بدون حساسیت به بزرگی و کوچکی حروف انجام می‌دهد.",
+      "نام ستون در این مثال از ورودی آزاد SQL نمی‌آید؛ ابتدا در فهرست مجاز بررسی می‌شود.",
+      "برای مقدارهای معمولی SQL از پارامتر ? استفاده کن؛ نام ستون را نمی‌توان با ? جایگزین کرد.",
+      "این کد به جدول employees نیاز دارد."
+    ],
+    "practice": "گزینه مرتب‌سازی نزولی را با انتخاب امن ASC یا DESC اضافه کن."
+  },
+  {
+    "id": 383,
+    "cat": "پروژه‌های کاربردی",
+    "title": "محاسبه تعداد روزهای مرخصی درخواستی",
+    "level": "متوسط",
+    "goal": "محاسبه تعداد روزهای تقویمی بین تاریخ آغاز و پایان مرخصی.",
+    "code": "from datetime import date\n\ndef calculate_leave_days(start_text, end_text):\n    try:\n        start = date.fromisoformat(start_text)\n        end = date.fromisoformat(end_text)\n    except ValueError:\n        print(\"تاریخ باید مانند 2026-12-25 باشد.\")\n        return None\n\n    if end < start:\n        print(\"تاریخ پایان نمی‌تواند قبل از آغاز باشد.\")\n        return None\n\n    days = (end - start).days + 1\n    print(\"تعداد روزهای تقویمی:\", days)\n    return days\n\ncalculate_leave_days(\"2026-12-25\", \"2026-12-27\")",
+    "output": "خروجی نمونه ۳ روز است؛ چون روز آغاز و روز پایان هر دو در شمارش حساب می‌شوند.",
+    "lines": [
+      "date.fromisoformat متن را به تاریخ تبدیل می‌کند.",
+      "تفریق دو تاریخ یک بازه زمانی از نوع timedelta می‌دهد.",
+      "days تعداد روزهای فاصله را می‌دهد.",
+      "عدد ۱ اضافه می‌شود تا روز آغاز نیز شمرده شود.",
+      "این تابع روزهای تقویمی را می‌شمارد و تعطیلات یا روزهای کاری را جدا نمی‌کند."
+    ],
+    "practice": "تابع را طوری گسترش بده که روزهای جمعه را از تعداد روزهای کاری کم کند."
+  },
+  {
+    "id": 384,
+    "cat": "پروژه‌های کاربردی",
+    "title": "بررسی هم‌پوشانی دو درخواست مرخصی",
+    "level": "متوسط",
+    "goal": "تشخیص اینکه بازه جدید مرخصی با درخواست تأییدشده قبلی کارمند تداخل دارد یا نه.",
+    "code": "import sqlite3\n\ndef has_leave_overlap(code, start_date, end_date):\n    with sqlite3.connect(\"employees.db\") as db:\n        row = db.execute(\"\"\"\n            SELECT id, start_date, end_date\n            FROM leaves\n            WHERE employee_code = ?\n              AND status = 'تأیید'\n              AND start_date <= ?\n              AND end_date >= ?\n            LIMIT 1\n        \"\"\", (code, end_date, start_date)).fetchone()\n\n    if row:\n        print(\"با مرخصی تأییدشده قبلی تداخل دارد:\", row)\n        return True\n\n    print(\"تداخل پیدا نشد.\")\n    return False\n\nhas_leave_overlap(\"E101\", \"2026-12-28\", \"2026-12-30\")",
+    "output": "اگر برای کارمند E101 مرخصی تأییدشده‌ای وجود داشته باشد که با بازه داده‌شده تداخل کند، True برمی‌گردد.",
+    "lines": [
+      "دو بازه زمانی وقتی تداخل دارند که آغاز بازه قبلی از پایان بازه جدید دیرتر نباشد و پایان قبلی از آغاز جدید زودتر نباشد.",
+      "شرط start_date <= end_date بازه ورودی را از سمت آغاز مقایسه می‌کند.",
+      "شرط end_date >= start_date هم‌پوشانی را از سمت پایان بررسی می‌کند.",
+      "فقط درخواست‌های با وضعیت تأیید بررسی می‌شوند.",
+      "LIMIT 1 پس از یافتن یک مورد، جست‌وجو را محدود می‌کند.",
+      "این کد به جدول leaves از کد ۳۷۳ نیاز دارد."
+    ],
+    "practice": "پیش از ثبت درخواست جدید در کد ۳۷۳ این تابع را فراخوانی کن."
+  },
+  {
+    "id": 385,
+    "cat": "پروژه‌های کاربردی",
+    "title": "آمار کلی کارمندان و درخواست‌های مرخصی",
+    "level": "متوسط",
+    "goal": "تهیه خلاصه تعداد کارمندان و تعداد درخواست‌های مرخصی به تفکیک وضعیت.",
+    "code": "import sqlite3\n\ndef show_dashboard_stats():\n    with sqlite3.connect(\"employees.db\") as db:\n        employee_count = db.execute(\n            \"SELECT COUNT(*) FROM employees\"\n        ).fetchone()[0]\n\n        leave_rows = db.execute(\"\"\"\n            SELECT status, COUNT(*)\n            FROM leaves\n            GROUP BY status\n        \"\"\").fetchall()\n\n    print(\"تعداد کارمندان:\", employee_count)\n    print(\"آمار درخواست‌های مرخصی:\")\n    for status, count in leave_rows:\n        print(f\"{status}: {count}\")\n\nshow_dashboard_stats()",
+    "output": "تعداد کارمندان و شمار درخواست‌های مرخصی هر وضعیت در خروجی نمایش داده می‌شود.",
+    "lines": [
+      "COUNT(*) تعداد ردیف‌ها را محاسبه می‌کند.",
+      "fetchone()[0] مقدار نخستین ستون از نخستین ردیف را می‌گیرد.",
+      "GROUP BY درخواست‌ها را بر اساس وضعیت گروه‌بندی می‌کند.",
+      "COUNT(*) تعداد هر گروه را محاسبه می‌کند.",
+      "این مثال به جدول‌های employees و leaves نیاز دارد."
+    ],
+    "practice": "در کنار آمار مرخصی، تعداد رویدادهای حضور و خروج را نیز از جدول attendance اضافه کن."
   }
 ];
 
