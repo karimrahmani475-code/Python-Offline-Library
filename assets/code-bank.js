@@ -2684,6 +2684,111 @@ const PYTHON_CODE_BANK = [
     ],
     "practice": "برای پروژه دفترچه تلفن، فیلد ایمیل را اضافه کن و عملیات ثبت، نمایش، جست‌وجو، ویرایش و حذف را برای آن کامل کن."
   }
+  {
+    "id": 361,
+    "cat": "رابط گرافیکی",
+    "title": "اعتبارسنجی فرم پیش از ذخیره در SQLite",
+    "level": "متوسط",
+    "goal": "بررسی خالی نبودن فیلدها و معتبر بودن قالب ساده شماره تماس پیش از ثبت.",
+    "code": "import re\nimport sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import messagebox\n\nDB = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB) as con:\n    con.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n\ndef save():\n    name = name_entry.get().strip()\n    phone = phone_entry.get().strip()\n    if len(name) < 2:\n        messagebox.showwarning(\"خطا\", \"نام باید حداقل دو حرف داشته باشد.\")\n        return\n    if not re.fullmatch(r\"[0-9+() -]{7,20}\", phone):\n        messagebox.showwarning(\"خطا\", \"شماره تماس را با قالب قابل قبول وارد کن.\")\n        return\n    with sqlite3.connect(DB) as con:\n        con.execute(\"INSERT INTO people (name, phone) VALUES (?, ?)\", (name, phone))\n    messagebox.showinfo(\"موفق\", \"اطلاعات ثبت شد.\")\n    name_entry.delete(0, tk.END)\n    phone_entry.delete(0, tk.END)\n\nroot = tk.Tk()\nroot.title(\"فرم اعتبارسنجی\")\ntk.Label(root, text=\"نام\").pack()\nname_entry = tk.Entry(root)\nname_entry.pack()\ntk.Label(root, text=\"شماره تماس\").pack()\nphone_entry = tk.Entry(root)\nphone_entry.pack()\ntk.Button(root, text=\"ثبت\", command=save).pack(pady=12)\nroot.mainloop()",
+    "output": "اگر نام کوتاه یا شماره دارای نویسه‌های نامعتبر باشد، پیام هشدار می‌بینی و چیزی ذخیره نمی‌شود؛ ورودی معتبر در SQLite ثبت می‌شود.",
+    "lines": [
+      "re ماژول عبارت‌های منظم برای بررسی الگوی متن است.",
+      "fullmatch بررسی می‌کند تمام متن با الگو مطابقت داشته باشد.",
+      "الگوی شماره فقط رقم و چند نویسه رایج را می‌پذیرد؛ این اعتبارسنجی نمونه و ساده است، نه تأیید واقعی مالکیت شماره.",
+      "strip فاصله‌های ابتدا و انتهای متن را حذف می‌کند.",
+      "در صورت نامعتبر بودن داده، return ادامه تابع را متوقف می‌کند.",
+      "دستور INSERT داده را با پارامترهای جداگانه وارد پایگاه داده می‌کند.",
+      "پس از ذخیره ورودی‌ها پاک می‌شوند."
+    ],
+    "practice": "برای نام، حداکثر طول ۸۰ نویسه تعیین کن و پیام مناسب بساز. برای شماره تماس نیز محدودیت متناسب با نیاز برنامه‌ات انتخاب کن."
+  },
+  {
+    "id": 362,
+    "cat": "رابط گرافیکی",
+    "title": "پرکردن فرم از ردیف انتخاب‌شده و به‌روزرسانی رکورد",
+    "level": "حرفه‌ای",
+    "goal": "با انتخاب یک ردیف، اطلاعات آن در فرم قرار گیرد و با دکمه ویرایش در SQLite ذخیره شود.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk, messagebox\n\nDB = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB) as con:\n    con.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    if con.execute(\"SELECT COUNT(*) FROM people\").fetchone()[0] == 0:\n        con.execute(\"INSERT INTO people (name, phone) VALUES (?, ?)\", (\"مینا\", \"0700000000\"))\n\nselected_id = None\n\ndef refresh():\n    for item in table.get_children():\n        table.delete(item)\n    with sqlite3.connect(DB) as con:\n        rows = con.execute(\"SELECT id, name, phone FROM people ORDER BY id\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef choose_row(event=None):\n    global selected_id\n    chosen = table.selection()\n    if not chosen:\n        return\n    values = table.item(chosen[0], \"values\")\n    selected_id = int(values[0])\n    name_entry.delete(0, tk.END)\n    name_entry.insert(0, values[1])\n    phone_entry.delete(0, tk.END)\n    phone_entry.insert(0, values[2])\n\ndef update_person():\n    if selected_id is None:\n        messagebox.showwarning(\"انتخاب لازم است\", \"ابتدا یک ردیف انتخاب کن.\")\n        return\n    name, phone = name_entry.get().strip(), phone_entry.get().strip()\n    if not name or not phone:\n        messagebox.showwarning(\"ورودی ناقص\", \"هر دو فیلد را تکمیل کن.\")\n        return\n    with sqlite3.connect(DB) as con:\n        con.execute(\"UPDATE people SET name = ?, phone = ? WHERE id = ?\", (name, phone, selected_id))\n    refresh()\n    messagebox.showinfo(\"موفق\", \"رکورد به‌روزرسانی شد.\")\n\nroot = tk.Tk()\nroot.title(\"ویرایش اطلاعات\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in ((\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"تماس\")):\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=10, pady=10)\ntable.bind(\"<<TreeviewSelect>>\", choose_row)\nname_entry = tk.Entry(root)\nname_entry.pack(pady=4)\nphone_entry = tk.Entry(root)\nphone_entry.pack(pady=4)\ntk.Button(root, text=\"ذخیره ویرایش\", command=update_person).pack(pady=8)\nrefresh()\nroot.mainloop()",
+    "output": "با انتخاب ردیف، نام و شماره در ورودی‌ها ظاهر می‌شوند. پس از ویرایش و کلیک روی دکمه، همان شناسه در پایگاه داده به‌روزرسانی می‌شود.",
+    "lines": [
+      "selected_id شناسه رکوردی را نگه می‌دارد که کاربر انتخاب کرده است.",
+      "تابع refresh جدول گرافیکی را از داده‌های پایگاه داده دوباره می‌سازد.",
+      "رویداد TreeviewSelect پس از انتخاب ردیف اجرا می‌شود.",
+      "table.item اطلاعات ردیف انتخاب‌شده را برمی‌گرداند.",
+      "delete ورودی قبلی را پاک و insert مقدار انتخاب‌شده را در فرم قرار می‌دهد.",
+      "UPDATE فقط رکورد دارای شناسه انتخاب‌شده را تغییر می‌دهد.",
+      "علامت‌های ? پارامترهای پرس‌وجو هستند و مقادیر جداگانه ارسال می‌شوند.",
+      "پس از ذخیره، refresh نمای جدول را تازه می‌کند."
+    ],
+    "practice": "پس از ویرایش، selected_id را پاک کن و ورودی‌ها را نیز خالی ساز؛ سپس انتخاب دوباره ردیف را آزمایش کن."
+  },
+  {
+    "id": 363,
+    "cat": "رابط گرافیکی",
+    "title": "حذف رکورد با بررسی انتخاب و تأیید کاربر",
+    "level": "متوسط",
+    "goal": "جلوگیری از حذف اشتباه با بررسی انتخاب ردیف و پرسیدن تأیید.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk, messagebox\n\nDB = Path(__file__).with_name(\"people.db\")\nwith sqlite3.connect(DB) as con:\n    con.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    if con.execute(\"SELECT COUNT(*) FROM people\").fetchone()[0] == 0:\n        con.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\")])\n\ndef refresh():\n    table.delete(*table.get_children())\n    with sqlite3.connect(DB) as con:\n        rows = con.execute(\"SELECT id, name, phone FROM people ORDER BY id\").fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef delete_selected():\n    selected = table.selection()\n    if not selected:\n        messagebox.showwarning(\"انتخاب لازم است\", \"یک ردیف را انتخاب کن.\")\n        return\n    values = table.item(selected[0], \"values\")\n    person_id = int(values[0])\n    if not messagebox.askyesno(\"تأیید حذف\", f\"اطلاعات «{values[1]}» حذف شود؟\"):\n        return\n    with sqlite3.connect(DB) as con:\n        cursor = con.execute(\"DELETE FROM people WHERE id = ?\", (person_id,))\n    if cursor.rowcount == 1:\n        messagebox.showinfo(\"انجام شد\", \"رکورد حذف شد.\")\n    else:\n        messagebox.showwarning(\"یافت نشد\", \"این رکورد دیگر وجود ندارد.\")\n    refresh()\n\nroot = tk.Tk()\nroot.title(\"حذف کنترل‌شده\")\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in ((\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"تماس\")):\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=10, pady=10)\ntk.Button(root, text=\"حذف ردیف انتخاب‌شده\", command=delete_selected).pack(pady=10)\nrefresh()\nroot.mainloop()",
+    "output": "بدون انتخاب ردیف، هشدار نمایش داده می‌شود. با انتخاب و تأیید حذف، رکورد از SQLite حذف و جدول تازه می‌شود.",
+    "lines": [
+      "selection فهرست ردیف‌های انتخاب‌شده را برمی‌گرداند.",
+      "اگر فهرست خالی باشد، عملیات حذف متوقف می‌شود.",
+      "شناسه از ستون اول ردیف انتخاب‌شده خوانده می‌شود.",
+      "askyesno دو گزینه تأیید و لغو در اختیار کاربر می‌گذارد.",
+      "در صورت لغو، تابع بدون حذف پایان می‌یابد.",
+      "DELETE رکوردی با شناسه مشخص را حذف می‌کند.",
+      "rowcount تعداد ردیف‌های تحت تأثیر را نشان می‌دهد.",
+      "refresh داده‌های تازه را دوباره در جدول نمایش می‌دهد."
+    ],
+    "practice": "یک ستون وضعیت به جدول اضافه کن و امکان حذف فقط رکوردهای غیرفعال را با شرط SQL پیاده‌سازی کن."
+  },
+  {
+    "id": 364,
+    "cat": "داده و CSV",
+    "title": "خروجی گرفتن از اطلاعات SQLite به فایل CSV",
+    "level": "متوسط",
+    "goal": "ذخیره نتیجه یک پرس‌وجوی SQLite در فایل CSV با سرستون و پشتیبانی بهتر از Excel.",
+    "code": "import csv\nimport sqlite3\nfrom pathlib import Path\n\nDB = Path(__file__).with_name(\"people.db\")\nCSV_FILE = Path(__file__).with_name(\"people_export.csv\")\n\nwith sqlite3.connect(DB) as con:\n    con.execute(\"CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)\")\n    if con.execute(\"SELECT COUNT(*) FROM people\").fetchone()[0] == 0:\n        con.executemany(\"INSERT INTO people (name, phone) VALUES (?, ?)\", [(\"مینا\", \"0701\"), (\"امید\", \"0702\")])\n    rows = con.execute(\"SELECT id, name, phone FROM people ORDER BY id\").fetchall()\n\nwith CSV_FILE.open(\"w\", newline=\"\", encoding=\"utf-8-sig\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"شناسه\", \"نام\", \"شماره تماس\"])\n    writer.writerows(rows)\n\nprint(\"فایل ساخته شد:\", CSV_FILE.name)\nprint(\"تعداد رکوردها:\", len(rows))",
+    "output": "فایل people_export.csv در کنار برنامه ساخته می‌شود و تعداد ردیف‌های صادرشده چاپ می‌شود.",
+    "lines": [
+      "csv ماژول استاندارد پایتون برای خواندن و نوشتن CSV است.",
+      "Path مسیر فایل پایگاه داده و خروجی را مشخص می‌کند.",
+      "SELECT داده‌ها را از جدول می‌خواند.",
+      "fetchall همه ردیف‌ها را به شکل فهرست تاپل‌ها می‌دهد.",
+      "حالت w فایل را برای نوشتن ایجاد یا بازنویسی می‌کند.",
+      "newline خالی از ایجاد سطرهای خالی اضافی در برخی سیستم‌ها جلوگیری می‌کند.",
+      "utf-8-sig به سازگاری بهتر متن فارسی با Excel کمک می‌کند.",
+      "writer.writerow سرستون‌ها را می‌نویسد.",
+      "writer.writerows همه ردیف‌ها را پشت سر هم ثبت می‌کند.",
+      "len تعداد ردیف‌های خروجی را می‌شمارد."
+    ],
+    "practice": "یک دکمه Export به برنامه Tkinter اضافه کن و مسیر خروجی را با filedialog.asksaveasfilename از کاربر بگیر."
+  },
+  {
+    "id": 365,
+    "cat": "رابط گرافیکی",
+    "title": "پروژه کوچک دفترچه تلفن با عملیات کامل CRUD",
+    "level": "حرفه‌ای",
+    "goal": "ترکیب فرم، جدول، جست‌وجو، ثبت، ویرایش، حذف و ذخیره دائمی اطلاعات در SQLite.",
+    "code": "import sqlite3\nimport tkinter as tk\nfrom pathlib import Path\nfrom tkinter import ttk, messagebox\n\nDB = Path(__file__).with_name(\"phonebook.db\")\n\ndef connect():\n    return sqlite3.connect(DB)\n\ndef setup_database():\n    with connect() as con:\n        con.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS contacts (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT NOT NULL,\n                phone TEXT NOT NULL\n            )\n        \"\"\")\n\ndef refresh(query=\"\"):\n    for item in table.get_children():\n        table.delete(item)\n    with connect() as con:\n        rows = con.execute(\n            \"SELECT id, name, phone FROM contacts WHERE name LIKE ? OR phone LIKE ? ORDER BY id DESC\",\n            (f\"%{query}%\", f\"%{query}%\")\n        ).fetchall()\n    for row in rows:\n        table.insert(\"\", tk.END, values=row)\n\ndef clear_form():\n    name_entry.delete(0, tk.END)\n    phone_entry.delete(0, tk.END)\n    table.selection_remove(table.selection())\n\ndef add_contact():\n    name, phone = name_entry.get().strip(), phone_entry.get().strip()\n    if not name or not phone:\n        messagebox.showwarning(\"اطلاعات ناقص\", \"نام و شماره تماس را وارد کن.\")\n        return\n    with connect() as con:\n        con.execute(\"INSERT INTO contacts (name, phone) VALUES (?, ?)\", (name, phone))\n    clear_form()\n    refresh(search_entry.get())\n\ndef select_contact(event=None):\n    selected = table.selection()\n    if not selected:\n        return\n    _, name, phone = table.item(selected[0], \"values\")\n    name_entry.delete(0, tk.END)\n    name_entry.insert(0, name)\n    phone_entry.delete(0, tk.END)\n    phone_entry.insert(0, phone)\n\ndef update_contact():\n    selected = table.selection()\n    if not selected:\n        messagebox.showwarning(\"انتخاب لازم است\", \"برای ویرایش یک ردیف انتخاب کن.\")\n        return\n    contact_id = int(table.item(selected[0], \"values\")[0])\n    name, phone = name_entry.get().strip(), phone_entry.get().strip()\n    if not name or not phone:\n        messagebox.showwarning(\"اطلاعات ناقص\", \"نام و شماره تماس نباید خالی باشند.\")\n        return\n    with connect() as con:\n        con.execute(\"UPDATE contacts SET name = ?, phone = ? WHERE id = ?\", (name, phone, contact_id))\n    clear_form()\n    refresh(search_entry.get())\n\ndef delete_contact():\n    selected = table.selection()\n    if not selected:\n        messagebox.showwarning(\"انتخاب لازم است\", \"برای حذف یک ردیف انتخاب کن.\")\n        return\n    values = table.item(selected[0], \"values\")\n    if not messagebox.askyesno(\"تأیید حذف\", f\"مخاطب {values[1]} حذف شود؟\"):\n        return\n    with connect() as con:\n        con.execute(\"DELETE FROM contacts WHERE id = ?\", (int(values[0]),))\n    clear_form()\n    refresh(search_entry.get())\n\nsetup_database()\nroot = tk.Tk()\nroot.title(\"دفترچه تلفن آفلاین\")\nroot.geometry(\"650x480\")\n\nform = ttk.Frame(root, padding=10)\nform.pack(fill=\"x\")\nttk.Label(form, text=\"نام\").grid(row=0, column=0, padx=5, pady=5)\nname_entry = ttk.Entry(form, width=28)\nname_entry.grid(row=0, column=1, padx=5, pady=5)\nttk.Label(form, text=\"شماره تماس\").grid(row=1, column=0, padx=5, pady=5)\nphone_entry = ttk.Entry(form, width=28)\nphone_entry.grid(row=1, column=1, padx=5, pady=5)\n\nbuttons = ttk.Frame(root, padding=5)\nbuttons.pack(fill=\"x\")\nttk.Button(buttons, text=\"ثبت\", command=add_contact).pack(side=\"left\", padx=4)\nttk.Button(buttons, text=\"ویرایش\", command=update_contact).pack(side=\"left\", padx=4)\nttk.Button(buttons, text=\"حذف\", command=delete_contact).pack(side=\"left\", padx=4)\nttk.Button(buttons, text=\"پاک‌کردن فرم\", command=clear_form).pack(side=\"left\", padx=4)\n\nsearch_entry = ttk.Entry(root)\nsearch_entry.pack(fill=\"x\", padx=12, pady=8)\nsearch_entry.insert(0, \"\")\nsearch_entry.bind(\"<KeyRelease>\", lambda event: refresh(search_entry.get()))\n\ntable = ttk.Treeview(root, columns=(\"id\", \"name\", \"phone\"), show=\"headings\")\nfor col, title in ((\"id\", \"شناسه\"), (\"name\", \"نام\"), (\"phone\", \"شماره تماس\")):\n    table.heading(col, text=title)\ntable.pack(fill=\"both\", expand=True, padx=12, pady=8)\ntable.bind(\"<<TreeviewSelect>>\", select_contact)\n\nrefresh()\nroot.mainloop()",
+    "output": "پنجره دفترچه تلفن باز می‌شود. می‌توانی مخاطب ثبت کنی، از فهرست انتخاب کنی، اطلاعاتش را ویرایش یا حذف کنی و با تایپ در کادر جست‌وجو نتیجه‌ها را فیلتر کنی. اطلاعات در phonebook.db باقی می‌مانند.",
+    "lines": [
+      "connect یک اتصال تازه به فایل SQLite می‌سازد.",
+      "setup_database جدول contacts را در اولین اجرا ایجاد می‌کند.",
+      "refresh جدول گرافیکی را خالی و نتیجه جست‌وجو را دوباره بارگذاری می‌کند.",
+      "علامت درصد در LIKE اجازه می‌دهد عبارت جست‌وجو در هر جای نام یا شماره باشد.",
+      "add_contact داده‌ها را بررسی و با INSERT پارامتری ذخیره می‌کند.",
+      "select_contact اطلاعات ردیف انتخاب‌شده را به ورودی‌های فرم منتقل می‌کند.",
+      "update_contact شناسه ردیف انتخاب‌شده را پیدا و با UPDATE اطلاعاتش را تغییر می‌دهد.",
+      "delete_contact قبل از اجرای DELETE از کاربر تأیید می‌گیرد.",
+      "clear_form ورودی‌ها و انتخاب جدول را پاک می‌کند.",
+      "Entry کادر دریافت متن و Treeview جدول نمایش اطلاعات است.",
+      "bind رویدادهای انتخاب ردیف و تایپ را به توابع مرتبط می‌کند.",
+      "mainloop برنامه را تا بسته‌شدن پنجره فعال نگه می‌دارد."
+    ],
+    "practice": "پروژه را توسعه بده: ستون email اضافه کن، دکمه خروجی CSV بساز، شماره‌های تکراری را بررسی کن و پیش از استفاده واقعی از پایگاه داده نسخه پشتیبان تهیه کن."
+  }
 ];
 
 (()=>{
