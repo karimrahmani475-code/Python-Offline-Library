@@ -1809,6 +1809,165 @@ if __name__ == "__main__":
         </div>
 
         <div class="library-command-panel">
+          <h3>فصل هفتم: برنامه‌نویسی شی‌گرا (OOP)</h3>
+          <h4>درس ۱۶ — کلاس و شیء چیست؟</h4>
+          <p>در برنامه‌نویسی شی‌گرا، <strong>کلاس (class)</strong> مانند نقشه ساخت یک نوع شیء است و <strong>شیء (object)</strong> نمونه‌ای ساخته‌شده از آن کلاس است. برای مثال، کلاس Student می‌تواند نقشه‌ای برای ساخت دانشجوها باشد. هر شیء می‌تواند داده‌های خودش را داشته باشد.</p>
+          <pre class="library-command"><code>class Student:
+    # سازنده هنگام ساخت هر شیء اجرا می‌شود
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    # یک متد برای نمایش اطلاعات دانشجو
+    def show_info(self):
+        print("Name:", self.name)
+        print("Score:", self.score)
+
+
+student1 = Student("Ali", 85)
+student2 = Student("Sara", 92)
+
+student1.show_info()
+student2.show_info()</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>Name: Ali
+Score: 85
+Name: Sara
+Score: 92</code></pre>
+          <ul class="library-safety-list">
+            <li><code>class Student:</code> یک کلاس به نام Student تعریف می‌کند.</li>
+            <li><code>__init__</code> متد سازنده است و هنگام ساخت شیء به‌صورت خودکار اجرا می‌شود.</li>
+            <li><code>self</code> به همان شیء فعلی اشاره می‌کند؛ با آن به ویژگی‌ها و متدهای شیء دسترسی پیدا می‌کنیم.</li>
+            <li><code>self.name</code> و <code>self.score</code> ویژگی‌های هر دانشجو هستند.</li>
+            <li><code>show_info</code> یک متد است؛ یعنی تابعی که داخل کلاس تعریف شده است.</li>
+            <li><code>Student("Ali", 85)</code> یک نمونه جدید از کلاس می‌سازد.</li>
+          </ul>
+          <h4>درس ۱۷ — تغییر ویژگی یک شیء</h4>
+          <pre class="library-command"><code>class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Amount must be positive")
+            return
+
+        self.balance += amount
+
+    def show_balance(self):
+        print("Owner:", self.owner)
+        print("Balance:", self.balance)
+
+
+account = BankAccount("Mina", 100)
+account.deposit(50)
+account.show_balance()</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>Owner: Mina
+Balance: 150</code></pre>
+          <p>متد <code>deposit</code> مقدار ورودی را بررسی می‌کند. اگر مقدار مثبت باشد، آن را به موجودی اضافه می‌کند. این مثال آموزشی است و یک سیستم بانکی واقعی نیست.</p>
+          <h4>درس ۱۸ — وراثت (Inheritance)</h4>
+          <p>وراثت به یک کلاس اجازه می‌دهد ویژگی‌ها و متدهای کلاس دیگری را به ارث ببرد. این کار می‌تواند از تکرار کد جلوگیری کند.</p>
+          <pre class="library-command"><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        print("صدای حیوان")
+
+
+class Cat(Animal):
+    def speak(self):
+        print(self.name, "می‌گوید: میو")
+
+
+cat = Cat("پیشی")
+cat.speak()</code></pre>
+          <p><strong>خروجی:</strong> <code>پیشی می‌گوید: میو</code></p>
+          <p>عبارت <code>class Cat(Animal)</code> یعنی Cat از Animal ارث‌بری می‌کند. متد <code>speak</code> در کلاس فرزند بازنویسی شده است؛ به این کار بازنویسی متد یا <code>method overriding</code> می‌گویند.</p>
+          <h4>تمرین‌های فصل هفتم</h4>
+          <ul class="library-safety-list">
+            <li>کلاس Book بساز که عنوان، نویسنده و سال انتشار را نگهداری کند.</li>
+            <li>برای کلاس Book متدی بنویس که اطلاعات کتاب را نمایش دهد.</li>
+            <li>کلاس Rectangle بساز و متدهای محاسبه مساحت و محیط را به آن اضافه کن.</li>
+            <li>یک کلاس فرزند برای Animal بساز و متد speak آن را تغییر بده.</li>
+          </ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل هشتم: ماژول‌ها، بسته‌ها و محیط مجازی</h3>
+          <h4>درس ۱۹ — ماژول چیست؟</h4>
+          <p>ماژول یک فایل Python است که می‌تواند شامل متغیر، تابع و کلاس باشد. با واردکردن ماژول می‌توانیم از کدهای آن در فایل دیگری استفاده کنیم.</p>
+          <pre class="library-command"><code>import math
+
+print(math.sqrt(25))
+print(math.pi)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>5.0
+3.141592653589793</code></pre>
+          <p><code>import math</code> ماژول استاندارد math را وارد می‌کند. تابع <code>sqrt()</code> جذر و مقدار <code>pi</code> عدد پی را در اختیار می‌گذارد.</p>
+          <h4>درس ۲۰ — واردکردن تابع مشخص</h4>
+          <pre class="library-command"><code>from random import randint
+
+number = randint(1, 10)
+print(number)</code></pre>
+          <p>برنامه یک عدد صحیح تصادفی بین ۱ و ۱۰ تولید می‌کند. مقدار خروجی در هر اجرا می‌تواند متفاوت باشد.</p>
+          <h4>درس ۲۱ — ساخت ماژول شخصی</h4>
+          <p>دو فایل زیر را در یک پوشه قرار بده:</p>
+          <pre class="library-command"><code>my_module_project/
+├── main.py
+└── helpers.py</code></pre>
+          <p>فایل <code>helpers.py</code>:</p>
+          <pre class="library-command"><code># این تابع در ماژول شخصی ما قرار دارد
+def greet(name):
+    return f"سلام {name}"
+
+
+def multiply(a, b):
+    return a * b</code></pre>
+          <p>فایل <code>main.py</code>:</p>
+          <pre class="library-command"><code>import helpers
+
+message = helpers.greet("Sara")
+result = helpers.multiply(4, 5)
+
+print(message)
+print(result)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>سلام Sara
+20</code></pre>
+          <p>چون هر دو فایل در یک پوشه هستند، Python می‌تواند ماژول <code>helpers</code> را پیدا کند. در پروژه‌های بزرگ‌تر، ساختار بسته‌ها و مسیر واردکردن ماژول‌ها اهمیت بیشتری پیدا می‌کند.</p>
+          <h4>درس ۲۲ — محیط مجازی چیست؟</h4>
+          <p>محیط مجازی یک محیط جداگانه برای وابستگی‌های یک پروژه است. با آن می‌توان کتابخانه‌های پروژه‌ها را از یکدیگر جدا نگه داشت.</p>
+          <pre class="library-command"><code># ساخت محیط مجازی
+python -m venv .venv
+
+# فعال‌سازی در Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# مشاهده بسته‌های همین محیط
+python -m pip list
+
+# خروج از محیط مجازی
+deactivate</code></pre>
+          <p class="library-note">اگر PowerShell اجرای اسکریپت فعال‌سازی را محدود کرد، لازم نیست تنظیمات امنیتی سیستم را تغییر بدهی؛ می‌توانی از مسیر اجرای مستقیم Python داخل محیط مجازی استفاده کنی یا از راهنمای رسمی محیط خود کمک بگیری.</p>
+          <h4>درس ۲۳ — فایل requirements.txt</h4>
+          <p>برای ثبت نسخه کتابخانه‌های نصب‌شده در محیط فعال:</p>
+          <pre class="library-command"><code>python -m pip freeze > requirements.txt</code></pre>
+          <p>برای نصب وابستگی‌های ثبت‌شده در یک محیط دیگر:</p>
+          <pre class="library-command"><code>python -m pip install -r requirements.txt</code></pre>
+          <p>فایل requirements.txt نام و نسخه بسته‌ها را نگهداری می‌کند؛ خود فایل، بسته‌ها را درون خود ذخیره نمی‌کند. برای نصب کاملاً آفلاین باید فایل‌های نصب موردنیاز نیز از قبل در دسترس باشند.</p>
+          <h4>تمرین‌های فصل هشتم</h4>
+          <ul class="library-safety-list">
+            <li>با ماژول math مساحت دایره را با شعاع دلخواه محاسبه کن.</li>
+            <li>ماژولی به نام calculator.py بساز و توابع جمع و تفریق را در آن قرار بده.</li>
+            <li>از فایل main.py توابع calculator.py را وارد و اجرا کن.</li>
+            <li>برای یک پروژه آزمایشی محیط مجازی بساز و فهرست بسته‌های آن را در requirements.txt ذخیره کن.</li>
+          </ul>
+        </div>
+
+        <div class="library-command-panel">
           <h3>راهنمای دریافت کتاب برای مطالعه آفلاین</h3>
           <ol>
             <li>سایت کتابخانه را در مرورگر باز کن و صبر کن تا صفحه کامل بارگذاری شود.</li>
