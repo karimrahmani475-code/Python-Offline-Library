@@ -25,7 +25,7 @@ function loadProgressState(){
   // همه درس‌ها برای بازبینی محتوای آموزشی باز هستند؛ وضعیت تکمیل قبلی حفظ می‌شود.
   const unlocked=TOTAL_LESSONS;
   return {done,unlocked};
- }catch{return {done:[],unlocked:1};}
+ }catch{return {done:[],unlocked:TOTAL_LESSONS};}
 }
 let state=loadProgressState();
 function save(){localStorage.setItem("pythonLibraryProgress",JSON.stringify(state));renderProgress()}
