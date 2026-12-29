@@ -1532,7 +1532,7 @@ root.mainloop()</code></pre>
 
       <section class="page" id="page-book">
         <div class="page-intro"><span class="eyebrow">کتاب آموزشی مستقل و قابل چاپ</span><h1>کتاب پایتون از صفر</h1><p>این بخش به‌صورت کتاب درسی تنظیم شده است: فصل‌بندی، تعریف مفاهیم، کدهای کامل، خروجی مورد انتظار، توضیح دستورها و تمرین. محتوای آن داخل همین صفحه قرار دارد تا پس از دریافت نسخه سایت، بدون اینترنت نیز قابل مطالعه باشد.</p></div>
-        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا ساخت پروژه</p><small>نسخه آموزشی · جلد اول</small></div><div class="book-info"><span class="tag">جلد اول · مبانی Python</span><h2>راهنمای مطالعه</h2><p>درس‌ها را به‌ترتیب بخوان، کدها را خودت اجرا کن و تمرین هر درس را انجام بده. مثال‌ها برای Python 3 نوشته شده‌اند. برای چاپ یا ذخیره به PDF از دکمه چاپ استفاده کن.</p><ul><li>فصل ۱: آشنایی با برنامه‌نویسی و Python</li><li>فصل ۲: متغیرها، انواع داده و ورودی</li><li>فصل ۳: عملگرها و تصمیم‌گیری</li><li>فصل ۴: حلقه‌ها و مجموعه داده‌ها</li><li>فصل ۵: توابع و مدیریت خطا</li><li>فصل ۶: فایل‌ها و پروژه پایانی</li></ul><button type="button" class="primary-button" id="printBook">چاپ یا ذخیره کتاب به PDF</button><p class="muted">در پنجره چاپ، گزینه Save as PDF را انتخاب کن تا نسخه PDF همین محتوای کتاب ذخیره شود.</p></div></div>
+        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا ساخت پروژه</p><small>نسخه آموزشی · جلد اول</small></div><div class="book-info"><span class="tag">جلد اول · مبانی Python</span><h2>راهنمای مطالعه</h2><p>درس‌ها را به‌ترتیب بخوان، کدها را خودت اجرا کن و تمرین هر درس را انجام بده. مثال‌ها برای Python 3 نوشته شده‌اند. برای چاپ یا ذخیره به PDF از دکمه چاپ استفاده کن.</p><ul><li>فصل ۱: آشنایی با برنامه‌نویسی و Python</li><li>فصل ۲: متغیرها، انواع داده و ورودی</li><li>فصل ۳: عملگرها و تصمیم‌گیری</li><li>فصل ۴: حلقه‌ها و مجموعه داده‌ها</li><li>فصل ۵: توابع و مدیریت خطا</li><li>فصل ۶: فایل‌ها و پروژه پایانی</li><li>فصل ۷: برنامه‌نویسی شی‌گرا</li><li>فصل ۸: ماژول‌ها و محیط مجازی</li><li>فصل ۹: پایگاه داده SQLite و پروژه مدیریت کتاب</li></ul><button type="button" class="primary-button" id="printBook">چاپ یا ذخیره کتاب به PDF</button><p class="muted">در پنجره چاپ، گزینه Save as PDF را انتخاب کن تا نسخه PDF همین محتوای کتاب ذخیره شود.</p></div></div>
 
         <div class="library-command-panel">
           <h3>فهرست مطالب جلد اول</h3>
@@ -1550,7 +1550,7 @@ root.mainloop()</code></pre>
             <li>توابع، پارامترها و مقدار بازگشتی</li>
             <li>مدیریت خطا با try و except</li>
             <li>خواندن و نوشتن فایل متنی</li>
-            <li>پروژه پایانی: مدیریت فهرست کارها</li>
+            <li>پروژه پایانی: مدیریت فهرست کارها</li><li>برنامه‌نویسی شی‌گرا و کلاس‌ها</li><li>ماژول‌ها، بسته‌ها و محیط مجازی</li><li>پایگاه داده SQLite و عملیات CRUD</li>
           </ol>
         </div>
 
@@ -1967,6 +1967,249 @@ deactivate</code></pre>
           </ul>
         </div>
 
+
+        <div class="library-command-panel">
+          <h3>فصل نهم: پایگاه داده SQLite</h3>
+          <h4>درس ۲۴ — پایگاه داده چیست؟</h4>
+          <p>پایگاه داده روشی منظم برای نگهداری و بازیابی اطلاعات است. برای نمونه، یک برنامه مدیریت کتاب می‌تواند عنوان، نویسنده و سال انتشار هر کتاب را ذخیره کند. برخلاف فهرست معمولی Python، اطلاعات پایگاه داده پس از بسته‌شدن برنامه نیز باقی می‌ماند.</p>
+          <p><strong>SQLite</strong> یک پایگاه داده سبک است که اطلاعات را در یک فایل ذخیره می‌کند. ماژول <code>sqlite3</code> همراه Python نصب می‌شود؛ بنابراین برای مثال‌های این فصل نیازی به نصب بسته جداگانه نیست.</p>
+          <h4>درس ۲۵ — اتصال به پایگاه داده و ساخت جدول</h4>
+          <pre class="library-command"><code>import sqlite3
+
+# اتصال به فایل پایگاه داده؛ اگر وجود نداشته باشد ساخته می‌شود
+connection = sqlite3.connect("library.db")
+
+# ساخت شیء اجرای دستورهای SQL
+cursor = connection.cursor()
+
+# ساخت جدول کتاب‌ها در صورت نبودن آن
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS books (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    published_year INTEGER
+)
+""")
+
+# ثبت تغییرات و بستن اتصال
+connection.commit()
+connection.close()
+
+print("پایگاه داده آماده شد.")</code></pre>
+          <p><strong>خروجی:</strong> <code>پایگاه داده آماده شد.</code></p>
+          <ul class="library-safety-list">
+            <li><code>sqlite3</code> ماژول استاندارد کار با SQLite است.</li>
+            <li><code>connect()</code> به فایل پایگاه داده وصل می‌شود و در صورت نیاز آن را می‌سازد.</li>
+            <li><code>cursor()</code> ابزاری برای اجرای دستورهای SQL می‌سازد.</li>
+            <li><code>CREATE TABLE IF NOT EXISTS</code> جدول را فقط در صورتی می‌سازد که از قبل وجود نداشته باشد.</li>
+            <li><code>PRIMARY KEY</code> شناسه یکتای هر ردیف است و <code>AUTOINCREMENT</code> شماره آن را خودکار افزایش می‌دهد.</li>
+            <li><code>NOT NULL</code> یعنی این ستون نباید خالی باشد.</li>
+            <li><code>commit()</code> تغییرات را ثبت می‌کند و <code>close()</code> اتصال را می‌بندد.</li>
+          </ul>
+          <h4>درس ۲۶ — افزودن اطلاعات (INSERT)</h4>
+          <p>برای افزودن اطلاعات، از علامت سؤال به‌عنوان جای‌نگهدار مقدارها استفاده کن. مقدارها را جداگانه به <code>execute()</code> بده؛ این روش از چسباندن مستقیم ورودی کاربر به دستور SQL امن‌تر است.</p>
+          <pre class="library-command"><code>import sqlite3
+
+connection = sqlite3.connect("library.db")
+cursor = connection.cursor()
+
+book = ("Python مقدماتی", "نویسنده نمونه", 2025)
+
+cursor.execute(
+    "INSERT INTO books (title, author, published_year) VALUES (?, ?, ?)",
+    book
+)
+
+connection.commit()
+print("تعداد شناسه کتاب افزوده‌شده:", cursor.lastrowid)
+
+connection.close()</code></pre>
+          <p><strong>نمونه خروجی:</strong> <code>تعداد شناسه کتاب افزوده‌شده: 1</code> (شناسه دقیق به اطلاعات قبلی فایل بستگی دارد.)</p>
+          <h4>درس ۲۷ — خواندن اطلاعات (SELECT)</h4>
+          <pre class="library-command"><code>import sqlite3
+
+connection = sqlite3.connect("library.db")
+cursor = connection.cursor()
+
+cursor.execute(
+    "SELECT id, title, author, published_year FROM books"
+)
+
+books = cursor.fetchall()
+
+for book in books:
+    print(book)
+
+connection.close()</code></pre>
+          <p><code>SELECT</code> اطلاعات را می‌خواند. <code>fetchall()</code> همه ردیف‌های نتیجه را به شکل یک فهرست برمی‌گرداند. هر ردیف در این مثال یک tuple است.</p>
+          <p><strong>نمونه خروجی برای یک ردیف:</strong></p>
+          <pre class="library-command"><code>(1, 'Python مقدماتی', 'نویسنده نمونه', 2025)</code></pre>
+          <h4>درس ۲۸ — جست‌وجو و شرط WHERE</h4>
+          <pre class="library-command"><code>import sqlite3
+
+connection = sqlite3.connect("library.db")
+cursor = connection.cursor()
+
+search_title = "Python مقدماتی"
+
+cursor.execute(
+    "SELECT title, author FROM books WHERE title = ?",
+    (search_title,)
+)
+
+result = cursor.fetchone()
+
+if result is None:
+    print("کتابی پیدا نشد.")
+else:
+    print("عنوان:", result[0])
+    print("نویسنده:", result[1])
+
+connection.close()</code></pre>
+          <p><code>WHERE</code> ردیف‌ها را بر اساس شرط انتخاب می‌کند. <code>fetchone()</code> فقط یک ردیف می‌گیرد و اگر نتیجه‌ای نباشد، <code>None</code> برمی‌گرداند. در پایتون برای tuple تک‌عضوی باید پس از مقدار ویرگول بگذاری: <code>(search_title,)</code>.</p>
+          <h4>درس ۲۹ — ویرایش و حذف اطلاعات</h4>
+          <pre class="library-command"><code>import sqlite3
+
+connection = sqlite3.connect("library.db")
+cursor = connection.cursor()
+
+# ویرایش عنوان کتابی با شناسه 1
+cursor.execute(
+    "UPDATE books SET title = ? WHERE id = ?",
+    ("Python کاربردی", 1)
+)
+print("تعداد ردیف‌های ویرایش‌شده:", cursor.rowcount)
+
+# حذف کتابی با شناسه 1
+cursor.execute(
+    "DELETE FROM books WHERE id = ?",
+    (1,)
+)
+print("تعداد ردیف‌های حذف‌شده:", cursor.rowcount)
+
+connection.commit()
+connection.close()</code></pre>
+          <p><code>UPDATE</code> مقدار یک یا چند ستون را تغییر می‌دهد و <code>DELETE</code> ردیف را حذف می‌کند. وجود <code>WHERE</code> بسیار مهم است؛ بدون آن ممکن است همه ردیف‌های جدول تغییر یا حذف شوند. در تمرین‌ها ابتدا روی پایگاه داده آزمایشی کار کن.</p>
+          <h4>درس ۳۰ — پروژه کوچک مدیریت کتاب‌ها</h4>
+          <p>کد کامل زیر را در یک فایل به نام <code>book_manager.py</code> ذخیره و اجرا کن. این برنامه جدول را خودکار می‌سازد و امکان افزودن، نمایش و جست‌وجوی کتاب را فراهم می‌کند.</p>
+          <pre class="library-command"><code>import sqlite3
+
+DATABASE_NAME = "library.db"
+
+
+def create_table():
+    # ساخت جدول در صورت نبودن آن
+    with sqlite3.connect(DATABASE_NAME) as connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS books (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                author TEXT NOT NULL
+            )
+        """)
+
+
+def add_book():
+    # دریافت اطلاعات از کاربر
+    title = input("عنوان کتاب: ").strip()
+    author = input("نام نویسنده: ").strip()
+
+    if not title or not author:
+        print("عنوان و نویسنده نباید خالی باشند.")
+        return
+
+    # ذخیره امن مقدارها با جای‌نگهدار
+    with sqlite3.connect(DATABASE_NAME) as connection:
+        connection.execute(
+            "INSERT INTO books (title, author) VALUES (?, ?)",
+            (title, author)
+        )
+
+    print("کتاب ذخیره شد.")
+
+
+def show_books():
+    # خواندن و نمایش همه کتاب‌ها
+    with sqlite3.connect(DATABASE_NAME) as connection:
+        books = connection.execute(
+            "SELECT id, title, author FROM books ORDER BY id"
+        ).fetchall()
+
+    if not books:
+        print("هنوز کتابی ثبت نشده است.")
+        return
+
+    for book_id, title, author in books:
+        print(f"{book_id}: {title} — {author}")
+
+
+def search_book():
+    # جست‌وجوی عنوان یا بخشی از آن
+    keyword = input("عبارت جست‌وجو: ").strip()
+
+    with sqlite3.connect(DATABASE_NAME) as connection:
+        books = connection.execute(
+            "SELECT id, title, author FROM books WHERE title LIKE ?",
+            (f"%{keyword}%",)
+        ).fetchall()
+
+    if books:
+        for book_id, title, author in books:
+            print(f"{book_id}: {title} — {author}")
+    else:
+        print("نتیجه‌ای پیدا نشد.")
+
+
+def main():
+    create_table()
+
+    while True:
+        print("\n--- مدیریت کتاب‌ها ---")
+        print("1) افزودن کتاب")
+        print("2) نمایش کتاب‌ها")
+        print("3) جست‌وجوی کتاب")
+        print("4) خروج")
+
+        choice = input("انتخاب شما: ").strip()
+
+        if choice == "1":
+            add_book()
+        elif choice == "2":
+            show_books()
+        elif choice == "3":
+            search_book()
+        elif choice == "4":
+            print("برنامه پایان یافت.")
+            break
+        else:
+            print("گزینه نامعتبر است.")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+          <p><strong>نمونه اجرا:</strong></p>
+          <pre class="library-command"><code>--- مدیریت کتاب‌ها ---
+1) افزودن کتاب
+2) نمایش کتاب‌ها
+3) جست‌وجوی کتاب
+4) خروج
+انتخاب شما: 1
+عنوان کتاب: Python مقدماتی
+نام نویسنده: نویسنده نمونه
+کتاب ذخیره شد.</code></pre>
+          <h4>نکته مهم درباره with</h4>
+          <p>در مثال پروژه از <code>with sqlite3.connect(...)</code> استفاده شده است. این ساختار پس از پایان بلوک، تراکنش را مدیریت می‌کند و اتصال را می‌بندد. اگر خطایی رخ دهد، تغییرات تراکنش ثبت نمی‌شوند. در برنامه‌های بزرگ‌تر بهتر است مدیریت خطا و تراکنش‌ها را نیز آگاهانه طراحی کنیم.</p>
+          <h4>تمرین‌های فصل نهم</h4>
+          <ul class="library-safety-list">
+            <li>به جدول کتاب‌ها ستون <code>category TEXT</code> اضافه کن و یک پایگاه داده آزمایشی تازه بساز.</li>
+            <li>گزینه ویرایش کتاب را با دستور <code>UPDATE</code> به پروژه اضافه کن.</li>
+            <li>گزینه حذف را با دریافت شناسه و دستور <code>DELETE</code> اضافه کن.</li>
+            <li>بررسی کن اگر عنوان یا نویسنده خالی باشد، برنامه آن را ذخیره نکند.</li>
+            <li>فایل <code>library.db</code> را پیدا کن و توضیح بده چرا با بستن برنامه اطلاعات آن باقی می‌ماند.</li>
+          </ul>
+        </div>
+
         <div class="library-command-panel">
           <h3>راهنمای دریافت کتاب برای مطالعه آفلاین</h3>
           <ol>
@@ -1976,7 +2219,7 @@ deactivate</code></pre>
             <li>ذخیره را بزن و فایل PDF را در رایانه نگه‌داری کن.</li>
             <li>برای نگهداری کل کتابخانه، مخزن GitHub را نیز به شکل ZIP دریافت کن؛ PDF فقط محتوای قابل چاپ این صفحه را شامل می‌شود.</li>
           </ol>
-          <p class="library-note">این جلد اکنون محتوای آموزشی واقعی از مبانی تا پروژه مقدماتی دارد. فصل‌های پیشرفته‌تر مانند شی‌گرایی، ماژول‌ها، پایگاه داده، وب، آزمون و هوش مصنوعی باید در جلدهای بعدی با همین روش کامل شوند؛ بنابراین این نسخه را کتاب کامل همه موضوعات Python تلقی نکن.</p>
+          <p class="library-note">این جلد اکنون مبانی Python، شی‌گرایی، ماژول‌ها و کار با پایگاه داده SQLite را همراه با پروژه‌های عملی پوشش می‌دهد. مباحث بعدی مانند ORM با SQLAlchemy، برنامه‌نویسی وب، آزمون نرم‌افزار و هوش مصنوعی باید در فصل‌ها و جلدهای بعدی با همین روش کامل شوند؛ بنابراین این نسخه را کتاب کامل همه موضوعات Python تلقی نکن.</p>
         </div>
       </section>
 
