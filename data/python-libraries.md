@@ -41,7 +41,6 @@ python -m pip install --upgrade pip
 | python-multipart | دریافت آپلود فایل در FastAPI | `python -m pip install python-multipart` |
 | requests | ارسال درخواست HTTP | `python -m pip install requests` |
 | httpx | درخواست HTTP همگام و ناهمگام و تست API | `python -m pip install httpx` |
-| httpx | کلاینت HTTP و تست API | `python -m pip install httpx` |
 
 اجرای فایل `main.py`:
 ```powershell
@@ -64,6 +63,9 @@ python -m pip install python-multipart
 | Alembic | مدیریت migration دیتابیس | `python -m pip install alembic` |
 | python-dotenv | خواندن تنظیمات فایل .env | `python -m pip install python-dotenv` |
 | pytest | تست خودکار پروژه | `python -m pip install pytest` |
+| psycopg | درایور اتصال به PostgreSQL | `python -m pip install "psycopg[binary]"` |
+| redis | کلاینت Python برای سرویس Redis | `python -m pip install redis` |
+| celery | اجرای کارهای پس‌زمینه و صف وظایف | `python -m pip install "celery[redis]"` |
 
 ### تصویر، داده و هوش مصنوعی
 | بسته | کاربرد | دستور نصب |
@@ -75,6 +77,7 @@ python -m pip install python-multipart
 | scikit-learn | یادگیری ماشین کلاسیک | `python -m pip install scikit-learn` |
 | joblib | ذخیره و بارگذاری مدل‌های scikit-learn | `python -m pip install joblib` |
 | opencv-python | پردازش تصویر و ویدیو | `python -m pip install opencv-python` |
+| opencv-contrib-python | نسخه دارای ماژول‌های اضافی OpenCV؛ جایگزین نسخه معمولی | `python -m pip install opencv-contrib-python` |
 
 > نکته: opencv-python و opencv-contrib-python جایگزین یکدیگرند؛ هر دو را هم‌زمان در یک محیط Python نصب نکن. اگر به ماژول‌های اضافی نیاز داری، نسخه Contrib را به‌جای نسخه معمولی انتخاب کن.
 | mediapipe | ابزارهای تشخیص نقاط کلیدی تصویر | `python -m pip install mediapipe` |
@@ -82,6 +85,13 @@ python -m pip install python-multipart
 | Transformers | استفاده از مدل‌های آماده هوش مصنوعی | `python -m pip install transformers` |
 
 نکته: نصب PyTorch، OpenCV و Transformers ممکن است دانلود حجیمی داشته باشد. دستور و نسخه مناسب به نسخه Python، سیستم‌عامل و سخت‌افزار وابسته است؛ پیش از نصب راهنمای رسمی بسته را بررسی کن. برای اینترنت محدود، نصب را به زمان نیاز موکول کن.
+
+### اسناد و گزارش‌ها
+| بسته | کاربرد | دستور نصب |
+|---|---|---|
+| PyMuPDF | خواندن PDF و استخراج متن؛ ماژول جدید: `pymupdf` | `python -m pip install pymupdf` |
+| python-docx | خواندن و ساخت فایل Word؛ ماژول: `docx` | `python -m pip install python-docx` |
+| ReportLab | تولید فایل PDF و گزارش | `python -m pip install reportlab` |
 
 ## ذخیره وابستگی‌های پروژه
 ثبت بسته‌های نصب‌شده:
