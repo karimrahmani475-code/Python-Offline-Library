@@ -1531,8 +1531,294 @@ root.mainloop()</code></pre>
       </section>
 
       <section class="page" id="page-book">
-        <div class="page-intro"><span class="eyebrow">نسخه مطالعه و چاپ</span><h1>کتاب پایتون از صفر</h1><p>ساختار کتاب و صفحه‌آرایی در حال تکمیل است. نسخه یکپارچه PDF شامل همه ۹۵ درس هنوز آماده نشده است.</p></div>
-        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا آمادگی برای هوش مصنوعی</p><small>کتاب آموزشی · نسخه اول</small></div><div class="book-info"><span class="tag">نسخه چاپی در حال توسعه</span><h2>کتاب آموزشی مستقل</h2><p>درس‌ها با تعریف‌های دقیق، مثال‌های مرحله‌ای، خروجی برنامه، توضیح خط‌به‌خط، الگوریتم و تمرین طراحی می‌شوند. نسخه چاپی با فونت خوانا، حاشیه استاندارد و شماره صفحه آماده خواهد شد.</p><ul><li>صفحه عنوان و مشخصات کتاب</li><li>فهرست مطالب و فصل‌بندی</li><li>کادرهای مثال، نکته و تمرین</li><li>صفحه‌آرایی مخصوص کاغذ A4</li></ul><button type="button" class="primary-button" id="printBook">چاپ صفحه معرفی کتاب</button><p class="muted">این دکمه فقط همین صفحه معرفی را چاپ می‌کند؛ همه درس‌ها هنوز در یک فایل PDF گردآوری نشده‌اند.</p></div></div>
+        <div class="page-intro"><span class="eyebrow">کتاب آموزشی مستقل و قابل چاپ</span><h1>کتاب پایتون از صفر</h1><p>این بخش به‌صورت کتاب درسی تنظیم شده است: فصل‌بندی، تعریف مفاهیم، کدهای کامل، خروجی مورد انتظار، توضیح دستورها و تمرین. محتوای آن داخل همین صفحه قرار دارد تا پس از دریافت نسخه سایت، بدون اینترنت نیز قابل مطالعه باشد.</p></div>
+        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا ساخت پروژه</p><small>نسخه آموزشی · جلد اول</small></div><div class="book-info"><span class="tag">جلد اول · مبانی Python</span><h2>راهنمای مطالعه</h2><p>درس‌ها را به‌ترتیب بخوان، کدها را خودت اجرا کن و تمرین هر درس را انجام بده. مثال‌ها برای Python 3 نوشته شده‌اند. برای چاپ یا ذخیره به PDF از دکمه چاپ استفاده کن.</p><ul><li>فصل ۱: آشنایی با برنامه‌نویسی و Python</li><li>فصل ۲: متغیرها، انواع داده و ورودی</li><li>فصل ۳: عملگرها و تصمیم‌گیری</li><li>فصل ۴: حلقه‌ها و مجموعه داده‌ها</li><li>فصل ۵: توابع و مدیریت خطا</li><li>فصل ۶: فایل‌ها و پروژه پایانی</li></ul><button type="button" class="primary-button" id="printBook">چاپ یا ذخیره کتاب به PDF</button><p class="muted">در پنجره چاپ، گزینه Save as PDF را انتخاب کن تا نسخه PDF همین محتوای کتاب ذخیره شود.</p></div></div>
+
+        <div class="library-command-panel">
+          <h3>فهرست مطالب جلد اول</h3>
+          <ol>
+            <li>برنامه‌نویسی چیست؟ زبان Python و کاربردهای آن</li>
+            <li>نصب و اجرای Python، مفسر و محیط توسعه</li>
+            <li>ساختار دستورها، تورفتگی و توضیحات کد</li>
+            <li>متغیرها و نام‌گذاری استاندارد</li>
+            <li>عدد صحیح، اعشاری، رشته و مقدار منطقی</li>
+            <li>ورودی کاربر و تبدیل نوع داده</li>
+            <li>عملگرهای ریاضی، مقایسه‌ای و منطقی</li>
+            <li>شرط‌های if، elif و else</li>
+            <li>حلقه‌های for و while</li>
+            <li>رشته‌ها، فهرست‌ها و پیمایش داده‌ها</li>
+            <li>توابع، پارامترها و مقدار بازگشتی</li>
+            <li>مدیریت خطا با try و except</li>
+            <li>خواندن و نوشتن فایل متنی</li>
+            <li>پروژه پایانی: مدیریت فهرست کارها</li>
+          </ol>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل اول: آشنایی با برنامه‌نویسی و Python</h3>
+          <h4>درس ۱ — برنامه‌نویسی چیست؟</h4>
+          <p>برنامه‌نویسی یعنی نوشتن دستورهایی روشن و مرتب برای رایانه تا کاری را انجام دهد. رایانه دستورها را خودسرانه حدس نمی‌زند؛ برنامه‌نویس باید مراحل حل مسئله را دقیق مشخص کند.</p>
+          <p><strong>الگوریتم</strong> مجموعه‌ای از مراحل مرتب برای حل یک مسئله است. برای نمونه، الگوریتم جمع دو عدد چنین است:</p>
+          <ol><li>عدد اول را دریافت کن.</li><li>عدد دوم را دریافت کن.</li><li>دو عدد را جمع کن.</li><li>نتیجه را نمایش بده.</li></ol>
+          <h4>درس ۲ — نخستین برنامه</h4>
+          <p>تابع <code>print()</code> برای نمایش متن یا مقدار در خروجی استفاده می‌شود.</p>
+          <pre class="library-command"><code>print("سلام، Python!")
+print(2 + 3)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>سلام، Python!
+5</code></pre>
+          <ul class="library-safety-list"><li><code>print</code> نام تابع نمایش است.</li><li>پرانتز <code>()</code> محل قرار دادن ورودی تابع است.</li><li>متن داخل کوتیشن، رشته یا <code>str</code> نام دارد.</li><li>علامت <code>+</code> در مثال دوم دو عدد را جمع می‌کند.</li></ul>
+          <h4>درس ۳ — توضیحات و تورفتگی</h4>
+          <p>توضیح با علامت <code>#</code> آغاز می‌شود و برای انسان است؛ Python آن را به‌عنوان دستور اجرا نمی‌کند. در Python تورفتگی بخشی از ساختار برنامه است و در فصل شرط‌ها و حلقه‌ها اهمیت بیشتری دارد.</p>
+          <pre class="library-command"><code># این خط فقط توضیح است
+print("این دستور اجرا می‌شود")</code></pre>
+          <p><strong>خروجی:</strong> <code>این دستور اجرا می‌شود</code></p>
+          <h4>تمرین فصل اول</h4>
+          <ul class="library-safety-list"><li>برنامه‌ای بنویس که نام یک زبان برنامه‌نویسی را چاپ کند.</li><li>سه دستور print جداگانه بنویس و در هرکدام یک پیام نمایش بده.</li><li>با print نتیجه جمع، تفریق و ضرب دو عدد ثابت را نمایش بده.</li></ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل دوم: متغیرها، انواع داده و ورودی</h3>
+          <h4>درس ۴ — متغیر چیست؟</h4>
+          <p>متغیر نامی برای نگهداری یک مقدار در حافظه برنامه است. برای ساخت متغیر، نام را در سمت چپ علامت مساوی و مقدار را در سمت راست می‌نویسیم.</p>
+          <pre class="library-command"><code>name = "Sara"
+age = 18
+height = 1.65
+is_student = True
+
+print(name)
+print(age)
+print(height)
+print(is_student)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>Sara
+18
+1.65
+True</code></pre>
+          <ul class="library-safety-list"><li><code>name</code> یک رشته متنی است.</li><li><code>age</code> یک عدد صحیح از نوع <code>int</code> است.</li><li><code>height</code> عدد اعشاری از نوع <code>float</code> است.</li><li><code>is_student</code> مقدار منطقی از نوع <code>bool</code> است.</li><li>علامت <code>=</code> در اینجا مقدار را به متغیر نسبت می‌دهد؛ به معنی مقایسه نیست.</li></ul>
+          <h4>درس ۵ — بررسی نوع داده</h4>
+          <p>تابع <code>type()</code> نوع یک مقدار را نشان می‌دهد.</p>
+          <pre class="library-command"><code>number = 25
+price = 12.5
+message = "Hello"
+
+print(type(number))
+print(type(price))
+print(type(message))</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;</code></pre>
+          <h4>درس ۶ — دریافت ورودی از کاربر</h4>
+          <p>تابع <code>input()</code> برنامه را برای دریافت متن از کاربر منتظر نگه می‌دارد. نتیجه آن همیشه رشته است؛ برای محاسبه عددی باید نوع را تبدیل کنیم.</p>
+          <pre class="library-command"><code>name = input("نام خود را وارد کنید: ")
+age_text = input("سن خود را وارد کنید: ")
+
+age = int(age_text)
+
+print("سلام", name)
+print("سال آینده:", age + 1)</code></pre>
+          <p><strong>نمونه اجرا:</strong></p>
+          <pre class="library-command"><code>نام خود را وارد کنید: Ali
+سن خود را وارد کنید: 20
+سلام Ali
+سال آینده: 21</code></pre>
+          <p><code>int()</code> متن عددی را به عدد صحیح تبدیل می‌کند. اگر کاربر متنی وارد کند که عدد صحیح نباشد، خطا رخ می‌دهد؛ روش مدیریت آن در فصل پنجم می‌آید.</p>
+          <h4>تمرین فصل دوم</h4>
+          <ul class="library-safety-list"><li>سه متغیر برای نام، شهر و رشته تحصیلی بساز و چاپ کن.</li><li>دو عدد را با input دریافت کن، به float تبدیل کن و مجموع را چاپ کن.</li><li>نوع داده متغیرهای تمرین را با type بررسی کن.</li></ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل سوم: عملگرها و تصمیم‌گیری</h3>
+          <h4>درس ۷ — عملگرهای ریاضی</h4>
+          <pre class="library-command"><code>a = 10
+b = 3
+
+print(a + b)   # جمع
+print(a - b)   # تفریق
+print(a * b)   # ضرب
+print(a / b)   # تقسیم اعشاری
+print(a // b)  # خارج‌قسمت صحیح
+print(a % b)   # باقی‌مانده
+print(a ** b)  # توان</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>13
+7
+30
+3.3333333333333335
+3
+1
+1000</code></pre>
+          <h4>درس ۸ — مقایسه و منطق</h4>
+          <p>عملگرهای مقایسه‌ای نتیجه منطقی <code>True</code> یا <code>False</code> تولید می‌کنند. عملگرهای <code>and</code>، <code>or</code> و <code>not</code> برای ترکیب یا وارونه‌کردن شرط‌ها هستند.</p>
+          <pre class="library-command"><code>age = 20
+has_id = True
+
+print(age >= 18)
+print(age >= 18 and has_id)
+print(age < 18 or has_id)
+print(not has_id)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>True
+True
+True
+False</code></pre>
+          <h4>درس ۹ — شرط if و else</h4>
+          <p>شرط به برنامه امکان می‌دهد بر اساس درست یا نادرست بودن یک عبارت، مسیر متفاوتی اجرا کند. پس از شرط علامت دونقطه می‌آید و دستورهای داخل آن باید تورفتگی داشته باشند.</p>
+          <pre class="library-command"><code>score = 72
+
+if score >= 90:
+    print("عالی")
+elif score >= 60:
+    print("قبول")
+else:
+    print("نیاز به تمرین بیشتر")</code></pre>
+          <p><strong>خروجی:</strong> <code>قبول</code></p>
+          <ul class="library-safety-list"><li><code>if</code> شرط نخست را بررسی می‌کند.</li><li><code>elif</code> شرط دیگری را در صورت برقرار نبودن شرط قبلی می‌سنجد.</li><li><code>else</code> زمانی اجرا می‌شود که هیچ‌یک از شرط‌های قبلی درست نباشد.</li><li>علامت <code>:</code> آغاز بلوک دستورها را نشان می‌دهد.</li></ul>
+          <h4>تمرین فصل سوم</h4>
+          <ul class="library-safety-list"><li>برنامه‌ای بنویس که زوج یا فرد بودن یک عدد را با باقی‌مانده تقسیم بررسی کند.</li><li>سه عدد را مقایسه کن و بزرگ‌ترین را با شرط‌ها نمایش بده.</li><li>یک سیستم ساده تعیین نتیجه آزمون با چند بازه نمره بساز.</li></ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل چهارم: حلقه‌ها و مجموعه داده‌ها</h3>
+          <h4>درس ۱۰ — حلقه for</h4>
+          <p>حلقه برای تکرار یک مجموعه دستور استفاده می‌شود. <code>range(1, 6)</code> اعداد ۱ تا ۵ را تولید می‌کند؛ عدد پایانی در این بازه شامل نمی‌شود.</p>
+          <pre class="library-command"><code>for number in range(1, 6):
+    print(number)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>1
+2
+3
+4
+5</code></pre>
+          <h4>درس ۱۱ — حلقه while</h4>
+          <p>حلقه <code>while</code> تا زمانی تکرار می‌شود که شرط آن درست باشد. باید در بدنه حلقه شرایطی ایجاد شود که در زمان مناسب شرط نادرست شود.</p>
+          <pre class="library-command"><code>counter = 1
+
+while counter <= 3:
+    print("مرحله", counter)
+    counter += 1</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>مرحله 1
+مرحله 2
+مرحله 3</code></pre>
+          <h4>درس ۱۲ — فهرست یا list</h4>
+          <p>فهرست چند مقدار را با ترتیب مشخص نگهداری می‌کند. شماره‌گذاری اندیس از صفر آغاز می‌شود.</p>
+          <pre class="library-command"><code>names = ["Ali", "Sara", "Omid"]
+
+print(names[0])
+names.append("Mina")
+print(len(names))
+
+for name in names:
+    print(name)</code></pre>
+          <p><strong>خروجی:</strong></p>
+          <pre class="library-command"><code>Ali
+4
+Ali
+Sara
+Omid
+Mina</code></pre>
+          <ul class="library-safety-list"><li><code>append()</code> یک مورد به انتهای فهرست اضافه می‌کند.</li><li><code>len()</code> تعداد موارد را برمی‌گرداند.</li><li><code>names[0]</code> نخستین مورد فهرست را انتخاب می‌کند.</li></ul>
+          <h4>تمرین فصل چهارم</h4>
+          <ul class="library-safety-list"><li>مجموع اعداد ۱ تا ۱۰۰ را با حلقه محاسبه کن.</li><li>یک فهرست از پنج نام بساز و همه را با حلقه چاپ کن.</li><li>یک عدد را با while تا رسیدن به صفر کاهش بده.</li></ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل پنجم: توابع و مدیریت خطا</h3>
+          <h4>درس ۱۳ — ساخت تابع</h4>
+          <p>تابع یک بخش نام‌گذاری‌شده از برنامه است که می‌توان آن را چند بار اجرا کرد. پارامترها ورودی تابع هستند و <code>return</code> نتیجه را به محل فراخوانی بازمی‌گرداند.</p>
+          <pre class="library-command"><code>def calculate_area(width, height):
+    # مساحت مستطیل را محاسبه می‌کنیم
+    area = width * height
+    return area
+
+result = calculate_area(5, 4)
+print("مساحت:", result)</code></pre>
+          <p><strong>خروجی:</strong> <code>مساحت: 20</code></p>
+          <ul class="library-safety-list"><li><code>def</code> برای تعریف تابع استفاده می‌شود.</li><li><code>width</code> و <code>height</code> پارامترهای تابع هستند.</li><li><code>return</code> مقدار محاسبه‌شده را برمی‌گرداند.</li><li><code>calculate_area(5, 4)</code> تابع را با دو آرگومان فراخوانی می‌کند.</li></ul>
+          <h4>درس ۱۴ — مدیریت خطا</h4>
+          <p>با <code>try</code> و <code>except</code> می‌توان خطاهای قابل پیش‌بینی را مدیریت کرد تا برنامه پیام مناسب‌تری نمایش دهد.</p>
+          <pre class="library-command"><code>try:
+    number = int(input("یک عدد صحیح وارد کنید: "))
+    print("دو برابر:", number * 2)
+except ValueError:
+    print("ورودی باید عدد صحیح باشد.")</code></pre>
+          <p>اگر کاربر عدد ۷ وارد کند، خروجی <code>دو برابر: 14</code> است. اگر متن نامعتبر وارد کند، پیام راهنما نمایش داده می‌شود.</p>
+          <h4>تمرین فصل پنجم</h4>
+          <ul class="library-safety-list"><li>تابعی بنویس که سه عدد بگیرد و میانگین را برگرداند.</li><li>تابعی برای تشخیص زوج یا فرد بودن عدد بساز.</li><li>ورودی عددی را با try/except ایمن کن.</li></ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>فصل ششم: فایل‌ها و پروژه پایانی</h3>
+          <h4>درس ۱۵ — نوشتن و خواندن فایل متنی</h4>
+          <p>با <code>open()</code> می‌توان فایل را باز کرد. حالت <code>w</code> برای نوشتن و <code>r</code> برای خواندن است. استفاده از <code>with</code> باعث می‌شود فایل پس از پایان بلوک به‌درستی بسته شود.</p>
+          <pre class="library-command"><code># نوشتن متن در فایل
+with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("یادگیری Python را آغاز کردم.")
+
+# خواندن متن از فایل
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)</code></pre>
+          <p><strong>خروجی:</strong> <code>یادگیری Python را آغاز کردم.</code></p>
+          <h4>پروژه پایانی — مدیریت فهرست کارها</h4>
+          <p>این پروژه مفاهیم متغیر، فهرست، حلقه، شرط، تابع و فایل را در یک برنامه کوچک ترکیب می‌کند.</p>
+          <pre class="library-command"><code>tasks = []
+
+def show_tasks():
+    if not tasks:
+        print("هنوز کاری ثبت نشده است.")
+        return
+
+    for index, task in enumerate(tasks, start=1):
+        print(index, "-", task)
+
+def main():
+    while True:
+        print("\\n1) افزودن کار")
+        print("2) نمایش کارها")
+        print("3) خروج")
+
+        choice = input("انتخاب: ").strip()
+
+        if choice == "1":
+            task = input("عنوان کار: ").strip()
+            if task:
+                tasks.append(task)
+                print("کار اضافه شد.")
+            else:
+                print("عنوان خالی پذیرفته نیست.")
+
+        elif choice == "2":
+            show_tasks()
+
+        elif choice == "3":
+            print("پایان برنامه")
+            break
+
+        else:
+            print("گزینه نامعتبر است.")
+
+if __name__ == "__main__":
+    main()</code></pre>
+          <p class="library-note">این نسخه مقدماتی اطلاعات را تا زمان بسته‌شدن برنامه در حافظه نگه می‌دارد. در مرحله بعدی می‌توان ذخیره‌سازی JSON یا SQLite را اضافه کرد.</p>
+          <h4>تمرین نهایی</h4>
+          <ul class="library-safety-list"><li>گزینه حذف یک کار را اضافه کن.</li><li>فهرست کارها را در فایل ذخیره کن تا پس از اجرای دوباره از بین نرود.</li><li>برنامه را به چند تابع کوچک تقسیم کن.</li><li>برای ورودی‌های اشتباه، پیام روشن نمایش بده.</li></ul>
+        </div>
+
+        <div class="library-command-panel">
+          <h3>راهنمای دریافت کتاب برای مطالعه آفلاین</h3>
+          <ol>
+            <li>سایت کتابخانه را در مرورگر باز کن و صبر کن تا صفحه کامل بارگذاری شود.</li>
+            <li>از منوی مرورگر گزینه Print را انتخاب کن یا کلیدهای Ctrl+P را بزن.</li>
+            <li>در بخش Printer مقصد Save as PDF را انتخاب کن.</li>
+            <li>ذخیره را بزن و فایل PDF را در رایانه نگه‌داری کن.</li>
+            <li>برای نگهداری کل کتابخانه، مخزن GitHub را نیز به شکل ZIP دریافت کن؛ PDF فقط محتوای قابل چاپ این صفحه را شامل می‌شود.</li>
+          </ol>
+          <p class="library-note">این جلد اکنون محتوای آموزشی واقعی از مبانی تا پروژه مقدماتی دارد. فصل‌های پیشرفته‌تر مانند شی‌گرایی، ماژول‌ها، پایگاه داده، وب، آزمون و هوش مصنوعی باید در جلدهای بعدی با همین روش کامل شوند؛ بنابراین این نسخه را کتاب کامل همه موضوعات Python تلقی نکن.</p>
+        </div>
       </section>
 
       <section class="page" id="page-profile">
