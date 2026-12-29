@@ -1053,6 +1053,128 @@ print(excel_df)</code></pre>
             <li>نوع نمودار را از ستونی به خطی با <code>plt.plot()</code> تغییر بده.</li>
           </ul>
         </div>
+        <div class="library-command-panel">
+          <h3>۶. کارگاه عملی وب‌اسکرپینگ با Requests و HTMLParser</h3>
+          <p>وب‌اسکرپینگ یعنی دریافت محتوای عمومی یک صفحه وب و استخراج اطلاعات مشخص از HTML آن. در این تمرین از دامنه آموزشی example.com استفاده می‌کنیم و هیچ ورود به حساب، دور زدن محدودیت یا دسترسی غیرمجاز انجام نمی‌دهیم.</p>
+          <h4>کتابخانه‌های موردنیاز</h4>
+          <pre class="library-command"><code>python -m pip show requests</code></pre>
+          <p class="library-note">Requests در محیط تو نصب شده است. برای اینکه این تمرین بدون دانلود بسته تازه هم اجرا شود، از HTMLParser داخلی Python استفاده می‌کنیم.</p>
+          <h4>ساختار پوشه</h4>
+          <pre class="library-command"><code>web-scraping-lab/
+└── main.py</code></pre>
+          <h4>فایل main.py — کد کامل</h4>
+          <pre class="library-command"><code>import csv
+from html.parser import HTMLParser
+from pathlib import Path
+
+import requests
+
+
+class PageParser(HTMLParser):
+    # اطلاعات استخراج‌شده را نگهداری می‌کنیم
+    def __init__(self):
+        super().__init__()
+        self.in_title = False
+        self.title_parts = []
+        self.links = []
+
+    # هنگام شروع هر برچسب HTML اجرا می‌شود
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+
+        if tag == "title":
+            self.in_title = True
+
+        # نشانی پیوندهای دارای href را جمع می‌کنیم
+        if tag == "a" and attributes.get("href"):
+            self.links.append(attributes["href"])
+
+    # متن داخل برچسب‌ها را دریافت می‌کنیم
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data.strip())
+
+    # پایان برچسب title را تشخیص می‌دهیم
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+
+def main():
+    url = "https://example.com"
+
+    # درخواست با زمان انتظار محدود ارسال می‌شود
+    response = requests.get(
+        url,
+        timeout=15,
+        headers={"User-Agent": "LearningPythonScraper/1.0"}
+    )
+
+    # اگر پاسخ HTTP ناموفق باشد، خطا ایجاد می‌کند
+    response.raise_for_status()
+
+    # کدگذاری متن را از پاسخ دریافت می‌کنیم
+    response.encoding = response.apparent_encoding
+
+    parser = PageParser()
+    parser.feed(response.text)
+
+    page_title = " ".join(parser.title_parts)
+    print("Page title:", page_title)
+    print("Links found:", len(parser.links))
+
+    # نتایج را در فایل CSV ذخیره می‌کنیم
+    output_dir = Path("output")
+    output_dir.mkdir(exist_ok=True)
+    csv_path = output_dir / "links.csv"
+
+    with csv_path.open("w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.writer(file)
+        writer.writerow(["link"])
+        for link in parser.links:
+            writer.writerow([link])
+
+    print("Saved:", csv_path)
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+          <h4>اجرای برنامه</h4>
+          <pre class="library-command"><code>python main.py</code></pre>
+          <p class="library-note">اگر اتصال اینترنت برقرار باشد، عنوان صفحه و تعداد پیوندها چاپ می‌شود و فایل output/links.csv ساخته خواهد شد. اگر اینترنت قطع باشد یا سرور پاسخ ندهد، درخواست با خطا متوقف می‌شود؛ این رفتار طبیعی است.</p>
+          <h4>توضیح مفاهیم مهم</h4>
+          <ul class="library-safety-list">
+            <li><code>requests.get()</code> درخواست GET می‌فرستد؛ <code>timeout=15</code> اجازه نمی‌دهد برنامه بی‌نهایت منتظر بماند.</li>
+            <li><code>raise_for_status()</code> برای پاسخ‌های ناموفق HTTP خطا ایجاد می‌کند.</li>
+            <li><code>HTMLParser</code> ابزار داخلی Python برای خواندن ساختار HTML است؛ برای این مثال نیازی به نصب BeautifulSoup نیست.</li>
+            <li><code>handle_starttag()</code> هنگام دیدن برچسب آغازین و <code>handle_data()</code> هنگام دیدن متن اجرا می‌شود.</li>
+            <li><code>csv.writer()</code> داده‌ها را در قالب CSV ذخیره می‌کند.</li>
+          </ul>
+          <h4>BeautifulSoup — گزینه تکمیلی</h4>
+          <p>برای پروژه‌های بزرگ‌تر، BeautifulSoup خواندن و جست‌وجو در HTML را ساده‌تر می‌کند. این بسته در فهرست نصب فعلی تو تأیید نشده؛ فعلاً برای جلوگیری از دانلود غیرضروری آن را نصب نکن. اگر در آینده به آن نیاز داشتی و اینترنت مناسب بود، دستور نصب چنین است:</p>
+          <pre class="library-command"><code>python -m pip install beautifulsoup4</code></pre>
+          <p>نمونه کوتاه پس از نصب:</p>
+          <pre class="library-command"><code>from bs4 import BeautifulSoup
+
+html = "&lt;html&gt;&lt;title&gt;Python&lt;/title&gt;&lt;/html&gt;"
+soup = BeautifulSoup(html, "html.parser")
+
+print(soup.title.get_text())</code></pre>
+          <h4>قواعد استفاده مسئولانه</h4>
+          <ul class="library-safety-list">
+            <li>پیش از جمع‌آوری داده، شرایط استفاده و فایل robots.txt وب‌سایت را بررسی کن.</li>
+            <li>فقط اطلاعات عمومی و مجاز را دریافت کن؛ اطلاعات خصوصی یا پشت صفحه ورود را جمع‌آوری نکن.</li>
+            <li>درخواست‌های پی‌درپی و سریع نفرست؛ به سرور فرصت پاسخ‌گویی بده و محدودیت‌های سایت را رعایت کن.</li>
+            <li>اگر سایت دسترسی را منع کرد یا محدودیت گذاشت، آن را دور نزن.</li>
+          </ul>
+          <h4>تمرین‌ها</h4>
+          <ul class="library-safety-list">
+            <li>عنوان صفحه را با تابعی جداگانه برگردان.</li>
+            <li>تعداد پیوندها را محاسبه و چاپ کن.</li>
+            <li>در صورت نبودن عنوان، عبارت «بدون عنوان» را نمایش بده.</li>
+            <li>مدیریت خطا برای قطع اینترنت و پایان زمان انتظار را با <code>try/except</code> اضافه کن.</li>
+          </ul>
+        </div>
         <div class="library-command-panel library-quick-panel">
           <div class="library-command-heading"><div><h3>۲. دستورهای مدیریت بسته‌ها</h3><p>بررسی، ذخیره و نصب فهرست وابستگی‌های پروژه</p></div></div>
           <div class="library-quick-commands">
