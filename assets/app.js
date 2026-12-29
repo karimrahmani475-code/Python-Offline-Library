@@ -22,7 +22,8 @@ function loadProgressState(){
   const saved=JSON.parse(localStorage.getItem("pythonLibraryProgress")||"{}");
   const done=Array.isArray(saved.done)?[...new Set(saved.done.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL_LESSONS))]:[];
   const savedUnlocked=Number(saved.unlocked);
-  const unlocked=Number.isInteger(savedUnlocked)?Math.min(TOTAL_LESSONS,Math.max(1,savedUnlocked)):1;
+  // همه درس‌ها برای بازبینی محتوای آموزشی باز هستند؛ وضعیت تکمیل قبلی حفظ می‌شود.
+  const unlocked=TOTAL_LESSONS;
   return {done,unlocked};
  }catch{return {done:[],unlocked:1};}
 }
