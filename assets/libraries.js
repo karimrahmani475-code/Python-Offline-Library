@@ -37,6 +37,12 @@
 
     {name:"python-multipart",label:"python-multipart",category:"web",group:"وب و API",description:"پشتیبانی از دریافت فرم و آپلود فایل در FastAPI.",command:"python -m pip install python-multipart",use:"بارگذاری فایل در API"},
     {name:"alembic",label:"Alembic",category:"database",group:"پایگاه داده",description:"مدیریت نسخه و تغییر ساختار پایگاه داده با migration؛ معمولاً همراه SQLAlchemy استفاده می‌شود.",command:"python -m pip install alembic",use:"تغییر امن ساختار دیتابیس"},
+    {name:"django-cors-headers",label:"Django CORS Headers",category:"web",group:"وب و API",description:"مدیریت هدرهای CORS برای دسترسی کنترل‌شده مرورگر به APIهای Django.",command:"python -m pip install django-cors-headers",use:"اتصال فرانت‌اند و بک‌اند در دامنه‌های جداگانه"},
+    {name:"psycopg[binary]",label:"Psycopg 3",category:"database",group:"پایگاه داده",description:"درایور اتصال Python به PostgreSQL؛ نصب بسته به‌تنهایی سرور PostgreSQL را نصب یا اجرا نمی‌کند.",command:"python -m pip install \"psycopg[binary]\"",use:"ارتباط با پایگاه داده PostgreSQL"},
+    {name:"redis",label:"Redis Python Client",category:"database",group:"پایگاه داده و حافظه",description:"کلاینت Python برای سرویس Redis؛ نصب این بسته به‌تنهایی سرور Redis را نصب یا اجرا نمی‌کند.",command:"python -m pip install redis",use:"کش، صف پیام و ارتباط با Redis"},
+    {name:"pymupdf",label:"PyMuPDF",category:"data",group:"اسناد و گزارش",description:"خواندن PDF و استخراج متن و فراداده؛ PDF اسکن‌شده برای متن‌یابی به OCR جداگانه نیاز دارد. در کد جدید از import pymupdf استفاده کن.",command:"python -m pip install pymupdf",use:"پردازش و استخراج متن PDF"},
+    {name:"python-docx",label:"python-docx",category:"data",group:"اسناد و گزارش",description:"ساخت و خواندن فایل‌های Word با پسوند DOCX؛ ماژول واردکردنی آن docx است.",command:"python -m pip install python-docx",use:"تولید و پردازش اسناد Word"},
+    {name:"reportlab",label:"ReportLab",category:"data",group:"اسناد و گزارش",description:"ساخت فایل PDF از متن، جدول و عناصر گزارش؛ برای متن فارسی باید فونت مناسب تنظیم شود.",command:"python -m pip install reportlab",use:"تولید گزارش و سند PDF"},
     {name:"mediapipe",label:"MediaPipe",category:"ai",group:"هوش مصنوعی",description:"تشخیص نقاط کلیدی دست، چهره و بدن؛ سازگاری نسخه Python و سیستم‌عامل را پیش از نصب بررسی کن.",command:"python -m pip install mediapipe",use:"بینایی ماشین و نقاط کلیدی"},
   ];
 
