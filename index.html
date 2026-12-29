@@ -1532,7 +1532,7 @@ root.mainloop()</code></pre>
 
       <section class="page" id="page-book">
         <div class="page-intro"><span class="eyebrow">کتاب آموزشی مستقل و قابل چاپ</span><h1>کتاب پایتون از صفر</h1><p>این بخش به‌صورت کتاب درسی تنظیم شده است: فصل‌بندی، تعریف مفاهیم، کدهای کامل، خروجی مورد انتظار، توضیح دستورها و تمرین. محتوای آن داخل همین صفحه قرار دارد تا پس از دریافت نسخه سایت، بدون اینترنت نیز قابل مطالعه باشد.</p></div>
-        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا ساخت پروژه</p><small>نسخه آموزشی · جلد اول</small></div><div class="book-info"><span class="tag">جلد اول · مبانی Python</span><h2>راهنمای مطالعه</h2><p>درس‌ها را به‌ترتیب بخوان، کدها را خودت اجرا کن و تمرین هر درس را انجام بده. مثال‌ها برای Python 3 نوشته شده‌اند. برای چاپ یا ذخیره به PDF از دکمه چاپ استفاده کن.</p><ul><li>فصل ۱: آشنایی با برنامه‌نویسی و Python</li><li>فصل ۲: متغیرها، انواع داده و ورودی</li><li>فصل ۳: عملگرها و تصمیم‌گیری</li><li>فصل ۴: حلقه‌ها و مجموعه داده‌ها</li><li>فصل ۵: توابع و مدیریت خطا</li><li>فصل ۶: فایل‌ها و پروژه پایانی</li><li>فصل ۷: برنامه‌نویسی شی‌گرا</li><li>فصل ۸: ماژول‌ها و محیط مجازی</li><li>فصل ۹: پایگاه داده SQLite و پروژه مدیریت کتاب</li></ul><button type="button" class="primary-button" id="printBook">چاپ یا ذخیره کتاب به PDF</button><p class="muted">در پنجره چاپ، گزینه Save as PDF را انتخاب کن تا نسخه PDF همین محتوای کتاب ذخیره شود.</p></div></div>
+        <div class="book-cover-wrap"><div class="book-cover"><img src="assets/logo.svg" alt=""><span>راهنمای جامع</span><h2>پایتون<br>از صفر</h2><p>مبانی برنامه‌نویسی تا ساخت پروژه</p><small>نسخه آموزشی · جلد اول</small></div><div class="book-info"><span class="tag">جلد اول · مبانی Python</span><h2>راهنمای مطالعه</h2><p>درس‌ها را به‌ترتیب بخوان، کدها را خودت اجرا کن و تمرین هر درس را انجام بده. مثال‌ها برای Python 3 نوشته شده‌اند. برای چاپ یا ذخیره به PDF از دکمه چاپ استفاده کن.</p><ul><li>فصل ۱: آشنایی با برنامه‌نویسی و Python</li><li>فصل ۲: متغیرها، انواع داده و ورودی</li><li>فصل ۳: عملگرها و تصمیم‌گیری</li><li>فصل ۴: حلقه‌ها و مجموعه داده‌ها</li><li>فصل ۵: توابع و مدیریت خطا</li><li>فصل ۶: فایل‌ها و پروژه پایانی</li><li>فصل ۷: برنامه‌نویسی شی‌گرا</li><li>فصل ۸: ماژول‌ها و محیط مجازی</li><li>فصل ۹: پایگاه داده SQLite و پروژه مدیریت کتاب</li><li>فصل ۱۰: SQLAlchemy و ORM</li></ul><button type="button" class="primary-button" id="printBook">چاپ یا ذخیره کتاب به PDF</button><p class="muted">در پنجره چاپ، گزینه Save as PDF را انتخاب کن تا نسخه PDF همین محتوای کتاب ذخیره شود.</p></div></div>
 
         <div class="library-command-panel">
           <h3>فهرست مطالب جلد اول</h3>
@@ -1550,7 +1550,7 @@ root.mainloop()</code></pre>
             <li>توابع، پارامترها و مقدار بازگشتی</li>
             <li>مدیریت خطا با try و except</li>
             <li>خواندن و نوشتن فایل متنی</li>
-            <li>پروژه پایانی: مدیریت فهرست کارها</li><li>برنامه‌نویسی شی‌گرا و کلاس‌ها</li><li>ماژول‌ها، بسته‌ها و محیط مجازی</li><li>پایگاه داده SQLite و عملیات CRUD</li>
+            <li>پروژه پایانی: مدیریت فهرست کارها</li><li>برنامه‌نویسی شی‌گرا و کلاس‌ها</li><li>ماژول‌ها، بسته‌ها و محیط مجازی</li><li>پایگاه داده SQLite و عملیات CRUD</li><li>SQLAlchemy، ORM و پروژه مدیریت کتاب</li>
           </ol>
         </div>
 
@@ -2210,6 +2210,268 @@ if __name__ == "__main__":
           </ul>
         </div>
 
+
+        <div class="library-command-panel">
+          <h3>فصل دهم: کار با پایگاه داده به کمک SQLAlchemy</h3>
+          <h4>درس ۳۱ — ORM چیست؟</h4>
+          <p>در فصل قبل با SQLite و دستورهای SQL کار کردیم. در پروژه‌های بزرگ‌تر، نوشتن و نگهداری همه دستورهای SQL می‌تواند دشوار شود. <strong>ORM</strong> مخفف Object-Relational Mapping است؛ یعنی ابزاری که ارتباط میان کلاس‌ها و شیءهای Python را با جدول‌ها و ردیف‌های پایگاه داده برقرار می‌کند.</p>
+          <p><strong>SQLAlchemy</strong> یکی از ابزارهای پرکاربرد Python برای کار با پایگاه داده است. در این فصل از سبک ORM نسخه ۲ استفاده می‌کنیم. SQLite همچنان پایگاه داده ماست؛ بنابراین برای این پروژه به نصب سرور جداگانه نیاز نداریم.</p>
+          <h4>درس ۳۲ — نصب و آماده‌سازی</h4>
+          <p>اگر SQLAlchemy در محیط Python پروژه نصب نیست، دستور زیر را در ترمینال همان محیط اجرا کن:</p>
+          <pre class="library-command"><code>python -m pip install sqlalchemy</code></pre>
+          <p>برای بررسی نصب:</p>
+          <pre class="library-command"><code>python -c "import sqlalchemy; print(sqlalchemy.__version__)"</code></pre>
+          <p>اگر نسخه نصب‌شده نمایش داده شد، کتابخانه آماده است. در محیطی که قبلاً این بسته نصب شده، نیازی به دانلود و نصب دوباره نیست.</p>
+          <h4>درس ۳۳ — ساخت مدل و جدول</h4>
+          <p>مدل یک کلاس Python است که ساختار یک جدول را توصیف می‌کند. در مثال زیر کلاس <code>Book</code> نماینده جدول کتاب‌هاست.</p>
+          <pre class="library-command"><code>from sqlalchemy import create_engine, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+# کلاس پایه مدل‌های برنامه
+class Base(DeclarativeBase):
+    pass
+
+
+# تعریف مدل کتاب
+class Book(Base):
+    __tablename__ = "books"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    author: Mapped[str] = mapped_column(String(120))
+
+
+# ساخت موتور اتصال به پایگاه داده SQLite
+engine = create_engine("sqlite:///books_orm.db", echo=False)
+
+# ساخت جدول‌هایی که هنوز وجود ندارند
+Base.metadata.create_all(engine)
+
+print("جدول کتاب‌ها آماده است.")</code></pre>
+          <p><strong>خروجی:</strong> <code>جدول کتاب‌ها آماده است.</code></p>
+          <ul class="library-safety-list">
+            <li><code>create_engine()</code> موتور ارتباط با پایگاه داده را می‌سازد.</li>
+            <li>نشانی <code>sqlite:///books_orm.db</code> یعنی فایل پایگاه داده در مسیر کاری برنامه قرار می‌گیرد.</li>
+            <li><code>DeclarativeBase</code> پایه تعریف مدل‌هاست.</li>
+            <li><code>__tablename__</code> نام جدول متناظر در پایگاه داده را مشخص می‌کند.</li>
+            <li><code>Mapped[int]</code> نوع داده ویژگی را برای ORM مشخص می‌کند.</li>
+            <li><code>mapped_column()</code> یک ستون جدول را تعریف می‌کند.</li>
+            <li><code>create_all()</code> جدول‌های تعریف‌شده و ایجادنشده را می‌سازد؛ جدول‌های موجود را خودکار بازطراحی نمی‌کند.</li>
+          </ul>
+          <h4>درس ۳۴ — افزودن و خواندن رکوردها</h4>
+          <p>برای کار با داده‌ها، یک نشست یا <code>Session</code> می‌سازیم. نشست، کارهای مربوط به خواندن و تغییر اطلاعات را مدیریت می‌کند.</p>
+          <pre class="library-command"><code>from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Book(Base):
+    __tablename__ = "books"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str]
+    author: Mapped[str]
+
+
+engine = create_engine("sqlite:///books_orm.db")
+Base.metadata.create_all(engine)
+
+# افزودن یک کتاب
+with Session(engine) as session:
+    new_book = Book(title="Python مقدماتی", author="Sara")
+    session.add(new_book)
+    session.commit()
+    print("شناسه کتاب:", new_book.id)
+
+# خواندن و نمایش کتاب‌ها
+with Session(engine) as session:
+    statement = select(Book).order_by(Book.id)
+    books = session.scalars(statement).all()
+
+    for book in books:
+        print(book.id, book.title, book.author)</code></pre>
+          <p><strong>نمونه خروجی نخستین اجرا:</strong></p>
+          <pre class="library-command"><code>شناسه کتاب: 1
+1 Python مقدماتی Sara</code></pre>
+          <p>اگر برنامه را دوباره اجرا کنی، رکورد دیگری با همان عنوان افزوده می‌شود؛ چون این مثال هر بار یک کتاب تازه می‌سازد. در پروژه واقعی باید پیش از افزودن، تکراری‌بودن داده را بررسی کنی.</p>
+          <ul class="library-safety-list">
+            <li><code>Session(engine)</code> نشست متصل به موتور را می‌سازد.</li>
+            <li><code>Book(...)</code> یک شیء Python برای کتاب جدید می‌سازد.</li>
+            <li><code>session.add()</code> شیء را برای ثبت آماده می‌کند.</li>
+            <li><code>session.commit()</code> تغییرات را در پایگاه داده ثبت می‌کند.</li>
+            <li><code>select(Book)</code> دستور خواندن رکوردهای مدل Book را آماده می‌کند.</li>
+            <li><code>session.scalars(...).all()</code> همه شیءهای نتیجه را برمی‌گرداند.</li>
+          </ul>
+          <h4>درس ۳۵ — جست‌وجو، ویرایش و حذف</h4>
+          <pre class="library-command"><code>from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Book(Base):
+    __tablename__ = "books"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str]
+    author: Mapped[str]
+
+
+engine = create_engine("sqlite:///books_orm.db")
+Base.metadata.create_all(engine)
+
+# جست‌وجوی یک کتاب با شناسه 1
+with Session(engine) as session:
+    book = session.get(Book, 1)
+
+    if book is None:
+        print("کتاب پیدا نشد.")
+    else:
+        print("پیدا شد:", book.title)
+
+        # ویرایش ویژگی‌های همان شیء
+        book.title = "Python کاربردی"
+        session.commit()
+        print("عنوان ویرایش شد.")
+
+# حذف کتاب با شناسه 1
+with Session(engine) as session:
+    book = session.get(Book, 1)
+
+    if book is not None:
+        session.delete(book)
+        session.commit()
+        print("کتاب حذف شد.")
+    else:
+        print("کتابی برای حذف وجود ندارد.")</code></pre>
+          <p><code>session.get(Book, 1)</code> کتاب دارای شناسه ۱ را می‌خواند. اگر پیدا نشود، مقدار <code>None</code> می‌دهد. برای ویرایش، ویژگی شیء را تغییر می‌دهیم و <code>commit()</code> می‌کنیم. برای حذف، از <code>session.delete()</code> استفاده می‌کنیم.</p>
+          <p class="library-note">این کد برای تمرین است و شناسه ۱ را هدف می‌گیرد؛ اگر چند بار اجرا شود، ممکن است کتابی با آن شناسه وجود نداشته باشد. همیشه نتیجه جست‌وجو را بررسی کن و روی داده‌های مهم بدون نسخه پشتیبان تمرین نکن.</p>
+          <h4>درس ۳۶ — پروژه کامل کوچک مدیریت کتاب با SQLAlchemy</h4>
+          <p>کد زیر را در فایل <code>orm_book_manager.py</code> قرار بده. این برنامه جدول را می‌سازد و امکان افزودن، نمایش و جست‌وجو را از طریق منو فراهم می‌کند.</p>
+          <pre class="library-command"><code>from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
+
+
+# مدل پایه
+class Base(DeclarativeBase):
+    pass
+
+
+# مدل کتاب
+class Book(Base):
+    __tablename__ = "books"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str]
+    author: Mapped[str]
+
+
+# ساخت یا اتصال به فایل پایگاه داده
+engine = create_engine("sqlite:///orm_library.db")
+Base.metadata.create_all(engine)
+
+
+def add_book():
+    # دریافت و بررسی اطلاعات
+    title = input("عنوان کتاب: ").strip()
+    author = input("نویسنده: ").strip()
+
+    if not title or not author:
+        print("عنوان و نویسنده نباید خالی باشند.")
+        return
+
+    # ثبت کتاب تازه
+    with Session(engine) as session:
+        book = Book(title=title, author=author)
+        session.add(book)
+        session.commit()
+
+    print("کتاب ثبت شد.")
+
+
+def show_books():
+    # دریافت همه کتاب‌ها
+    with Session(engine) as session:
+        books = session.scalars(
+            select(Book).order_by(Book.id)
+        ).all()
+
+        if not books:
+            print("کتابی ثبت نشده است.")
+            return
+
+        for book in books:
+            print(f"{book.id}: {book.title} - {book.author}")
+
+
+def search_books():
+    keyword = input("عنوان یا بخشی از عنوان: ").strip()
+
+    with Session(engine) as session:
+        statement = select(Book).where(
+            Book.title.contains(keyword)
+        )
+        books = session.scalars(statement).all()
+
+        if not books:
+            print("نتیجه‌ای پیدا نشد.")
+            return
+
+        for book in books:
+            print(f"{book.id}: {book.title} - {book.author}")
+
+
+def main():
+    while True:
+        print("\n--- مدیریت کتاب با SQLAlchemy ---")
+        print("1) افزودن کتاب")
+        print("2) نمایش کتاب‌ها")
+        print("3) جست‌وجو")
+        print("4) خروج")
+
+        choice = input("انتخاب: ").strip()
+
+        if choice == "1":
+            add_book()
+        elif choice == "2":
+            show_books()
+        elif choice == "3":
+            search_books()
+        elif choice == "4":
+            print("پایان برنامه")
+            break
+        else:
+            print("گزینه نامعتبر است.")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+          <h4>ساختار پوشه پروژه</h4>
+          <pre class="library-command"><code>orm_book_project/
+├── orm_book_manager.py
+└── orm_library.db   # پس از نخستین اجرا ساخته می‌شود</code></pre>
+          <h4>تمرین‌های فصل دهم</h4>
+          <ul class="library-safety-list">
+            <li>به مدل Book یک ویژگی <code>category</code> برای دسته‌بندی کتاب اضافه کن و جدول آزمایشی تازه‌ای بساز.</li>
+            <li>گزینه ویرایش عنوان را با <code>session.get()</code> و <code>commit()</code> پیاده‌سازی کن.</li>
+            <li>گزینه حذف کتاب را با شناسه آن به منوی پروژه اضافه کن.</li>
+            <li>تفاوت <code>sqlite3</code> و <code>SQLAlchemy</code> را با یک مثال توضیح بده.</li>
+            <li>بررسی کن چرا پس از تغییر مدل، <code>create_all()</code> ستون‌های جدول موجود را خودکار تغییر نمی‌دهد؛ با مفهوم migration آشنا شو.</li>
+          </ul>
+          <h4>مقایسه SQLite و SQLAlchemy</h4>
+          <ul class="library-safety-list">
+            <li><strong>sqlite3:</strong> ماژول استاندارد Python برای اجرای مستقیم دستورهای SQL روی SQLite است.</li>
+            <li><strong>SQLAlchemy:</strong> ابزار قدرتمندتر برای ارتباط با پایگاه داده است که ORM و امکان کار با چند نوع پایگاه داده را فراهم می‌کند.</li>
+            <li>SQLAlchemy جای خود پایگاه داده را نمی‌گیرد؛ برای نمونه، در این فصل همچنان SQLite محل ذخیره اطلاعات است.</li>
+          </ul>
+        </div>
+
         <div class="library-command-panel">
           <h3>راهنمای دریافت کتاب برای مطالعه آفلاین</h3>
           <ol>
@@ -2219,7 +2481,7 @@ if __name__ == "__main__":
             <li>ذخیره را بزن و فایل PDF را در رایانه نگه‌داری کن.</li>
             <li>برای نگهداری کل کتابخانه، مخزن GitHub را نیز به شکل ZIP دریافت کن؛ PDF فقط محتوای قابل چاپ این صفحه را شامل می‌شود.</li>
           </ol>
-          <p class="library-note">این جلد اکنون مبانی Python، شی‌گرایی، ماژول‌ها و کار با پایگاه داده SQLite را همراه با پروژه‌های عملی پوشش می‌دهد. مباحث بعدی مانند ORM با SQLAlchemy، برنامه‌نویسی وب، آزمون نرم‌افزار و هوش مصنوعی باید در فصل‌ها و جلدهای بعدی با همین روش کامل شوند؛ بنابراین این نسخه را کتاب کامل همه موضوعات Python تلقی نکن.</p>
+          <p class="library-note">این جلد اکنون مبانی Python، شی‌گرایی، ماژول‌ها و کار با پایگاه داده SQLite را همراه با پروژه‌های عملی پوشش می‌دهد. مباحث بعدی مانند برنامه‌نویسی وب، آزمون نرم‌افزار و هوش مصنوعی باید در فصل‌ها و جلدهای بعدی با همین روش کامل شوند؛ بنابراین این نسخه را کتاب کامل همه موضوعات Python تلقی نکن.</p>
         </div>
       </section>
 
