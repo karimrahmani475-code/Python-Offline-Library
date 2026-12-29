@@ -1175,6 +1175,147 @@ print(soup.title.get_text())</code></pre>
             <li>مدیریت خطا برای قطع اینترنت و پایان زمان انتظار را با <code>try/except</code> اضافه کن.</li>
           </ul>
         </div>
+        <div class="library-command-panel">
+          <h3>۷. کارگاه عملی برنامه گرافیکی با Tkinter</h3>
+          <p>Tkinter ابزار استاندارد Python برای ساخت پنجره‌های گرافیکی دسکتاپ است و معمولاً همراه نصب معمول Python ارائه می‌شود. در این پروژه یک فرم ساده برای ثبت کارها می‌سازیم؛ کاربر عنوان کار را وارد می‌کند، آن را به فهرست می‌افزاید، مورد انتخاب‌شده را حذف می‌کند و اطلاعات را در فایل JSON ذخیره می‌کند.</p>
+          <h4>بررسی Tkinter</h4>
+          <pre class="library-command"><code>python -m tkinter</code></pre>
+          <p class="library-note">اگر یک پنجره آزمایشی باز شد، Tkinter در محیط تو قابل استفاده است. اگر پیام خطا دیدی، متن خطا را بررسی کن؛ در بعضی نصب‌های Python اجزای Tcl/Tk ممکن است کامل نباشند.</p>
+          <h4>ساختار پوشه</h4>
+          <pre class="library-command"><code>tkinter-task-manager/
+└── main.py</code></pre>
+          <h4>فایل main.py — کد کامل</h4>
+          <pre class="library-command"><code>import json
+import tkinter as tk
+from pathlib import Path
+from tkinter import messagebox
+
+# فایل ذخیره اطلاعات کنار برنامه قرار می‌گیرد
+DATA_FILE = Path("tasks.json")
+
+
+def load_tasks():
+    # اگر فایل وجود نداشته باشد، فهرست خالی برمی‌گردد
+    if not DATA_FILE.exists():
+        return []
+
+    try:
+        # اطلاعات JSON را از فایل می‌خوانیم
+        with DATA_FILE.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        # مطمئن می‌شویم محتوای فایل یک فهرست است
+        return data if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        messagebox.showwarning(
+            "هشدار",
+            "فایل ذخیره قابل خواندن نیست؛ فهرست خالی باز شد."
+        )
+        return []
+
+
+def save_tasks():
+    # موارد داخل فهرست گرافیکی را در فایل ذخیره می‌کنیم
+    tasks = list(task_list.get(0, tk.END))
+
+    try:
+        with DATA_FILE.open("w", encoding="utf-8") as file:
+            json.dump(tasks, file, ensure_ascii=False, indent=2)
+    except OSError as error:
+        messagebox.showerror("خطای ذخیره", str(error))
+
+
+def add_task():
+    # متن ورودی را می‌گیریم و فاصله‌های ابتدا و انتها را حذف می‌کنیم
+    task = task_entry.get().strip()
+
+    if not task:
+        messagebox.showinfo("اطلاع", "ابتدا عنوان کار را وارد کن.")
+        return
+
+    task_list.insert(tk.END, task)
+    task_entry.delete(0, tk.END)
+    save_tasks()
+
+
+def delete_task():
+    # شماره مورد انتخاب‌شده را دریافت می‌کنیم
+    selected = task_list.curselection()
+
+    if not selected:
+        messagebox.showinfo("اطلاع", "یک مورد را از فهرست انتخاب کن.")
+        return
+
+    task_list.delete(selected[0])
+    save_tasks()
+
+
+# ساخت پنجره اصلی برنامه
+root = tk.Tk()
+root.title("مدیریت کارهای روزانه")
+root.geometry("440x380")
+root.minsize(360, 300)
+
+# عنوان بالای پنجره
+title_label = tk.Label(
+    root,
+    text="فهرست کارهای من",
+    font=("Arial", 16, "bold")
+)
+title_label.pack(pady=12)
+
+# کادر ورود عنوان کار
+task_entry = tk.Entry(root, font=("Arial", 12), width=32)
+task_entry.pack(padx=12, pady=6)
+
+# دکمه افزودن کار
+add_button = tk.Button(
+    root,
+    text="افزودن کار",
+    command=add_task
+)
+add_button.pack(pady=5)
+
+# فهرست نمایش کارها
+task_list = tk.Listbox(root, font=("Arial", 11), height=9)
+task_list.pack(fill=tk.BOTH, expand=True, padx=16, pady=8)
+
+# دکمه حذف مورد انتخاب‌شده
+delete_button = tk.Button(
+    root,
+    text="حذف مورد انتخاب‌شده",
+    command=delete_task
+)
+delete_button.pack(pady=8)
+
+# بارگذاری اطلاعات ذخیره‌شده هنگام شروع برنامه
+for saved_task in load_tasks():
+    task_list.insert(tk.END, saved_task)
+
+# حلقه رویدادها؛ پنجره را فعال نگه می‌دارد
+root.mainloop()</code></pre>
+          <h4>اجرای برنامه</h4>
+          <pre class="library-command"><code>python main.py</code></pre>
+          <p>با اجرای برنامه پنجره‌ای باز می‌شود. یک عنوان وارد کن و دکمه «افزودن کار» را بزن. برای حذف، ابتدا یک مورد را انتخاب و سپس دکمه حذف را فشار بده. اطلاعات در فایل <code>tasks.json</code> ذخیره می‌شود و با اجرای دوباره برنامه دوباره بارگذاری خواهد شد.</p>
+          <h4>توضیح اجزای مهم</h4>
+          <ul class="library-safety-list">
+            <li><code>tk.Tk()</code> پنجره اصلی برنامه را می‌سازد.</li>
+            <li><code>Label</code> متن، <code>Entry</code> کادر ورود اطلاعات و <code>Button</code> دکمه ایجاد می‌کند.</li>
+            <li><code>Listbox</code> فهرستی از موارد را نمایش می‌دهد.</li>
+            <li><code>command=add_task</code> مشخص می‌کند با فشردن دکمه کدام تابع اجرا شود؛ نام تابع را بدون پرانتز می‌نویسیم.</li>
+            <li><code>pack()</code> ابزارهای گرافیکی را در پنجره جای‌گذاری می‌کند.</li>
+            <li><code>mainloop()</code> رویدادهای کاربر مانند کلیک و تایپ را مدیریت می‌کند.</li>
+            <li><code>json.dump()</code> فهرست را در فایل ذخیره و <code>json.load()</code> آن را دوباره می‌خواند.</li>
+          </ul>
+          <h4>تمرین‌های توسعه پروژه</h4>
+          <ul class="library-safety-list">
+            <li>دکمه «پاک کردن همه موارد» اضافه کن و پیش از پاک‌کردن تأیید بگیر.</li>
+            <li>امکان علامت‌گذاری یک کار به‌عنوان انجام‌شده را اضافه کن.</li>
+            <li>تاریخ ایجاد هر کار را نیز ذخیره کن.</li>
+            <li>برای فهرست، نوار پیمایش عمودی ایجاد کن.</li>
+          </ul>
+          <p class="library-note">این یک پروژه آموزشی پایه است. برای برنامه واقعی، بهتر است ذخیره‌سازی، رابط کاربری و منطق برنامه در فایل‌های جداگانه قرار گیرند و برای داده‌های زیاد از SQLite استفاده شود.</p>
+        </div>
         <div class="library-command-panel library-quick-panel">
           <div class="library-command-heading"><div><h3>۲. دستورهای مدیریت بسته‌ها</h3><p>بررسی، ذخیره و نصب فهرست وابستگی‌های پروژه</p></div></div>
           <div class="library-quick-commands">
