@@ -84,7 +84,7 @@
       };
       worker.onerror = (event) => {
         writeOutput("\nخطای Worker: " + (event.message || "خطای ناشناخته") + "\n");
-        terminateWorker("خطا در محیط اجرا");
+        terminateWorker("فایل‌های موتور پایتون پیدا نشد یا بارگذاری نشد؛ یک‌بار فایل setup_pyodide.ps1 را در حالت آنلاین اجرا کن. درس‌ها و بانک کد همچنان قابل استفاده‌اند.");
       };
       setStatus("در حال بارگذاری محیط پایتون…");
       worker.postMessage({ type: "init" });
