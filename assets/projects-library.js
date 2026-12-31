@@ -51,27 +51,43 @@
     if (code) out.push('<pre dir="ltr" style="direction:ltr;text-align:left;unicode-bidi:plaintext"><code dir="ltr">'+escapeHtml(codeLines.join("\n"))+"</code></pre>");
     return out.join("\n");
   }
-  function init() {
-    const root=document.getElementById("page-projects");
-    const viewer=document.getElementById("projectPackViewer");
-    const content=document.getElementById("projectPackContent");
-    const title=document.getElementById("projectPackTitle");
+  function bindPackViewer(root, viewer, content, title, linkSelector, dataKey, closeButton) {
     if (!root || !viewer || !content || !title) return;
     root.addEventListener("click", event => {
-      const link=event.target.closest("a[data-project-pack]");
-      if (!link) return;
+      const link=event.target.closest(linkSelector);
+      if (!link || !root.contains(link)) return;
       event.preventDefault();
-      const id=link.dataset.projectPack;
+      const id=link.dataset[dataKey];
       if (!Object.prototype.hasOwnProperty.call(PACKS,id)) return;
       title.textContent=titles[id] || "محتوای بسته پروژه";
       content.innerHTML=renderMarkdown(PACKS[id]);
       viewer.hidden=false;
       viewer.scrollIntoView({behavior:"smooth",block:"start"});
     });
-    document.getElementById("closeProjectPack")?.addEventListener("click", () => {
+    closeButton?.addEventListener("click", () => {
       viewer.hidden=true;
       content.replaceChildren();
     });
+  }
+  function init() {
+    bindPackViewer(
+      document.getElementById("page-projects"),
+      document.getElementById("projectPackViewer"),
+      document.getElementById("projectPackContent"),
+      document.getElementById("projectPackTitle"),
+      "a[data-project-pack]",
+      "projectPack",
+      document.getElementById("closeProjectPack")
+    );
+    bindPackViewer(
+      document.getElementById("page-codebank"),
+      document.getElementById("codeBankProjectPackViewer"),
+      document.getElementById("codeBankProjectPackContent"),
+      document.getElementById("codeBankProjectPackTitle"),
+      "a[data-codebank-project-pack]",
+      "codebankProjectPack",
+      document.getElementById("closeCodeBankProjectPack")
+    );
   }
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
