@@ -32,8 +32,8 @@ class LibraryHandler(SimpleHTTPRequestHandler):
         if relative.parts[0] == "assets":
             return str(candidate)
 
-        # Serve only Markdown project guides; do not expose scripts or data folders.
-        if relative.parts[0] == "projects" and candidate.is_file() and candidate.suffix.lower() == ".md":
+        # Serve approved Markdown learning guides only; keep Python source and data folders private.
+        if relative.parts[0] in {"projects", "ai-lessons", "backend"} and candidate.is_file() and candidate.suffix.lower() == ".md":
             return str(candidate)
 
         if len(relative.parts) == 1 and relative.name in ALLOWED_ROOT_FILES and candidate.is_file():
